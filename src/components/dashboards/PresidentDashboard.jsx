@@ -16,6 +16,7 @@ import {
 import { motion, AnimatePresence } from 'framer-motion';
 import { toast } from '../../utils/toast';
 import VisitorAnalytics from './VisitorAnalytics';
+import { localizedText } from '../../utils/localizedText';
 
 export default function PresidentDashboard() {
   const navigate = useNavigate();
@@ -634,6 +635,7 @@ export default function PresidentDashboard() {
                     </h3>
                   </div>
 
+                  <p role="note" className="mb-5 p-4 rounded-xl bg-amber-50 text-amber-900 dark:bg-amber-950/40 dark:text-amber-100 text-sm">{lang === 'ar' ? 'أهداف تخطيطية، وليست إنجازات مكتملة تم التحقق منها. عدد الحسابات المسجلة لا يثبت إتمام التدريب.' : 'Planning goals, not verified completed achievements. Registered accounts do not prove completed training.'}</p>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
                     <div className="bg-white/80 dark:bg-slate-900/70 p-4 md:p-6 rounded-2xl border border-slate-200 dark:border-slate-800">
                       <div className="flex justify-between items-start gap-2 mb-3">
@@ -650,25 +652,19 @@ export default function PresidentDashboard() {
                     <div className="bg-white/80 dark:bg-slate-900/70 p-4 md:p-6 rounded-2xl border border-slate-200 dark:border-slate-800">
                       <div className="flex justify-between items-start gap-2 mb-3">
                         <h4 className="font-bold text-base md:text-lg text-[#1e3a5f] dark:text-white">{lang === 'ar' ? 'التوسع الإقليمي' : 'Regional Expansion'}</h4>
-                        <span className="text-purple-600 dark:text-purple-400 font-bold shrink-0">{Math.min((2 / 5) * 100, 100).toFixed(1)}%</span>
+                        <span className="text-purple-600 dark:text-purple-400 font-bold shrink-0">{lang === 'ar' ? 'غير موثّق' : 'Unverified'}</span>
                       </div>
                       <p className="text-sm text-slate-600 dark:text-slate-300 mb-4 leading-relaxed">{lang === 'ar' ? 'الهدف: افتتاح مختبرات GITM في 5 مدن مغربية رئيسية (الدار البيضاء، الرباط، طنجة، مراكش، أكادير).' : 'Goal: Open GITM labs in 5 major Moroccan cities.'}</p>
-                      <div className="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-3">
-                        <div className="bg-gradient-to-r from-purple-400 to-pink-500 h-3 rounded-full" style={{ width: `${Math.min((2 / 5) * 100, 100)}%` }} />
-                      </div>
-                      <p className="text-end text-xs mt-2 font-bold text-slate-600 dark:text-slate-300 flex items-center justify-end gap-1"><MapPin size={12} /> 2 / 5 Cities</p>
+                      <p className="text-end text-xs mt-2 font-bold text-slate-600 dark:text-slate-300 flex items-center justify-end gap-1"><MapPin size={12} /> {lang === 'ar' ? 'لا يوجد مقياس إنجاز موثّق' : 'No verified completion metric'}</p>
                     </div>
 
                     <div className="bg-white/80 dark:bg-slate-900/70 p-4 md:p-6 rounded-2xl border border-slate-200 dark:border-slate-800 md:col-span-2">
                       <div className="flex justify-between items-start gap-2 mb-3">
                         <h4 className="font-bold text-base md:text-lg text-[#1e3a5f] dark:text-white">{lang === 'ar' ? 'البحث والتطوير (R&D)' : 'Research & Development'}</h4>
-                        <span className="text-emerald-600 dark:text-emerald-400 font-bold shrink-0">{Math.min(((projects.length || 1) / 5) * 100, 100).toFixed(1)}%</span>
+                        <span className="text-emerald-600 dark:text-emerald-400 font-bold shrink-0">{lang === 'ar' ? 'غير موثّق' : 'Unverified'}</span>
                       </div>
                       <p className="text-sm text-slate-600 dark:text-slate-300 mb-4 leading-relaxed">{lang === 'ar' ? 'الهدف: إطلاق نظام ذكاء اصطناعي مغربي 100% للشركات الناشئة.' : 'Goal: Launch a 100% Moroccan AI system for startups.'}</p>
-                      <div className="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-3">
-                        <div className="bg-gradient-to-r from-emerald-400 to-teal-500 h-3 rounded-full" style={{ width: `${Math.min(((projects.length || 1) / 5) * 100, 100)}%` }} />
-                      </div>
-                      <p className="text-end text-xs mt-2 font-bold text-slate-600 dark:text-slate-300">{lang === 'ar' ? 'مرحلة الاختبار التجريبي' : 'Beta Testing Phase'}</p>
+                      <p className="text-end text-xs mt-2 font-bold text-slate-600 dark:text-slate-300">{lang === 'ar' ? 'عدد المشاريع لا يثبت اكتمال البحث والتطوير' : 'Project count does not prove completed R&D'}</p>
                     </div>
                   </div>
                 </div>
@@ -1057,7 +1053,7 @@ export default function PresidentDashboard() {
                     {news.map(n => (
                       <div key={n.id} className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 border border-slate-200 dark:border-slate-800 rounded-2xl hover:shadow-md transition-shadow bg-white dark:bg-slate-900/60">
                         <div className="min-w-0">
-                          <h4 className="font-bold text-base sm:text-lg text-[#1e3a5f] dark:text-white break-words">{n.title}</h4>
+                          <h4 className="font-bold text-base sm:text-lg text-[#1e3a5f] dark:text-white break-words">{localizedText(n, 'title', lang, lang === 'ar' ? 'بدون عنوان' : 'Untitled')}</h4>
                           <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">{n.date}</p>
                         </div>
                         <div className="flex items-center justify-between sm:justify-end gap-3 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-100 dark:border-slate-800">
@@ -1121,6 +1117,7 @@ export default function PresidentDashboard() {
                     <span>{lang === 'ar' ? 'إعدادات وكلاء الذكاء الاصطناعي' : 'AI Agents Configuration'}</span>
                   </h3>
 
+                  <p role="note" className="mb-5 p-4 rounded-xl bg-amber-50 text-amber-900 dark:bg-amber-950/40 dark:text-amber-100 text-sm">{lang === 'ar' ? 'عرض تجريبي محلي فقط: الأرقام والتحكمات أدناه لا تحفظ إعدادات فعلية ولا تشغّل مراقبة مباشرة. خدمة الذكاء الاصطناعي العامة متوقفة مؤقتاً لحين إكمال الحماية.' : 'Local UI demo only: the figures and controls below do not save live settings or run moderation. The public AI service is temporarily disabled pending security work.'}</p>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
                     <div className="p-4 sm:p-5 bg-white dark:bg-slate-900/80 rounded-2xl border border-slate-200 dark:border-slate-800">
                       <div className="flex justify-between items-start gap-3 mb-4">
@@ -1141,7 +1138,7 @@ export default function PresidentDashboard() {
                       </div>
                       <div className="space-y-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
                         <p className="flex flex-wrap justify-between gap-2"><span>Model:</span> <span className="font-mono bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded break-all">{aiSettings.moderation.model}</span></p>
-                        <p className="flex justify-between"><span>Actions/Day:</span> <span className="font-bold">{aiSettings.moderation.actions}</span></p>
+                        <p className="flex justify-between"><span>Demo Actions/Day:</span> <span className="font-bold">{aiSettings.moderation.actions}</span></p>
                       </div>
                       <button
                         type="button"
@@ -1171,7 +1168,7 @@ export default function PresidentDashboard() {
                       </div>
                       <div className="space-y-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
                         <p className="flex flex-wrap justify-between gap-2"><span>Model:</span> <span className="font-mono bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded break-all">{aiSettings.predictive.model}</span></p>
-                        <p className="flex justify-between"><span>Confidence Threshold:</span> <span className="font-bold">{aiSettings.predictive.threshold}%</span></p>
+                        <p className="flex justify-between"><span>Demo Confidence Threshold:</span> <span className="font-bold">{aiSettings.predictive.threshold}%</span></p>
                       </div>
                       <button
                         type="button"
@@ -1200,4 +1197,4 @@ export default function PresidentDashboard() {
       <ConfirmDialog />
     </div>
   );
-}
+                                                 }
