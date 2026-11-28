@@ -8,7 +8,6 @@ import { db } from '../../config/firebase';
 
 export default function VisitorAnalytics() {
   const { lang } = useLanguage();
-  const [timeRange, setTimeRange] = useState('7d');
   const [stats, setStats] = useState({
     totalMembers: 0,
     totalEvents: 0,
@@ -26,7 +25,7 @@ export default function VisitorAnalytics() {
           getDocs(collection(db, 'users')),
           getDocs(collection(db, 'events')),
           getDocs(collection(db, 'projects')),
-          getDocs(collection(db, 'articles'))
+          getDocs(collection(db, 'news'))
         ]);
 
         const eventsList = eventsSnap.docs.map(doc => ({
@@ -79,31 +78,22 @@ export default function VisitorAnalytics() {
         <div className="min-w-0">
           <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-[#1e3a5f] dark:text-white flex items-center gap-2">
             <Activity className="text-rose-500 shrink-0" size={22} />
-            <span>{lang === 'ar' ? 'تحليلات المنصة وحركة الزوار' : 'Live Platform & Visitor Analytics'}</span>
+            <span>{lang === 'ar' ? 'ملخص بيانات المنصة' : 'Platform Data Snapshot'}</span>
           </h3>
           <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">
-            {lang === 'ar' ? 'تتبع تفاعل المستخدمين والطلاب في الوقت الفعلي مع السحابة' : 'Real-time analytics and engagement metrics across GITM platform'}
+            {lang === 'ar' ? 'لقطة من السجلات المخزنة عند فتح هذه الصفحة، وليست قياساً مباشراً لحركة الزوار' : 'Stored records loaded when this page opens, not live visitor tracking'}
           </p>
         </div>
-        <select
-          aria-label={lang === 'ar' ? 'الفترة الزمنية' : 'Time range'}
-          value={timeRange}
-          onChange={(e) => setTimeRange(e.target.value)}
-          className="w-full sm:w-auto min-h-[44px] bg-white dark:bg-[#181825] border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-white px-4 py-2 rounded-xl text-base sm:text-sm font-medium focus:outline-none focus:border-rose-500"
-        >
-          <option value="24h">{lang === 'ar' ? 'آخر 24 ساعة' : 'Last 24 Hours'}</option>
-          <option value="7d">{lang === 'ar' ? 'آخر 7 أيام' : 'Last 7 Days'}</option>
-          <option value="30d">{lang === 'ar' ? 'آخر 30 يوم' : 'Last 30 Days'}</option>
-        </select>
+
       </div>
 
       {/* KPI Cards — Single column on 375px mobile, 2 on sm, 4 on lg */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {[
           { icon: Users, label: lang === 'ar' ? 'الأعضاء المسجلين' : 'Registered Members', value: stats.totalMembers, color: 'from-blue-500 to-cyan-500' },
-          { icon: MousePointerClick, label: lang === 'ar' ? 'المشاريع المنشورة' : 'Active Projects', value: stats.totalProjects, color: 'from-emerald-500 to-teal-500' },
+          { icon: MousePointerClick, label: lang === 'ar' ? 'سجلات المشاريع' : 'Project Records', value: stats.totalProjects, color: 'from-emerald-500 to-teal-500' },
           { icon: Clock, label: lang === 'ar' ? 'الفعاليات والمعارض' : 'Events & Exhibitions', value: stats.totalEvents, color: 'from-purple-500 to-indigo-500' },
-          { icon: Monitor, label: lang === 'ar' ? 'المقالات والأخبار' : 'Published Articles', value: stats.totalArticles, color: 'from-orange-500 to-rose-500' },
+          { icon: Monitor, label: lang === 'ar' ? 'سجلات الأخبار' : 'News Records', value: stats.totalArticles, color: 'from-orange-500 to-rose-500' },
         ].map((kpi, i) => (
           <motion.div
             key={i}
