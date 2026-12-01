@@ -48,7 +48,7 @@ export default function AuthForms({ initialMode = 'login' }) {
         '此域未获授权进行 OAuth 操作。请从 Firebase 控制台编辑授权域列表。'
       );
     }
-    if (code.includes('auth/popup-blocked') || code.includes('auth/operation-not-supported-in-this-environment')) {
+    if (code.includes('auth/popup-blocked') || code.includes('auth/web-storage-unsupported') || code.includes('auth/operation-not-supported-in-this-environment')) {
       return txt(
         lang,
         'Your browser blocked the sign-in window. Redirecting you to sign in instead.',
@@ -126,7 +126,7 @@ export default function AuthForms({ initialMode = 'login' }) {
     } catch (popupErr) {
       let err = popupErr;
       const errCode = (popupErr && (popupErr.code || popupErr.message)) || '';
-      if (errCode.includes('auth/popup-blocked') || errCode.includes('auth/operation-not-supported-in-this-environment')) {
+      if (errCode.includes('auth/popup-blocked') || errCode.includes('auth/web-storage-unsupported') || errCode.includes('auth/operation-not-supported-in-this-environment')) {
         // Popups are blocked (mobile browsers, in-app browsers): fall back to a full-page redirect.
         try {
           await signInWithRedirect(auth, provider);

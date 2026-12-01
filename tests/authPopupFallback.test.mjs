@@ -18,3 +18,7 @@ test('popup errors have readable localized messages', () => {
   assert.match(src, /auth\/popup-closed-by-user/);
   assert.match(src, /auth\/network-request-failed/);
 });
+
+test('web-storage-unsupported also uses the redirect fallback', () => {
+  assert.match(src, /auth\/web-storage-unsupported/);
+});
