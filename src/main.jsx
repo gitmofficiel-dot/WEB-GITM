@@ -7,6 +7,8 @@ window.addEventListener('vite:preloadError', () => {
   sessionStorage.setItem('gitm_preload_reload', '1')
   window.location.reload()
 })
+// A page that stays up for 10s counts as a healthy load: allow one more auto-reload for a later deploy.
+setTimeout(() => sessionStorage.removeItem('gitm_preload_reload'), 10000)
 import { registerSW } from 'virtual:pwa-register'
 import { BrowserRouter } from 'react-router-dom'
 import posthog from 'posthog-js'
