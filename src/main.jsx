@@ -1,8 +1,10 @@
-import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 
 // Handle Vite dynamic import errors (e.g. after a new deployment)
 window.addEventListener('vite:preloadError', () => {
+  // Reload once per tab session; a second failure falls through to the error boundary instead of looping.
+  if (sessionStorage.getItem('gitm_preload_reload')) return
+  sessionStorage.setItem('gitm_preload_reload', '1')
   window.location.reload()
 })
 import { registerSW } from 'virtual:pwa-register'
@@ -11,6 +13,7 @@ import posthog from 'posthog-js'
 import './index.css'
 import App from './App.jsx'
 import { AuthProvider } from './context/AuthContext'
+import AppErrorBoundary from './components/AppErrorBoundary'
 
 // Initialize PostHog for Analytics and Heatmaps only if key is present
 if (import.meta.env.VITE_POSTHOG_KEY && import.meta.env.VITE_POSTHOG_KEY !== 'phc_dummy_key_replace_me') {
@@ -22,11 +25,13 @@ if (import.meta.env.VITE_POSTHOG_KEY && import.meta.env.VITE_POSTHOG_KEY !== 'ph
 }
 
 createRoot(document.getElementById('root')).render(
-  <BrowserRouter>
-    <AuthProvider>
-      <App />
-    </AuthProvider>
-  </BrowserRouter>,
+  <AppErrorBoundary>
+    <BrowserRouter>
+      <AuthProvider>
+        <App />
+      </AuthProvider>
+    </BrowserRouter>
+  </AppErrorBoundary>,
 )
 
 // Keep installed/long-lived tabs on the latest deploy: check for a new service worker
