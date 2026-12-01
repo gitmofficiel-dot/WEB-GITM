@@ -4,7 +4,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { Mail, Lock, User, LogIn, UserPlus, ArrowRight, Github, Link as LinkIcon, CheckCircle } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { auth, googleProvider, githubProvider } from '../config/firebaseAuth';
-import { signInWithPopup } from 'firebase/auth';
+import { signInWithPopup, signInWithRedirect, getRedirectResult } from 'firebase/auth';
 import { useAuth } from '../context/AuthContext';
 
 const txt = (lang, en, ar, fr, zh) => lang === 'ar' ? ar : lang === 'fr' ? fr : lang === 'zh' ? zh : en;
@@ -48,6 +48,30 @@ export default function AuthForms({ initialMode = 'login' }) {
         '此域未获授权进行 OAuth 操作。请从 Firebase 控制台编辑授权域列表。'
       );
     }
+    if (code.includes('auth/popup-blocked') || code.includes('auth/operation-not-supported-in-this-environment')) {
+      return txt(
+        lang,
+        'Your browser blocked the sign-in window. Redirecting you to sign in instead.',
+        'المتصفح منع نافذة تسجيل الدخول. جاري تحويلك لإتمام الدخول.',
+        'Votre navigateur a bloqué la fenêtre de connexion. Redirection en cours.',
+        '浏览器拦截了登录窗口，正在重定向。'
+      );
+    }
+    if (code.includes('auth/popup-closed-by-user') || code.includes('auth/cancelled-popup-request')) {
+      return txt(
+        lang,
+        'The sign-in window was closed before finishing. Please try again.',
+        'تم إغلاق نافذة تسجيل الدخول قبل الإتمام. حاول مرة أخرى.',
+        'La fenêtre de connexion a été fermée avant la fin. Réessayez.',
+        '登录窗口在完成前被关闭，请重试。'
+      );
+    }
+    if (code.includes('auth/network-request-failed')) {
+      return txt(lang, 'Network error. Check your connection and try again.', 'مشكل في الاتصال بالشبكة. تأكد من الإنترنت وحاول مرة أخرى.', 'Erreur réseau. Vérifiez votre connexion et réessayez.', '网络错误，请检查连接后重试。');
+    }
+    if (code.includes('auth/account-exists-with-different-credential')) {
+      return txt(lang, 'An account already exists with this email using another sign-in method. Use the original method (Google, GitHub or email).', 'يوجد حساب بنفس البريد بطريقة دخول أخرى. استعمل الطريقة الأصلية (Google أو GitHub أو البريد).', 'Un compte existe déjà avec cet e-mail via une autre méthode. Utilisez la méthode d\'origine.', '该邮箱已通过其他方式注册，请使用原登录方式。');
+    }
     if (code.includes('auth/invalid-credential')) {
       return txt(lang, 'Invalid email or password.', 'البريد الإلكتروني أو كلمة المرور غير صحيحة.', 'Email ou mot de passe invalide.', '无效的电子邮件或密码。');
     }
@@ -56,6 +80,14 @@ export default function AuthForms({ initialMode = 'login' }) {
     }
     return err.message;
   };
+
+  React.useEffect(() => {
+    // Finish a redirect-based sign-in (used when the popup is blocked).
+    getRedirectResult(auth).catch((err) => {
+      setError(formatAuthError(err));
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -91,7 +123,18 @@ export default function AuthForms({ initialMode = 'login' }) {
       import('../utils/toast').then(({ toast }) => {
         toast.success(lang === 'ar' ? 'تم تسجيل الدخول بنجاح!' : 'Successfully logged in!');
       });
-    } catch (err) {
+    } catch (popupErr) {
+      let err = popupErr;
+      const errCode = (popupErr && (popupErr.code || popupErr.message)) || '';
+      if (errCode.includes('auth/popup-blocked') || errCode.includes('auth/operation-not-supported-in-this-environment')) {
+        // Popups are blocked (mobile browsers, in-app browsers): fall back to a full-page redirect.
+        try {
+          await signInWithRedirect(auth, provider);
+          return;
+        } catch (redirectErr) {
+          err = redirectErr;
+        }
+      }
       const errorMsg = formatAuthError(err);
       setError(errorMsg);
       import('../utils/toast').then(({ toast }) => {
