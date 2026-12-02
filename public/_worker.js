@@ -1,3 +1,4 @@
+/* global HTMLRewriter */
 import { handleMcp } from './mcp-server.js';
 import { handleContentFeed } from './content-feed.js';
 import { onRequest as handleAI } from './ai-proxy.js';
@@ -9,10 +10,13 @@ export default {
     // Inert until VITE_FIREBASE_AUTH_DOMAIN is set to this site's host.
     if (url.pathname.startsWith('/__/auth/') || url.pathname.startsWith('/__/firebase/')) {
       const target = new URL(url.pathname + url.search, 'https://gitm-1b637.firebaseapp.com');
+      const headers = new Headers(request.headers);
+      headers.delete('host');
+      const hasBody = request.method !== 'GET' && request.method !== 'HEAD';
       const upstream = new Request(target.toString(), {
         method: request.method,
-        headers: request.headers,
-        body: request.method === 'GET' || request.method === 'HEAD' ? undefined : request.body,
+        headers,
+        ...(hasBody ? { body: request.body, duplex: 'half' } : {}),
         redirect: 'manual',
       });
       return fetch(upstream);
