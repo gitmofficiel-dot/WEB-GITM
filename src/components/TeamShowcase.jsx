@@ -151,7 +151,7 @@ export default function TeamShowcase() {
                 </div>
 
                 <div className="p-4 md:p-8 flex-1 flex flex-col bg-white dark:bg-gitm-cardDark border-t-2 md:border-t-4 border-gitm-red">
-                  <h3 className="break-words text-base md:text-2xl lg:text-3xl font-bold mb-1 md:mb-2 text-gitm-textLight dark:text-white group-hover:text-gitm-red transition-colors leading-snug">
+                  <h3 className="break-normal text-base md:text-2xl lg:text-3xl font-bold mb-1 md:mb-2 text-gitm-textLight dark:text-white group-hover:text-gitm-red transition-colors leading-snug">
                     {lang === 'ar' ? member.nameAr : member.nameEn}
                   </h3>
                   <p className="text-xs md:text-base lg:text-lg text-gitm-green font-bold mb-2 md:mb-5">

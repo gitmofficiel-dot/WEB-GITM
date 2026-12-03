@@ -4,6 +4,8 @@ import { useLanguage } from '../context/LanguageContext';
 import { Sun, Moon, Globe, Menu, X, LayoutDashboard, LogOut, ChevronDown, Search, Bell, Home, BookOpen, Calendar, Compass } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { algoliasearch } from 'algoliasearch';
+import { collection, getDocs } from 'firebase/firestore';
+import { db } from '../config/firebase';
 import { useNotifications } from '../hooks/useNotifications';
 import { useAuth } from '../context/AuthContext';
 
@@ -23,6 +25,8 @@ const Navbar = () => {
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [searchResults, setSearchResults] = useState([]);
+  const [directoryItems, setDirectoryItems] = useState([]);
+  const [directoryLoaded, setDirectoryLoaded] = useState(false);
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const { notifications, unreadCount, markAsRead, markAllAsRead } = useNotifications();
 
@@ -33,6 +37,8 @@ const Navbar = () => {
     }
 
     const fetchSearchResults = async () => {
+      const queryLower = searchQuery.toLowerCase();
+      const directoryMatches = directoryItems.filter((item) => item.searchText.toLowerCase().includes(queryLower)).slice(0, 8);
       try {
         const apiKey = import.meta.env.VITE_ALGOLIA_SEARCH_KEY;
         if (apiKey) {
@@ -40,12 +46,13 @@ const Navbar = () => {
           const { results } = await client.search([{ indexName: 'gitm_users', query: searchQuery }]);
 
           if (results && results[0] && results[0].hits) {
-            setSearchResults(results[0].hits.map(h => ({
+            setSearchResults([...results[0].hits.map(h => ({
               id: h.objectID || h.id,
               name: h.name,
               memberId: h.memberId,
-              role: h.role
-            })));
+              role: h.role,
+              type: 'member'
+            })), ...directoryMatches]);
           }
         } else {
           const q = searchQuery.toLowerCase();
@@ -53,7 +60,7 @@ const Navbar = () => {
             u.name.toLowerCase().includes(q) ||
             (u.memberId && u.memberId.toLowerCase().includes(q))
           );
-          setSearchResults(results);
+          setSearchResults([...results.map((u) => ({ ...u, type: 'member' })), ...directoryMatches]);
         }
       } catch (err) {
         console.warn("Algolia search failed (using fallback):", err);
@@ -62,12 +69,51 @@ const Navbar = () => {
           u.name.toLowerCase().includes(q) ||
           (u.memberId && u.memberId.toLowerCase().includes(q))
         );
-        setSearchResults(results);
+        setSearchResults([...results.map((u) => ({ ...u, type: 'member' })), ...directoryMatches]);
       }
     };
 
     fetchSearchResults();
-  }, [searchQuery, users]);
+  }, [searchQuery, users, directoryItems]);
+
+  // Load events + projects once (Firestore) so header search covers more than members.
+  useEffect(() => {
+    if (!searchOpen || directoryLoaded) return;
+    let cancelled = false;
+    const loadDirectory = async () => {
+      try {
+        const [eventsSnap, projectsSnap] = await Promise.all([
+          getDocs(collection(db, 'events')),
+          getDocs(collection(db, 'projects')),
+        ]);
+        if (cancelled) return;
+        const pickTitle = (d) => d.title || d.titleEn || d.titleAr || d.name || '';
+        const toItem = (docSnap, type) => {
+          const d = docSnap.data();
+          return {
+            id: docSnap.id,
+            type,
+            name: pickTitle(d),
+            category: d.category || '',
+            location: d.location || '',
+            searchText: [pickTitle(d), d.title, d.titleEn, d.titleAr, d.description, d.desc, d.descriptionEn, d.descriptionAr, d.category, d.location].filter(Boolean).join(' '),
+          };
+        };
+        setDirectoryItems([
+          ...eventsSnap.docs.map((docSnap) => toItem(docSnap, 'event')),
+          ...projectsSnap.docs.map((docSnap) => toItem(docSnap, 'project')),
+        ].filter((item) => item.name));
+        setDirectoryLoaded(true);
+      } catch (err) {
+        console.error('Failed to load events/projects for search:', err);
+      }
+    };
+    loadDirectory();
+    return () => { cancelled = true; };
+  }, [searchOpen, directoryLoaded]);
+
+  const searchResultPath = (res) => res.type === 'event' ? `/events/${res.id}` : res.type === 'project' ? `/project-details/${res.id}` : `/profile/${res.id}`;
+  const searchResultLabel = (res) => res.type === 'event' ? `Event${res.category ? ` - ${res.category}` : ''}${res.location ? ` - ${res.location}` : ''}` : res.type === 'project' ? `Project${res.category ? ` - ${res.category}` : ''}` : `${res.memberId || 'N/A'} - ${res.role}`;
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 20);
@@ -114,7 +160,7 @@ const Navbar = () => {
             : 'glass-nav md:bg-transparent md:backdrop-blur-none md:border-b-0 h-16 md:h-auto md:py-5'
         }`}
       >
-        <div className="max-w-7xl mx-auto h-full px-4 sm:px-6 flex items-center justify-between gap-2">
+        <div className={`max-w-7xl mx-auto h-full px-4 sm:px-6 flex items-center justify-between gap-2 ${searchOpen ? 'flex-wrap py-2' : ''}`} >
 
           {/* Start Side: Mobile Menu Button (rightmost in RTL, leftmost in LTR) + Logo */}
           <div className="flex items-center gap-2">
@@ -143,7 +189,7 @@ const Navbar = () => {
           </div>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-0.5">
+          <nav className={`hidden md:flex items-center gap-0.5 ${searchOpen ? 'flex-wrap basis-full order-3 justify-center' : ''}`} >
             {navItems.map(item => {
               const isActive = currentPath === item.path;
               return (
@@ -250,11 +296,11 @@ const Navbar = () => {
                       searchResults.map(res => (
                         <button
                           key={res.id}
-                          onClick={() => { navigate(`/profile/${res.id}`); setSearchOpen(false); setSearchQuery(''); }}
+                          onClick={() => { navigate(searchResultPath(res)); setSearchOpen(false); setSearchQuery(''); }}
                           className="w-full text-left rtl:text-right px-4 py-3 hover:bg-gray-50 dark:hover:bg-gray-800 flex flex-col border-b border-gray-100 dark:border-gray-800 last:border-0"
                         >
-                          <span className="font-bold text-sm text-gitm-textLight dark:text-gitm-textDark">{res.name}</span>
-                          <span className="text-xs text-gitm-mutedLight dark:text-gitm-mutedDark">{res.memberId || 'N/A'} - {res.role}</span>
+                          <span className="font-bold text-sm text-gitm-textLight dark:text-gitm-textDark">{res.name}{res.type === 'event' && (<span className="ml-2 rounded-full bg-blue-100 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">Event</span>)}{res.type === 'project' && (<span className="ml-2 rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300">Project</span>)}</span>
+                          <span className="text-xs text-gitm-mutedLight dark:text-gitm-mutedDark">{searchResultLabel(res)}</span>
                         </button>
                       ))
                     ) : (
@@ -512,11 +558,11 @@ const Navbar = () => {
                       searchResults.slice(0, 5).map(res => (
                         <button
                           key={res.id}
-                          onClick={() => { navigate(`/profile/${res.id}`); setMobileOpen(false); setSearchQuery(''); }}
+                          onClick={() => { navigate(searchResultPath(res)); setMobileOpen(false); setSearchQuery(''); }}
                           className="w-full min-h-[44px] text-left rtl:text-right px-3.5 py-2.5 hover:bg-gray-50 dark:hover:bg-gray-800 flex flex-col border-b border-gray-100 dark:border-gray-800 last:border-0"
                         >
-                          <span className="font-bold text-sm text-gitm-textLight dark:text-gitm-textDark">{res.name}</span>
-                          <span className="text-xs text-slate-600 dark:text-slate-300">{res.memberId || 'N/A'} - {res.role}</span>
+                          <span className="font-bold text-sm text-gitm-textLight dark:text-gitm-textDark">{res.name}{res.type === 'event' && (<span className="ml-2 rounded-full bg-blue-100 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">Event</span>)}{res.type === 'project' && (<span className="ml-2 rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300">Project</span>)}</span>
+                          <span className="text-xs text-slate-600 dark:text-slate-300">{searchResultLabel(res)}</span>
                         </button>
                       ))
                     ) : (

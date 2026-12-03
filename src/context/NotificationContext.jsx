@@ -2,6 +2,7 @@ import React, { createContext, useContext, useEffect, useState } from 'react';
 import { useAuth } from './AuthContext';
 import { collection, query, where, orderBy, onSnapshot, doc, updateDoc, addDoc, serverTimestamp } from 'firebase/firestore';
 import { db } from '../config/firebase';
+import deferAfterPaint from '../utils/deferAfterPaint';
 
 const NotificationContext = createContext();
 
@@ -19,21 +20,28 @@ export const NotificationProvider = ({ children }) => {
       return;
     }
 
-    const q = query(
-      collection(db, 'notifications'),
-      where('userId', '==', currentUser.uid),
-      orderBy('createdAt', 'desc')
-    );
-
-    const unsubscribe = onSnapshot(q, (snapshot) => {
-      const docs = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-      setNotifications(docs);
-      setUnreadCount(docs.filter(n => !n.read).length);
-    }, (error) => {
-      console.error("Error fetching notifications:", error);
+    // Non-critical: defer until after first paint so the notifications
+    // stream does not block the initial render.
+    let unsubscribe = () => {};
+    const cancelDeferred = deferAfterPaint(() => {
+      const q = query(
+        collection(db, 'notifications'),
+        where('userId', '==', currentUser.uid),
+        orderBy('createdAt', 'desc')
+      );
+      unsubscribe = onSnapshot(q, (snapshot) => {
+        const docs = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+        setNotifications(docs);
+        setUnreadCount(docs.filter(n => !n.read).length);
+      }, (error) => {
+        console.error("Error fetching notifications:", error);
+      });
     });
 
-    return () => unsubscribe();
+    return () => {
+      cancelDeferred();
+      unsubscribe();
+    };
   }, [currentUser]);
 
   const markAsRead = async (notificationId) => {

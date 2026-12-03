@@ -6,6 +6,7 @@ import { db } from '../config/firebase';
 import { doc, getDoc, setDoc, onSnapshot, collection } from 'firebase/firestore';
 import { useAuth } from './AuthContext';
 import safeStorage from '../utils/safeStorage';
+import deferAfterPaint from '../utils/deferAfterPaint';
 
 import { useNavigate, useLocation } from 'react-router-dom';
 
@@ -187,7 +188,16 @@ export const LanguageProvider = ({ children }) => {
   }, [theme]);
 
   // Effect: Listen to Data from Firestore
+  // Deferred until after first paint: these collections are not needed for
+  // the initial shell, and subscribing to all of them at startup slows it.
   useEffect(() => {
+    let unsubTasks = () => {};
+    let unsubNews = () => {};
+    let unsubEvents = () => {};
+    let unsubGallery = () => {};
+    let unsubCourses = () => {};
+    let unsubPartners = () => {};
+    const cancelDeferred = deferAfterPaint(() => {
     // FORCE CLEAR old local storage so dummy data doesn't persist
     safeStorage.removeItem('gitm_courses');
     safeStorage.removeItem('gitm_news');
@@ -197,16 +207,19 @@ export const LanguageProvider = ({ children }) => {
     safeStorage.removeItem('gitm_competitions');
     safeStorage.removeItem('gitm_gallery');
 
-    const unsubTasks = onSnapshot(doc(db, 'gitm_data', 'tasks'), snap => snap.exists() && snap.data().items && setTasks(snap.data().items));
+    unsubTasks = onSnapshot(doc(db, 'gitm_data', 'tasks'), snap => snap.exists() && snap.data().items && setTasks(snap.data().items));
     
     // Proper root collections
-    const unsubNews = onSnapshot(collection(db, 'news'), snap => setNews(snap.docs.map(d => ({id: d.id, ...d.data()}))));
-    const unsubEvents = onSnapshot(collection(db, 'events'), snap => { setEvents(snap.docs.map(d => ({id: d.id, ...d.data()}))); setEventsLoaded(true); }, () => setEventsLoaded(true));
-    const unsubGallery = onSnapshot(collection(db, 'gallery'), snap => setGallery(snap.docs.map(d => ({id: d.id, ...d.data()}))));
-    const unsubCourses = onSnapshot(collection(db, 'courses'), snap => setCourses(snap.docs.map(d => ({id: d.id, ...d.data()}))));
-    const unsubPartners = onSnapshot(collection(db, 'partners'), snap => setPartners(snap.docs.map(d => ({id: d.id, ...d.data()}))));
+    unsubNews = onSnapshot(collection(db, 'news'), snap => setNews(snap.docs.map(d => ({id: d.id, ...d.data()}))));
+    unsubEvents = onSnapshot(collection(db, 'events'), snap => { setEvents(snap.docs.map(d => ({id: d.id, ...d.data()}))); setEventsLoaded(true); }, () => setEventsLoaded(true));
+    unsubGallery = onSnapshot(collection(db, 'gallery'), snap => setGallery(snap.docs.map(d => ({id: d.id, ...d.data()}))));
+    unsubCourses = onSnapshot(collection(db, 'courses'), snap => setCourses(snap.docs.map(d => ({id: d.id, ...d.data()}))));
+    unsubPartners = onSnapshot(collection(db, 'partners'), snap => setPartners(snap.docs.map(d => ({id: d.id, ...d.data()}))));
+
+    });
 
     return () => {
+      cancelDeferred();
       unsubTasks();
       unsubNews();
       unsubEvents();

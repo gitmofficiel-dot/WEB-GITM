@@ -4,8 +4,8 @@ import { LanguageProvider, useLanguage } from './context/LanguageContext';
 import { useAuth, AuthProvider } from './context/AuthContext';
 import { NotificationProvider } from './context/NotificationContext';
 import Navbar from './components/Navbar';
-import ParticleBackground from './components/ParticleBackground';
-import AIChatBot from './components/AIChatBot';
+const ParticleBackground = lazy(() => import('./components/ParticleBackground'));
+const AIChatBot = lazy(() => import('./components/AIChatBot'));
 import Footer from './components/Footer';
 import ToastContainer from './components/ui/ToastContainer';
 import GlobalSearch from './components/ui/GlobalSearch';
@@ -69,7 +69,7 @@ const LoadingFallback = () => (
 );
 
 const AppContent = () => {
-  const { currentUser } = useAuth();
+  const { currentUser, loading } = useAuth();
   const location = useLocation();
 
   useEffect(() => {
@@ -146,6 +146,12 @@ const AppContent = () => {
     );
   };
 
+  // While Firebase auth is still resolving, show the app shell/loading
+  // screen instead of the routes (which would bounce to /login) or a blank page.
+  if (loading) {
+    return <LoadingFallback />;
+  }
+
   return (
     <div className="min-h-screen bg-cyan-50 dark:bg-[#0B132B] text-[#0B132B] dark:text-white transition-colors duration-300 font-sans relative overflow-x-hidden flex flex-col">
       {/* Global Background Elements */}
@@ -155,7 +161,9 @@ const AppContent = () => {
       {/* 3D Particle Background - Only shown on home page or behind transparent layers */}
       {location.pathname === '/' && (
         <div className="fixed inset-0 z-0">
-          <ParticleBackground />
+          <Suspense fallback={null}>
+            <ParticleBackground />
+          </Suspense>
         </div>
       )}
 
@@ -176,7 +184,9 @@ const AppContent = () => {
       </div>
 
       {/* Global AI Assistant */}
-      <AIChatBot />
+      <Suspense fallback={null}>
+        <AIChatBot />
+      </Suspense>
 
       {/* Global Toast Notifications */}
       <ToastContainer />
