@@ -65,6 +65,7 @@ const TechExhibitions = () => {
   }
 
   const nextEvent = exhibitions[0];
+  const nextEventCover = nextEvent ? (nextEvent.imageUrl || nextEvent.image || null) : null;
 
   return (
     <section className="py-4 md:py-16 bg-transparent md:bg-gradient-to-b md:from-white md:to-gray-50 md:dark:from-gray-900 md:dark:to-gray-800">
@@ -84,6 +85,11 @@ const TechExhibitions = () => {
             <span className="bg-red-600 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide mb-3 inline-block">
               {lang === 'ar' ? 'الحدث القادم' : 'Next Event'}
             </span>
+            {nextEventCover ? (
+              <div className="relative aspect-video w-full overflow-hidden rounded-xl mb-4">
+                <img src={nextEventCover} alt={lang === 'ar' ? (nextEvent.title_ar || nextEvent.title || nextEvent.titleEn) : (nextEvent.title_en || nextEvent.titleEn || nextEvent.title)} className="w-full h-full object-cover" loading="lazy" />
+              </div>
+            ) : null}
             <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-[#0B132B] dark:text-white mb-2 leading-snug break-words">
               {lang === 'ar'
                 ? (nextEvent.title_ar || nextEvent.title || nextEvent.titleEn)

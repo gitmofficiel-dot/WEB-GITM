@@ -119,6 +119,7 @@ export const LanguageProvider = ({ children }) => {
 
   // 9. Events & Competitions Data - empty fallback, real data from Firebase
   const [events, setEvents] = useState(() => initJSON('gitm_events', Array.isArray, () => []));
+  const [eventsLoaded, setEventsLoaded] = useState(false);
 
   const [competitions, setCompetitions] = useState(() => initJSON('gitm_competitions', Array.isArray, () => []));
 
@@ -200,7 +201,7 @@ export const LanguageProvider = ({ children }) => {
     
     // Proper root collections
     const unsubNews = onSnapshot(collection(db, 'news'), snap => setNews(snap.docs.map(d => ({id: d.id, ...d.data()}))));
-    const unsubEvents = onSnapshot(collection(db, 'events'), snap => setEvents(snap.docs.map(d => ({id: d.id, ...d.data()}))));
+    const unsubEvents = onSnapshot(collection(db, 'events'), snap => { setEvents(snap.docs.map(d => ({id: d.id, ...d.data()}))); setEventsLoaded(true); }, () => setEventsLoaded(true));
     const unsubGallery = onSnapshot(collection(db, 'gallery'), snap => setGallery(snap.docs.map(d => ({id: d.id, ...d.data()}))));
     const unsubCourses = onSnapshot(collection(db, 'courses'), snap => setCourses(snap.docs.map(d => ({id: d.id, ...d.data()}))));
     const unsubPartners = onSnapshot(collection(db, 'partners'), snap => setPartners(snap.docs.map(d => ({id: d.id, ...d.data()}))));
@@ -312,6 +313,7 @@ export const LanguageProvider = ({ children }) => {
       gallery,
       setGallery,
       events,
+      eventsLoaded,
       setEvents,
       competitions,
       setCompetitions,

@@ -23,7 +23,7 @@ const IMAGES = [
 export default function EventDetails() {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { lang, events, competitions } = useLanguage();
+  const { lang, events, competitions, eventsLoaded } = useLanguage();
   const { currentUser } = useAuth();
 
   // Registration Form States
@@ -43,6 +43,17 @@ export default function EventDetails() {
   const allEventsAndComps = [...events, ...competitions];
   const ev = allEventsAndComps.find(e => e.id.toString() === id);
 
+  if (!eventsLoaded) return (
+    <div className="min-h-screen pt-24 px-4 max-w-4xl mx-auto" aria-busy="true">
+      <div className="animate-pulse space-y-4">
+        <div className="h-8 w-2/3 bg-gray-200 dark:bg-gray-700 rounded" />
+        <div className="h-64 w-full bg-gray-200 dark:bg-gray-700 rounded-2xl" />
+        <div className="h-4 w-full bg-gray-200 dark:bg-gray-700 rounded" />
+        <div className="h-4 w-5/6 bg-gray-200 dark:bg-gray-700 rounded" />
+      </div>
+      <p className="mt-4 text-center text-gray-500">{txt(lang, 'Loading event…', 'جارٍ تحميل الحدث…', 'Chargement de l’événement…', '正在加载活动…')}</p>
+    </div>
+  );
   if (!ev) {
     return (
       <div
@@ -64,10 +75,12 @@ export default function EventDetails() {
     );
   }
 
-  // Adding mock image and default type if not present
+  // Cover image: prefer the real cover saved by SmartEventEditor
+  // (imageUrl), then the legacy image field. No Unsplash fallback
+  // for real GITM events - the hero shows a clean gradient instead.
   const viewDetailsEvent = {
     ...ev,
-    image: ev.image || IMAGES[parseInt(id) % IMAGES.length],
+    image: ev.imageUrl || ev.image || null,
     type: ev.type || (ev.scope ? 'competition' : 'event')
   };
 
@@ -121,7 +134,11 @@ export default function EventDetails() {
 
         <div className="bg-[#e0fcfc] dark:bg-slate-900 w-full rounded-3xl shadow-2xl border border-cyan-300 dark:border-slate-800 overflow-hidden">
           <div className="relative h-56 sm:h-96 w-full overflow-hidden">
-            <img src={viewDetailsEvent.image} alt={eventTitle || 'Event Cover'} className="w-full h-full object-cover" />
+            {viewDetailsEvent.image ? (
+    <img src={viewDetailsEvent.image} alt={eventTitle || 'Event Cover'} className="w-full h-full object-cover" />
+  ) : (
+    <div className="w-full h-full bg-gradient-to-br from-cyan-700 via-teal-600 to-blue-800" aria-hidden="true" />
+  )}
             <div className="absolute inset-0 bg-gradient-to-t from-[#e0fcfc] via-[#e0fcfc]/60 dark:from-slate-900 dark:via-slate-900/60 to-transparent" aria-hidden="true" />
             <div className="absolute bottom-4 sm:bottom-6 inset-x-4 sm:inset-x-6">
               <span className="inline-block px-3 py-1 bg-cyan-600 text-white rounded-full text-xs font-bold uppercase shadow-lg">
@@ -203,7 +220,7 @@ export default function EventDetails() {
                       <span>{txt(lang, 'Event Recap', 'ملخص الفعالية', 'Résumé', '回顾')}</span>
                     </h2>
                     <div className="aspect-video bg-black/20 rounded-xl flex items-center justify-center relative overflow-hidden group cursor-pointer border border-white/10 shadow-lg">
-                      <img src={viewDetailsEvent.image} alt={txt(lang, 'Event recap preview', 'معاينة ملخص الفعالية', 'Aperçu du résumé', '活动回顾预览')} className="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:opacity-30 transition-opacity" />
+                      {viewDetailsEvent.image ? <img src={viewDetailsEvent.image} alt={txt(lang, 'Event recap preview', 'معاينة ملخص الفعالية', 'Aperçu du résumé', '活动回顾预览')} className="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:opacity-30 transition-opacity" /> : null}
                       <PlayCircle size={56} className="text-white z-10 group-hover:scale-110 transition-transform drop-shadow-sm" aria-hidden="true" />
                     </div>
                   </div>
