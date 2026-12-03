@@ -4,7 +4,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { Sun, Moon, Globe, Menu, X, LayoutDashboard, LogOut, ChevronDown, Search, Bell, Home, BookOpen, Calendar, Compass } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { algoliasearch } from 'algoliasearch';
-import { collection, getDocs } from 'firebase/firestore';
+import { collection, getDocs, query, where } from 'firebase/firestore';
 import { db } from '../config/firebase';
 import { useNotifications } from '../hooks/useNotifications';
 import { useAuth } from '../context/AuthContext';
@@ -26,9 +26,43 @@ const Navbar = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [searchResults, setSearchResults] = useState([]);
   const [directoryItems, setDirectoryItems] = useState([]);
+  const [teamMembers, setTeamMembers] = useState([]);
   const [directoryLoaded, setDirectoryLoaded] = useState(false);
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const { notifications, unreadCount, markAsRead, markAllAsRead } = useNotifications();
+
+  // Local member search: Firestore team members + cached users + the
+  // logged-in user. Algolia index `gitm_users` may not contain a member
+  // (no Firestore -> Algolia sync in this repo), and a successful Algolia
+  // search previously discarded local members entirely, so these matches
+  // are always merged into the results below.
+  const getLocalMemberMatches = (q) => {
+    const byKey = new Map();
+    const candidates = [
+      ...teamMembers,
+      ...users.map((u) => ({ ...u, type: 'member' })),
+      ...(user
+        ? [{ id: user.uid || user.id, name: user.displayName || user.name || '', email: user.email || '', role: user.role || '', photoURL: user.photoURL || '', type: 'member' }]
+        : []),
+    ];
+    candidates.forEach((u) => {
+      const name = u.name || u.displayName || '';
+      if (!name) return;
+      const key = String(u.id || u.uid || u.email || name).toLowerCase();
+      if (!byKey.has(key)) {
+        byKey.set(key, {
+          id: u.id || u.uid || key,
+          name,
+          email: u.email || '',
+          role: u.role || '',
+          photoURL: u.photoURL || u.avatar || '',
+          type: 'member',
+          searchText: [name, u.displayName, u.email, u.role].filter(Boolean).join(' '),
+        });
+      }
+    });
+    return [...byKey.values()].filter((u) => u.searchText.toLowerCase().includes(q)).slice(0, 8);
+  };
 
   useEffect(() => {
     if (!searchQuery.trim()) {
@@ -52,29 +86,23 @@ const Navbar = () => {
               memberId: h.memberId,
               role: h.role,
               type: 'member'
-            })), ...directoryMatches]);
+            })), ...getLocalMemberMatches(queryLower).filter((m) => !results[0].hits.some((h) => (h.name || '').toLowerCase() === m.name.toLowerCase())), ...directoryMatches]);
           }
         } else {
           const q = searchQuery.toLowerCase();
-          const results = (users || []).filter(u =>
-            u.name.toLowerCase().includes(q) ||
-            (u.memberId && u.memberId.toLowerCase().includes(q))
-          );
+        const results = getLocalMemberMatches(queryLower);
           setSearchResults([...results.map((u) => ({ ...u, type: 'member' })), ...directoryMatches]);
         }
       } catch (err) {
         console.warn("Algolia search failed (using fallback):", err);
         const q = searchQuery.toLowerCase();
-        const results = (users || []).filter(u =>
-          u.name.toLowerCase().includes(q) ||
-          (u.memberId && u.memberId.toLowerCase().includes(q))
-        );
+        const results = getLocalMemberMatches(queryLower);
         setSearchResults([...results.map((u) => ({ ...u, type: 'member' })), ...directoryMatches]);
       }
     };
 
     fetchSearchResults();
-  }, [searchQuery, users, directoryItems]);
+  }, [searchQuery, users, directoryItems, teamMembers]);
 
   // Load events + projects once (Firestore) so header search covers more than members.
   useEffect(() => {
@@ -82,9 +110,10 @@ const Navbar = () => {
     let cancelled = false;
     const loadDirectory = async () => {
       try {
-        const [eventsSnap, projectsSnap] = await Promise.all([
+        const [eventsSnap, projectsSnap, usersSnap] = await Promise.all([
           getDocs(collection(db, 'events')),
           getDocs(collection(db, 'projects')),
+        getDocs(query(collection(db, 'users'), where('isTeamMember', '==', true))),
         ]);
         if (cancelled) return;
         const pickTitle = (d) => d.title || d.titleEn || d.titleAr || d.name || '';
@@ -103,6 +132,7 @@ const Navbar = () => {
           ...eventsSnap.docs.map((docSnap) => toItem(docSnap, 'event')),
           ...projectsSnap.docs.map((docSnap) => toItem(docSnap, 'project')),
         ].filter((item) => item.name));
+      setTeamMembers(usersSnap.docs.map((d) => ({ id: d.id, ...d.data(), type: 'member' })));
         setDirectoryLoaded(true);
       } catch (err) {
         console.error('Failed to load events/projects for search:', err);
