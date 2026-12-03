@@ -103,8 +103,7 @@ const Contact = () => {
                 type="button"
                 aria-label={t('contact.scheduleBtn')}
                 onClick={() => {
-                  toast.info(lang === 'ar' ? 'جاري التحويل لصفحة المواعيد...' : 'Redirecting to scheduling portal...');
-                  window.open('https://cal.com', '_blank');
+                  document.getElementById('contact-form')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); document.getElementById('contact-name')?.focus({ preventScroll: true });
                 }}
                 className="w-full min-h-[48px] py-3.5 sm:py-4 px-4 rounded-xl border-2 border-gitm-red text-gitm-red hover:bg-gitm-red hover:text-white font-bold text-base sm:text-lg transition-colors flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gitm-red focus-visible:ring-offset-2"
               >
@@ -115,7 +114,7 @@ const Contact = () => {
           </div>
 
           {/* Form Column */}
-          <div className="lg:col-span-7 bg-white dark:bg-gitm-cardDark p-5 sm:p-8 rounded-3xl shadow-soft border border-gray-100 dark:border-gray-800 overflow-hidden min-w-0">
+          <div id="contact-form" className="lg:col-span-7 bg-white dark:bg-gitm-cardDark p-5 sm:p-8 rounded-3xl shadow-soft border border-gray-100 dark:border-gray-800 overflow-hidden min-w-0">
             <h3 className="text-xl sm:text-2xl font-bold text-gitm-textLight dark:text-white mb-6 sm:mb-8">
               {t('contact.formTitle')}
             </h3>

@@ -26,11 +26,15 @@ export default function VerifyCertificate() {
 
     try {
       const { db } = await import('../config/firebase');
-      const { doc, getDoc } = await import('firebase/firestore');
+      const { collection, doc, getDoc, getDocs, query, where } = await import('firebase/firestore');
 
-      const upperId = idToVerify.toUpperCase();
+      const upperId = idToVerify.trim().toUpperCase().replace(/\s+/g, '');
       const docRef = doc(db, 'certificates', upperId);
       const docSnap = await getDoc(docRef);
+  if (!docSnap.exists()) {
+   const qSnap = await getDocs(query(collection(db, 'certificates'), where('certificateId', '==', upperId)));
+   if (!qSnap.empty) { setCertData({ ...qSnap.docs[0].data(), id: upperId }); setStatus('valid'); return; }
+  }
 
       if (docSnap.exists()) {
         setCertData({

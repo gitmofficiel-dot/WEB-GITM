@@ -57,13 +57,9 @@ export const LanguageProvider = ({ children }) => {
   };
 
   const syncPersisted = (key, value, serialize = (v) => v) => {
-    const seenInvalid = invalidFallbackRef.current.get(key);
-    if (seenInvalid) {
-      if (seenInvalid.has(value)) {
-        return;
-      }
-      invalidFallbackRef.current.delete(key);
-    }
+    // Always write the validated current value: this repairs a
+    // previously invalid stored value instead of leaving it in place.
+    invalidFallbackRef.current.delete(key);
     safeStorage.setItem(key, serialize(value));
   };
 
@@ -243,6 +239,7 @@ export const LanguageProvider = ({ children }) => {
   const changeLanguage = (newLang) => {
     if (!Object.prototype.hasOwnProperty.call(languages, newLang)) return;
     if (newLang === lang) return;
+    safeStorage.setItem('gitm_lang', newLang);
     setIsTranslating(true);
     setTargetLang(newLang);
     

@@ -30,7 +30,12 @@ service cloud.firestore {
       return !('role' in request.resource.data) || request.resource.data.role == 'student' || request.resource.data.role == 'member';
     }
 
-    // Users Collection
+    // Certificates: public read-only verification (no writes).
+  match /certificates/{certificateId} {
+    allow read: if true;
+  }
+
+  // Users Collection
     match /users/{userId} {
       allow read: if isAuthenticated();
       allow create: if isOwner(userId) && isNewUserDefaultRole();

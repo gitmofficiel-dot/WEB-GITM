@@ -39,7 +39,7 @@ export default function Hero() {
       .filter(Boolean);
     const filtered = baseList.filter((item) => item !== subtitle && item !== tagline);
     return filtered.length > 0 ? filtered : baseList;
-  }, [rawTitles, subtitle, tagline]);
+  }, [lang, rawTitles, subtitle, tagline]);
 
   const validBgIndices = useMemo(
     () => bgImages.map((_, i) => i).filter((i) => !failedImages.includes(i)),
