@@ -1,17 +1,36 @@
-import React from 'react';
+import React, { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { ArrowRight, Newspaper, Calendar, GraduationCap, Users, UserPlus } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
 import Hero from './Hero';
-import LatestNews from './LatestNews';
-import TechExhibitions from './TechExhibitions';
-import AcademySlider from './AcademySlider';
-import TeamShowcase from './TeamShowcase';
-import PartnersSlider from './PartnersSlider';
+const LatestNews = lazy(() => import('./LatestNews'));
+const TechExhibitions = lazy(() => import('./TechExhibitions'));
+const AcademySlider = lazy(() => import('./AcademySlider'));
+const TeamShowcase = lazy(() => import('./TeamShowcase'));
+const PartnersSlider = lazy(() => import('./PartnersSlider'));
 
 // Section Component for Moroccan Vision Design
+
+// Below-the-fold home sections: their code (and their Firestore /
+// animation imports) is only fetched when the section is about to
+// scroll into view, instead of blocking the first paint. Hero stays
+// eager - it is the first thing on the page.
+const LazySection = ({ children, minHeight = 320 }) => {
+  const ref = useRef(null);
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (typeof IntersectionObserver === 'undefined') { setVisible(true); return; }
+    const observer = new IntersectionObserver((entries) => { if (entries[0].isIntersecting) { setVisible(true); observer.disconnect(); } }, { rootMargin: '600px' });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+  return (<div ref={ref} style={visible ? undefined : { minHeight }}>{visible ? children : null}</div>);
+};
+
 const Section = ({ title, subtitle, icon: Icon, children, bgClass, linkText, linkUrl, colorTheme }) => {
   const { lang } = useLanguage();
   const navigate = useNavigate();
@@ -81,7 +100,7 @@ export default function Home() {
 
       <Hero />
 
-      <PartnersSlider />
+      <LazySection><Suspense fallback={null}><PartnersSlider /></Suspense></LazySection>
 
       {/* 1. News Section */}
       <Section
@@ -94,7 +113,7 @@ export default function Home() {
         linkUrl="/news"
       >
         <div className="glass-card p-4 md:p-8 rounded-2xl md:rounded-3xl shadow-xl">
-          <LatestNews />
+          <LazySection><Suspense fallback={null}><LatestNews /></Suspense></LazySection>
         </div>
       </Section>
 
@@ -109,7 +128,7 @@ export default function Home() {
         linkUrl="/events"
       >
         <div className="glass-card p-4 md:p-8 rounded-2xl md:rounded-3xl shadow-xl">
-          <TechExhibitions />
+          <LazySection><Suspense fallback={null}><TechExhibitions /></Suspense></LazySection>
         </div>
       </Section>
 
@@ -124,7 +143,7 @@ export default function Home() {
         linkUrl="/academy"
       >
         <div className="glass-card p-4 md:p-10 rounded-2xl md:rounded-3xl shadow-xl">
-          <AcademySlider />
+          <LazySection><Suspense fallback={null}><AcademySlider /></Suspense></LazySection>
         </div>
       </Section>
 
@@ -202,7 +221,7 @@ export default function Home() {
         linkUrl="/about-us"
       >
         <div className="glass-card p-4 md:p-8 rounded-2xl md:rounded-3xl shadow-xl">
-          <TeamShowcase />
+          <LazySection><Suspense fallback={null}><TeamShowcase /></Suspense></LazySection>
         </div>
       </Section>
 

@@ -52,23 +52,31 @@ export default defineConfig({
     chunkSizeWarningLimit: 1000,
     rollupOptions: {
       output: {
-        manualChunks(id) {
-          if (id.includes('node_modules')) {
-            if (id.includes('react') || id.includes('react-dom') || id.includes('react-router-dom')) {
-              return 'react-vendor';
-            }
-            if (id.includes('three') || id.includes('@react-three')) {
-              return 'three-vendor';
-            }
-            if (id.includes('firebase')) {
-              return 'firebase-vendor';
-            }
-            if (id.includes('framer-motion') || id.includes('lucide-react') || id.includes('recharts')) {
-              return 'ui-vendor';
-            }
+          manualChunks(id) {
+            if (!id.includes('node_modules')) return;
+            // Exact package name (scoped or not). The old substring checks
+            // (id.includes('react')) matched every package with 'react' in
+            // its name - lucide-react, react-quill-new, @monaco-editor/react,
+            // react-leaflet, @react-three/* - and forced their code into the
+            // initial react-vendor chunk, although they are only used by
+            // lazy-loaded routes. Splitting them out keeps them out of the
+            // home page's initial JS; they load only when their route opens.
+            const parts = id.split('node_modules/').pop().split('/');
+            const pkg = parts[0].startsWith('@') ? parts[0] + '/' + parts[1] : parts[0];
+            const inGroup = (names) => names.includes(pkg);
+            if (inGroup(['three', '@react-three/fiber', '@react-three/drei', 'three-stdlib', 'three-mesh-bvh', 'troika-three-text', '@monogrid/gainmap-js', '@mediapipe/tasks-vision', 'camera-controls', 'detect-gpu', 'maath', 'meshline', 'stats-gl', 'stats.js', 'suspend-react', 'tunnel-rat', '@use-gesture/react', 'glsl-noise', 'zustand'])) return 'three-vendor';
+            if (inGroup(['react-quill-new', 'quill', 'quill-delta', '@monaco-editor/react', '@monaco-editor/loader', 'monaco-editor'])) return 'editor-vendor';
+            if (inGroup(['react-leaflet', '@react-leaflet/core', 'leaflet'])) return 'maps-vendor';
+            if (pkg === 'recharts' || pkg.startsWith('d3-')) return 'charts-vendor';
+            if (pkg === 'firebase' || pkg.startsWith('@firebase/')) return 'firebase-vendor';
+            if (inGroup(['react', 'react-dom', 'react-router', 'react-router-dom', 'scheduler'])) return 'react-vendor';
+            if (pkg === 'lucide-react') return 'icons-vendor';
+            if (pkg.startsWith('@radix-ui/')) return 'radix-vendor';
+            if (inGroup(['framer-motion', 'motion-dom', 'motion-utils'])) return 'motion-vendor';
+            if (pkg === 'qrcode.react' || pkg === 'qrcode') return 'qrcode-vendor';
             return 'vendor';
-          }
-        }
+          },
+
       }
     }
   }
