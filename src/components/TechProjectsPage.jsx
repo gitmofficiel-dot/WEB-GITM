@@ -59,7 +59,7 @@ export default function TechProjectsPage() {
           <motion.div
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="inline-flex items-center gap-3 px-4 py-2 rounded-full glass-card border border-teal-500/30 mb-6"
+            className="inline-flex items-center gap-3 px-4 py-2 rounded-full glass-card border border-gitm-clay/30 mb-6"
           >
             <Code className="w-5 h-5 text-teal-400" />
             <span className="font-sans font-bold tracking-tight text-teal-300 font-medium tracking-wide">
@@ -98,7 +98,7 @@ export default function TechProjectsPage() {
           <motion.div 
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="glass-card max-w-2xl mx-auto p-12 text-center rounded-2xl border border-teal-500/30 flex flex-col items-center"
+            className="glass-card max-w-2xl mx-auto p-12 text-center rounded-2xl border border-gitm-clay/30 flex flex-col items-center"
           >
             <Code className="w-16 h-16 text-slate-500 mx-auto mb-6 opacity-50" />
             <h3 className="text-2xl font-sans font-bold tracking-tight text-white mb-4">
@@ -111,7 +111,7 @@ export default function TechProjectsPage() {
             </p>
             <button 
               onClick={() => navigate('/contact')}
-              className="bg-teal-500 hover:bg-teal-400 text-[#0B132B] font-bold py-3 px-8 rounded-full transition-colors flex items-center gap-2"
+              className="bg-gitm-clay hover:bg-teal-400 text-[#0B132B] font-bold py-3 px-8 rounded-full transition-colors flex items-center gap-2"
             >
               {lang === 'ar' ? 'تواصل معنا' : 'Contact Us'}
             </button>
@@ -128,28 +128,20 @@ export default function TechProjectsPage() {
                   transition={{ duration: 0.3, delay: index * 0.05 }}
                   key={proj.id}
                   onClick={() => navigate(`/project-details/${proj.id}`, { state: { from: `${location.pathname}${location.search}` } })}
-                  className="group relative aspect-square rounded-3xl overflow-hidden cursor-pointer bg-gradient-to-br from-teal-700/40 via-slate-800 to-slate-900 shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-300"
+                  className="group relative aspect-square rounded-3xl overflow-hidden cursor-pointer bg-gradient-to-br from-gitm-clayDeep/40 via-slate-800 to-slate-900 shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-300"
                 >
                   {(proj.image || proj.coverImage || proj.imageUrl) && <img
-                    src={proj.image || proj.coverImage || proj.imageUrl || 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&q=80'} 
+                    src={proj.image || proj.coverImage || proj.imageUrl} 
                     alt={getLocalizedTitle(proj, lang)} 
                     loading="lazy"
-                    onError={(e) => {
-                      const fallback = 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&q=80';
-                      if (e.currentTarget.dataset.fallback !== '1' && e.currentTarget.src !== fallback) {
-                        e.currentTarget.dataset.fallback = '1';
-                        e.currentTarget.src = fallback;
-                      } else {
-                        e.currentTarget.style.display = 'none';
-                      }
-                    }}
+                    onError={(e) => { e.currentTarget.style.display = 'none'; }}
                     className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                   />}
                   
                   <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent transition-opacity duration-300 group-hover:via-black/50" />
                   
                   {proj.category && (
-                    <div className="absolute top-4 right-4 bg-teal-500/90 backdrop-blur-md text-white text-xs font-bold px-3 py-1.5 rounded-full">
+                    <div className="absolute top-4 right-4 bg-gitm-clay/90 backdrop-blur-md text-white text-xs font-bold px-3 py-1.5 rounded-full">
                       {projectCategory(proj.category,lang)}
                     </div>
                   )}

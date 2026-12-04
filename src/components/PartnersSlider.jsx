@@ -5,9 +5,9 @@ import { Building2, GraduationCap, Briefcase, Landmark } from 'lucide-react';
 const getPartnerIcon = (type) => {
   switch (type) {
     case 'corporate': return <Building2 size={28} className="text-gitm-green" />;
-    case 'academic': return <GraduationCap size={28} className="text-blue-600" />;
+    case 'academic': return <GraduationCap size={28} className="text-gitm-clay" />;
     case 'ngo': return <Landmark size={28} className="text-gitm-red" />;
-    default: return <Briefcase size={28} className="text-indigo-600" />;
+    default: return <Briefcase size={28} className="text-gitm-clay" />;
   }
 };
 
@@ -32,7 +32,7 @@ export default function PartnersSlider() {
         <h3 className="text-xl md:text-2xl font-bold text-gitm-textLight dark:text-white mb-2 leading-snug">
           {lang === 'ar' ? 'الشركاء الاستراتيجيون والمؤسسات الداعمة' : 'Strategic Partners & Supporting Institutions'}
         </h3>
-        <p className="text-sm md:text-base text-slate-700 dark:text-slate-300">
+        <p className="text-sm md:text-base text-gitm-mutedLight dark:text-slate-300">
           {lang === 'ar' ? 'نعمل جنباً إلى جنب مع كبرى المؤسسات الوطنية والعالمية' : 'Working alongside major national and global institutions'}
         </p>
       </div>

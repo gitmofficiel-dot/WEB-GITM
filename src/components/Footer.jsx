@@ -34,8 +34,8 @@ export default function Footer() {
   };
 
   return (
-    <footer className="block relative mt-6 md:mt-24 pt-2 md:pt-16 pb-20 md:pb-8 border-t border-cyan-500/20 bg-[#0B132B]/95 dark:bg-[#0B132B]/90 backdrop-blur-xl z-20">
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent to-cyan-900/20 pointer-events-none" />
+    <footer className="block relative mt-6 md:mt-24 pt-2 md:pt-16 pb-20 md:pb-8 border-t border-gitm-gold/40 bg-gitm-ink dark:bg-gitm-ink backdrop-blur-xl z-20">
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent to-gitm-clay/10 pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Desktop 4-column Grid (Unchanged) */}
@@ -110,7 +110,7 @@ export default function Footer() {
                   <button
                     type="button"
                     onClick={() => navigate(link.path)}
-                    className="min-h-[40px] md:min-h-0 text-slate-300 hover:text-cyan-400 transition-colors flex items-center gap-2 group text-sm"
+                    className="min-h-[40px] md:min-h-0 text-slate-300 hover:text-gitm-gold transition-colors flex items-center gap-2 group text-sm"
                   >
                     <ArrowRight size={14} className="hidden md:block opacity-0 -ml-4 group-hover:opacity-100 group-hover:ml-0 transition-all rtl:rotate-180" />
                     <span>{link.label}</span>
@@ -127,15 +127,15 @@ export default function Footer() {
             </h3>
             <ul className="space-y-3.5">
               <li className="flex items-start gap-3 text-slate-300 text-sm">
-                <MapPin size={18} className="text-cyan-400 shrink-0 mt-0.5" />
+                <MapPin size={18} className="text-gitm-gold shrink-0 mt-0.5" />
                 <span>{lang === 'fr' ? "Laboratoire d'innovation GITM, OUED ZEM, Maroc" : lang === 'ar' ? 'مختبر الابتكار GITM، وادي زم، المغرب' : 'GITM Innovation Lab, OUED ZEM, Morocco'}</span>
               </li>
               <li className="flex items-center gap-3 text-slate-300 text-sm">
-                <Mail size={18} className="text-cyan-400 shrink-0" />
+                <Mail size={18} className="text-gitm-gold shrink-0" />
                 <span className="break-all">contact@gitm.ma</span>
               </li>
               <li className="flex items-center gap-3 text-slate-300 text-sm">
-                <Phone size={18} className="text-cyan-400 shrink-0" />
+                <Phone size={18} className="text-gitm-gold shrink-0" />
                 <span dir="ltr">+212 618941409</span>
               </li>
             </ul>
@@ -155,13 +155,13 @@ export default function Footer() {
                 placeholder={lang === 'ar' ? 'بريدك الإلكتروني' : lang === 'fr' ? 'Votre e-mail' : 'Your email'}
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full min-h-[48px] md:min-h-0 bg-slate-800/80 border border-slate-700 rounded-xl md:rounded-lg py-2.5 px-4 text-white text-base md:text-sm focus:outline-none focus:border-cyan-400 transition-colors placeholder:text-slate-400"
+                className="w-full min-h-[48px] md:min-h-0 bg-slate-800/80 border border-slate-700 rounded-xl md:rounded-lg py-2.5 px-4 text-white text-base md:text-sm focus:outline-none focus:border-gitm-gold transition-colors placeholder:text-slate-400"
                 required
               />
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full sm:w-auto min-h-[48px] sm:min-h-0 sm:absolute sm:right-1 sm:rtl:right-auto sm:rtl:left-1 sm:top-1 sm:bottom-1 bg-cyan-500 hover:bg-cyan-400 text-[#0B132B] px-4 rounded-xl sm:rounded-md font-bold text-sm sm:text-xs transition-colors disabled:opacity-50"
+                className="w-full sm:w-auto min-h-[48px] sm:min-h-0 sm:absolute sm:right-1 sm:rtl:right-auto sm:rtl:left-1 sm:top-1 sm:bottom-1 bg-gitm-gold hover:bg-gitm-goldDeep text-gitm-ink px-4 rounded-xl sm:rounded-md font-bold text-sm sm:text-xs transition-colors disabled:opacity-50"
               >
                 {isSubmitting ? '...' : (lang === 'ar' ? 'اشترك' : lang === 'fr' ? "S'abonner" : 'Subscribe')}
               </button>
@@ -203,10 +203,10 @@ export default function Footer() {
                 aria-expanded={expandedSection === 'contact'}
                 aria-controls="mobile-contact-details"
                 onClick={() => setExpandedSection(prev => prev === 'contact' ? null : 'contact')}
-                className="w-full min-h-[34px] px-2.5 py-1 flex items-center justify-between text-xs font-semibold text-slate-200 hover:text-cyan-400"
+                className="w-full min-h-[34px] px-2.5 py-1 flex items-center justify-between text-xs font-semibold text-slate-200 hover:text-gitm-gold"
               >
                 <span className="flex items-center gap-1.5 truncate">
-                  <MapPin size={13} className="text-cyan-400 shrink-0" />
+                  <MapPin size={13} className="text-gitm-gold shrink-0" />
                   <span>{lang === 'ar' ? 'تواصل معنا' : lang === 'fr' ? 'Contact' : 'Contact'}</span>
                 </span>
                 <ChevronDown size={13} className={`transition-transform duration-200 shrink-0 ${expandedSection === 'contact' ? 'rotate-180' : ''}`} />
@@ -219,10 +219,10 @@ export default function Footer() {
                 aria-expanded={expandedSection === 'newsletter'}
                 aria-controls="mobile-newsletter-details"
                 onClick={() => setExpandedSection(prev => prev === 'newsletter' ? null : 'newsletter')}
-                className="w-full min-h-[34px] px-2.5 py-1 flex items-center justify-between text-xs font-semibold text-slate-200 hover:text-cyan-400"
+                className="w-full min-h-[34px] px-2.5 py-1 flex items-center justify-between text-xs font-semibold text-slate-200 hover:text-gitm-gold"
               >
                 <span className="flex items-center gap-1.5 truncate">
-                  <Mail size={13} className="text-cyan-400 shrink-0" />
+                  <Mail size={13} className="text-gitm-gold shrink-0" />
                   <span>{lang === 'ar' ? 'النشرة' : lang === 'fr' ? 'Bulletin' : 'Newsletter'}</span>
                 </span>
                 <ChevronDown size={13} className={`transition-transform duration-200 shrink-0 ${expandedSection === 'newsletter' ? 'rotate-180' : ''}`} />
@@ -234,16 +234,16 @@ export default function Footer() {
           {expandedSection === 'contact' && (
             <div id="mobile-contact-details" className="p-2.5 bg-slate-900/90 rounded-xl border border-slate-800 space-y-1.5 text-xs text-slate-300">
               <p className="flex items-center gap-2">
-                <MapPin size={13} className="text-cyan-400 shrink-0" />
+                <MapPin size={13} className="text-gitm-gold shrink-0" />
                 <span>{lang === 'fr' ? "Laboratoire d'innovation GITM, OUED ZEM, Maroc" : lang === 'ar' ? 'مختبر الابتكار GITM، وادي زم، المغرب' : 'GITM Innovation Lab, OUED ZEM, Morocco'}</span>
               </p>
               <p className="flex items-center gap-2">
-                <Mail size={13} className="text-cyan-400 shrink-0" />
-                <a href="mailto:contact@gitm.ma" className="text-cyan-400 break-all">contact@gitm.ma</a>
+                <Mail size={13} className="text-gitm-gold shrink-0" />
+                <a href="mailto:contact@gitm.ma" className="text-gitm-gold break-all">contact@gitm.ma</a>
               </p>
               <p className="flex items-center gap-2">
-                <Phone size={13} className="text-cyan-400 shrink-0" />
-                <a href="tel:+212618941409" dir="ltr" className="hover:text-cyan-400">+212 618941409</a>
+                <Phone size={13} className="text-gitm-gold shrink-0" />
+                <a href="tel:+212618941409" dir="ltr" className="hover:text-gitm-gold">+212 618941409</a>
               </p>
             </div>
           )}
@@ -255,13 +255,13 @@ export default function Footer() {
                 placeholder={lang === 'ar' ? 'بريدك الإلكتروني' : lang === 'fr' ? 'Votre e-mail' : 'Your email'}
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full min-h-[38px] bg-slate-800 border border-slate-700 rounded-lg py-1 px-3 text-white text-xs focus:outline-none focus:border-cyan-400"
+                className="w-full min-h-[38px] bg-slate-800 border border-slate-700 rounded-lg py-1 px-3 text-white text-xs focus:outline-none focus:border-gitm-gold"
                 required
               />
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full min-h-[36px] bg-cyan-500 hover:bg-cyan-400 text-[#0B132B] px-3 rounded-lg font-bold text-xs transition-colors disabled:opacity-50"
+                className="w-full min-h-[36px] bg-gitm-gold hover:bg-gitm-goldDeep text-gitm-ink px-3 rounded-lg font-bold text-xs transition-colors disabled:opacity-50"
               >
                 {isSubmitting ? '...' : (lang === 'ar' ? 'اشترك في النشرة' : lang === 'fr' ? "S'abonner" : 'Subscribe')}
               </button>
@@ -278,14 +278,14 @@ export default function Footer() {
             <button
               type="button"
               onClick={() => navigate('/privacy-policy')}
-              className="min-h-[28px] md:min-h-0 px-1.5 md:px-2 hover:text-cyan-400 transition-colors flex items-center gap-1.5"
+              className="min-h-[28px] md:min-h-0 px-1.5 md:px-2 hover:text-gitm-gold transition-colors flex items-center gap-1.5"
             >
               <ShieldCheck size={13} /> {lang === 'ar' ? 'سياسة الخصوصية' : lang === 'fr' ? 'Confidentialité' : 'Privacy Policy'}
             </button>
             <button
               type="button"
               onClick={() => navigate('/terms-of-service')}
-              className="min-h-[28px] md:min-h-0 px-1.5 md:px-2 hover:text-cyan-400 transition-colors"
+              className="min-h-[28px] md:min-h-0 px-1.5 md:px-2 hover:text-gitm-gold transition-colors"
             >
               {lang === 'ar' ? 'شروط الاستخدام' : lang === 'fr' ? "Conditions d'utilisation" : 'Terms of Service'}
             </button>

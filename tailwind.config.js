@@ -10,35 +10,50 @@ export default {
       colors: {
         gitm: {
           /* Integrated Palette: Moroccan Flag + Tech Blue */
-          red: '#c1272d', // Moroccan Red
+          red: '#B4552D',
+      clay: '#B4552D',
+      clayDeep: '#8F3E1E',
+      claySoft: '#F3E2D6',
+      sand: '#F6EFE3',
+      sandDeep: '#EFE3CE',
+      paper: '#FFFDF7',
+      gold: '#C99B2F',
+      goldDeep: '#9C7A1E',
+      goldSoft: '#F6EBCE',
+      palm: '#1E4D3B',
+      palmDeep: '#143626',
+      palmSoft: '#DFEAE2',
+      ink: '#2B2118',
+      inkSoft: '#4A3A28', // Moroccan Red
           green: '#006233', // Moroccan Green
           blue: '#2563eb', // Tech Blue
           cyan: '#06b6d4', // Modern Tech Cyan
           
           /* Dark backgrounds for Dark Mode */
-          dark: '#0a0a0a', 
-          cardDark: '#141414', 
-          borderDark: '#262626',
+          dark: '#171310', 
+          cardDark: '#221B14', 
+          borderDark: '#3A2F22',
           
           /* Light backgrounds (Restoring pure white as base) */
-          light: '#ffffff', // Restored pure white base
-          cardLight: '#f9fafb', // Very subtle off-white for cards
-          borderLight: '#e5e7eb',
+          light: '#FBF7EE', // Restored pure white base
+          cardLight: '#FFFDF7', // Very subtle off-white for cards
+          borderLight: '#E7DCC6',
 
-          textDark: '#f8fafc',
-          textLight: '#111827',
-          mutedDark: '#d1d5db',
-          mutedLight: '#374151'
+          textDark: '#F6EFE3',
+          textLight: '#2B2118',
+          mutedDark: '#C9BBA6',
+          mutedLight: '#6B5D4A'
         }
       },
       fontFamily: {
-        sans: ['Inter', 'Outfit', 'Cairo', 'Noto Sans Tifinagh', 'sans-serif'],
-        heading: ['Outfit', 'Cairo', 'Noto Sans Tifinagh', 'sans-serif'],
+        sans: ['Cairo', 'Inter', 'Noto Sans Tifinagh', 'sans-serif'],
+        heading: ['Amiri', 'Fraunces', 'Cairo', 'Noto Sans Tifinagh', 'serif'],
+      display: ['Amiri', 'Fraunces', 'Cairo', 'Noto Sans Tifinagh', 'serif'],
       },
       boxShadow: {
-        '3d': '0 20px 40px -10px rgba(0,0,0,0.2), 0 0 20px rgba(193, 39, 45, 0.05)',
-        '3d-hover': '0 30px 60px -15px rgba(0,0,0,0.3), 0 0 30px rgba(0, 98, 51, 0.1)',
-        'soft': '0 4px 20px -2px rgba(0, 0, 0, 0.05)',
+        '3d': '0 24px 48px -24px rgba(43, 33, 24, 0.35), 0 4px 12px -4px rgba(43, 33, 24, 0.15)',
+        '3d-hover': '0 32px 64px -24px rgba(43, 33, 24, 0.4), 0 8px 20px -6px rgba(43, 33, 24, 0.2)',
+        'soft': '0 10px 30px -12px rgba(43, 33, 24, 0.18)',
       },
       animation: {
         'marquee': 'marquee 40s linear infinite',

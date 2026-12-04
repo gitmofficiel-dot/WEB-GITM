@@ -45,7 +45,7 @@ export const autoFetchNewsAndEvents = async () => {
           titleEn: article.title,
           descriptionAr: article.description || '',
           descriptionEn: article.description || '',
-          image: article.image || 'https://images.unsplash.com/photo-1518770660439-4636190af475?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+          image: article.image || null,
           source: article.source?.name || 'GNews',
           url: article.url,
           date: article.publishedAt ? article.publishedAt.split('T')[0] : new Date().toISOString().split('T')[0],

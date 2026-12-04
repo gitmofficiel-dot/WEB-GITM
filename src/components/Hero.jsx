@@ -1,186 +1,65 @@
-import React, { useState, useEffect, useCallback, useMemo } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, Cpu, Globe } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import React from 'react';
+import { motion } from 'framer-motion';
 import { useLanguage } from '../context/LanguageContext';
+import { useNavigate } from 'react-router-dom';
+import { ChevronDown } from 'lucide-react';
+import { ZelligeStar, ZelligeDivider } from './ui/designSystem';
 
-const isTouchOrMobile = () => {
-  if (typeof window === 'undefined') return true;
+/* NOTE: no hero photo is rendered here on purpose. There is no real
+   hero/campus photo in the site's data or public assets, and stock
+   photos (Unsplash) are not used. When the team supplies a real
+   photo, add it here as a photo band below the divider. */
+const Hero = () => {
+  const { t } = useLanguage();
+  const navigate = useNavigate();
+  const rawTitles = t('hero.titles');
+  const platformLine = Array.isArray(rawTitles) && rawTitles[1] ? rawTitles[1] : '';
+
   return (
-    window.innerWidth < 768 ||
-    'ontouchstart' in window ||
-    navigator.maxTouchPoints > 0 ||
-    navigator.msMaxTouchPoints > 0
+    <section className="relative overflow-hidden bg-gitm-sand dark:bg-gitm-dark">
+      <div aria-hidden="true" className="pointer-events-none absolute -top-16 -end-16 text-gitm-gold/25 dark:text-gitm-gold/15">
+        <ZelligeStar className="w-72 h-72" strokeWidth={0.5} />
+      </div>
+      <div aria-hidden="true" className="pointer-events-none absolute -bottom-20 -start-20 text-gitm-clay/15">
+        <ZelligeStar className="w-64 h-64" strokeWidth={0.5} />
+      </div>
+
+      <div className="relative mx-auto max-w-5xl px-5 sm:px-8 pt-16 pb-12 md:pt-24 md:pb-16 text-center">
+        <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55, ease: 'easeOut' }}>
+          <h1 className="font-display text-gitm-clay dark:text-[#E08A5C] text-5xl sm:text-6xl md:text-7xl leading-[1.15] md:leading-[1.1]">
+            {t('hero.tagline')}
+          </h1>
+          {platformLine && (
+            <p className="font-display mt-5 text-2xl md:text-3xl text-gitm-ink dark:text-gitm-textDark leading-snug">
+              {platformLine}
+            </p>
+          )}
+          <p className="mx-auto mt-5 max-w-2xl text-base md:text-lg leading-relaxed text-gitm-mutedLight dark:text-gitm-mutedDark">
+            {t('hero.subtitle')}
+          </p>
+          <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
+            <button className="btn-gitm btn-gitm-primary w-full sm:w-auto" onClick={() => navigate('/projects-hub')}>
+              {t('hero.ctaPrimary')}
+            </button>
+            <button className="btn-gitm btn-gitm-outline w-full sm:w-auto dark:border-gitm-sand/60 dark:text-gitm-sand dark:hover:bg-gitm-sand dark:hover:text-gitm-ink" onClick={() => navigate('/about-us')}>
+              {t('hero.ctaSecondary')}
+            </button>
+          </div>
+        </motion.div>
+
+        <ZelligeDivider className="mt-10 md:mt-12" />
+
+        <button
+          type="button"
+          aria-label={t('hero.ctaPrimary')}
+          onClick={() => window.scrollBy({ top: window.innerHeight * 0.8, behavior: 'smooth' })}
+          className="mx-auto mt-8 flex h-10 w-10 items-center justify-center rounded-full border border-gitm-ink/25 text-gitm-ink/70 transition hover:border-gitm-clay hover:text-gitm-clay dark:border-gitm-textDark/30 dark:text-gitm-textDark/70"
+        >
+          <ChevronDown className="w-5 h-5 animate-bounce" />
+        </button>
+      </div>
+    </section>
   );
 };
 
-const bgImages = [
-  "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=70",
-  "https://images.unsplash.com/photo-1527443195645-1133f7f28990?auto=format&fit=crop&w=1200&q=70",
-  "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=70"
-];
-
-export default function Hero() {
-  const { lang, t } = useLanguage();
-  const navigate = useNavigate();
-
-  const [titleIndex, setTitleIndex] = useState(0);
-  const [bgIndex, setBgIndex] = useState(0);
-  const [failedImages, setFailedImages] = useState([]);
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
-
-  const tagline = String(t('hero.tagline') || '').trim();
-  const subtitle = String(t('hero.subtitle') || '').trim();
-  const rawTitles = t('hero.titles');
-
-  const titles = useMemo(() => {
-    const baseList = (Array.isArray(rawTitles) ? rawTitles : [rawTitles])
-      .map((item) => String(item || '').trim())
-      .filter(Boolean);
-    const filtered = baseList.filter((item) => item !== subtitle && item !== tagline);
-    return filtered.length > 0 ? filtered : baseList;
-  }, [lang, rawTitles, subtitle, tagline]);
-
-  const validBgIndices = useMemo(
-    () => bgImages.map((_, i) => i).filter((i) => !failedImages.includes(i)),
-    [failedImages]
-  );
-
-  useEffect(() => {
-    setTitleIndex(0);
-  }, [titles]);
-
-  useEffect(() => {
-    if (!titles || titles.length <= 1) return;
-    const titleInterval = setInterval(() => {
-      setTitleIndex((prev) => (prev + 1) % titles.length);
-    }, 4000);
-    return () => clearInterval(titleInterval);
-  }, [titles]);
-
-  useEffect(() => {
-    if (validBgIndices.length <= 1) return;
-    const bgInterval = setInterval(() => {
-      setBgIndex((prev) => {
-        const currentPos = validBgIndices.indexOf(prev);
-        const nextPos = currentPos === -1 ? 0 : (currentPos + 1) % validBgIndices.length;
-        return validBgIndices[nextPos];
-      });
-    }, 8000);
-
-    return () => clearInterval(bgInterval);
-  }, [validBgIndices]);
-
-  const handleImageError = useCallback((failedIdx) => {
-    setFailedImages((prev) => {
-      if (prev.includes(failedIdx)) return prev;
-      const nextFailed = [...prev, failedIdx];
-      const nextValid = bgImages.findIndex((_, i) => !nextFailed.includes(i));
-      if (nextValid !== -1) {
-        setBgIndex(nextValid);
-      }
-      return nextFailed;
-    });
-  }, []);
-
-  const handleMouseMove = useCallback((e) => {
-    if (isTouchOrMobile()) return;
-    const { clientX, clientY } = e;
-    const { innerWidth, innerHeight } = window;
-    const x = (clientX / innerWidth - 0.5) * 15;
-    const y = (clientY / innerHeight - 0.5) * -15;
-    setMousePosition({ x, y });
-  }, []);
-
-  const activeBgSrc = validBgIndices.includes(bgIndex) ? bgImages[bgIndex] : null;
-  const currentTitle = titles[titleIndex % Math.max(titles.length, 1)] || '';
-
-  return (
-    <div
-      className="relative w-full max-w-full min-h-[60svh] md:min-h-screen flex items-center justify-center pt-20 md:pt-20 pb-10 md:pb-0 overflow-hidden bg-gradient-to-br from-slate-950 via-[#0B132B] to-slate-900"
-      onMouseMove={handleMouseMove}
-    >
-      <AnimatePresence mode="popLayout">
-        {activeBgSrc && (
-          <motion.img
-            key={bgIndex}
-            initial={{ opacity: 0, scale: 1.05 }}
-            animate={{ opacity: 0.8, scale: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 1.5 }}
-            src={activeBgSrc}
-            alt=""
-            onError={() => handleImageError(bgIndex)}
-            className="absolute inset-0 w-full h-full object-cover z-0"
-          />
-        )}
-      </AnimatePresence>
-
-      <div className="absolute inset-0 bg-gradient-to-t from-gitm-light dark:from-gitm-dark via-black/30 to-black/35 z-[1]" />
-      <div className="absolute inset-0 bg-black/35 z-[2]" />
-
-      <motion.div
-        className="w-full max-w-7xl mx-auto px-4 sm:px-6 z-10 min-w-0 md:perspective-1000"
-        animate={isTouchOrMobile() ? { rotateY: 0, rotateX: 0 } : {
-          rotateY: mousePosition.x,
-          rotateX: mousePosition.y
-        }}
-        transition={{ type: "spring", stiffness: 75, damping: 15 }}
-      >
-        <div className="w-full max-w-5xl min-w-0 mx-auto text-start md:text-center md:p-4 flex flex-col items-start md:items-center">
-
-          {/* Tagline Badge */}
-          {tagline && (
-            <div className="inline-flex items-center justify-start md:justify-center gap-2 px-3.5 md:px-4 py-1.5 md:py-2 rounded-full bg-slate-900/70 backdrop-blur-md text-blue-100 font-bold text-xs md:text-sm mb-3 md:mb-6 border border-blue-400/40 shadow-lg max-w-full">
-              <Globe size={15} className="shrink-0 md:w-[18px] md:h-[18px]" />
-              <span className="truncate">{tagline}</span>
-            </div>
-          )}
-
-          {/* Main Headline */}
-          <div className="w-full min-w-0 min-h-[3.5rem] sm:min-h-[6rem] md:min-h-[12rem] flex items-center justify-start md:justify-center mb-3 md:mb-4">
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.h1
-                key={`${titleIndex}-${currentTitle}`}
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -16 }}
-                transition={{ duration: 0.45 }}
-                className="w-full text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-white drop-shadow-2xl leading-tight md:leading-snug break-words"
-                style={{ textShadow: '0 4px 20px rgba(0,0,0,0.55)' }}
-              >
-                {currentTitle}
-              </motion.h1>
-            </AnimatePresence>
-          </div>
-
-          {subtitle && (
-            <p className="w-full text-sm sm:text-base md:text-2xl text-slate-100 max-w-4xl md:mx-auto mb-5 md:mb-12 leading-relaxed font-semibold drop-shadow-lg break-words">
-              {subtitle}
-            </p>
-          )}
-
-          {/* Stacked Full-Width CTAs on Mobile (>=48px, zero right-edge clipping), Inline on Tablet/Desktop */}
-          <div className="w-full max-w-full min-w-0 flex flex-col sm:flex-row items-stretch md:items-center justify-start md:justify-center gap-3 md:gap-5">
-            <button
-              type="button"
-              onClick={() => navigate('/projects-hub')}
-              className="w-full max-w-full min-w-0 sm:w-auto min-h-[48px] bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white px-4 sm:px-6 md:px-8 py-3.5 md:py-4 rounded-xl font-bold text-base md:text-lg flex items-center justify-center gap-2 transition-all shadow-md hover:-translate-y-0.5 active:scale-[0.98]"
-            >
-              <Cpu size={20} className="md:w-[22px] md:h-[22px] shrink-0" />
-              <span className="truncate">{t('hero.ctaPrimary')}</span>
-              <ArrowRight size={18} className={`shrink-0 md:w-5 md:h-5 ${lang === 'ar' || lang === 'tzm' ? 'rotate-180' : ''}`} />
-            </button>
-            <button
-              type="button"
-              onClick={() => navigate('/about-us')}
-              className="w-full max-w-full min-w-0 sm:w-auto min-h-[48px] bg-slate-900/85 hover:bg-slate-900 active:bg-slate-950 dark:bg-white/15 dark:hover:bg-white/25 dark:active:bg-white/30 backdrop-blur-md text-white px-4 sm:px-6 md:px-8 py-3.5 md:py-4 rounded-xl font-bold text-base md:text-lg flex items-center justify-center gap-2 transition-all shadow-md border border-white/25 hover:-translate-y-0.5 active:scale-[0.98]"
-            >
-              <span className="truncate">{t('hero.ctaSecondary')}</span>
-            </button>
-          </div>
-        </div>
-      </motion.div>
-    </div>
-  );
-}
+export default Hero;

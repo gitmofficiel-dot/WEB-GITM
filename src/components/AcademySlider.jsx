@@ -2,6 +2,7 @@ import React, { useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Star, Clock, Award, BookOpen } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
+import { NoImage } from './ui/designSystem';
 
 const StarRating = ({ rating }) => (
   <div className="flex items-center gap-1">
@@ -25,10 +26,10 @@ const CourseCard = ({ course, lang }) => {
 
   return (
     <div className="w-full md:w-[340px] md:max-w-[340px] snap-center min-w-0 flex-shrink-0 group">
-      <div className="glass-card bg-white dark:bg-slate-800/90 backdrop-blur-sm border border-slate-200 dark:border-slate-700 rounded-2xl overflow-hidden shadow-md hover:shadow-2xl hover:shadow-emerald-500/10 dark:hover:shadow-cyan-500/10 transition-all duration-300 hover:-translate-y-1 h-full flex flex-col">
+      <div className="glass-card bg-white dark:bg-gitm-cardDark/90 backdrop-blur-sm border border-gitm-sandDeep dark:border-gitm-mutedLight rounded-2xl overflow-hidden shadow-md hover:shadow-2xl hover:shadow-gitm-clay/10 dark:hover:shadow-gitm-gold/10 transition-all duration-300 hover:-translate-y-1 h-full flex flex-col">
 
         {/* 16:9 Course Cover with Unified Fallback Placeholder */}
-        <div className="relative aspect-video w-full overflow-hidden bg-gradient-to-br from-emerald-500/15 via-cyan-500/15 to-blue-600/20 dark:from-emerald-900/40 dark:via-slate-800 dark:to-cyan-900/40">
+        <div className="relative aspect-video w-full overflow-hidden bg-gitm-sandDeep dark:bg-gitm-cardDark">
           {coverUrl && !imgError ? (
             <img
               src={coverUrl}
@@ -37,43 +38,39 @@ const CourseCard = ({ course, lang }) => {
               className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
             />
           ) : (
-            <div className="w-full h-full flex flex-col items-center justify-center gap-1.5 text-emerald-700 dark:text-cyan-300">
-              <div className="w-12 h-12 rounded-2xl bg-white/80 dark:bg-slate-900/70 flex items-center justify-center shadow-sm border border-emerald-200/70 dark:border-cyan-500/30">
-                <BookOpen size={26} />
-              </div>
-            </div>
-          )}
+      <NoImage icon={BookOpen} className="w-full h-full" />
+    )}
         </div>
 
         {/* Card Body */}
         <div className="p-4 md:p-6 flex-1 flex flex-col">
           {/* Category Badge — cleanly separated above title */}
           <div className="flex items-center justify-between gap-2 mb-3">
-            <span className={`inline-block px-3 py-1 rounded-full text-xs font-bold ${course.badgeColor || 'bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300'}`}>
+            <span className={`inline-block px-3 py-1 rounded-full text-xs font-bold ${course.badgeColor || 'bg-gitm-goldSoft text-blue-700 dark:bg-blue-900/40 dark:text-blue-300'}`}>
               {course.category || 'General'}
             </span>
             <div className="flex items-center gap-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 shrink-0">
-              <Clock size={14} className="text-emerald-600 dark:text-cyan-400" />
+              <Clock size={14} className="text-gitm-clay dark:text-gitm-gold" />
               <span className="font-semibold">{course.hours}h</span>
             </div>
           </div>
 
           {/* Course Title */}
-          <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-3 leading-snug whitespace-normal break-words group-hover:text-emerald-600 dark:group-hover:text-cyan-400 transition-colors">
+          <h3 className="text-base sm:text-lg font-bold text-gitm-cardDark dark:text-white mb-3 leading-snug whitespace-normal break-words group-hover:text-gitm-clay dark:group-hover:text-gitm-gold transition-colors">
             {courseTitle}
           </h3>
 
           {/* Instructor + Rating */}
           <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-2 mb-4">
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className={`w-9 h-9 shrink-0 rounded-full bg-gradient-to-br ${course.avatarGradient} flex items-center justify-center text-white font-bold text-xs shadow ring-2 ring-white dark:ring-slate-700`}>
+              <div className={`w-9 h-9 shrink-0 rounded-full bg-gradient-to-br ${course.avatarGradient} flex items-center justify-center text-white font-bold text-xs shadow ring-2 ring-white dark:ring-gitm-mutedLight`}>
                 {course.initials}
               </div>
               <div className="min-w-0">
                 <p className="text-xs text-slate-600 dark:text-slate-300 font-medium">
                   {lang === 'ar' ? 'المدرب' : 'Instructor'}
                 </p>
-                <p className="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100 truncate">
+                <p className="text-xs sm:text-sm font-semibold text-gitm-cardDark dark:text-slate-100 truncate">
                   {course.instructor?.[lang] || course.instructor?.en || course.instructor || 'Unknown'}
                 </p>
               </div>
@@ -90,8 +87,8 @@ const CourseCard = ({ course, lang }) => {
                 {lang === 'ar' ? 'التقدم' : 'Progress'}
               </span>
               <div className="flex items-center gap-1.5">
-                {isCompleted && <Award size={14} className="text-emerald-500" />}
-                <span className={`text-xs font-bold ${isCompleted ? 'text-emerald-600 dark:text-emerald-400' : isNew ? 'text-slate-600 dark:text-slate-300' : 'text-cyan-700 dark:text-cyan-400'}`}>
+                {isCompleted && <Award size={14} className="text-gitm-clay" />}
+                <span className={`text-xs font-bold ${isCompleted ? 'text-gitm-clay dark:text-emerald-400' : isNew ? 'text-slate-600 dark:text-slate-300' : 'text-gitm-goldDeep dark:text-gitm-gold'}`}>
                   {isCompleted
                     ? (lang === 'ar' ? '✓ مكتمل' : '✓ Completed')
                     : isNew
@@ -100,12 +97,12 @@ const CourseCard = ({ course, lang }) => {
                 </span>
               </div>
             </div>
-            <div className="w-full bg-slate-100 dark:bg-slate-700/60 rounded-full h-2 overflow-hidden">
+            <div className="w-full bg-slate-100 dark:bg-gitm-mutedLight/60 rounded-full h-2 overflow-hidden">
               <div
                 className={`h-full rounded-full transition-all duration-700 ${
                   isCompleted
-                    ? 'bg-gradient-to-r from-emerald-400 to-emerald-500'
-                    : 'bg-gradient-to-r from-emerald-500 to-cyan-500'
+                    ? 'bg-gradient-to-r from-emerald-400 to-gitm-clay'
+                    : 'bg-gradient-to-r from-gitm-clay to-gitm-gold'
                 }`}
                 style={{ width: `${course.progress}%` }}
               />
@@ -136,13 +133,13 @@ const AcademySlider = () => {
         {/* Header */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 md:mb-12 gap-4">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-700 dark:text-cyan-400 mb-1.5">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gitm-clayDeep dark:text-gitm-gold mb-1.5">
               {lang === 'ar' ? 'تعلّم وتطور' : 'Learn & Grow'}
             </p>
-            <h2 className="text-xl sm:text-2xl md:text-4xl font-bold font-sans tracking-tight text-slate-900 dark:text-white mb-2.5">
+            <h2 className="text-xl sm:text-2xl md:text-4xl font-bold font-sans tracking-tight text-gitm-cardDark dark:text-white mb-2.5">
               {lang === 'ar' ? 'أكاديمية GITM' : 'GITM Academy'}
             </h2>
-            <div className="w-20 h-1 bg-gradient-to-r from-emerald-500 to-cyan-500 rounded-full" />
+            <div className="w-20 h-1 bg-gradient-to-r from-gitm-clay to-gitm-gold rounded-full" />
           </div>
 
           {/* Navigation Arrows (>=44px touch targets) */}
@@ -150,7 +147,7 @@ const AcademySlider = () => {
             <button
               type="button"
               onClick={() => scroll('left')}
-              className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-emerald-50 dark:hover:bg-cyan-900/30 text-slate-700 dark:text-slate-200 hover:text-emerald-600 dark:hover:text-cyan-400 transition-all duration-300 shadow-sm hover:shadow-md"
+              className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-white dark:bg-gitm-cardDark border border-gitm-sandDeep dark:border-gitm-mutedLight hover:bg-emerald-50 dark:hover:bg-gitm-clayDeep/30 text-gitm-mutedLight dark:text-gitm-sandDeep hover:text-gitm-clay dark:hover:text-gitm-gold transition-all duration-300 shadow-sm hover:shadow-md"
               aria-label="Scroll left"
             >
               <ChevronLeft size={20} />
@@ -158,7 +155,7 @@ const AcademySlider = () => {
             <button
               type="button"
               onClick={() => scroll('right')}
-              className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-emerald-50 dark:hover:bg-cyan-900/30 text-slate-700 dark:text-slate-200 hover:text-emerald-600 dark:hover:text-cyan-400 transition-all duration-300 shadow-sm hover:shadow-md"
+              className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-white dark:bg-gitm-cardDark border border-gitm-sandDeep dark:border-gitm-mutedLight hover:bg-emerald-50 dark:hover:bg-gitm-clayDeep/30 text-gitm-mutedLight dark:text-gitm-sandDeep hover:text-gitm-clay dark:hover:text-gitm-gold transition-all duration-300 shadow-sm hover:shadow-md"
               aria-label="Scroll right"
             >
               <ChevronRight size={20} />
@@ -182,7 +179,7 @@ const AcademySlider = () => {
                 key={course.id}
                 course={{
                   ...course,
-                  avatarGradient: course.avatarGradient || 'from-blue-500 to-indigo-600',
+                  avatarGradient: course.avatarGradient || 'from-blue-500 to-gitm-clay',
                   initials: course.initials || instructorName.substring(0, 2).toUpperCase(),
                   progress: course.progress || 0,
                   rating: course.rating || 4.5,
@@ -204,7 +201,7 @@ const AcademySlider = () => {
           <button
             type="button"
             onClick={() => navigate('/academy')}
-            className="w-full sm:w-auto min-h-[48px] group relative inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl sm:rounded-full bg-gradient-to-r from-emerald-500 to-cyan-500 text-white font-bold text-sm shadow-lg shadow-emerald-500/25 dark:shadow-cyan-500/25 hover:shadow-xl transition-all duration-300 hover:scale-[1.02] active:scale-[0.98]"
+            className="w-full sm:w-auto min-h-[48px] group relative inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl sm:rounded-full bg-gradient-to-r from-gitm-clay to-gitm-gold text-white font-bold text-sm shadow-lg shadow-gitm-clay/25 dark:shadow-gitm-gold/25 hover:shadow-xl transition-all duration-300 hover:scale-[1.02] active:scale-[0.98]"
           >
             <span>{lang === 'ar' ? 'استكشف الأكاديمية' : 'Explore Academy'}</span>
             <ChevronRight size={18} className={`transition-transform ${lang === 'ar' ? 'rotate-180 group-hover:-translate-x-1' : 'group-hover:translate-x-1'}`} />

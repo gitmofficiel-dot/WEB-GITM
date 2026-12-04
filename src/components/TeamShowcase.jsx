@@ -11,7 +11,7 @@ const MemberAvatar = ({ src, alt }) => {
 
   if (!src || imgError) {
     return (
-      <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-slate-200 via-slate-100 to-blue-100 dark:from-slate-800 dark:via-slate-900 dark:to-blue-950 text-slate-600 dark:text-slate-300">
+      <div className="w-full h-full flex items-center justify-center bg-gitm-sandDeep dark:bg-gitm-cardDark text-gitm-clay dark:text-gitm-gold">
         <User size={40} />
       </div>
     );
@@ -50,7 +50,7 @@ export default function TeamShowcase() {
             type: data.role === 'president' || data.role === 'supervisor' ? 'founder'
               : data.role === 'teacher' ? 'professor'
                 : 'member',
-            image: data.photoURL || `https://ui-avatars.com/api/?name=${encodeURIComponent(data.name || 'GITM')}&background=random`,
+            image: data.photoURL || null,
             bioEn: data.bio || 'GITM Team Member',
             bioAr: data.bio || 'عضو في فريق GITM',
             socials: data.socials || {}
@@ -90,7 +90,7 @@ export default function TeamShowcase() {
             className={`min-h-[44px] px-5 md:px-6 py-2.5 rounded-xl text-sm font-bold transition-all border whitespace-nowrap ${
               activeFilter === filter.id
                 ? 'bg-gitm-red text-white border-gitm-red shadow-lg shadow-gitm-red/20'
-                : 'bg-white dark:bg-gitm-cardDark text-slate-700 dark:text-slate-200 border-gray-200 dark:border-gitm-borderDark hover:border-gitm-red hover:text-gitm-red'
+                : 'bg-white dark:bg-gitm-cardDark text-slate-700 dark:text-gitm-sandDeep border-gray-200 dark:border-gitm-borderDark hover:border-gitm-red hover:text-gitm-red'
             }`}
           >
             {lang === 'ar' ? filter.labelAr : filter.labelEn}
@@ -101,11 +101,11 @@ export default function TeamShowcase() {
       {loading ? (
         <div className="grid grid-cols-1 min-[420px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-8">
           {[1, 2, 3, 4].map((n) => (
-            <div key={n} className="rounded-2xl overflow-hidden bg-slate-100 dark:bg-slate-800 animate-pulse">
-              <div className="aspect-[2/1] max-h-36 sm:max-h-none sm:aspect-[4/3] bg-slate-200 dark:bg-slate-700" />
+            <div key={n} className="rounded-2xl overflow-hidden bg-slate-100 dark:bg-gitm-cardDark animate-pulse">
+              <div className="aspect-[2/1] max-h-36 sm:max-h-none sm:aspect-[4/3] bg-gitm-sandDeep dark:bg-slate-700" />
               <div className="p-4 space-y-2">
-                <div className="h-4 bg-slate-200 dark:bg-slate-700 rounded w-2/3" />
-                <div className="h-3 bg-slate-200 dark:bg-slate-700 rounded w-1/2" />
+                <div className="h-4 bg-gitm-sandDeep dark:bg-slate-700 rounded w-2/3" />
+                <div className="h-3 bg-gitm-sandDeep dark:bg-slate-700 rounded w-1/2" />
               </div>
             </div>
           ))}

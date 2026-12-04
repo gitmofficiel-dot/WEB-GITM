@@ -228,8 +228,8 @@ const Navbar = () => {
                   onClick={() => navigate(item.path)}
                   className={`relative px-2 lg:px-4 py-2 rounded-lg text-sm font-semibold transition-colors ${
                     isActive
-                      ? 'text-gitm-blue dark:text-gitm-cyan bg-blue-50/50 dark:bg-blue-900/20'
-                      : 'text-gitm-textLight dark:text-gitm-textDark hover:text-gitm-blue dark:hover:text-gitm-cyan hover:bg-gray-100/50 dark:hover:bg-gray-800/50'
+                      ? 'text-gitm-clay dark:text-gitm-gold bg-gitm-claySoft/60 dark:bg-gitm-gold/10'
+                      : 'text-gitm-textLight dark:text-gitm-textDark hover:text-gitm-clay dark:hover:text-gitm-gold hover:bg-gray-100/50 dark:hover:bg-gray-800/50'
                   }`}
                 >
                   {t(item.tKey)}
@@ -243,8 +243,8 @@ const Navbar = () => {
                 onClick={() => setToolsDropdown(!toolsDropdown)}
                 className={`flex items-center gap-1 px-2 lg:px-3 py-2 rounded-lg text-sm font-semibold transition-colors ${
                   toolsDropdown
-                    ? 'text-gitm-blue dark:text-gitm-cyan bg-blue-50/50 dark:bg-blue-900/20'
-                    : 'text-gitm-textLight dark:text-gitm-textDark hover:text-gitm-blue dark:hover:text-gitm-cyan hover:bg-gray-100/50 dark:hover:bg-gray-800/50'
+                    ? 'text-gitm-clay dark:text-gitm-gold bg-gitm-claySoft/60 dark:bg-gitm-gold/10'
+                    : 'text-gitm-textLight dark:text-gitm-textDark hover:text-gitm-clay dark:hover:text-gitm-gold hover:bg-gray-100/50 dark:hover:bg-gray-800/50'
                 }`}
               >
                 <span>{t('nav.innovationHub')}</span>
@@ -259,16 +259,16 @@ const Navbar = () => {
                       initial={{ opacity: 0, y: 10 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: 10 }}
-                      className="absolute top-full mt-2 right-0 rtl:right-auto rtl:left-0 w-72 bg-white/95 dark:bg-[#0d1527]/95 backdrop-blur-xl border border-gray-200 dark:border-cyan-500/20 rounded-2xl shadow-2xl z-50 p-2 grid grid-cols-1 gap-1"
+                      className="absolute top-full mt-2 right-0 rtl:right-auto rtl:left-0 w-72 bg-white/95 dark:bg-[#0d1527]/95 backdrop-blur-xl border border-gray-200 dark:border-gitm-gold/40 rounded-2xl shadow-2xl z-50 p-2 grid grid-cols-1 gap-1"
                     >
-                      <div className="px-3 py-2 text-xs font-bold text-gray-500 dark:text-cyan-400/80 uppercase tracking-wider border-b border-gray-100 dark:border-gray-800">
+                      <div className="px-3 py-2 text-xs font-bold text-gray-500 dark:text-gitm-gold/80 uppercase tracking-wider border-b border-gray-100 dark:border-gray-800">
                         {t('nav.innovationHubDesc')}
                       </div>
                       {toolItems.map(tool => (
                         <button
                           key={tool.id}
                           onClick={() => { navigate(tool.path); setToolsDropdown(false); }}
-                          className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-gradient-to-r hover:from-cyan-500/10 hover:to-blue-500/10 hover:text-gitm-blue dark:hover:text-cyan-300 transition-all text-left rtl:text-right"
+                          className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-gitm-goldSoft hover:text-gitm-clay dark:hover:text-gitm-gold transition-all text-left rtl:text-right"
                         >
                           <span className="text-base">{tool.icon}</span>
                           <span>{t(tool.tKey)}</span>
@@ -299,7 +299,7 @@ const Navbar = () => {
                       placeholder={t('nav.searchFull')}
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
-                      className="w-full p-2 text-sm bg-gray-100 dark:bg-gray-800 border-none outline-none rounded-lg text-gitm-textLight dark:text-gitm-textDark focus:ring-2 focus:ring-gitm-blue"
+                      className="w-full p-2 text-sm bg-gray-100 dark:bg-gray-800 border-none outline-none rounded-lg text-gitm-textLight dark:text-gitm-textDark focus:ring-2 focus:ring-gitm-clay"
                       autoFocus
                     />
                   </motion.div>
@@ -380,11 +380,11 @@ const Navbar = () => {
                           <h4 className="font-bold text-sm text-gitm-textLight dark:text-gitm-textDark">{t('nav.notifications')}</h4>
                           <div className="flex gap-2 items-center">
                             {unreadCount > 0 && (
-                              <button onClick={() => markAllAsRead()} className="text-xs text-gitm-blue hover:underline">
+                              <button onClick={() => markAllAsRead()} className="text-xs text-gitm-clay hover:underline">
                                 {t('nav.markAllRead')}
                               </button>
                             )}
-                            <span className="text-xs bg-gitm-blue text-white px-2 py-0.5 rounded-full">{unreadCount}</span>
+                            <span className="text-xs bg-gitm-clay text-white px-2 py-0.5 rounded-full">{unreadCount}</span>
                           </div>
                         </div>
                         <div className="max-h-72 overflow-y-auto">
@@ -443,7 +443,7 @@ const Navbar = () => {
                         <button
                           key={code}
                           onClick={() => { changeLanguage(code); setLangDropdown(false); }}
-                          className={`w-full text-left rtl:text-right px-4 py-2.5 text-sm font-medium hover:bg-gray-50 dark:hover:bg-gray-800 flex items-center gap-2 ${lang === code ? 'text-gitm-blue font-bold' : 'text-gray-800 dark:text-gray-100'}`}
+                          className={`w-full text-left rtl:text-right px-4 py-2.5 text-sm font-medium hover:bg-gray-50 dark:hover:bg-gray-800 flex items-center gap-2 ${lang === code ? 'text-gitm-clay font-bold' : 'text-gray-800 dark:text-gray-100'}`}
                         >
                           <span>{langInfo.flag}</span>
                           <span>{langInfo.name}</span>
@@ -467,7 +467,7 @@ const Navbar = () => {
                   {user.photoURL ? (
                     <img src={user.photoURL} alt={user.name} className="w-8 h-8 rounded-full object-cover border border-gray-200" />
                   ) : (
-                    <div className="w-8 h-8 rounded-full bg-gitm-blue text-white flex items-center justify-center text-xs font-bold">
+                    <div className="w-8 h-8 rounded-full bg-gitm-clay text-white flex items-center justify-center text-xs font-bold">
                       {user.name?.[0]?.toUpperCase() || 'U'}
                     </div>
                   )}
@@ -486,7 +486,7 @@ const Navbar = () => {
                           {user.photoURL ? (
                             <img src={user.photoURL} alt={user.name} className="w-10 h-10 rounded-full object-cover" />
                           ) : (
-                            <div className="w-10 h-10 rounded-full bg-gitm-blue text-white flex items-center justify-center text-sm font-bold">
+                            <div className="w-10 h-10 rounded-full bg-gitm-clay text-white flex items-center justify-center text-sm font-bold">
                               {user.name?.[0]?.toUpperCase()}
                             </div>
                           )}
@@ -499,7 +499,7 @@ const Navbar = () => {
                           onClick={() => { navigate('/dashboard'); setProfileDropdown(false); }}
                           className="w-full min-h-[44px] md:min-h-0 text-left rtl:text-right flex items-center gap-3 px-4 py-2 text-sm font-medium hover:bg-gray-50 dark:hover:bg-gray-800"
                         >
-                          <LayoutDashboard size={16} className="text-gitm-blue" /> {t('nav.dashboard')}
+                          <LayoutDashboard size={16} className="text-gitm-clay" /> {t('nav.dashboard')}
                         </button>
                         <button
                           onClick={async () => { await logout(); navigate('/'); setProfileDropdown(false); }}
@@ -516,7 +516,7 @@ const Navbar = () => {
               <button
                 type="button"
                 onClick={() => navigate('/login')}
-                className="bg-gitm-blue hover:bg-blue-700 text-white min-h-[44px] md:min-h-0 px-4 md:px-5 py-2 rounded-xl md:rounded-full text-xs sm:text-sm font-bold whitespace-nowrap active:scale-95 transition-colors"
+                className="bg-gitm-clay hover:bg-blue-700 text-white min-h-[44px] md:min-h-0 px-4 md:px-5 py-2 rounded-xl md:rounded-full text-xs sm:text-sm font-bold whitespace-nowrap active:scale-95 transition-colors"
               >
                 {t('nav.login')}
               </button>
@@ -577,7 +577,7 @@ const Navbar = () => {
                     placeholder={t('nav.search')}
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full min-h-[48px] py-2.5 pl-10 pr-3 rtl:pr-10 rtl:pl-3 text-base bg-gray-100 dark:bg-gitm-cardDark border border-gray-200 dark:border-gitm-borderDark rounded-xl text-gitm-textLight dark:text-gitm-textDark focus:ring-2 focus:ring-gitm-blue outline-none"
+                    className="w-full min-h-[48px] py-2.5 pl-10 pr-3 rtl:pr-10 rtl:pl-3 text-base bg-gray-100 dark:bg-gitm-cardDark border border-gray-200 dark:border-gitm-borderDark rounded-xl text-gitm-textLight dark:text-gitm-textDark focus:ring-2 focus:ring-gitm-clay outline-none"
                   />
                 </div>
 
@@ -611,7 +611,7 @@ const Navbar = () => {
                       onClick={() => { navigate(item.path); setMobileOpen(false); }}
                       className={`min-h-[44px] text-base font-bold text-left rtl:text-right px-4 py-3 rounded-xl transition-colors active:scale-[0.98] ${
                         isActive
-                          ? 'bg-gitm-blue/10 dark:bg-gitm-blue/20 text-gitm-blue dark:text-gitm-cyan border border-gitm-blue/25'
+                          ? 'bg-gitm-clay/10 dark:bg-gitm-clay/20 text-gitm-clay dark:text-gitm-gold border border-gitm-clay/25'
                           : 'bg-gray-50 dark:bg-gitm-cardDark text-slate-800 dark:text-slate-100 hover:bg-gray-100 dark:hover:bg-gray-800'
                       }`}
                     >
@@ -622,7 +622,7 @@ const Navbar = () => {
 
                 {/* Innovation Tools in Mobile Drawer */}
                 <div className="mt-2 pt-3 border-t border-gray-200 dark:border-gitm-borderDark">
-                  <h4 className="text-xs font-bold text-slate-600 dark:text-cyan-400 uppercase tracking-wider mb-2 px-1">
+                  <h4 className="text-xs font-bold text-slate-600 dark:text-gitm-gold uppercase tracking-wider mb-2 px-1">
                     {t('nav.innovationHub')}
                   </h4>
                   <div className="grid grid-cols-1 gap-2">
@@ -630,7 +630,7 @@ const Navbar = () => {
                       <button
                         key={tool.id}
                         onClick={() => { navigate(tool.path); setMobileOpen(false); }}
-                        className="min-h-[44px] flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-gray-50 dark:bg-gitm-cardDark hover:bg-cyan-500/10 text-sm font-medium text-slate-800 dark:text-slate-100 transition-colors text-left rtl:text-right"
+                        className="min-h-[44px] flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-gray-50 dark:bg-gitm-cardDark hover:bg-gitm-goldSoft text-sm font-medium text-slate-800 dark:text-slate-100 transition-colors text-left rtl:text-right"
                       >
                         <span>{tool.icon}</span>
                         <span className="truncate">{t(tool.tKey)}</span>
@@ -647,7 +647,7 @@ const Navbar = () => {
                     className="w-full min-h-[48px] flex items-center justify-between px-4 py-3 rounded-xl bg-gray-50 dark:bg-gitm-cardDark text-slate-800 dark:text-slate-100"
                   >
                     <span className="font-bold text-sm">{t('nav.darkMode')}</span>
-                    <div className={`w-12 h-7 rounded-full relative transition-colors ${theme === 'dark' ? 'bg-gitm-blue' : 'bg-gray-300'}`}>
+                    <div className={`w-12 h-7 rounded-full relative transition-colors ${theme === 'dark' ? 'bg-gitm-clay' : 'bg-gray-300'}`}>
                       <div className={`absolute top-0.5 w-6 h-6 rounded-full bg-white shadow transition-transform ${theme === 'dark' ? 'translate-x-5 rtl:-translate-x-5' : 'translate-x-0.5 rtl:-translate-x-0.5'}`} />
                     </div>
                   </button>
@@ -666,7 +666,7 @@ const Navbar = () => {
                         onClick={() => changeLanguage(code)}
                         className={`min-h-[44px] px-2 py-2.5 text-center rounded-xl text-xs font-bold transition-colors active:scale-95 ${
                           lang === code
-                            ? 'bg-gitm-blue text-white shadow-md'
+                            ? 'bg-gitm-clay text-white shadow-md'
                             : 'bg-gray-100 dark:bg-gray-800 text-slate-800 dark:text-slate-100'
                         }`}
                       >
@@ -683,7 +683,7 @@ const Navbar = () => {
                       <button
                         type="button"
                         onClick={() => { navigate('/dashboard'); setMobileOpen(false); }}
-                        className="w-full min-h-[48px] flex items-center justify-center gap-2 rounded-xl bg-gitm-blue text-white font-bold text-sm"
+                        className="w-full min-h-[48px] flex items-center justify-center gap-2 rounded-xl bg-gitm-clay text-white font-bold text-sm"
                       >
                         <LayoutDashboard size={18} />
                         <span>{t('nav.dashboard')}</span>
@@ -701,7 +701,7 @@ const Navbar = () => {
                     <button
                       type="button"
                       onClick={() => { navigate('/login'); setMobileOpen(false); }}
-                      className="w-full min-h-[48px] flex items-center justify-center rounded-xl bg-gitm-blue hover:bg-blue-700 text-white font-bold text-sm"
+                      className="w-full min-h-[48px] flex items-center justify-center rounded-xl bg-gitm-clay hover:bg-blue-700 text-white font-bold text-sm"
                     >
                       {t('nav.login')}
                     </button>
@@ -722,7 +722,7 @@ const Navbar = () => {
           type="button"
           onClick={() => navigate('/')}
           className={`flex flex-col items-center justify-center gap-0.5 w-[20%] min-h-[44px] py-1 rounded-xl transition-colors active:scale-95 ${
-            currentPath === '/' ? 'text-gitm-blue dark:text-gitm-cyan' : 'text-slate-600 dark:text-slate-400'
+            currentPath === '/' ? 'text-gitm-clay dark:text-gitm-gold' : 'text-slate-600 dark:text-slate-400'
           }`}
         >
           <Home size={20} strokeWidth={currentPath === '/' ? 2.5 : 1.75} />
@@ -734,7 +734,7 @@ const Navbar = () => {
           type="button"
           onClick={() => navigate('/projects-hub')}
           className={`flex flex-col items-center justify-center gap-0.5 w-[20%] min-h-[44px] py-1 rounded-xl transition-colors active:scale-95 ${
-            currentPath.startsWith('/project') ? 'text-gitm-blue dark:text-gitm-cyan' : 'text-slate-600 dark:text-slate-400'
+            currentPath.startsWith('/project') ? 'text-gitm-clay dark:text-gitm-gold' : 'text-slate-600 dark:text-slate-400'
           }`}
         >
           <Compass size={20} strokeWidth={currentPath.startsWith('/project') ? 2.5 : 1.75} />
@@ -746,7 +746,7 @@ const Navbar = () => {
           type="button"
           onClick={() => navigate('/academy')}
           className={`flex flex-col items-center justify-center gap-0.5 w-[20%] min-h-[44px] py-1 rounded-xl transition-colors active:scale-95 ${
-            currentPath.startsWith('/academy') ? 'text-gitm-blue dark:text-gitm-cyan' : 'text-slate-600 dark:text-slate-400'
+            currentPath.startsWith('/academy') ? 'text-gitm-clay dark:text-gitm-gold' : 'text-slate-600 dark:text-slate-400'
           }`}
         >
           <BookOpen size={20} strokeWidth={currentPath.startsWith('/academy') ? 2.5 : 1.75} />
@@ -758,7 +758,7 @@ const Navbar = () => {
           type="button"
           onClick={() => navigate('/events')}
           className={`flex flex-col items-center justify-center gap-0.5 w-[20%] min-h-[44px] py-1 rounded-xl transition-colors active:scale-95 ${
-            currentPath.startsWith('/events') ? 'text-gitm-blue dark:text-gitm-cyan' : 'text-slate-600 dark:text-slate-400'
+            currentPath.startsWith('/events') ? 'text-gitm-clay dark:text-gitm-gold' : 'text-slate-600 dark:text-slate-400'
           }`}
         >
           <Calendar size={20} strokeWidth={currentPath.startsWith('/events') ? 2.5 : 1.75} />

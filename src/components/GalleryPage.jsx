@@ -16,9 +16,9 @@ const GalleryTileImage = ({ src, alt }) => {
   }, [src]);
 
   return (
-    <div className="relative w-full h-full bg-gradient-to-br from-teal-500/15 via-cyan-500/15 to-blue-600/20 dark:from-teal-950/60 dark:via-slate-800 dark:to-cyan-950/50">
+    <div className="relative w-full h-full bg-gradient-to-br bg-gitm-sandDeep dark:bg-gitm-cardDark">
       {!loaded && !failed && src && (
-        <div className="absolute inset-0 animate-pulse bg-slate-200 dark:bg-slate-800" />
+        <div className="absolute inset-0 animate-pulse bg-gitm-sand dark:bg-gitm-cardDark" />
       )}
       {src && !failed ? (
         <img
@@ -31,8 +31,8 @@ const GalleryTileImage = ({ src, alt }) => {
           }`}
         />
       ) : (
-        <div className="w-full h-full flex items-center justify-center text-teal-700 dark:text-cyan-300">
-          <div className="w-11 h-11 rounded-2xl bg-white/85 dark:bg-slate-900/80 flex items-center justify-center shadow-sm border border-teal-200/70 dark:border-cyan-500/30">
+        <div className="w-full h-full flex items-center justify-center text-gitm-clay dark:text-gitm-gold">
+          <div className="w-11 h-11 rounded-2xl bg-gitm-paper/85 dark:bg-gitm-cardDark/80 flex items-center justify-center shadow-sm border border-gitm-gold/40">
             <Camera size={22} />
           </div>
         </div>
@@ -108,10 +108,10 @@ export default function GalleryPage() {
           <motion.div
             initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
-            className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-teal-50 dark:bg-teal-950/60 border border-teal-200 dark:border-teal-500/30 mb-4 md:mb-6"
+            className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-gitm-goldSoft dark:bg-gitm-gold/15 border border-gitm-gold/40 dark:border-gitm-gold/30 mb-4 md:mb-6"
           >
             <Camera className="w-4 h-4 md:w-5 md:h-5 text-teal-600 dark:text-teal-400" />
-            <span className="font-sans font-bold text-xs sm:text-sm text-teal-700 dark:text-teal-300 tracking-wide">
+            <span className="font-sans font-bold text-xs sm:text-sm text-gitm-clay dark:text-gitm-gold tracking-wide">
               {lang === 'ar' ? 'معرض الصور' : lang === 'fr' ? 'Notre Galerie' : 'Our Gallery'}
             </span>
           </motion.div>
@@ -151,8 +151,8 @@ export default function GalleryPage() {
               onClick={() => { setFilter(f.id); setCurrentPage(1); }}
               className={`min-h-[44px] px-4 md:px-5 py-2 rounded-full text-xs sm:text-sm font-bold border whitespace-nowrap transition-all duration-300 ${
                 filter === f.id
-                  ? 'bg-teal-600 text-white border-teal-600 shadow-sm'
-                  : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-teal-500 hover:text-teal-600 dark:hover:text-teal-300'
+                  ? 'bg-gitm-clay text-white border-gitm-clay shadow-sm'
+                  : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-gitm-clay hover:text-teal-600 dark:hover:text-teal-300'
               }`}
             >
               {f.label[lang] || f.label.en}
@@ -166,7 +166,7 @@ export default function GalleryPage() {
             {[1, 2, 3, 4, 5, 6].map((n) => (
               <div
                 key={n}
-                className="aspect-square md:aspect-[4/3] rounded-xl md:rounded-2xl overflow-hidden bg-slate-200 dark:bg-slate-800 animate-pulse border border-slate-200/70 dark:border-slate-700/70"
+                className="aspect-square md:aspect-[4/3] rounded-xl md:rounded-2xl overflow-hidden bg-gitm-sand dark:bg-gitm-cardDark animate-pulse border border-slate-200/70 dark:border-slate-700/70"
               />
             ))}
           </div>

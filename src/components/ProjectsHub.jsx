@@ -15,7 +15,7 @@ import { collection, getDocs, query, orderBy } from 'firebase/firestore';
 import SearchBar from './ui/SearchBar';
 import Pagination from './ui/Pagination';
 
-const ProjectCardImage = ({ src, fallbackSrc, alt }) => {
+const ProjectCardImage = ({ src, alt }) => {
   const [currentSrc, setCurrentSrc] = useState(src);
   const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -27,17 +27,13 @@ const ProjectCardImage = ({ src, fallbackSrc, alt }) => {
   }, [src]);
 
   const handleError = () => {
-    if (currentSrc !== fallbackSrc && fallbackSrc) {
-      setCurrentSrc(fallbackSrc);
-    } else {
-      setFailed(true);
-    }
-  };
+  setFailed(true);
+};
 
   return (
-    <div className="relative aspect-video w-full overflow-hidden bg-gradient-to-br from-blue-500/15 via-cyan-500/15 to-slate-200 dark:from-blue-950/60 dark:via-slate-800 dark:to-cyan-950/50">
+    <div className="relative aspect-video w-full overflow-hidden bg-gitm-sandDeep dark:bg-gitm-cardDark">
       {!loaded && !failed && (
-        <div className="absolute inset-0 animate-pulse bg-slate-200 dark:bg-slate-800" />
+        <div className="absolute inset-0 animate-pulse bg-gitm-sand dark:bg-gitm-cardDark" />
       )}
       {!failed && currentSrc ? (
         <img
@@ -50,8 +46,8 @@ const ProjectCardImage = ({ src, fallbackSrc, alt }) => {
           }`}
         />
       ) : (
-        <div className="w-full h-full flex items-center justify-center text-gitm-blue dark:text-cyan-300">
-          <div className="w-12 h-12 rounded-2xl bg-white/85 dark:bg-slate-900/80 flex items-center justify-center shadow-sm border border-blue-200/70 dark:border-cyan-500/30">
+        <div className="w-full h-full flex items-center justify-center text-gitm-clay dark:text-gitm-gold">
+          <div className="w-12 h-12 rounded-2xl bg-gitm-paper/85 dark:bg-gitm-cardDark/80 flex items-center justify-center shadow-sm border border-gitm-gold/40">
             <Cpu size={26} />
           </div>
         </div>
@@ -153,36 +149,11 @@ const ProjectsHub = () => {
     }
   ];
 
-  const getDefaultCoverImage = (proj) => {
-    const text = [proj?.title, proj?.titleAr, proj?.titleEn, proj?.category].filter(Boolean).join(' ').toLowerCase();
-    if (text.includes('روبوت') || text.includes('روح الأطلس') || text.includes('robot') || text.includes('atlas')) {
-      return 'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=800&q=80';
-    }
-    if (text.includes('الزراعية') || text.includes('agritech') || text.includes('agriculture')) {
-      return 'https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=800&q=80';
-    }
-    if (text.includes('تراث') || text.includes('heritage')) {
-      return 'https://images.unsplash.com/photo-1539020140153-e479b8c22e70?w=800&q=80';
-    }
-    if (text.includes('الواقع الافتراضي') || text.includes('vr') || text.includes('ar') || text.includes('المدينة') || text.includes('city')) {
-      return 'https://images.unsplash.com/photo-1622979135225-d2ba269cf1ac?w=800&q=80';
-    }
-    if (text.includes('الري') || text.includes('irrigation') || text.includes('شمسية') || text.includes('solar') || text.includes('iot') || text.includes('زراعة')) {
-      return 'https://images.unsplash.com/photo-1509391366360-2e959784a276?w=800&q=80';
-    }
-    if (text.includes('درون') || text.includes('drone') || text.includes('مرور') || text.includes('traffic')) {
-      return 'https://images.unsplash.com/photo-1508614589041-895b88991e3e?w=800&q=80';
-    }
-    if (text.includes('إديوكونيكت') || text.includes('educonnect') || text.includes('تعليم') || text.includes('edu')) {
-      return 'https://images.unsplash.com/photo-1501504905252-473c47e087f8?w=800&q=80';
-    }
-    return 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&q=80';
-  };
 
   const getProjectCoverImage = (proj) => {
-    if (proj.id === 'dZrGePCDDuoAcmZEEyXM' && !proj.coverImage && !proj.imageUrl) return '';
-    const img = (proj?.coverImage || '').trim();
-    return (!img || img.includes('photo-1518770660439-4636190af475')) ? getDefaultCoverImage(proj) : img;
+    const img = (proj?.coverImage || proj?.imageUrl || proj?.image || '').trim();
+    if (!img || img.includes('photo-1518770660439-4636190af475')) return '';
+    return img;
   };
 
   const getLocalized = (obj,field) => projectField(obj,field,lang);
@@ -311,12 +282,12 @@ const ProjectsHub = () => {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
           {[1, 2, 3, 4].map((n) => (
             <div key={n} className="rounded-2xl md:rounded-3xl overflow-hidden bg-white dark:bg-gitm-cardDark border border-slate-200 dark:border-gitm-borderDark shadow-sm animate-pulse">
-              <div className="aspect-video w-full bg-slate-200 dark:bg-slate-800" />
+              <div className="aspect-video w-full bg-gitm-sand dark:bg-gitm-cardDark" />
               <div className="p-4 space-y-3">
-                <div className="h-5 w-20 bg-slate-200 dark:bg-slate-800 rounded-full" />
-                <div className="h-5 w-4/5 bg-slate-200 dark:bg-slate-800 rounded" />
-                <div className="h-4 w-full bg-slate-200 dark:bg-slate-800 rounded" />
-                <div className="h-11 w-full bg-slate-200 dark:bg-slate-800 rounded-xl mt-2" />
+                <div className="h-5 w-20 bg-gitm-sand dark:bg-gitm-cardDark rounded-full" />
+                <div className="h-5 w-4/5 bg-gitm-sand dark:bg-gitm-cardDark rounded" />
+                <div className="h-4 w-full bg-gitm-sand dark:bg-gitm-cardDark rounded" />
+                <div className="h-11 w-full bg-gitm-sand dark:bg-gitm-cardDark rounded-xl mt-2" />
               </div>
             </div>
           ))}
@@ -350,14 +321,14 @@ const ProjectsHub = () => {
                     {/* 16:9 Cover Image with Unified Fallback & Skeleton */}
                     <ProjectCardImage
                       src={getProjectCoverImage(proj)}
-                      fallbackSrc={proj.id === 'dZrGePCDDuoAcmZEEyXM' ? '' : getDefaultCoverImage(proj)}
+                     
                       alt={title}
                     />
 
                     {/* Card Body — Category Badge cleanly separated above Title */}
                     <div className="p-4 md:p-5 flex-1 flex flex-col">
                       <div className="mb-2.5">
-                        <span className="inline-block bg-gitm-blue/10 dark:bg-gitm-blue/25 text-gitm-blue dark:text-cyan-300 text-xs font-bold px-3 py-1 rounded-full">
+                        <span className="inline-block bg-gitm-blue/10 dark:bg-gitm-blue/25 text-gitm-clay dark:text-gitm-gold text-xs font-bold px-3 py-1 rounded-full">
                           {projectCategory(proj.category,lang) || 'Innovation'}
                         </span>
                       </div>
