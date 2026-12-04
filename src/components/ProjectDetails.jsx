@@ -134,12 +134,12 @@ export default function ProjectDetails() {
   const currentTitle = projectField(d,'title',lang);
   const currentExplanation = toText(projectField(d,'ideaExplanation',lang) || projectField(d,'content',lang) || projectField(d,'description',lang) || d.desc,true);
   const explicitSubtitle = projectField(d,'subtitle',lang);
-  const currentSubtitle = toText(explicitSubtitle).trim() === toText(currentExplanation).trim() ? '' : toText(explicitSubtitle).slice(0,300);
+  const currentSubtitle = toText(explicitSubtitle).trim() === toText(currentExplanation).trim() ? '' : toText(explicitSubtitle);
 
 
   return (
     <div className="pt-6 pb-4 md:pb-8 bg-gitm-light dark:bg-gitm-dark overflow-x-hidden">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Back Button (>=44px touch target) */}
         <button
@@ -156,7 +156,7 @@ export default function ProjectDetails() {
           <h1 className="text-2xl sm:text-3xl md:text-5xl font-black text-gitm-textLight dark:text-white mb-3 md:mb-4 leading-tight break-words">
             {currentTitle}
           </h1>
-          {currentSubtitle && <p className="text-sm sm:text-base md:text-xl text-slate-700 dark:text-slate-300 max-w-3xl mb-5 md:mb-6 leading-relaxed">
+          {currentSubtitle && <p className="text-sm sm:text-base md:text-xl text-slate-700 dark:text-slate-300 max-w-none mb-5 md:mb-6 leading-relaxed">
             {currentSubtitle}
           </p>}
           {/* Tags with LTR isolation so '#' never flips to the end in Arabic RTL */}
@@ -193,13 +193,19 @@ export default function ProjectDetails() {
         </div>
 
         {/* Main Content Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 md:gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 md:gap-8">
 
-          <div className="lg:col-span-2 space-y-6 md:space-y-8">
+          <div className="lg:col-span-3 space-y-6 md:space-y-8">
 
             {/* YouTube Embed */}
-            {project.ytVideo && (
-              <motion.div initial={{ opacity: 0, scale: 0.98 }} animate={{ opacity: 1, scale: 1 }} className="rounded-2xl md:rounded-3xl overflow-hidden shadow-xl aspect-video bg-black">
+            {/* No video? Show the cover / first gallery image instead of leaving the hero area empty. */}
+          {!project.ytVideo && project.gallery && project.gallery.length > 0 && (
+            <div className="rounded-2xl overflow-hidden shadow-lg border border-slate-200 dark:border-slate-700 bg-slate-200 dark:bg-slate-800 aspect-video mb-6">
+              <img src={project.gallery[0]} alt={currentTitle} className="w-full h-full object-cover" loading="lazy" />
+            </div>
+          )}
+          {project.ytVideo && (
+              <motion.div initial={{ opacity: 0, scale: 0.98 }} animate={{ opacity: 1, scale: 1 }} className="rounded-2xl md:rounded-3xl overflow-hidden shadow-xl aspect-video bg-slate-900">
                 <iframe
                   width="100%"
                   height="100%"

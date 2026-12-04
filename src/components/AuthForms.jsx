@@ -23,6 +23,10 @@ export default function AuthForms({ initialMode = 'login' }) {
   const { login, signup, currentUser } = useAuth();
   const navigate = useNavigate();
   const [mode, setMode] = useState(initialMode); // 'login' or 'register'
+  // Keep the URL (/login vs /register) as the source of truth when the route changes,
+  // and keep mode + URL in sync when the user switches from the card itself.
+  React.useEffect(() => { setMode(initialMode); }, [initialMode]);
+  const switchMode = (next) => { setMode(next); navigate(next === 'register' ? '/register' : '/login'); };
 
   React.useEffect(() => {
     if (currentUser) {
@@ -149,6 +153,11 @@ export default function AuthForms({ initialMode = 'login' }) {
             <div className="inline-flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-gradient-to-br from-teal-500 to-blue-600 mb-3 sm:mb-4 shadow-lg">
               {mode === 'login' ? <LogIn className="text-white w-7 h-7 sm:w-8 sm:h-8" /> : <UserPlus className="text-white w-7 h-7 sm:w-8 sm:h-8" />}
             </div>
+          {/* Mode switcher: /login and /register share this card, so the active mode must be unmistakable. */}
+          <div role="tablist" aria-label={txt(lang, 'Choose sign in or create account', 'اختر تسجيل الدخول أو إنشاء حساب', 'Choisir connexion ou création de compte')} className="mb-4 flex rounded-full bg-slate-100 dark:bg-slate-800 p-1 text-sm font-semibold">
+            <button type="button" role="tab" aria-selected={mode === 'login'} onClick={() => switchMode('login')} className={mode === 'login' ? 'flex-1 rounded-full bg-white dark:bg-slate-900 py-2 text-slate-900 dark:text-white shadow' : 'flex-1 rounded-full py-2 text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'}>{txt(lang, 'Sign in', 'تسجيل الدخول', 'Connexion')}</button>
+            <button type="button" role="tab" aria-selected={mode === 'register'} onClick={() => switchMode('register')} className={mode === 'register' ? 'flex-1 rounded-full bg-white dark:bg-slate-900 py-2 text-slate-900 dark:text-white shadow' : 'flex-1 rounded-full py-2 text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'}>{txt(lang, 'Create account', 'إنشاء حساب', 'Créer un compte')}</button>
+          </div>
             <h1 className="text-2xl sm:text-3xl font-sans font-bold tracking-tight text-[#1e3a5f] dark:text-white mb-1.5">
               {mode === 'login'
                 ? txt(lang, 'Welcome Back', 'مرحباً بعودتك', 'Bon retour', '欢迎回来')
@@ -160,6 +169,19 @@ export default function AuthForms({ initialMode = 'login' }) {
                 : txt(lang, 'Join GITM to explore courses and projects', 'انضم إلى GITM لاستكشاف الدورات والمشاريع', 'Rejoignez le GITM pour explorer les cours et projets', '加入 GITM 以探索课程和项目')}
             </p>
           </div>
+          {mode === 'register' && (
+            <div className="mb-5 rounded-xl border border-teal-200 bg-teal-50 dark:border-teal-900 dark:bg-teal-950/40 px-4 py-3 text-sm text-slate-700 dark:text-slate-200">
+              <p className="font-semibold text-slate-900 dark:text-white">{txt(lang, 'New here? Creating an account lets you:', 'جديد هنا؟ إنشاء حساب يتيح لك:', 'Nouveau ici ? Créer un compte vous permet de :')}</p>
+              <ul className="mt-1 list-disc ps-5 space-y-0.5">
+                <li>{txt(lang, 'Save and follow projects', 'حفظ المشاريع ومتابعتها', 'Enregistrer et suivre des projets')}</li>
+                <li>{txt(lang, 'Submit your own project', 'تقديم مشروعك الخاص', 'Soumettre votre propre projet')}</li>
+                <li>{txt(lang, 'Join the GITM community', 'الانضمام إلى مجتمع GITM', 'Rejoindre la communauté GITM')}</li>
+              </ul>
+            </div>
+          )}
+          {mode === 'login' && (
+            <p className="mb-5 rounded-xl border border-slate-200 bg-slate-50 dark:border-slate-700 dark:bg-slate-800/60 px-4 py-3 text-sm text-slate-600 dark:text-slate-300">{txt(lang, 'Returning? Sign in with the account you created — or use Google below if that is how you joined.', 'هل عدت مجددًا؟ سجّل دخولك بالحساب الذي أنشأته — أو استخدم Google أدناه إذا كان ذلك ما استخدمته للانضمام.', 'De retour ? Connectez-vous avec le compte que vous avez créé — ou utilisez Google ci-dessous si c’est ainsi que vous vous êtes inscrit.')}</p>
+          )}
 
           <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
             {error && (
@@ -259,7 +281,7 @@ export default function AuthForms({ initialMode = 'login' }) {
               <p className="flex flex-wrap items-center justify-center gap-1">
                 <span>{txt(lang, "Don't have an account?", 'ليس لديك حساب؟', "Vous n'avez pas de compte ?", '没有账户？')}</span>
                 <button
-                  onClick={() => setMode('register')}
+                  onClick={() => switchMode('register')}
                   type="button"
                   className="min-h-[44px] sm:min-h-0 px-1.5 font-bold text-teal-700 dark:text-cyan-400 hover:underline transition-colors inline-flex items-center"
                 >
@@ -270,7 +292,7 @@ export default function AuthForms({ initialMode = 'login' }) {
               <p className="flex flex-wrap items-center justify-center gap-1">
                 <span>{txt(lang, 'Already have an account?', 'لديك حساب بالفعل؟', 'Vous avez déjà un compte ?', '已有账户？')}</span>
                 <button
-                  onClick={() => setMode('login')}
+                  onClick={() => switchMode('login')}
                   type="button"
                   className="min-h-[44px] sm:min-h-0 px-1.5 font-bold text-teal-700 dark:text-cyan-400 hover:underline transition-colors inline-flex items-center"
                 >
@@ -287,7 +309,7 @@ export default function AuthForms({ initialMode = 'login' }) {
                   className="min-h-[48px] flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-900 dark:text-white transition active:scale-[0.98]"
                 >
                   <GoogleIcon />
-                  <span className="text-sm font-bold">Google</span>
+                  <span className="text-sm font-bold">{mode === 'register' ? txt(lang, 'Sign up with Google', 'التسجيل عبر Google', 'Inscription avec Google') : txt(lang, 'Continue with Google', 'المتابعة عبر Google', 'Continuer avec Google')}</span>
                 </button>
                 <button
                   type="button"
@@ -295,7 +317,7 @@ export default function AuthForms({ initialMode = 'login' }) {
                   className="min-h-[48px] flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-900 dark:text-white transition active:scale-[0.98]"
                 >
                   <Github className="w-5 h-5 shrink-0" />
-                  <span className="text-sm font-bold">GitHub</span>
+                  <span className="text-sm font-bold">{mode === 'register' ? txt(lang, 'Sign up with GitHub', 'التسجيل عبر GitHub', 'Inscription avec GitHub') : txt(lang, 'Continue with GitHub', 'المتابعة عبر GitHub', 'Continuer avec GitHub')}</span>
                 </button>
               </div>
 
