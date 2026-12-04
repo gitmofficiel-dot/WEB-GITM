@@ -57,11 +57,21 @@ export function AuthProvider({ children }) {
 
   useEffect(() => {
     let unsubscribeDoc = null;
+    let profileTimer = null;
     
     const unsubscribeAuth = onAuthStateChanged(auth, (user) => {
       if (user) {
+        // Safety net: the app shell waits for `loading`, and the profile
+        // snapshot needs the network. If it never resolves (slow/flaky
+        // connection), fall back to the Firebase user instead of leaving
+        // the app stuck on the loading screen forever.
+        profileTimer = setTimeout(() => {
+          setCurrentUser((prev) => prev ?? { ...user, role: 'student', badges: [] });
+          setLoading(false);
+        }, 10000);
         const docRef = doc(db, 'users', user.uid);
         unsubscribeDoc = onSnapshot(docRef, (docSnap) => {
+          clearTimeout(profileTimer);
           if (docSnap.exists()) {
             setCurrentUser({ ...user, ...docSnap.data() });
           } else {
@@ -69,11 +79,13 @@ export function AuthProvider({ children }) {
           }
           setLoading(false);
         }, (error) => {
+          clearTimeout(profileTimer);
           console.error("Error listening to user data:", error);
           setCurrentUser({ ...user, role: 'student', badges: [] });
           setLoading(false);
         });
       } else {
+        clearTimeout(profileTimer);
         if (unsubscribeDoc) {
           unsubscribeDoc();
           unsubscribeDoc = null;
@@ -95,6 +107,7 @@ export function AuthProvider({ children }) {
 
     return () => {
       unsubscribeAuth();
+      clearTimeout(profileTimer);
       if (unsubscribeDoc) {
         unsubscribeDoc();
       }

@@ -37,7 +37,11 @@ service cloud.firestore {
 
   // Users Collection
     match /users/{userId} {
-      allow read: if isAuthenticated();
+    // Team members are public content: the home page and the about page
+    // list users where isTeamMember == true, so visitors must be able
+    // to read those profiles. Every other user document stays readable
+    // only by signed-in users.
+    allow read: if isAuthenticated() || resource.data.isTeamMember == true;
       allow create: if isOwner(userId) && isNewUserDefaultRole();
       allow update: if (isOwner(userId) && isRoleUnchanged()) || isAdminOrPresident();
       allow delete: if isAdminOrPresident();

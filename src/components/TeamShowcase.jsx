@@ -164,6 +164,11 @@ export default function TeamShowcase() {
               </motion.div>
             ))}
           </AnimatePresence>
+          {filteredTeam.length === 0 && (
+            <div className="col-span-full py-10 text-center text-sm md:text-base text-slate-500 dark:text-slate-400">
+              {lang === 'ar' ? 'لا يوجد أعضاء في هذه الفئة حالياً.' : 'No members in this category yet.'}
+            </div>
+          )}
         </motion.div>
       )}
     </div>
