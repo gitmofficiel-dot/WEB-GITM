@@ -9,6 +9,7 @@ export default function PrivacyPolicy() {
       <h1 className="text-3xl md:text-5xl font-bold mb-8 text-cyan-400">
         {lang === 'ar' ? 'سياسة الخصوصية' : 'Privacy Policy'}
       </h1>
+    <p className="text-sm text-gray-500 dark:text-gray-400 mb-6">{lang === 'ar' ? 'آخر تحديث: 4 ديسمبر 2026' : 'Last updated: 4 December 2026'}</p>
       
       <div className="space-y-6 text-slate-300 leading-relaxed">
         <section>

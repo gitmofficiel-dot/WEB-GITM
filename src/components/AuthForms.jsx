@@ -4,7 +4,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { Mail, Lock, User, LogIn, UserPlus, ArrowRight, Github, Link as LinkIcon, CheckCircle } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { auth, googleProvider, githubProvider } from '../config/firebaseAuth';
-import { signInWithPopup } from 'firebase/auth';
+import { signInWithPopup, signInWithRedirect, getRedirectResult } from 'firebase/auth';
 import { useAuth } from '../context/AuthContext';
 
 const txt = (lang, en, ar, fr, zh) => lang === 'ar' ? ar : lang === 'fr' ? fr : lang === 'zh' ? zh : en;
@@ -30,6 +30,15 @@ export default function AuthForms({ initialMode = 'login' }) {
       navigate(`/dashboard/${secureHash}`);
     }
   }, [currentUser, navigate]);
+
+  // Complete a redirect sign-in (mobile flow): surface any error that
+  // happened while returning from the provider instead of failing silently.
+  React.useEffect(() => {
+    getRedirectResult(auth).catch((err) => {
+      const errorMsg = formatAuthError(err);
+      setError(errorMsg);
+    });
+  }, []);
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -84,14 +93,36 @@ export default function AuthForms({ initialMode = 'login' }) {
     }
   };
 
+  // Pop-up sign-in does not complete reliably on mobile browsers: the
+  // pop-up opens in a separate tab and the result often never reaches
+  // the app, so the user picks an account and nothing happens.
+  // On touch/mobile devices use the full-page redirect flow instead,
+  // and fall back to it whenever the pop-up itself fails.
+  const isMobileAuth = () => {
+    if (typeof window === 'undefined') return false;
+    return (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '');
+  };
+
   const handleProviderSignIn = async (provider) => {
     setError('');
     try {
+      if (isMobileAuth()) {
+        await signInWithRedirect(auth, provider);
+        return;
+      }
       await signInWithPopup(auth, provider);
       import('../utils/toast').then(({ toast }) => {
         toast.success(lang === 'ar' ? 'تم تسجيل الدخول بنجاح!' : 'Successfully logged in!');
       });
     } catch (err) {
+      if (err && (err.code === 'auth/popup-blocked' || err.code === 'auth/popup-closed-by-user' || err.code === 'auth/cancelled-popup-request' || err.code === 'auth/operation-not-supported-in-this-environment')) {
+        try {
+          await signInWithRedirect(auth, provider);
+          return;
+        } catch (redirectErr) {
+          err = redirectErr;
+        }
+      }
       const errorMsg = formatAuthError(err);
       setError(errorMsg);
       import('../utils/toast').then(({ toast }) => {
@@ -268,27 +299,7 @@ export default function AuthForms({ initialMode = 'login' }) {
                 </button>
               </div>
 
-              <button
-                onClick={() => navigate('/verify-certificate')}
-                type="button"
-                className="min-h-[44px] flex items-center justify-center w-full gap-2 text-slate-700 dark:text-slate-300 hover:text-teal-700 dark:hover:text-cyan-400 font-medium transition"
-              >
-                <CheckCircle className="w-4 h-4 shrink-0" />
-                <span>{lang === 'ar' ? 'التحقق من الشهادات' : 'Verify a Certificate'}</span>
-              </button>
 
-              <button
-                type="button"
-                onClick={() => {
-                  import('../utils/toast').then(({ toast }) => {
-                    toast.info(lang === 'ar' ? 'ميزة ربط المحفظة ستتوفر قريباً!' : 'Web3 Wallet Connection coming soon!');
-                  });
-                }}
-                className="w-full min-h-[44px] flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl border border-purple-500/30 text-purple-700 dark:text-purple-400 text-sm font-bold hover:bg-purple-50 dark:hover:bg-purple-900/20 transition-all"
-              >
-                <LinkIcon className="w-4 h-4 shrink-0" />
-                <span>{lang === 'ar' ? 'ربط المحفظة (Web3)' : 'Connect Wallet (Web3)'}</span>
-              </button>
             </div>
           </div>
         </div>
