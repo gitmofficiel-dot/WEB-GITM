@@ -34,7 +34,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="block relative mt-6 md:mt-24 pt-2 md:pt-16 pb-2 md:pb-8 border-t border-cyan-500/20 bg-[#0B132B]/95 dark:bg-[#0B132B]/90 backdrop-blur-xl overflow-hidden z-20">
+    <footer className="block relative mt-6 md:mt-24 pt-2 md:pt-16 pb-20 md:pb-8 border-t border-cyan-500/20 bg-[#0B132B]/95 dark:bg-[#0B132B]/90 backdrop-blur-xl z-20">
       <div className="absolute inset-0 bg-gradient-to-b from-transparent to-cyan-900/20 pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -132,7 +132,7 @@ export default function Footer() {
               </li>
               <li className="flex items-center gap-3 text-slate-300 text-sm">
                 <Mail size={18} className="text-cyan-400 shrink-0" />
-                <span className="break-all">gitm.officiel@gmail.com</span>
+                <span className="break-all">contact@gitm.ma</span>
               </li>
               <li className="flex items-center gap-3 text-slate-300 text-sm">
                 <Phone size={18} className="text-cyan-400 shrink-0" />
@@ -239,7 +239,7 @@ export default function Footer() {
               </p>
               <p className="flex items-center gap-2">
                 <Mail size={13} className="text-cyan-400 shrink-0" />
-                <a href="mailto:gitm.officiel@gmail.com" className="text-cyan-400 break-all">gitm.officiel@gmail.com</a>
+                <a href="mailto:contact@gitm.ma" className="text-cyan-400 break-all">contact@gitm.ma</a>
               </p>
               <p className="flex items-center gap-2">
                 <Phone size={13} className="text-cyan-400 shrink-0" />
@@ -270,9 +270,9 @@ export default function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-1.5 md:pt-8 border-t border-slate-800 flex flex-col md:flex-row items-start md:items-center justify-between gap-0.5 md:gap-4 pe-16 md:pe-40 text-start">
-          <p className="text-slate-300 text-[11px] leading-4 md:text-sm">
-            &copy; {new Date().getFullYear()} GITM. {lang === 'ar' ? 'جميع الحقوق محفوظة.' : lang === 'fr' ? 'Tous droits réservés.' : 'All rights reserved.'}
+        <div className="pt-1.5 md:pt-8 border-t border-slate-800 flex flex-col md:flex-row items-start md:items-center justify-between gap-2 md:gap-4 text-start">
+          <p className="text-slate-300 text-xs leading-5 md:text-sm break-words">
+            {'© ' + new Date().getFullYear() + ' GITM. '} {lang === 'ar' ? 'جميع الحقوق محفوظة.' : lang === 'fr' ? 'Tous droits réservés.' : 'All rights reserved.'}
           </p>
           <div className="flex flex-wrap items-center justify-start gap-x-3 gap-y-0.5 md:gap-6 text-[11px] md:text-sm text-slate-300">
             <button

@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
-import { Send, Calendar, Mail, MapPin, CheckCircle, RefreshCw } from 'lucide-react';
+import { Send, Calendar, Mail, MapPin, Phone, CheckCircle, RefreshCw } from 'lucide-react';
 import { toast } from '../utils/toast';
 import { db } from '../config/firebase';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
@@ -86,6 +86,12 @@ const Contact = () => {
                     {t('contact.officialEmail')}
                   </span>
                 </div>
+            <div className="flex items-center gap-3.5 sm:gap-4 text-gitm-textLight dark:text-white min-w-0">
+              <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-cyan-500/10 flex items-center justify-center text-cyan-600 dark:text-cyan-400 shrink-0" aria-hidden="true">
+                <Phone size={22} />
+              </div>
+              <a href="tel:+212618941409" dir="ltr" className="font-bold text-sm sm:text-base md:text-lg break-all min-w-0 hover:underline">+212 618941409</a>
+            </div>
 
                 <div className="flex items-center gap-3.5 sm:gap-4 text-gitm-textLight dark:text-white min-w-0">
                   <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-gitm-green/10 flex items-center justify-center text-gitm-green shrink-0" aria-hidden="true">
