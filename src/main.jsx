@@ -20,6 +20,8 @@ if (import.meta.env.VITE_POSTHOG_KEY && import.meta.env.VITE_POSTHOG_KEY !== 'ph
   });
 }
 
+getRedirectResultOnce();
+
 createRoot(document.getElementById('root')).render(
   <AppErrorBoundary>
     <BrowserRouter>

@@ -4,8 +4,8 @@ import { useLanguage } from '../context/LanguageContext';
 import { Mail, Lock, User, LogIn, UserPlus, ArrowRight, Github, Link as LinkIcon, CheckCircle } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { auth, googleProvider, githubProvider } from '../config/firebaseAuth';
-import { browserLocalPersistence, getRedirectResult, setPersistence, signInWithPopup, signInWithRedirect, onAuthStateChanged } from 'firebase/auth';
-import { clearRedirectReturnMarker, hasPendingRedirectReturn, isBrowserStorageAvailable, markRedirectReturn } from '../config/firebase';
+import { onAuthStateChanged, signInWithPopup, signInWithRedirect } from 'firebase/auth';
+import { clearRedirectReturnMarker, getRedirectResultOnce, hasPendingRedirectReturn, isBrowserStorageAvailable, markRedirectReturn } from '../config/firebase';
 import { useAuth } from '../context/AuthContext';
 
 const txt = (lang, en, ar, fr, zh) => lang === 'ar' ? ar : lang === 'fr' ? fr : lang === 'zh' ? zh : en;
@@ -40,24 +40,63 @@ export default function AuthForms({ initialMode = 'login' }) {
   // back with no signed-in user and no error used to fail silently and
   // leave the user on /login forever; report it instead of looping.
   React.useEffect(() => {
-    getRedirectResult(auth)
+    // Consume the shared redirect result started at app start (main.jsx).
+    // If it is empty but a redirect return is pending, the sign-in may
+    // still be restoring: wait on onAuthStateChanged for up to 20 seconds,
+    // retrying the listener once after ~5 seconds. Do NOT clear the marker
+    // and do NOT show a final error until that 20s wait ends.
+    let cancelled = false;
+    let unsub = null;
+    let retryTimer = null;
+    let longTimer = null;
+    getRedirectResultOnce()
       .then((result) => {
+        if (cancelled) return;
         if (result && result.user) {
           clearRedirectReturnMarker();
           return;
         }
-        if (hasPendingRedirectReturn()) {
-          // The redirect may already have signed the user in while auth state is still restoring from local persistence: wait for onAuthStateChanged before declaring the return empty.
-          const unsub = onAuthStateChanged(auth, (u) => { if (u) { clearRedirectReturnMarker(); unsub(); } });
-          setTimeout(() => { unsub(); if (!auth.currentUser && hasPendingRedirectReturn()) { clearRedirectReturnMarker(); setError(txt(lang, 'Google sign-in did not complete: the browser came back without finishing the sign-in. Please try again.', 'تعذّر إكمال تسجيل الدخول عبر Google: عاد المتصفح دون إكمال العملية. حاول مرة أخرى.', 'Échec de la connexion Google : le navigateur est revenu sans terminer la connexion. Veuillez réessayer.')); } }, 4000);
-        }
+        if (!hasPendingRedirectReturn()) return;
+        const waitForAuth = () => {
+          unsub = onAuthStateChanged(auth, (u) => {
+            if (u) {
+              clearRedirectReturnMarker();
+              if (unsub) unsub();
+            }
+          });
+        };
+        waitForAuth();
+        retryTimer = setTimeout(() => {
+          if (cancelled) return;
+          if (auth.currentUser) {
+            clearRedirectReturnMarker();
+            return;
+          }
+          if (unsub) unsub();
+          waitForAuth();
+        }, 5000);
+        longTimer = setTimeout(() => {
+          if (unsub) unsub();
+          if (!cancelled && !auth.currentUser && hasPendingRedirectReturn()) {
+            clearRedirectReturnMarker();
+            setError(txt(lang, 'Google sign-in did not complete: the sign-in window may have been closed before finishing. Please try again.', 'تعذّر إكمال تسجيل الدخول عبر Google: ربما أُغلقت نافذة تسجيل الدخول قبل إتمامه. يُرجى المحاولة مرة أخرى.', 'Échec de la connexion Google : la fenêtre de connexion a peut-être été fermée avant la fin. Veuillez réessayer.'));
+          }
+        }, 20000);
       })
       .catch((err) => {
-        clearRedirectReturnMarker();
-        const errorMsg = formatAuthError(err);
-        setError(errorMsg);
+        console.error('Google redirect sign-in failed:', err);
+        // Do not clear the redirect marker here: auth state may still be
+        // restoring and onAuthStateChanged can still complete the sign-in.
+        setError(formatAuthError(err));
       });
+    return () => {
+      cancelled = true;
+      if (unsub) unsub();
+      if (retryTimer) clearTimeout(retryTimer);
+      if (longTimer) clearTimeout(longTimer);
+    };
   }, []);
+
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -102,7 +141,11 @@ export default function AuthForms({ initialMode = 'login' }) {
         });
       }
     } catch (err) {
-      const errorMsg = formatAuthError(err);
+      if (err && (err.code === 'auth/popup-closed-by-user' || err.code === 'auth/cancelled-popup-request')) {
+    setError(txt(lang, 'Google sign-in was closed before finishing. If you already completed verification with Google, your sign-in may still complete in a moment.', 'أُغلقت نافذة تسجيل الدخول عبر Google قبل إتمامه. إذا أكملت التحقق مع Google، فقد يكتمل تسجيل دخولك بعد لحظات.', "La fenêtre de connexion Google a été fermée avant la fin. Si vous avez déjà terminé la vérification avec Google, votre connexion peut encore aboutir dans un instant."));
+    return;
+  }
+  const errorMsg = formatAuthError(err);
       setError(errorMsg);
       import('../utils/toast').then(({ toast }) => {
         toast.error(errorMsg);
@@ -127,16 +170,14 @@ export default function AuthForms({ initialMode = 'login' }) {
   // remember that a redirect is in flight, so a return with no user
   // can be reported instead of silently looping back to /login.
   const signInWithRedirectSafe = async (provider) => {
-    try {
-      if (!isBrowserStorageAvailable()) throw new Error('storage-unavailable');
-      await setPersistence(auth, browserLocalPersistence);
-    } catch {
-      await signInWithPopup(auth, provider);
-      return;
-    }
-    markRedirectReturn();
-    await signInWithRedirect(auth, provider);
-  };
+  // NOTE: do NOT call setPersistence(auth, browserLocalPersistence) here:
+  // firebase.js already uses the SDK default browserLocalPersistence and
+  // calling it again before signInWithRedirect may reset persistence and
+  // wipe the pending redirect state.
+  if (!isBrowserStorageAvailable()) throw new Error('storage-unavailable');
+  markRedirectReturn();
+  await signInWithRedirect(auth, provider);
+};
 
   const handleProviderSignIn = async (provider) => {
     setError('');
@@ -150,7 +191,12 @@ export default function AuthForms({ initialMode = 'login' }) {
         toast.success(lang === 'ar' ? 'تم تسجيل الدخول بنجاح!' : 'Successfully logged in!');
       });
     } catch (err) {
-      if (err && (err.code === 'auth/popup-blocked' || err.code === 'auth/popup-closed-by-user' || err.code === 'auth/cancelled-popup-request' || err.code === 'auth/operation-not-supported-in-this-environment')) {
+      // Redirect fallback ONLY for errors that happen before any interaction
+    // with Google. popup-closed-by-user / cancelled-popup-request happen
+    // AFTER the user already interacted with Google (e.g. phone
+    // verification), so starting a redirect here would invalidate that
+    // first flow: show a neutral message and rely on onAuthStateChanged.
+    if (err && (err.code === 'auth/popup-blocked' || err.code === 'auth/operation-not-supported-in-this-environment')) {
         try {
           await signInWithRedirectSafe(provider);
           return;

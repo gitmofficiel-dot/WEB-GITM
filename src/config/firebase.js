@@ -1,7 +1,7 @@
 import { initializeApp } from "firebase/app";
 import { getAnalytics } from "firebase/analytics";
 import { getFirestore } from "firebase/firestore";
-import { getAuth } from "firebase/auth";
+import { getAuth, getRedirectResult } from "firebase/auth";
 import { getStorage } from "firebase/storage";
 
 const firebaseConfig = {
@@ -68,6 +68,23 @@ export const db = getFirestore(app);
 // itself falls back to in-memory persistence when storage is truly
 // unavailable.
 export const auth = getAuth(app);
+
+// Shared, single-shot redirect result: getRedirectResult() may only be
+// consumed once per page load, so every consumer shares this one promise.
+// Called at app start (see main.jsx) before React renders, so the result
+// is not lost behind the lazy AuthForms / AuthContext loading gate.
+// Retries once if the first attempt rejects.
+let redirectResultPromise = null;
+export function getRedirectResultOnce() {
+  if (!redirectResultPromise) {
+    redirectResultPromise = getRedirectResult(auth).catch((err) => {
+      redirectResultPromise = null;
+      return getRedirectResult(auth);
+    });
+  }
+  return redirectResultPromise;
+}
+
 
 // Marker set just before a redirect sign-in starts and cleared once its
 // result has been processed. If the app comes back from the provider and

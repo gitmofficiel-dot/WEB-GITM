@@ -1,7 +1,7 @@
 import React, { useEffect, Suspense, lazy } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { LanguageProvider, useLanguage } from './context/LanguageContext';
-import { useAuth, AuthProvider } from './context/AuthContext';
+import { useAuth } from './context/AuthContext';
 import { NotificationProvider } from './context/NotificationContext';
 import Navbar from './components/Navbar';
 const ParticleBackground = lazy(() => import('./components/ParticleBackground'));
@@ -183,13 +183,13 @@ const AppContent = () => {
 
 function App() {
   return (
-    <AuthProvider>
+
       <LanguageProvider>
         <NotificationProvider>
           <AppContent />
         </NotificationProvider>
       </LanguageProvider>
-    </AuthProvider>
+
   );
 }
 
