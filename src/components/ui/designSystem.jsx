@@ -26,7 +26,7 @@ export function ZelligeDivider({ className = '', tone = 'gold' }) {
 }
 
 /* Shared section header: diamond icon chip, display title, plain subtitle. */
-export function SectionHeader({ icon: Icon, title, subtitle, tone = 'clay', action, actionLabel, eyebrow = '', arTitle = '' }) {
+export function SectionHeader({ icon: Icon, title, subtitle, tone = 'clay', action, actionLabel, eyebrow = '', arTitle = '', inverse = false }) {
   const chip = tone === 'gold' ? 'gitm-diamond-gold' : tone === 'palm' ? 'gitm-diamond-palm' : tone === 'ink' ? 'gitm-diamond-ink' : 'gitm-diamond-clay';
   return (
     <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-5 mb-8 md:mb-10">
@@ -35,9 +35,9 @@ export function SectionHeader({ icon: Icon, title, subtitle, tone = 'clay', acti
           <span className={`gitm-diamond ${chip} mt-1`}><Icon className="w-6 h-6" /></span>
         )}
         <div>
-          {eyebrow && (<p className="mb-2 text-[11px] font-bold uppercase tracking-[0.3em] text-[#B4552D] dark:text-[#E8C87A]">{eyebrow}</p>)}
-          <h2 className="font-display text-3xl md:text-4xl leading-tight text-gitm-ink dark:text-gitm-textDark">{title}{arTitle && arTitle !== title && (<span className="mx-3 font-amiri text-2xl text-[#B4552D] dark:text-[#E8C87A] md:text-3xl">{arTitle}</span>)}</h2>
-          {subtitle && <p className="mt-2 text-base text-gitm-mutedLight dark:text-gitm-mutedDark max-w-2xl leading-relaxed">{subtitle}</p>}
+          {eyebrow && (<p className={"mb-2 text-[11px] font-bold uppercase tracking-[0.3em] " + (inverse ? "text-[#E8C87A]" : "text-[#B4552D] dark:text-[#E8C87A]")}>{eyebrow}</p>)}
+          <h2 className={"font-display text-3xl md:text-4xl leading-tight " + (inverse ? "text-white dark:text-white" : "text-gitm-ink dark:text-gitm-textDark")}>{title}{arTitle && arTitle !== title && (<span className="mx-3 font-amiri text-2xl text-[#B4552D] dark:text-[#E8C87A] md:text-3xl">{arTitle}</span>)}</h2>
+          {subtitle && <p className={"mt-2 text-base max-w-2xl leading-relaxed " + (inverse ? "text-white/75" : "text-gitm-mutedLight dark:text-gitm-mutedDark")}>{subtitle}</p>}
         </div>
       </div>
       {action && actionLabel && (

@@ -37,14 +37,14 @@ const Section = ({ title, subtitle, icon: Icon, children, bgClass, linkText, lin
   const navigate = useNavigate();
   const tone = colorTheme === 'green' ? 'palm' : colorTheme === 'blue' || colorTheme === 'gold' ? 'gold' : 'clay';
   const band = tone === 'palm'
-    ? 'bg-gitm-palmSoft/50 dark:bg-gitm-palmDeep/25 border-y border-gitm-sandDeep dark:border-gitm-borderDark'
+    ? 'bg-[#1E4D3B] dark:bg-[#1E4D3B] border-y border-[#1E4D3B] dark:border-[#1E4D3B]'
     : tone === 'gold'
     ? 'bg-gitm-paper dark:bg-gitm-cardDark border-y border-gitm-sandDeep dark:border-gitm-borderDark'
     : '';
   return (
     <section className={`py-14 md:py-20 ${band}`}>
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeader icon={Icon} title={title} subtitle={subtitle} tone={tone} action={linkUrl ? () => navigate(linkUrl) : undefined} actionLabel={linkText} eyebrow={eyebrow} arTitle={arTitle} />
+        <SectionHeader icon={Icon} title={title} subtitle={subtitle} tone={tone} action={linkUrl ? () => navigate(linkUrl) : undefined} actionLabel={linkText} eyebrow={eyebrow} arTitle={arTitle} inverse={tone === 'palm'} />
         {children}
       </div>
     </section>
@@ -63,6 +63,7 @@ export default function Home() {
 
       <LazySection><Suspense fallback={null}><PartnersSlider />
       <div className="mx-auto mt-8 w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+        <p className="mb-4 text-center text-[11px] font-bold uppercase tracking-[0.3em] text-[#B4552D] dark:text-[#E8C87A]">{t('partners.eyebrow')}</p>
         <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 border-y border-[#C99B2F]/40 py-5">
           {[t('partners.cat1'), t('partners.cat2'), t('partners.cat3'), t('partners.cat4')].map((c) => (
             <span key={c} className="flex items-center gap-2 text-sm font-semibold text-[#2B2118] dark:text-white"><ZelligeStar className="h-4 w-4 text-[#C99B2F]" />{c}</span>
@@ -75,6 +76,7 @@ export default function Home() {
       <Section
         title={t('home.newsTitle')}
         subtitle={t('home.newsSubtitle')}
+        eyebrow={'01 — ' + t('home.newsEyebrow')} arTitle={translations.ar.home.newsTitle}
         icon={Newspaper}
         bgClass="bg-white/10 dark:bg-black/20 backdrop-blur-sm border-b border-white/20 dark:border-white/5"
         colorTheme="red"
@@ -90,6 +92,7 @@ export default function Home() {
       <Section
         title={t('home.eventsTitle')}
         subtitle={t('home.eventsSubtitle')}
+        eyebrow={'02 — ' + t('home.eventsEyebrow')} arTitle={translations.ar.home.eventsTitle}
         icon={Calendar}
         bgClass="bg-black/5 dark:bg-black/30 backdrop-blur-md border-b border-white/20 dark:border-white/5"
         colorTheme="blue"
@@ -105,6 +108,7 @@ export default function Home() {
       <Section
         title={t('home.academyTitle')}
         subtitle={t('home.academySubtitle')}
+        eyebrow={'03 — ' + t('home.academyEyebrow')} arTitle={translations.ar.home.academyTitle}
         icon={GraduationCap}
         bgClass="bg-white/10 dark:bg-black/20 backdrop-blur-sm border-b border-white/20 dark:border-white/5"
         colorTheme="green"
@@ -116,10 +120,11 @@ export default function Home() {
         </div>
       </Section>
 
-      {/* 4. Join GITM Section */}
+      {/* 4. Team Section */}
       <Section
         title={t('home.teamTitle')}
         subtitle={t('home.teamSubtitle')}
+        eyebrow={'04 — ' + t('home.teamEyebrow')} arTitle={translations.ar.home.teamTitle}
         icon={Users}
         bgClass="bg-black/5 dark:bg-black/30 backdrop-blur-md"
         colorTheme="red"
@@ -131,7 +136,7 @@ export default function Home() {
         </div>
       </Section>
 
-      {/* 5. Team Section */}
+      {/* 5. Join GITM Section */}
       <Section
         title={t('home.joinTitle')}
         subtitle={t('home.joinSubtitle')}

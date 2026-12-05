@@ -4,7 +4,8 @@ import { useLanguage } from '../context/LanguageContext';
 import { Mail, Lock, User, LogIn, UserPlus, ArrowRight, Github, Link as LinkIcon, CheckCircle } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { auth, googleProvider, githubProvider } from '../config/firebaseAuth';
-import { signInWithPopup, signInWithRedirect, getRedirectResult } from 'firebase/auth';
+import { browserLocalPersistence, getRedirectResult, setPersistence, signInWithPopup, signInWithRedirect } from 'firebase/auth';
+import { clearRedirectReturnMarker, hasPendingRedirectReturn, isBrowserStorageAvailable, markRedirectReturn } from '../config/firebase';
 import { useAuth } from '../context/AuthContext';
 
 const txt = (lang, en, ar, fr, zh) => lang === 'ar' ? ar : lang === 'fr' ? fr : lang === 'zh' ? zh : en;
@@ -35,13 +36,33 @@ export default function AuthForms({ initialMode = 'login' }) {
     }
   }, [currentUser, navigate]);
 
-  // Complete a redirect sign-in (mobile flow): surface any error that
-  // happened while returning from the provider instead of failing silently.
+  // Complete a redirect sign-in (mobile flow). A redirect that comes
+  // back with no signed-in user and no error used to fail silently and
+  // leave the user on /login forever; report it instead of looping.
   React.useEffect(() => {
-    getRedirectResult(auth).catch((err) => {
-      const errorMsg = formatAuthError(err);
-      setError(errorMsg);
-    });
+    getRedirectResult(auth)
+      .then((result) => {
+        if (result && result.user) {
+          clearRedirectReturnMarker();
+          return;
+        }
+        if (hasPendingRedirectReturn()) {
+          clearRedirectReturnMarker();
+          setError(
+            txt(
+              lang,
+              'Google sign-in did not complete: the browser came back without finishing the sign-in. Please try again.',
+              'تعذّر إكمال تسجيل الدخول عبر Google: عاد المتصفح دون إكمال العملية. حاول مرة أخرى.',
+              'Échec de la connexion Google : le navigateur est revenu sans terminer la connexion. Veuillez réessayer.'
+            )
+          );
+        }
+      })
+      .catch((err) => {
+        clearRedirectReturnMarker();
+        const errorMsg = formatAuthError(err);
+        setError(errorMsg);
+      });
   }, []);
 
   const [email, setEmail] = useState('');
@@ -107,11 +128,27 @@ export default function AuthForms({ initialMode = 'login' }) {
     return (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '');
   };
 
+  // Redirect sign-in only works when the auth session can survive the
+  // full-page trip to the provider: force local persistence first and
+  // remember that a redirect is in flight, so a return with no user
+  // can be reported instead of silently looping back to /login.
+  const signInWithRedirectSafe = async (provider) => {
+    try {
+      if (!isBrowserStorageAvailable()) throw new Error('storage-unavailable');
+      await setPersistence(auth, browserLocalPersistence);
+    } catch {
+      await signInWithPopup(auth, provider);
+      return;
+    }
+    markRedirectReturn();
+    await signInWithRedirect(auth, provider);
+  };
+
   const handleProviderSignIn = async (provider) => {
     setError('');
     try {
       if (isMobileAuth()) {
-        await signInWithRedirect(auth, provider);
+        await signInWithRedirectSafe(provider);
         return;
       }
       await signInWithPopup(auth, provider);
@@ -121,7 +158,7 @@ export default function AuthForms({ initialMode = 'login' }) {
     } catch (err) {
       if (err && (err.code === 'auth/popup-blocked' || err.code === 'auth/popup-closed-by-user' || err.code === 'auth/cancelled-popup-request' || err.code === 'auth/operation-not-supported-in-this-environment')) {
         try {
-          await signInWithRedirect(auth, provider);
+          await signInWithRedirectSafe(provider);
           return;
         } catch (redirectErr) {
           err = redirectErr;

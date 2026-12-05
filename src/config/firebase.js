@@ -1,7 +1,7 @@
 import { initializeApp } from "firebase/app";
 import { getAnalytics } from "firebase/analytics";
 import { getFirestore } from "firebase/firestore";
-import { getAuth, initializeAuth, inMemoryPersistence } from "firebase/auth";
+import { getAuth } from "firebase/auth";
 import { getStorage } from "firebase/storage";
 
 const firebaseConfig = {
@@ -47,7 +47,7 @@ function probeStorage(getStore) {
   }
 }
 
-function isBrowserStorageAvailable() {
+export function isBrowserStorageAvailable() {
   if (typeof window === "undefined") {
     return false;
   }
@@ -60,8 +60,43 @@ function isBrowserStorageAvailable() {
 export const app = initializeApp(firebaseConfig);
 export const analytics = typeof window !== 'undefined' ? getAnalytics(app) : null;
 export const db = getFirestore(app);
-export const auth =
-  typeof window === "undefined" || isBrowserStorageAvailable()
-    ? getAuth(app)
-    : initializeAuth(app, { persistence: inMemoryPersistence });
+// Always use the SDK default persistence (browserLocalPersistence).
+// The previous code silently switched to inMemoryPersistence whenever
+// the storage probe failed - and a redirect sign-in cannot survive
+// the full-page trip to Google and back on in-memory persistence, so
+// mobile users came back to /login with no user and no error. The SDK
+// itself falls back to in-memory persistence when storage is truly
+// unavailable.
+export const auth = getAuth(app);
+
+// Marker set just before a redirect sign-in starts and cleared once its
+// result has been processed. If the app comes back from the provider and
+// the marker is still set but no user was signed in, the redirect result
+// was lost (the return opened in a fresh tab, or storage was cleared) -
+// that must be reported instead of silently showing /login again.
+const REDIRECT_MARKER_KEY = 'gitm:redirect-pending';
+
+export function markRedirectReturn() {
+  try {
+    window.sessionStorage.setItem(REDIRECT_MARKER_KEY, '1');
+  } catch {
+    // Storage unavailable: the sign-in flow falls back to a pop-up.
+  }
+}
+
+export function hasPendingRedirectReturn() {
+  try {
+    return window.sessionStorage.getItem(REDIRECT_MARKER_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
+export function clearRedirectReturnMarker() {
+  try {
+    window.sessionStorage.removeItem(REDIRECT_MARKER_KEY);
+  } catch {
+    // Ignore: the marker is best-effort.
+  }
+}
 export const storage = getStorage(app);
