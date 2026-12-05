@@ -110,11 +110,11 @@ export default function DebuggingLedger() {
   );
 
   return (
-    <div className="w-full bg-slate-50 dark:bg-[#0a0f1a] min-h-[600px] rounded-3xl border border-slate-200 dark:border-slate-800 p-6 md:p-10 font-sans shadow-xl flex flex-col">
+    <div className="w-full bg-[#F6EFE3] dark:bg-[#0a0f1a] min-h-[600px] rounded-3xl border border-slate-200 dark:border-slate-800 p-6 md:p-10 font-sans shadow-xl flex flex-col">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-10">
          <div>
            <h2 className="text-3xl font-bold font-sans font-bold tracking-tight text-[#1e3a5f] dark:text-white flex items-center gap-3 mb-2">
-             <BookOpen className="text-emerald-500" size={32} />
+             <BookOpen className="text-[#1E4D3B]" size={32} />
              {lang === 'ar' ? 'دفتر التصحيح الهندسي' : 'Debugging Ledger'}
            </h2>
            <p className="text-slate-500">
@@ -125,7 +125,7 @@ export default function DebuggingLedger() {
          </div>
          <button 
            onClick={() => setShowModal(true)}
-           className="bg-emerald-500 hover:bg-emerald-600 text-white px-6 py-3 rounded-xl font-bold flex items-center gap-2 shadow-lg shadow-emerald-500/20 transition-all hover:scale-105 shrink-0"
+           className="bg-[#1E4D3B] hover:bg-[#173B2C] text-white px-6 py-3 rounded-xl font-bold flex items-center gap-2 shadow-lg shadow-[#1E4D3B]/20 transition-all hover:scale-105 shrink-0"
          >
            <Plus size={18} /> {lang === 'ar' ? 'توثيق خطأ جديد' : 'Document New Error'}
          </button>
@@ -138,7 +138,7 @@ export default function DebuggingLedger() {
            value={search}
            onChange={(e) => setSearch(e.target.value)}
            placeholder={lang === 'ar' ? 'ابحث عن خطأ (مثال: ESP32, React, NullPointer)' : 'Search errors (e.g. ESP32, React, NullPointer)'}
-           className="w-full bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-700 rounded-2xl py-4 pl-12 pr-4 rtl:pr-12 rtl:pl-4 text-slate-700 dark:text-slate-200 outline-none focus:border-emerald-500 transition-colors shadow-sm"
+           className="w-full bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-700 rounded-2xl py-4 pl-12 pr-4 rtl:pr-12 rtl:pl-4 text-slate-700 dark:text-slate-200 outline-none focus:border-[#1E4D3B] transition-colors shadow-sm"
          />
       </div>
 
@@ -162,7 +162,7 @@ export default function DebuggingLedger() {
                   <div className="flex flex-col items-center gap-1 shrink-0 w-12 pt-1">
                     <button 
                       onClick={(e) => handleVote(entry, e)}
-                      className="text-slate-400 hover:text-emerald-500 transition-colors active:scale-125"
+                      className="text-slate-400 hover:text-[#1E4D3B] transition-colors active:scale-125"
                       title="Upvote"
                     >
                       <ChevronUp size={24}/>
@@ -172,16 +172,16 @@ export default function DebuggingLedger() {
                   
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 mb-2">
-                       {entry.isResolved && <CheckCircle size={16} className="text-emerald-500 shrink-0"/>}
+                       {entry.isResolved && <CheckCircle size={16} className="text-[#1E4D3B] shrink-0"/>}
                        <h3 className="text-lg font-bold text-[#1e3a5f] dark:text-white truncate">{entry.title}</h3>
                     </div>
                     
                     <div className="flex flex-wrap gap-2 mb-2">
-                      <span className={`text-[10px] font-bold px-2 py-0.5 rounded uppercase ${entry.category === 'Hardware' ? 'bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-400' : 'bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400'}`}>
+                      <span className={`text-[10px] font-bold px-2 py-0.5 rounded uppercase ${entry.category === 'Hardware' ? 'bg-[#F3E6C8] text-[#7E3A1E] dark:bg-[#2B2118]/30 dark:text-[#C99B2F]' : 'bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400'}`}>
                         {entry.category}
                       </span>
                       {entry.tags?.map(tag => (
-                        <span key={tag} className="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400 flex items-center gap-1">
+                        <span key={tag} className="text-[10px] font-bold px-2 py-0.5 rounded bg-[#EFE6D2] text-slate-600 dark:bg-slate-800 dark:text-slate-400 flex items-center gap-1">
                           <Tag size={10}/> {tag}
                         </span>
                       ))}
@@ -195,7 +195,7 @@ export default function DebuggingLedger() {
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: 'auto', opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
-                      className="border-t border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/30"
+                      className="border-t border-slate-100 dark:border-slate-800 bg-[#F6EFE3] dark:bg-slate-800/30"
                     >
                       <div className="p-6 space-y-6">
                         <div>
@@ -204,8 +204,8 @@ export default function DebuggingLedger() {
                         </div>
                         
                         <div>
-                          <h4 className="text-sm font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-2 mb-2"><Code size={16}/> {lang === 'ar' ? 'الحل (الموثق)' : 'Solution (Documented)'}</h4>
-                          <div className="bg-white dark:bg-slate-900 border border-emerald-500/20 rounded-xl p-4">
+                          <h4 className="text-sm font-bold text-[#173B2C] dark:text-[#2E6B4F] flex items-center gap-2 mb-2"><Code size={16}/> {lang === 'ar' ? 'الحل (الموثق)' : 'Solution (Documented)'}</h4>
+                          <div className="bg-white dark:bg-slate-900 border border-[#1E4D3B]/20 rounded-xl p-4">
                             <p className="text-slate-700 dark:text-slate-300 text-sm leading-relaxed whitespace-pre-wrap">{entry.solution}</p>
                           </div>
                         </div>
@@ -242,7 +242,7 @@ export default function DebuggingLedger() {
             >
               <div className="flex justify-between items-center border-b border-slate-100 dark:border-slate-800 pb-3">
                 <h3 className="text-xl font-bold text-slate-800 dark:text-white flex items-center gap-2">
-                  <Plus className="text-emerald-500" /> {lang === 'ar' ? 'توثيق خطأ وحل هندسي' : 'Document Error & Solution'}
+                  <Plus className="text-[#1E4D3B]" /> {lang === 'ar' ? 'توثيق خطأ وحل هندسي' : 'Document Error & Solution'}
                 </h3>
                 <button onClick={() => setShowModal(false)} className="text-slate-400 hover:text-slate-600 dark:hover:text-white">
                   <X size={20} />
@@ -258,7 +258,7 @@ export default function DebuggingLedger() {
                     value={newTitle} 
                     onChange={e => setNewTitle(e.target.value)} 
                     placeholder={lang === 'ar' ? 'مثال: خطأ في توصيل مستشعر MPU6050 عبر I2C' : 'e.g. I2C Bus collision on MPU6050'}
-                    className="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm outline-none focus:border-emerald-500"
+                    className="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F6EFE3] dark:bg-slate-800 text-sm outline-none focus:border-[#1E4D3B]"
                   />
                 </div>
 
@@ -268,7 +268,7 @@ export default function DebuggingLedger() {
                     <select 
                       value={newCategory} 
                       onChange={e => setNewCategory(e.target.value)}
-                      className="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm outline-none"
+                      className="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F6EFE3] dark:bg-slate-800 text-sm outline-none"
                     >
                       <option value="Hardware">Hardware / Embedded</option>
                       <option value="Software">Software / Full-Stack</option>
@@ -283,7 +283,7 @@ export default function DebuggingLedger() {
                       value={newTags} 
                       onChange={e => setNewTags(e.target.value)} 
                       placeholder="STM32, I2C, Pullup"
-                      className="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm outline-none"
+                      className="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F6EFE3] dark:bg-slate-800 text-sm outline-none"
                     />
                   </div>
                 </div>
@@ -296,19 +296,19 @@ export default function DebuggingLedger() {
                     value={newProblem} 
                     onChange={e => setNewProblem(e.target.value)} 
                     placeholder={lang === 'ar' ? 'اشرح ما يحدث والرسالة التي ظهرت...' : 'Describe symptoms and terminal output...'}
-                    className="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm outline-none resize-none"
+                    className="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F6EFE3] dark:bg-slate-800 text-sm outline-none resize-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-emerald-600 dark:text-emerald-400 mb-1">{lang === 'ar' ? 'الحل المعتمد والخطوات' : 'Documented Solution'}</label>
+                  <label className="block text-xs font-bold text-[#173B2C] dark:text-[#2E6B4F] mb-1">{lang === 'ar' ? 'الحل المعتمد والخطوات' : 'Documented Solution'}</label>
                   <textarea 
                     rows={4} 
                     required 
                     value={newSolution} 
                     onChange={e => setNewSolution(e.target.value)} 
                     placeholder={lang === 'ar' ? 'اكتب الحل خطوة بخطوة مع الأكواد إن وجدت...' : 'Step by step fix and code snippets...'}
-                    className="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm outline-none resize-none font-mono"
+                    className="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F6EFE3] dark:bg-slate-800 text-sm outline-none resize-none font-mono"
                   />
                 </div>
 
@@ -316,14 +316,14 @@ export default function DebuggingLedger() {
                   <button 
                     type="button" 
                     onClick={() => setShowModal(false)} 
-                    className="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
+                    className="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-[#EFE6D2] dark:hover:bg-slate-800"
                   >
                     {lang === 'ar' ? 'إلغاء' : 'Cancel'}
                   </button>
                   <button 
                     type="submit" 
                     disabled={submitting}
-                    className="px-6 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm shadow-lg shadow-emerald-500/20 flex items-center gap-2"
+                    className="px-6 py-2.5 rounded-xl bg-[#1E4D3B] hover:bg-[#173B2C] text-white font-bold text-sm shadow-lg shadow-[#1E4D3B]/20 flex items-center gap-2"
                   >
                     <Send size={16} /> {submitting ? '...' : (lang === 'ar' ? 'نشر في القاعدة' : 'Publish Entry')}
                   </button>

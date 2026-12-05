@@ -31,7 +31,7 @@ const Pagination = ({
       <button
         onClick={() => onPageChange(1)}
         disabled={!hasPrevPage}
-        className="p-2 rounded-lg glass-card disabled:opacity-50 disabled:cursor-not-allowed hover:bg-cyan-500/20 transition-colors"
+        className="p-2 rounded-lg glass-card disabled:opacity-50 disabled:cursor-not-allowed hover:bg-[#B4552D]/20 transition-colors"
         aria-label="First page"
       >
         <ChevronsLeft className="w-5 h-5 rtl:rotate-180" />
@@ -40,7 +40,7 @@ const Pagination = ({
       <button
         onClick={() => onPageChange(currentPage - 1)}
         disabled={!hasPrevPage}
-        className="p-2 rounded-lg glass-card disabled:opacity-50 disabled:cursor-not-allowed hover:bg-cyan-500/20 transition-colors"
+        className="p-2 rounded-lg glass-card disabled:opacity-50 disabled:cursor-not-allowed hover:bg-[#B4552D]/20 transition-colors"
         aria-label="Previous page"
       >
         <ChevronLeft className="w-5 h-5 rtl:rotate-180" />
@@ -53,8 +53,8 @@ const Pagination = ({
             onClick={() => onPageChange(pageNum)}
             className={`w-10 h-10 rounded-lg transition-colors ${
               currentPage === pageNum 
-                ? 'bg-gradient-to-r from-cyan-500 to-emerald-500 text-white font-bold'
-                : 'glass-card hover:bg-cyan-500/20'
+                ? 'bg-gradient-to-r from-[#B4552D] to-[#1E4D3B] text-white font-bold'
+                : 'glass-card hover:bg-[#B4552D]/20'
             }`}
           >
             {pageNum}
@@ -65,7 +65,7 @@ const Pagination = ({
       <button
         onClick={() => onPageChange(currentPage + 1)}
         disabled={!hasNextPage}
-        className="p-2 rounded-lg glass-card disabled:opacity-50 disabled:cursor-not-allowed hover:bg-cyan-500/20 transition-colors"
+        className="p-2 rounded-lg glass-card disabled:opacity-50 disabled:cursor-not-allowed hover:bg-[#B4552D]/20 transition-colors"
         aria-label="Next page"
       >
         <ChevronRight className="w-5 h-5 rtl:rotate-180" />
@@ -74,7 +74,7 @@ const Pagination = ({
       <button
         onClick={() => onPageChange(totalPages)}
         disabled={!hasNextPage}
-        className="p-2 rounded-lg glass-card disabled:opacity-50 disabled:cursor-not-allowed hover:bg-cyan-500/20 transition-colors"
+        className="p-2 rounded-lg glass-card disabled:opacity-50 disabled:cursor-not-allowed hover:bg-[#B4552D]/20 transition-colors"
         aria-label="Last page"
       >
         <ChevronsRight className="w-5 h-5 rtl:rotate-180" />

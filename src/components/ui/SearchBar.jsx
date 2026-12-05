@@ -52,14 +52,14 @@ const SearchBar = ({ onSearch, placeholder, isSearching, debounceTime = 500, val
     <div className="relative w-full max-w-md">
       <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none rtl:left-auto rtl:right-0 rtl:pr-3 rtl:pl-0">
         {isSearching ? (
-          <Loader2 className="h-5 w-5 text-cyan-500 animate-spin" />
+          <Loader2 className="h-5 w-5 text-[#B4552D] animate-spin" />
         ) : (
           <Search className="h-5 w-5 text-gray-400 dark:text-gray-500" />
         )}
       </div>
       <input
         type="text"
-        className="block w-full pl-10 pr-10 py-2 border border-cyan-500/30 rounded-full leading-5 bg-white/5 dark:bg-black/20 text-gray-900 dark:text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 sm:text-sm transition-all glass rtl:pr-10 rtl:pl-10"
+        className="block w-full pl-10 pr-10 py-2 border border-[#B4552D]/30 rounded-full leading-5 bg-white/5 dark:bg-black/20 text-gray-900 dark:text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-[#B4552D] focus:border-[#B4552D] sm:text-sm transition-all glass rtl:pr-10 rtl:pl-10"
         placeholder={placeholder || t('searchPlaceholder', 'Search...')}
         value={query}
         onChange={(e) => setQuery(e.target.value)}

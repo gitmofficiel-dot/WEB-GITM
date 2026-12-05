@@ -74,17 +74,17 @@ const WeatherWidget = () => {
       if (code >= 200 && code < 600) return <CloudRain className="text-blue-400" size={24} />;
       if (code >= 600 && code < 700) return <Cloud className="text-gray-200" size={24} />;
       if (code >= 801 && code <= 804) return <Cloud className="text-gray-400" size={24} />;
-      return <Sun className="text-yellow-400" size={24} />;
+      return <Sun className="text-[#C99B2F]" size={24} />;
     } else {
-      if (code <= 3) return <Sun className="text-yellow-400" size={24} />;
+      if (code <= 3) return <Sun className="text-[#C99B2F]" size={24} />;
       if (code <= 48) return <Cloud className="text-gray-400" size={24} />;
       return <CloudRain className="text-blue-400" size={24} />;
     }
   };
 
   if (loading) return (
-    <div className="glass-card p-4 rounded-xl flex items-center justify-center h-24 bg-[#e0fcfc]/30 dark:bg-gray-800/30 backdrop-blur-md border border-white/20 dark:border-gray-700">
-      <Loader className="animate-spin text-emerald-500" />
+    <div className="glass-card p-4 rounded-xl flex items-center justify-center h-24 bg-[#F6EFE3]/30 dark:bg-gray-800/30 backdrop-blur-md border border-white/20 dark:border-gray-700">
+      <Loader className="animate-spin text-[#1E4D3B]" />
     </div>
   );
 
@@ -95,10 +95,10 @@ const WeatherWidget = () => {
   );
 
   return (
-    <div className="glass-card p-4 rounded-xl bg-[#e0fcfc]/40 dark:bg-gray-800/40 backdrop-blur-md border border-white/20 dark:border-gray-700/50 shadow-lg hover-lift transition-transform">
+    <div className="glass-card p-4 rounded-xl bg-[#F6EFE3]/40 dark:bg-gray-800/40 backdrop-blur-md border border-white/20 dark:border-gray-700/50 shadow-lg hover-lift transition-transform">
       <h4 className="text-xs font-semibold text-gray-500 dark:text-gray-400 mb-2 tracking-wider truncate flex items-center justify-between">
         <span>{lang === 'ar' ? 'الطقس' : 'Weather'}</span>
-        <span className="text-emerald-600 dark:text-cyan-400 truncate max-w-[100px]" title={cityName}>{cityName}</span>
+        <span className="text-[#173B2C] dark:text-[#C99B2F] truncate max-w-[100px]" title={cityName}>{cityName}</span>
       </h4>
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
@@ -110,7 +110,7 @@ const WeatherWidget = () => {
           </div>
         </div>
         <div className="flex items-center gap-1 text-sm text-gray-600 dark:text-gray-300">
-          <Wind size={16} className="text-emerald-500 dark:text-cyan-400" />
+          <Wind size={16} className="text-[#1E4D3B] dark:text-[#C99B2F]" />
           <span>{weather.windspeed_10m} km/h</span>
         </div>
       </div>

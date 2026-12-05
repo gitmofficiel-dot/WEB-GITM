@@ -87,7 +87,7 @@ const Contact = () => {
                   </span>
                 </div>
             <div className="flex items-center gap-3.5 sm:gap-4 text-gitm-textLight dark:text-white min-w-0">
-              <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-cyan-500/10 flex items-center justify-center text-cyan-600 dark:text-cyan-400 shrink-0" aria-hidden="true">
+              <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#B4552D]/10 flex items-center justify-center text-[#9A4524] dark:text-[#C99B2F] shrink-0" aria-hidden="true">
                 <Phone size={22} />
               </div>
               <a href="tel:+212618941409" dir="ltr" className="font-bold text-sm sm:text-base md:text-lg break-all min-w-0 hover:underline">+212 618941409</a>
@@ -155,7 +155,7 @@ const Contact = () => {
                     disabled={status === 'sending'}
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full min-h-[48px] px-4 py-3 text-base rounded-xl bg-gray-50 dark:bg-gray-800/50 border border-gray-300 dark:border-gray-700 focus:border-gitm-red focus:ring-2 focus:ring-gitm-red/30 text-gitm-textLight dark:text-white transition-all outline-none"
+                    className="w-full min-h-[48px] px-4 py-3 text-base rounded-xl bg-[#F6EFE3] dark:bg-gray-800/50 border border-gray-300 dark:border-gray-700 focus:border-gitm-red focus:ring-2 focus:ring-gitm-red/30 text-gitm-textLight dark:text-white transition-all outline-none"
                   />
                 </div>
 
@@ -171,7 +171,7 @@ const Contact = () => {
                     disabled={status === 'sending'}
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full min-h-[48px] px-4 py-3 text-base rounded-xl bg-gray-50 dark:bg-gray-800/50 border border-gray-300 dark:border-gray-700 focus:border-gitm-red focus:ring-2 focus:ring-gitm-red/30 text-gitm-textLight dark:text-white transition-all outline-none"
+                    className="w-full min-h-[48px] px-4 py-3 text-base rounded-xl bg-[#F6EFE3] dark:bg-gray-800/50 border border-gray-300 dark:border-gray-700 focus:border-gitm-red focus:ring-2 focus:ring-gitm-red/30 text-gitm-textLight dark:text-white transition-all outline-none"
                   />
                 </div>
 
@@ -185,7 +185,7 @@ const Contact = () => {
                     disabled={status === 'sending'}
                     value={formData.subject}
                     onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                    className="w-full min-h-[48px] px-4 py-3 text-base rounded-xl bg-gray-50 dark:bg-gray-800/50 border border-gray-300 dark:border-gray-700 focus:border-gitm-red focus:ring-2 focus:ring-gitm-red/30 text-gitm-textLight dark:text-white transition-all outline-none"
+                    className="w-full min-h-[48px] px-4 py-3 text-base rounded-xl bg-[#F6EFE3] dark:bg-gray-800/50 border border-gray-300 dark:border-gray-700 focus:border-gitm-red focus:ring-2 focus:ring-gitm-red/30 text-gitm-textLight dark:text-white transition-all outline-none"
                   />
                 </div>
 
@@ -200,7 +200,7 @@ const Contact = () => {
                     disabled={status === 'sending'}
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    className="w-full px-4 py-3 text-base rounded-xl bg-gray-50 dark:bg-gray-800/50 border border-gray-300 dark:border-gray-700 focus:border-gitm-red focus:ring-2 focus:ring-gitm-red/30 text-gitm-textLight dark:text-white transition-all outline-none resize-none"
+                    className="w-full px-4 py-3 text-base rounded-xl bg-[#F6EFE3] dark:bg-gray-800/50 border border-gray-300 dark:border-gray-700 focus:border-gitm-red focus:ring-2 focus:ring-gitm-red/30 text-gitm-textLight dark:text-white transition-all outline-none resize-none"
                   />
                 </div>
 

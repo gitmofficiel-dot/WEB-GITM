@@ -66,7 +66,7 @@ export default function TeacherDashboard() {
             nameAr: data.title_ar || '',
             students: data.students || 0,
             pendingGrades: data.pendingGrades || 0,
-            color: data.color || 'from-blue-500 to-cyan-500',
+            color: data.color || 'from-blue-500 to-[#B4552D]',
             lessons: (data.modules || []).map(m => ({
               id: m.id,
               title: m.title_en,
@@ -147,7 +147,7 @@ export default function TeacherDashboard() {
             { name: 'Sara Khan', nameAr: 'سارة خان', avg: 94, badge: '🥈' }
           ],
           gradeDistribution: [
-            { range: 'A (90-100)', count: 42, color: 'bg-emerald-500', pct: 21 },
+            { range: 'A (90-100)', count: 42, color: 'bg-[#1E4D3B]', pct: 21 },
             { range: 'B (80-89)', count: 68, color: 'bg-blue-500', pct: 33 }
           ]
         });
@@ -258,7 +258,7 @@ export default function TeacherDashboard() {
         teacherName,
         students: 0,
         pendingGrades: 0,
-        color: 'from-blue-500 to-cyan-500',
+        color: 'from-blue-500 to-[#B4552D]',
         modules: [],
         createdAt: serverTimestamp()
       });
@@ -268,7 +268,7 @@ export default function TeacherDashboard() {
         nameAr: newCourse.title_ar,
         students: 0,
         pendingGrades: 0,
-        color: 'from-blue-500 to-cyan-500',
+        color: 'from-blue-500 to-[#B4552D]',
         lessons: []
       }]);
       setShowCreateCourse(false);
@@ -383,7 +383,7 @@ export default function TeacherDashboard() {
             <button
               type="button"
               onClick={() => setConfirmDialog({ isOpen: false, title: '', message: '', onConfirm: null })}
-              className="flex-1 min-h-[44px] py-3 font-bold text-sm text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 rounded-xl transition-colors"
+              className="flex-1 min-h-[44px] py-3 font-bold text-sm text-slate-700 dark:text-slate-200 bg-[#EFE6D2] dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 rounded-xl transition-colors"
             >
               {lang === 'ar' ? 'إلغاء' : 'Cancel'}
             </button>
@@ -413,7 +413,7 @@ export default function TeacherDashboard() {
             </h2>
             <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5 truncate">{teacherName}</p>
           </div>
-          <div className="w-10 h-10 shrink-0 rounded-full bg-gradient-to-tr from-blue-600 to-cyan-500 flex items-center justify-center text-white font-bold shadow-md">
+          <div className="w-10 h-10 shrink-0 rounded-full bg-gradient-to-tr from-blue-600 to-[#B4552D] flex items-center justify-center text-white font-bold shadow-md">
             {teacherName?.charAt(0) || 'T'}
           </div>
         </div>
@@ -462,7 +462,7 @@ export default function TeacherDashboard() {
                   className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all font-semibold text-sm ${
                     activeTab === tab.id
                       ? 'bg-blue-600 text-white shadow-sm'
-                      : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
+                      : 'text-slate-600 dark:text-slate-400 hover:bg-[#EFE6D2] dark:hover:bg-slate-800'
                   }`}
                 >
                   <Icon size={18} className="shrink-0" />
@@ -538,14 +538,14 @@ export default function TeacherDashboard() {
                           />
                         </div>
                         <div className="flex items-center gap-4 mb-5">
-                          <label className="min-h-[44px] flex items-center gap-2 cursor-pointer bg-slate-100 dark:bg-slate-800 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors max-w-full">
+                          <label className="min-h-[44px] flex items-center gap-2 cursor-pointer bg-[#EFE6D2] dark:bg-slate-800 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors max-w-full">
                             <UploadCloud size={18} className="shrink-0" />
                             <span className="truncate">{courseFile ? courseFile.name : (lang === 'ar' ? 'رفع صورة مصغرة' : 'Upload Thumbnail')}</span>
                             <input type="file" accept="image/*" className="hidden" onChange={e => setCourseFile(e.target.files[0])} />
                           </label>
                         </div>
                         <div className="flex flex-col-reverse sm:flex-row justify-end gap-2.5">
-                          <button type="button" onClick={() => setShowCreateCourse(false)} className="w-full sm:w-auto min-h-[44px] px-4 py-2.5 rounded-xl font-bold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                          <button type="button" onClick={() => setShowCreateCourse(false)} className="w-full sm:w-auto min-h-[44px] px-4 py-2.5 rounded-xl font-bold text-slate-700 dark:text-slate-300 hover:bg-[#EFE6D2] dark:hover:bg-slate-800 transition-colors">
                             {lang === 'ar' ? 'إلغاء' : 'Cancel'}
                           </button>
                           <button type="button" onClick={handleCreateCourse} disabled={isCreatingCourse} className="w-full sm:w-auto min-h-[44px] bg-blue-600 text-white px-6 py-2.5 rounded-xl font-bold hover:bg-blue-700 transition-colors disabled:opacity-50 flex items-center justify-center gap-2">
@@ -597,7 +597,7 @@ export default function TeacherDashboard() {
                             <h4 className="font-bold text-base sm:text-lg text-[#1e3a5f] dark:text-white break-words">{lang === 'ar' ? course.nameAr : course.name}</h4>
                             <div className="flex flex-wrap gap-3 mt-1.5">
                               <span className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 flex items-center gap-1"><Users size={14} /> {course.students} {lang === 'ar' ? 'طالب' : 'Students'}</span>
-                              <span className={`text-xs sm:text-sm flex items-center gap-1 font-semibold ${course.pendingGrades > 0 ? 'text-amber-600 dark:text-amber-400' : 'text-emerald-600 dark:text-emerald-400'}`}>
+                              <span className={`text-xs sm:text-sm flex items-center gap-1 font-semibold ${course.pendingGrades > 0 ? 'text-[#9A4524] dark:text-[#C99B2F]' : 'text-[#173B2C] dark:text-[#2E6B4F]'}`}>
                                 <ClipboardCheck size={14} /> {course.pendingGrades} {lang === 'ar' ? 'بانتظار التقييم' : 'Pending Grades'}
                               </span>
                             </div>
@@ -615,25 +615,25 @@ export default function TeacherDashboard() {
                         <AnimatePresence>
                           {showLessonForm === course.id && (
                             <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden">
-                              <div className="flex flex-col gap-3 mb-4 p-3.5 sm:p-4 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-dashed border-slate-300 dark:border-slate-700">
+                              <div className="flex flex-col gap-3 mb-4 p-3.5 sm:p-4 bg-[#F6EFE3] dark:bg-slate-800/60 rounded-xl border border-dashed border-slate-300 dark:border-slate-700">
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                   <input
                                     type="text"
                                     value={newLesson.title_en}
                                     onChange={e => setNewLesson({ ...newLesson, title_en: e.target.value })}
                                     placeholder={lang === 'ar' ? 'عنوان الدرس (إنجليزي)' : 'Lesson Title (English)'}
-                                    className="min-h-[48px] p-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-base sm:text-sm text-[#1e3a5f] dark:text-white outline-none focus:ring-2 focus:ring-emerald-500"
+                                    className="min-h-[48px] p-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-base sm:text-sm text-[#1e3a5f] dark:text-white outline-none focus:ring-2 focus:ring-[#1E4D3B]"
                                   />
                                   <input
                                     type="text"
                                     value={newLesson.title_ar}
                                     onChange={e => setNewLesson({ ...newLesson, title_ar: e.target.value })}
                                     placeholder={lang === 'ar' ? 'عنوان الدرس (عربي)' : 'Lesson Title (Arabic)'}
-                                    className="min-h-[48px] p-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-base sm:text-sm text-[#1e3a5f] dark:text-white outline-none focus:ring-2 focus:ring-emerald-500"
+                                    className="min-h-[48px] p-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-base sm:text-sm text-[#1e3a5f] dark:text-white outline-none focus:ring-2 focus:ring-[#1E4D3B]"
                                   />
                                 </div>
                                 <div className="flex flex-col sm:flex-row justify-between items-stretch sm:items-center gap-3">
-                                  <label className="min-h-[44px] flex items-center gap-2 cursor-pointer bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                                  <label className="min-h-[44px] flex items-center gap-2 cursor-pointer bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-[#EFE6D2] dark:hover:bg-slate-800 transition-colors">
                                     <UploadCloud size={18} className="shrink-0" />
                                     <span className="truncate">{lessonFile ? lessonFile.name : (lang === 'ar' ? 'رفع ملف (PDF/فيديو)' : 'Upload File (PDF/Video)')}</span>
                                     <input type="file" className="hidden" onChange={e => setLessonFile(e.target.files[0])} />
@@ -642,7 +642,7 @@ export default function TeacherDashboard() {
                                     type="button"
                                     onClick={() => handleAddLesson(course.id)}
                                     disabled={isAddingLesson}
-                                    className="min-h-[44px] bg-emerald-600 text-white px-5 py-2.5 rounded-xl font-bold text-sm hover:bg-emerald-700 transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
+                                    className="min-h-[44px] bg-[#173B2C] text-white px-5 py-2.5 rounded-xl font-bold text-sm hover:bg-[#122E22] transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
                                   >
                                     {isAddingLesson ? <Loader2 className="animate-spin" size={18} /> : null}
                                     <span>{lang === 'ar' ? 'إضافة' : 'Add Lesson'}</span>
@@ -667,7 +667,7 @@ export default function TeacherDashboard() {
                               className="flex justify-between items-center gap-2 p-3 bg-white dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 rounded-xl hover:shadow-sm transition-shadow group"
                             >
                               <div className="flex items-center gap-3 min-w-0">
-                                <span className="w-7 h-7 shrink-0 bg-slate-100 dark:bg-slate-800 rounded-lg flex items-center justify-center text-xs font-bold text-slate-600 dark:text-slate-300">{li + 1}</span>
+                                <span className="w-7 h-7 shrink-0 bg-[#EFE6D2] dark:bg-slate-800 rounded-lg flex items-center justify-center text-xs font-bold text-slate-600 dark:text-slate-300">{li + 1}</span>
                                 <div className="min-w-0">
                                   <p className="font-semibold text-sm text-[#1e3a5f] dark:text-white break-words">{lang === 'ar' ? lesson.titleAr : lesson.title}</p>
                                   <p className="text-xs text-slate-600 dark:text-slate-400 flex items-center gap-1"><Clock size={11} /> {lesson.duration}</p>
@@ -695,7 +695,7 @@ export default function TeacherDashboard() {
             {activeTab === 'grading' && (
               <div className="space-y-5 md:space-y-6">
                 <h3 className="text-xl md:text-2xl font-bold text-[#1e3a5f] dark:text-white flex items-center gap-2">
-                  <Edit3 className="text-amber-500 shrink-0" />
+                  <Edit3 className="text-[#B4552D] shrink-0" />
                   <span>{lang === 'ar' ? 'نظام التقييم' : 'Grading System'}</span>
                 </h3>
 
@@ -703,8 +703,8 @@ export default function TeacherDashboard() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
                   {[
                     { label: lang === 'ar' ? 'إجمالي التسليمات' : 'Total Submissions', value: studentSubmissions.length, icon: FileText, color: 'text-blue-500' },
-                    { label: lang === 'ar' ? 'بانتظار التقييم' : 'Pending', value: studentSubmissions.filter(s => s.status === 'Needs Grading').length, icon: Clock, color: 'text-amber-500' },
-                    { label: lang === 'ar' ? 'تم تقييمها' : 'Graded', value: Object.keys(gradedItems).length, icon: CheckCircle, color: 'text-emerald-500' },
+                    { label: lang === 'ar' ? 'بانتظار التقييم' : 'Pending', value: studentSubmissions.filter(s => s.status === 'Needs Grading').length, icon: Clock, color: 'text-[#B4552D]' },
+                    { label: lang === 'ar' ? 'تم تقييمها' : 'Graded', value: Object.keys(gradedItems).length, icon: CheckCircle, color: 'text-[#1E4D3B]' },
                     { label: lang === 'ar' ? 'متوسط الدرجات' : 'Avg Grade', value: Object.keys(gradedItems).length > 0 ? Math.round(Object.values(gradedItems).reduce((a, b) => a + b, 0) / Object.values(gradedItems).length) : '—', icon: Target, color: 'text-purple-500' },
                   ].map((stat, i) => (
                     <motion.div
@@ -739,7 +739,7 @@ export default function TeacherDashboard() {
                           animate="visible"
                           className={`p-4 sm:p-5 border rounded-2xl transition-all ${
                             gradedItems[sub.id] !== undefined
-                              ? 'border-emerald-200 dark:border-emerald-900/40 bg-emerald-50/50 dark:bg-emerald-900/10'
+                              ? 'border-[#D8C9A3] dark:border-[#2B2118]/40 bg-[#F6EFE3]/50 dark:bg-[#2B2118]/10'
                               : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/50'
                           }`}
                         >
@@ -762,7 +762,7 @@ export default function TeacherDashboard() {
 
                             <div className="flex items-center gap-2 flex-wrap">
                               {gradedItems[sub.id] !== undefined ? (
-                                <span className="min-h-[44px] px-4 py-2 bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400 font-bold rounded-xl text-sm inline-flex items-center gap-1.5">
+                                <span className="min-h-[44px] px-4 py-2 bg-[#EDE3C8] dark:bg-[#2B2118]/30 text-[#122E22] dark:text-[#2E6B4F] font-bold rounded-xl text-sm inline-flex items-center gap-1.5">
                                   <CheckCircle size={16} /> {gradedItems[sub.id]}/100
                                 </span>
                               ) : (
@@ -774,14 +774,14 @@ export default function TeacherDashboard() {
                                     placeholder="0-100"
                                     value={gradeInputs[sub.id] || ''}
                                     onChange={e => setGradeInputs(prev => ({ ...prev, [sub.id]: e.target.value }))}
-                                    className="w-24 min-h-[44px] p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-center text-base sm:text-sm font-bold text-[#1e3a5f] dark:text-white focus:ring-2 focus:ring-amber-500 outline-none"
+                                    className="w-24 min-h-[44px] p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-center text-base sm:text-sm font-bold text-[#1e3a5f] dark:text-white focus:ring-2 focus:ring-[#B4552D] outline-none"
                                   />
                                   <button
                                     type="button"
                                     onClick={() => handleAIGrade(sub)}
                                     disabled={isEvaluating}
                                     aria-label={lang === 'ar' ? 'التقييم الآلي' : 'Auto-Grade'}
-                                    className="min-w-[44px] min-h-[44px] flex items-center justify-center bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-xl hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors shrink-0"
+                                    className="min-w-[44px] min-h-[44px] flex items-center justify-center bg-[#EFE6D2] dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-xl hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors shrink-0"
                                     title={lang === 'ar' ? 'التقييم الآلي (HackerRank/AI)' : 'Auto-Grade (HackerRank/AI)'}
                                   >
                                     {isEvaluating ? <Loader2 className="animate-spin" size={20} /> : <BrainCircuit size={20} className="text-purple-500" />}
@@ -790,7 +790,7 @@ export default function TeacherDashboard() {
                                     type="button"
                                     onClick={() => handleGradeSubmit(sub.id)}
                                     disabled={!gradeInputs[sub.id]}
-                                    className="flex-1 sm:flex-none min-h-[44px] bg-gradient-to-r from-amber-500 to-orange-500 disabled:opacity-40 text-white px-5 py-2.5 rounded-xl font-bold text-sm hover:shadow-lg transition-all"
+                                    className="flex-1 sm:flex-none min-h-[44px] bg-gradient-to-r from-[#B4552D] to-[#B4552D] disabled:opacity-40 text-white px-5 py-2.5 rounded-xl font-bold text-sm hover:shadow-lg transition-all"
                                   >
                                     {lang === 'ar' ? 'تقييم' : 'Submit'}
                                   </button>
@@ -817,10 +817,10 @@ export default function TeacherDashboard() {
                 {/* KPI Cards */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
                   {[
-                    { label: lang === 'ar' ? 'متوسط الدرجات' : 'Average Score', value: `${analyticsData.avgScore}%`, icon: Target, gradient: 'from-blue-500 to-cyan-500', bg: 'bg-blue-50 dark:bg-blue-900/20' },
-                    { label: lang === 'ar' ? 'نسبة الحضور' : 'Attendance Rate', value: `${analyticsData.attendanceRate}%`, icon: Users, gradient: 'from-emerald-500 to-teal-500', bg: 'bg-emerald-50 dark:bg-emerald-900/20' },
+                    { label: lang === 'ar' ? 'متوسط الدرجات' : 'Average Score', value: `${analyticsData.avgScore}%`, icon: Target, gradient: 'from-blue-500 to-[#B4552D]', bg: 'bg-blue-50 dark:bg-blue-900/20' },
+                    { label: lang === 'ar' ? 'نسبة الحضور' : 'Attendance Rate', value: `${analyticsData.attendanceRate}%`, icon: Users, gradient: 'from-[#1E4D3B] to-[#B4552D]', bg: 'bg-[#F6EFE3] dark:bg-[#2B2118]/20' },
                     { label: lang === 'ar' ? 'إجمالي الطلاب' : 'Total Students', value: analyticsData.totalStudents, icon: GraduationCap, gradient: 'from-purple-500 to-indigo-500', bg: 'bg-purple-50 dark:bg-purple-900/20' },
-                    { label: lang === 'ar' ? 'المقررات النشطة' : 'Active Courses', value: analyticsData.coursesActive, icon: BookOpen, gradient: 'from-amber-500 to-orange-500', bg: 'bg-amber-50 dark:bg-amber-900/20' },
+                    { label: lang === 'ar' ? 'المقررات النشطة' : 'Active Courses', value: analyticsData.coursesActive, icon: BookOpen, gradient: 'from-[#B4552D] to-[#B4552D]', bg: 'bg-[#F6EFE3] dark:bg-[#2B2118]/20' },
                   ].map((kpi, i) => (
                     <motion.div
                       key={i}
@@ -850,7 +850,7 @@ export default function TeacherDashboard() {
                       {analyticsData.gradeDistribution.map((g, i) => (
                         <div key={i} className="flex items-center gap-3">
                           <span className="text-xs font-bold text-slate-600 dark:text-slate-300 w-20 shrink-0">{g.range}</span>
-                          <div className="flex-1 bg-slate-100 dark:bg-slate-800 rounded-full h-5 overflow-hidden">
+                          <div className="flex-1 bg-[#EFE6D2] dark:bg-slate-800 rounded-full h-5 overflow-hidden">
                             <motion.div
                               initial={{ width: 0 }}
                               animate={{ width: `${g.pct}%` }}
@@ -869,7 +869,7 @@ export default function TeacherDashboard() {
                   {/* Top Students */}
                   <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 }} className="glass-card rounded-2xl p-4 md:p-6 overflow-hidden">
                     <h4 className="font-bold text-[#1e3a5f] dark:text-white mb-4 flex items-center gap-2">
-                      <Award size={18} className="text-amber-500 shrink-0" />
+                      <Award size={18} className="text-[#B4552D] shrink-0" />
                       <span>{lang === 'ar' ? 'أفضل الطلاب' : 'Top Students'}</span>
                     </h4>
                     <div className="space-y-3">
@@ -882,7 +882,7 @@ export default function TeacherDashboard() {
                               <p className="text-xs text-slate-600 dark:text-slate-400">{lang === 'ar' ? 'المتوسط العام' : 'Overall Average'}</p>
                             </div>
                           </div>
-                          <span className={`text-lg font-bold shrink-0 ${stu.avg >= 90 ? 'text-emerald-600 dark:text-emerald-400' : 'text-blue-600 dark:text-blue-400'}`}>{stu.avg}%</span>
+                          <span className={`text-lg font-bold shrink-0 ${stu.avg >= 90 ? 'text-[#173B2C] dark:text-[#2E6B4F]' : 'text-blue-600 dark:text-blue-400'}`}>{stu.avg}%</span>
                         </div>
                       ))}
                     </div>
@@ -892,7 +892,7 @@ export default function TeacherDashboard() {
                 {/* Performance Trend */}
                 <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="glass-card rounded-2xl p-4 md:p-6 overflow-hidden">
                   <h4 className="font-bold text-[#1e3a5f] dark:text-white mb-4 flex items-center gap-2">
-                    <TrendingUp size={18} className="text-emerald-500 shrink-0" />
+                    <TrendingUp size={18} className="text-[#1E4D3B] shrink-0" />
                     <span>{lang === 'ar' ? 'اتجاه الأداء الشهري' : 'Monthly Performance Trend'}</span>
                   </h4>
                   <div className="overflow-x-auto pb-1">
@@ -904,7 +904,7 @@ export default function TeacherDashboard() {
                             initial={{ height: 0 }}
                             animate={{ height: `${val}%` }}
                             transition={{ delay: 0.35 + i * 0.04, duration: 0.35 }}
-                            className="flex-1 bg-gradient-to-t from-blue-500 to-cyan-400 rounded-t-lg relative group cursor-pointer hover:from-blue-600 hover:to-cyan-500 transition-all"
+                            className="flex-1 bg-gradient-to-t from-blue-500 to-[#C99B2F] rounded-t-lg relative group cursor-pointer hover:from-blue-600 hover:to-[#B4552D] transition-all"
                           >
                             <div className="absolute -top-7 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs px-2 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
                               {val}%
@@ -958,22 +958,22 @@ export default function TeacherDashboard() {
                             <p className="text-xs text-slate-600 dark:text-slate-300 mt-1">{session.platform}</p>
                           </div>
                           <span className={`px-3 py-1 rounded-full text-xs font-bold shrink-0 ${
-                            session.status === 'upcoming' ? 'bg-indigo-100 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-300' : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400'
+                            session.status === 'upcoming' ? 'bg-indigo-100 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-300' : 'bg-[#EFE6D2] text-slate-600 dark:bg-slate-800 dark:text-slate-400'
                           }`}>
                             {session.status === 'upcoming' ? (lang === 'ar' ? 'قادمة' : 'Upcoming') : (lang === 'ar' ? 'مكتملة' : 'Completed')}
                           </span>
                         </div>
 
                         <div className="grid grid-cols-3 gap-2 sm:gap-3 mb-4">
-                          <div className="text-center p-2 bg-slate-50 dark:bg-slate-800/60 rounded-xl">
+                          <div className="text-center p-2 bg-[#F6EFE3] dark:bg-slate-800/60 rounded-xl">
                             <Calendar size={14} className="mx-auto text-slate-600 dark:text-slate-400 mb-1" />
                             <p className="text-xs font-bold text-[#1e3a5f] dark:text-white truncate">{session.date}</p>
                           </div>
-                          <div className="text-center p-2 bg-slate-50 dark:bg-slate-800/60 rounded-xl">
+                          <div className="text-center p-2 bg-[#F6EFE3] dark:bg-slate-800/60 rounded-xl">
                             <Clock size={14} className="mx-auto text-slate-600 dark:text-slate-400 mb-1" />
                             <p className="text-xs font-bold text-[#1e3a5f] dark:text-white truncate">{session.time}</p>
                           </div>
-                          <div className="text-center p-2 bg-slate-50 dark:bg-slate-800/60 rounded-xl">
+                          <div className="text-center p-2 bg-[#F6EFE3] dark:bg-slate-800/60 rounded-xl">
                             <Users size={14} className="mx-auto text-slate-600 dark:text-slate-400 mb-1" />
                             <p className="text-xs font-bold text-[#1e3a5f] dark:text-white">{session.participants}</p>
                           </div>
@@ -985,7 +985,7 @@ export default function TeacherDashboard() {
                           className={`w-full min-h-[48px] py-3 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition-all ${
                             session.status === 'upcoming'
                               ? 'bg-gradient-to-r from-indigo-500 to-purple-500 text-white hover:shadow-lg hover:shadow-indigo-500/20'
-                              : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 cursor-not-allowed'
+                              : 'bg-[#EFE6D2] dark:bg-slate-800 text-slate-600 dark:text-slate-400 cursor-not-allowed'
                           }`}
                         >
                           <Play size={16} /> {session.status === 'upcoming' ? (lang === 'ar' ? 'انضمام للجلسة' : 'Join Session') : (lang === 'ar' ? 'انتهت الجلسة' : 'Session Ended')}

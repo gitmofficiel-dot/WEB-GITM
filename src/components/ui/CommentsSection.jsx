@@ -80,7 +80,7 @@ const CommentsSection = ({ targetId, targetType = 'news' }) => {
   return (
     <div className="mt-12 bg-white/5 border border-white/10 rounded-2xl p-6">
       <h3 className="text-xl font-bold text-white mb-6 flex items-center gap-2">
-        <MessageSquare className="w-5 h-5 text-cyan-500" />
+        <MessageSquare className="w-5 h-5 text-[#B4552D]" />
         {t('comments', 'Comments')} ({comments.length})
       </h3>
 
@@ -88,11 +88,11 @@ const CommentsSection = ({ targetId, targetType = 'news' }) => {
       {currentUser ? (
         <form onSubmit={handleSubmit} className="mb-8">
           <div className="flex gap-4">
-            <div className="w-10 h-10 rounded-full bg-cyan-900/50 flex items-center justify-center border border-cyan-500/30 overflow-hidden flex-shrink-0">
+            <div className="w-10 h-10 rounded-full bg-[#2B2118]/50 flex items-center justify-center border border-[#B4552D]/30 overflow-hidden flex-shrink-0">
               {currentUser.photoURL ? (
                 <img src={currentUser.photoURL} alt="Avatar" className="w-full h-full object-cover" />
               ) : (
-                <span className="text-cyan-400 font-bold uppercase">{currentUser.name?.charAt(0) || 'U'}</span>
+                <span className="text-[#C99B2F] font-bold uppercase">{currentUser.name?.charAt(0) || 'U'}</span>
               )}
             </div>
             <div className="flex-1 relative">
@@ -100,14 +100,14 @@ const CommentsSection = ({ targetId, targetType = 'news' }) => {
                 value={newComment}
                 onChange={(e) => setNewComment(e.target.value)}
                 placeholder={t('writeComment', 'Write a comment...')}
-                className="w-full bg-black/20 border border-white/10 rounded-xl p-3 text-white placeholder-gray-500 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 resize-none"
+                className="w-full bg-black/20 border border-white/10 rounded-xl p-3 text-white placeholder-gray-500 focus:outline-none focus:border-[#B4552D] focus:ring-1 focus:ring-[#B4552D] resize-none"
                 rows="3"
                 disabled={isSubmitting}
               />
               <button
                 type="submit"
                 disabled={!newComment.trim() || isSubmitting}
-                className="absolute bottom-3 right-3 p-2 bg-gradient-to-r from-cyan-500 to-emerald-500 text-white rounded-lg disabled:opacity-50 hover:scale-105 transition-transform rtl:right-auto rtl:left-3"
+                className="absolute bottom-3 right-3 p-2 bg-gradient-to-r from-[#B4552D] to-[#1E4D3B] text-white rounded-lg disabled:opacity-50 hover:scale-105 transition-transform rtl:right-auto rtl:left-3"
               >
                 <Send className="w-4 h-4 rtl:rotate-180" />
               </button>
@@ -145,7 +145,7 @@ const CommentsSection = ({ targetId, targetType = 'news' }) => {
                       <span className="text-[10px] bg-red-500/20 text-red-400 px-2 py-0.5 rounded-full border border-red-500/30">Admin</span>
                     )}
                     {comment.userRole === 'teacher' && (
-                      <span className="text-[10px] bg-emerald-500/20 text-emerald-400 px-2 py-0.5 rounded-full border border-emerald-500/30">Instructor</span>
+                      <span className="text-[10px] bg-[#1E4D3B]/20 text-[#2E6B4F] px-2 py-0.5 rounded-full border border-[#1E4D3B]/30">Instructor</span>
                     )}
                   </div>
                   {(currentUser?.uid === comment.userId || currentUser?.role === 'president') && (

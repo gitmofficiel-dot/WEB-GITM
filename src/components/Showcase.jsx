@@ -10,7 +10,7 @@ const Showcase = () => {
 
   const categories = [
     { id: 'smartCity', label: t('showcase.categories.smartCity'), icon: Cpu, color: 'emerald' },
-    { id: 'robotics', label: t('showcase.categories.robotics'), icon: GitBranch, color: 'cyan' },
+    { id: 'robotics', label: t('showcase.categories.robotics'), icon: GitBranch, color: 'gold' },
     { id: 'platforms', label: t('showcase.categories.platforms'), icon: Database, color: 'indigo' },
   ];
 
@@ -26,12 +26,12 @@ const Showcase = () => {
 
   const getColorClasses = (col) => {
     switch (col) {
-      case 'cyan': return {
-        text: 'text-cyan-400',
-        border: 'border-cyan-500/30',
-        bg: 'bg-cyan-500/10',
-        glow: 'shadow-glow-cyan',
-        glass: 'glass-cyan'
+      case 'gold': return {
+        text: 'text-[#C99B2F]',
+        border: 'border-[#B4552D]/30',
+        bg: 'bg-[#B4552D]/10',
+        glow: 'shadow-glow-gold',
+        glass: 'glass-gold'
       };
       case 'indigo': return {
         text: 'text-indigo-400',
@@ -41,9 +41,9 @@ const Showcase = () => {
         glass: 'glass-indigo'
       };
       default: return {
-        text: 'text-emerald-400',
-        border: 'border-emerald-500/30',
-        bg: 'bg-emerald-500/10',
+        text: 'text-[#2E6B4F]',
+        border: 'border-[#1E4D3B]/30',
+        bg: 'bg-[#1E4D3B]/10',
         glow: 'shadow-glow-emerald',
         glass: 'glass-emerald'
       };
@@ -55,8 +55,8 @@ const Showcase = () => {
   return (
     <section id="showcase" className="py-24 relative overflow-hidden bg-black/30 border-y border-white/5">
       {/* Background Glow */}
-      <div className="absolute top-1/2 left-0 w-80 h-80 rounded-full bg-emerald-500/5 blur-3xl animate-pulse-slow"></div>
-      <div className="absolute bottom-0 right-0 w-80 h-80 rounded-full bg-cyan-500/5 blur-3xl animate-pulse-slow"></div>
+      <div className="absolute top-1/2 left-0 w-80 h-80 rounded-full bg-[#1E4D3B]/5 blur-3xl animate-pulse-slow"></div>
+      <div className="absolute bottom-0 right-0 w-80 h-80 rounded-full bg-[#B4552D]/5 blur-3xl animate-pulse-slow"></div>
 
       <div className="max-w-7xl mx-auto px-6">
         
@@ -65,7 +65,7 @@ const Showcase = () => {
           <h2 className="text-3xl md:text-4xl font-extrabold text-white font-sans font-bold tracking-tight tracking-wide mb-4 uppercase">
             {t('showcase.title')}
           </h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-emerald-400 to-cyan-400 mx-auto mb-4"></div>
+          <div className="w-20 h-1 bg-gradient-to-r from-[#2E6B4F] to-[#C99B2F] mx-auto mb-4"></div>
           <p className="text-cyber-muted text-sm md:text-base">
             {t('showcase.subtitle')}
           </p>
@@ -85,7 +85,7 @@ const Showcase = () => {
                 className={`w-full md:w-auto flex items-center justify-center space-x-3 rtl:space-x-reverse px-6 py-4 rounded-xl border text-sm font-bold transition-all duration-300 ${
                   isActive
                     ? `${catStyle.text} ${catStyle.border} ${catStyle.bg} ${catStyle.glow} scale-105`
-                    : 'text-cyber-muted border-white/5 bg-[#e0fcfc]/5 hover:border-white/10 hover:text-white'
+                    : 'text-cyber-muted border-white/5 bg-[#F6EFE3]/5 hover:border-white/10 hover:text-white'
                 }`}
               >
                 <CatIcon size={18} />
@@ -117,7 +117,7 @@ const Showcase = () => {
               {/* Problem/Solution Area */}
               <div className="space-y-4 mb-6">
                 <div className="flex items-start space-x-3 rtl:space-x-reverse">
-                  <div className="mt-1 text-emerald-400">
+                  <div className="mt-1 text-[#2E6B4F]">
                     <Info size={16} />
                   </div>
                   <div>
@@ -141,7 +141,7 @@ const Showcase = () => {
                 {currentProject.tech.split(', ').map((techItem) => (
                   <span 
                     key={techItem} 
-                    className={`px-3 py-1 rounded-md text-[10px] md:text-xs font-mono font-bold bg-[#e0fcfc]/5 border border-white/10 ${style.text}`}
+                    className={`px-3 py-1 rounded-md text-[10px] md:text-xs font-mono font-bold bg-[#F6EFE3]/5 border border-white/10 ${style.text}`}
                   >
                     {techItem}
                   </span>
@@ -160,8 +160,8 @@ const Showcase = () => {
                   onClick={() => setRightPanelTab('3d')}
                   className={`px-3 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-all ${
                     rightPanelTab === '3d'
-                      ? 'bg-gradient-to-r from-[#00E5FF] to-cyan-500 text-black font-black'
-                      : 'text-cyber-muted hover:text-white bg-[#e0fcfc]/5'
+                      ? 'bg-gradient-to-r from-[#C99B2F] to-[#B4552D] text-black font-black'
+                      : 'text-cyber-muted hover:text-white bg-[#F6EFE3]/5'
                   }`}
                 >
                   {t('lang') === 'ar' || true ? 'لوحة ثلاثية الأبعاد (3D Model)' : '3D Model'}
@@ -170,8 +170,8 @@ const Showcase = () => {
                   onClick={() => setRightPanelTab('arch')}
                   className={`px-3 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-all ${
                     rightPanelTab === 'arch'
-                      ? 'bg-gradient-to-r from-[#00FF87] to-emerald-500 text-black font-black'
-                      : 'text-cyber-muted hover:text-white bg-[#e0fcfc]/5'
+                      ? 'bg-gradient-to-r from-[#00FF87] to-[#1E4D3B] text-black font-black'
+                      : 'text-cyber-muted hover:text-white bg-[#F6EFE3]/5'
                   }`}
                 >
                   {t('lang') === 'ar' || true ? 'مخطط البنية (Architecture)' : 'Architecture'}
@@ -196,15 +196,15 @@ const Showcase = () => {
                 {/* Graphical representation of the architecture */}
                 <div className="space-y-4 my-6 font-mono text-xs">
                   {activeCategory === 'smartCity' && (
-                    <div className="relative border-l border-emerald-500/30 pl-4 py-2 space-y-4 rtl:border-l-0 rtl:border-r rtl:pr-4 rtl:pl-0">
+                    <div className="relative border-l border-[#1E4D3B]/30 pl-4 py-2 space-y-4 rtl:border-l-0 rtl:border-r rtl:pr-4 rtl:pl-0">
                       <div className="relative">
-                        <div className="absolute -left-[21px] top-1.5 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-4 ring-emerald-500/20 rtl:-right-[21px] rtl:left-auto"></div>
-                        <span className="text-[10px] text-emerald-400 font-bold">EDGE CAPTURE</span>
+                        <div className="absolute -left-[21px] top-1.5 w-2.5 h-2.5 rounded-full bg-[#2E6B4F] ring-4 ring-[#1E4D3B]/20 rtl:-right-[21px] rtl:left-auto"></div>
+                        <span className="text-[10px] text-[#2E6B4F] font-bold">EDGE CAPTURE</span>
                         <p className="text-white/70 text-[11px]">Local Video Pipeline (Jetson Nano)</p>
                       </div>
                       <div className="relative">
-                        <div className="absolute -left-[21px] top-1.5 w-2.5 h-2.5 rounded-full bg-cyan-400 rtl:-right-[21px] rtl:left-auto"></div>
-                        <span className="text-[10px] text-cyan-400 font-bold">TELEMETRY INGESTION</span>
+                        <div className="absolute -left-[21px] top-1.5 w-2.5 h-2.5 rounded-full bg-[#C99B2F] rtl:-right-[21px] rtl:left-auto"></div>
+                        <span className="text-[10px] text-[#C99B2F] font-bold">TELEMETRY INGESTION</span>
                         <p className="text-white/70 text-[11px]">MQTT payload {"->"} broker.gitm.ma</p>
                       </div>
                       <div className="relative">
@@ -216,10 +216,10 @@ const Showcase = () => {
                   )}
 
                   {activeCategory === 'robotics' && (
-                    <div className="relative border-l border-cyan-500/30 pl-4 py-2 space-y-4 rtl:border-l-0 rtl:border-r rtl:pr-4 rtl:pl-0">
+                    <div className="relative border-l border-[#B4552D]/30 pl-4 py-2 space-y-4 rtl:border-l-0 rtl:border-r rtl:pr-4 rtl:pl-0">
                       <div className="relative">
-                        <div className="absolute -left-[21px] top-1.5 w-2.5 h-2.5 rounded-full bg-cyan-400 ring-4 ring-cyan-500/20 rtl:-right-[21px] rtl:left-auto"></div>
-                        <span className="text-[10px] text-cyan-400 font-bold">ROBOT NAVIGATION</span>
+                        <div className="absolute -left-[21px] top-1.5 w-2.5 h-2.5 rounded-full bg-[#C99B2F] ring-4 ring-[#B4552D]/20 rtl:-right-[21px] rtl:left-auto"></div>
+                        <span className="text-[10px] text-[#C99B2F] font-bold">ROBOT NAVIGATION</span>
                         <p className="text-white/70 text-[11px]">LiDAR + Depth SLAM Mapping</p>
                       </div>
                       <div className="relative">
@@ -228,8 +228,8 @@ const Showcase = () => {
                         <p className="text-white/70 text-[11px]">Consensus coordinates exchange</p>
                       </div>
                       <div className="relative">
-                        <div className="absolute -left-[21px] top-1.5 w-2.5 h-2.5 rounded-full bg-emerald-400 rtl:-right-[21px] rtl:left-auto"></div>
-                        <span className="text-[10px] text-emerald-400 font-bold">TASK EXECUTION</span>
+                        <div className="absolute -left-[21px] top-1.5 w-2.5 h-2.5 rounded-full bg-[#2E6B4F] rtl:-right-[21px] rtl:left-auto"></div>
+                        <span className="text-[10px] text-[#2E6B4F] font-bold">TASK EXECUTION</span>
                         <p className="text-white/70 text-[11px]">Decentralized mission split</p>
                       </div>
                     </div>
@@ -243,13 +243,13 @@ const Showcase = () => {
                         <p className="text-white/70 text-[11px]">React Web Socket Listeners</p>
                       </div>
                       <div className="relative">
-                        <div className="absolute -left-[21px] top-1.5 w-2.5 h-2.5 rounded-full bg-emerald-400 rtl:-right-[21px] rtl:left-auto"></div>
-                        <span className="text-[10px] text-emerald-400 font-bold">INGESTION ENGINE</span>
+                        <div className="absolute -left-[21px] top-1.5 w-2.5 h-2.5 rounded-full bg-[#2E6B4F] rtl:-right-[21px] rtl:left-auto"></div>
+                        <span className="text-[10px] text-[#2E6B4F] font-bold">INGESTION ENGINE</span>
                         <p className="text-white/70 text-[11px]">Node.js Cluster {"->"} TimescaleDB</p>
                       </div>
                       <div className="relative">
-                        <div className="absolute -left-[21px] top-1.5 w-2.5 h-2.5 rounded-full bg-cyan-400 rtl:-right-[21px] rtl:left-auto"></div>
-                        <span className="text-[10px] text-cyan-400 font-bold">ANOMALY WARNING</span>
+                        <div className="absolute -left-[21px] top-1.5 w-2.5 h-2.5 rounded-full bg-[#C99B2F] rtl:-right-[21px] rtl:left-auto"></div>
+                        <span className="text-[10px] text-[#C99B2F] font-bold">ANOMALY WARNING</span>
                         <p className="text-white/70 text-[11px]">AI trigger predicting component failures</p>
                       </div>
                     </div>

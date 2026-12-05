@@ -145,16 +145,16 @@ export default function AuthForms({ initialMode = 'login' }) {
         animate={{ opacity: 1, scale: 1 }}
         className="max-w-md w-full bg-white/95 dark:bg-slate-900/95 backdrop-blur-md rounded-2xl sm:rounded-3xl p-5 sm:p-8 shadow-2xl border border-slate-200 dark:border-slate-800 relative overflow-hidden"
       >
-        <div className="absolute top-0 right-0 w-48 h-48 bg-teal-500/15 dark:bg-cyan-500/10 rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none" />
+        <div className="absolute top-0 right-0 w-48 h-48 bg-[#B4552D]/15 dark:bg-[#B4552D]/10 rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none" />
         <div className="absolute bottom-0 left-0 w-48 h-48 bg-blue-500/15 dark:bg-purple-500/10 rounded-full blur-3xl -ml-20 -mb-20 pointer-events-none" />
 
         <div className="relative z-10">
           <div className="text-center mb-6 sm:mb-8">
-            <div className="inline-flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-gradient-to-br from-teal-500 to-blue-600 mb-3 sm:mb-4 shadow-lg">
+            <div className="inline-flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-gradient-to-br from-[#B4552D] to-blue-600 mb-3 sm:mb-4 shadow-lg">
               {mode === 'login' ? <LogIn className="text-white w-7 h-7 sm:w-8 sm:h-8" /> : <UserPlus className="text-white w-7 h-7 sm:w-8 sm:h-8" />}
             </div>
           {/* Mode switcher: /login and /register share this card, so the active mode must be unmistakable. */}
-          <div role="tablist" aria-label={txt(lang, 'Choose sign in or create account', 'اختر تسجيل الدخول أو إنشاء حساب', 'Choisir connexion ou création de compte')} className="mb-4 flex rounded-full bg-slate-100 dark:bg-slate-800 p-1 text-sm font-semibold">
+          <div role="tablist" aria-label={txt(lang, 'Choose sign in or create account', 'اختر تسجيل الدخول أو إنشاء حساب', 'Choisir connexion ou création de compte')} className="mb-4 flex rounded-full bg-[#EFE6D2] dark:bg-slate-800 p-1 text-sm font-semibold">
             <button type="button" role="tab" aria-selected={mode === 'login'} onClick={() => switchMode('login')} className={mode === 'login' ? 'flex-1 rounded-full bg-white dark:bg-slate-900 py-2 text-slate-900 dark:text-white shadow' : 'flex-1 rounded-full py-2 text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'}>{txt(lang, 'Sign in', 'تسجيل الدخول', 'Connexion')}</button>
             <button type="button" role="tab" aria-selected={mode === 'register'} onClick={() => switchMode('register')} className={mode === 'register' ? 'flex-1 rounded-full bg-white dark:bg-slate-900 py-2 text-slate-900 dark:text-white shadow' : 'flex-1 rounded-full py-2 text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'}>{txt(lang, 'Create account', 'إنشاء حساب', 'Créer un compte')}</button>
           </div>
@@ -170,7 +170,7 @@ export default function AuthForms({ initialMode = 'login' }) {
             </p>
           </div>
           {mode === 'register' && (
-            <div className="mb-5 rounded-xl border border-teal-200 bg-teal-50 dark:border-teal-900 dark:bg-teal-950/40 px-4 py-3 text-sm text-slate-700 dark:text-slate-200">
+            <div className="mb-5 rounded-xl border border-[#E4D5B0] bg-[#F6EFE3] dark:border-[#2B2118] dark:bg-[#1E1710]/40 px-4 py-3 text-sm text-slate-700 dark:text-slate-200">
               <p className="font-semibold text-slate-900 dark:text-white">{txt(lang, 'New here? Creating an account lets you:', 'جديد هنا؟ إنشاء حساب يتيح لك:', 'Nouveau ici ? Créer un compte vous permet de :')}</p>
               <ul className="mt-1 list-disc ps-5 space-y-0.5">
                 <li>{txt(lang, 'Save and follow projects', 'حفظ المشاريع ومتابعتها', 'Enregistrer et suivre des projets')}</li>
@@ -180,7 +180,7 @@ export default function AuthForms({ initialMode = 'login' }) {
             </div>
           )}
           {mode === 'login' && (
-            <p className="mb-5 rounded-xl border border-slate-200 bg-slate-50 dark:border-slate-700 dark:bg-slate-800/60 px-4 py-3 text-sm text-slate-600 dark:text-slate-300">{txt(lang, 'Returning? Sign in with the account you created — or use Google below if that is how you joined.', 'هل عدت مجددًا؟ سجّل دخولك بالحساب الذي أنشأته — أو استخدم Google أدناه إذا كان ذلك ما استخدمته للانضمام.', 'De retour ? Connectez-vous avec le compte que vous avez créé — ou utilisez Google ci-dessous si c’est ainsi que vous vous êtes inscrit.')}</p>
+            <p className="mb-5 rounded-xl border border-slate-200 bg-[#F6EFE3] dark:border-slate-700 dark:bg-slate-800/60 px-4 py-3 text-sm text-slate-600 dark:text-slate-300">{txt(lang, 'Returning? Sign in with the account you created — or use Google below if that is how you joined.', 'هل عدت مجددًا؟ سجّل دخولك بالحساب الذي أنشأته — أو استخدم Google أدناه إذا كان ذلك ما استخدمته للانضمام.', 'De retour ? Connectez-vous avec le compte que vous avez créé — ou utilisez Google ci-dessous si c’est ainsi que vous vous êtes inscrit.')}</p>
           )}
 
           <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
@@ -204,7 +204,7 @@ export default function AuthForms({ initialMode = 'login' }) {
                     required
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="block w-full min-h-[48px] ps-11 pe-4 py-3 text-base border border-slate-300 dark:border-slate-700 rounded-xl bg-slate-50 dark:bg-slate-800/70 text-[#0B132B] dark:text-white placeholder:text-slate-500 dark:placeholder:text-slate-400 focus:ring-2 focus:ring-teal-500 focus:border-transparent transition-colors"
+                    className="block w-full min-h-[48px] ps-11 pe-4 py-3 text-base border border-slate-300 dark:border-slate-700 rounded-xl bg-[#F6EFE3] dark:bg-slate-800/70 text-[#0B132B] dark:text-white placeholder:text-slate-500 dark:placeholder:text-slate-400 focus:ring-2 focus:ring-[#B4552D] focus:border-transparent transition-colors"
                     placeholder={txt(lang, 'Enter your full name', 'أدخل اسمك الكامل', 'Entrez votre nom complet', '输入您的全名')}
                   />
                 </div>
@@ -224,7 +224,7 @@ export default function AuthForms({ initialMode = 'login' }) {
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="block w-full min-h-[48px] ps-11 pe-4 py-3 text-base border border-slate-300 dark:border-slate-700 rounded-xl bg-slate-50 dark:bg-slate-800/70 text-[#0B132B] dark:text-white placeholder:text-slate-500 dark:placeholder:text-slate-400 focus:ring-2 focus:ring-teal-500 focus:border-transparent transition-colors"
+                  className="block w-full min-h-[48px] ps-11 pe-4 py-3 text-base border border-slate-300 dark:border-slate-700 rounded-xl bg-[#F6EFE3] dark:bg-slate-800/70 text-[#0B132B] dark:text-white placeholder:text-slate-500 dark:placeholder:text-slate-400 focus:ring-2 focus:ring-[#B4552D] focus:border-transparent transition-colors"
                   placeholder={txt(lang, 'you@example.com', 'name@example.com', 'vous@exemple.com', 'you@example.com')}
                 />
               </div>
@@ -239,7 +239,7 @@ export default function AuthForms({ initialMode = 'login' }) {
                   <button
                     type="button"
                     onClick={() => navigate('/forgot-password')}
-                    className="min-h-[44px] sm:min-h-0 px-1 text-teal-700 dark:text-cyan-400 hover:underline text-xs font-bold inline-flex items-center"
+                    className="min-h-[44px] sm:min-h-0 px-1 text-[#7E3A1E] dark:text-[#C99B2F] hover:underline text-xs font-bold inline-flex items-center"
                   >
                     {txt(lang, 'Forgot Password?', 'نسيت كلمة المرور؟', 'Mot de passe oublié ?', '忘记密码？')}
                   </button>
@@ -254,7 +254,7 @@ export default function AuthForms({ initialMode = 'login' }) {
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="block w-full min-h-[48px] ps-11 pe-4 py-3 text-base border border-slate-300 dark:border-slate-700 rounded-xl bg-slate-50 dark:bg-slate-800/70 text-[#0B132B] dark:text-white placeholder:text-slate-500 dark:placeholder:text-slate-400 focus:ring-2 focus:ring-teal-500 focus:border-transparent transition-colors"
+                  className="block w-full min-h-[48px] ps-11 pe-4 py-3 text-base border border-slate-300 dark:border-slate-700 rounded-xl bg-[#F6EFE3] dark:bg-slate-800/70 text-[#0B132B] dark:text-white placeholder:text-slate-500 dark:placeholder:text-slate-400 focus:ring-2 focus:ring-[#B4552D] focus:border-transparent transition-colors"
                   placeholder="••••••••"
                 />
               </div>
@@ -263,7 +263,7 @@ export default function AuthForms({ initialMode = 'login' }) {
             <button
               type="submit"
               disabled={loading}
-              className="w-full min-h-[48px] flex justify-center items-center gap-2 py-3.5 px-4 border border-transparent rounded-xl shadow-md text-sm sm:text-base font-bold text-white bg-gradient-to-r from-teal-600 to-blue-600 hover:from-teal-700 hover:to-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-teal-500 transition-all duration-300 active:scale-[0.98] disabled:opacity-50"
+              className="w-full min-h-[48px] flex justify-center items-center gap-2 py-3.5 px-4 border border-transparent rounded-xl shadow-md text-sm sm:text-base font-bold text-white bg-gradient-to-r from-[#9A4524] to-blue-600 hover:from-[#7E3A1E] hover:to-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#B4552D] transition-all duration-300 active:scale-[0.98] disabled:opacity-50"
             >
               <span>
                 {loading
@@ -283,7 +283,7 @@ export default function AuthForms({ initialMode = 'login' }) {
                 <button
                   onClick={() => switchMode('register')}
                   type="button"
-                  className="min-h-[44px] sm:min-h-0 px-1.5 font-bold text-teal-700 dark:text-cyan-400 hover:underline transition-colors inline-flex items-center"
+                  className="min-h-[44px] sm:min-h-0 px-1.5 font-bold text-[#7E3A1E] dark:text-[#C99B2F] hover:underline transition-colors inline-flex items-center"
                 >
                   {txt(lang, 'Sign up now', 'سجل الآن', 'Inscrivez-vous maintenant', '现在注册')}
                 </button>
@@ -294,7 +294,7 @@ export default function AuthForms({ initialMode = 'login' }) {
                 <button
                   onClick={() => switchMode('login')}
                   type="button"
-                  className="min-h-[44px] sm:min-h-0 px-1.5 font-bold text-teal-700 dark:text-cyan-400 hover:underline transition-colors inline-flex items-center"
+                  className="min-h-[44px] sm:min-h-0 px-1.5 font-bold text-[#7E3A1E] dark:text-[#C99B2F] hover:underline transition-colors inline-flex items-center"
                 >
                   {txt(lang, 'Sign in here', 'سجل دخولك هنا', 'Connectez-vous ici', '在此登录')}
                 </button>
@@ -306,7 +306,7 @@ export default function AuthForms({ initialMode = 'login' }) {
                 <button
                   type="button"
                   onClick={() => handleProviderSignIn(googleProvider)}
-                  className="min-h-[48px] flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-900 dark:text-white transition active:scale-[0.98]"
+                  className="min-h-[48px] flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-[#F6EFE3] dark:hover:bg-slate-700 text-slate-900 dark:text-white transition active:scale-[0.98]"
                 >
                   <GoogleIcon />
                   <span className="text-sm font-bold">{mode === 'register' ? txt(lang, 'Sign up with Google', 'التسجيل عبر Google', 'Inscription avec Google') : txt(lang, 'Continue with Google', 'المتابعة عبر Google', 'Continuer avec Google')}</span>
@@ -314,7 +314,7 @@ export default function AuthForms({ initialMode = 'login' }) {
                 <button
                   type="button"
                   onClick={() => handleProviderSignIn(githubProvider)}
-                  className="min-h-[48px] flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-900 dark:text-white transition active:scale-[0.98]"
+                  className="min-h-[48px] flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-[#F6EFE3] dark:hover:bg-slate-700 text-slate-900 dark:text-white transition active:scale-[0.98]"
                 >
                   <Github className="w-5 h-5 shrink-0" />
                   <span className="text-sm font-bold">{mode === 'register' ? txt(lang, 'Sign up with GitHub', 'التسجيل عبر GitHub', 'Inscription avec GitHub') : txt(lang, 'Continue with GitHub', 'المتابعة عبر GitHub', 'Continuer avec GitHub')}</span>

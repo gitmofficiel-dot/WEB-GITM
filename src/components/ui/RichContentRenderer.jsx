@@ -51,7 +51,7 @@ const RichContentRenderer = ({ content, mediaUrls = [] }) => {
                 href={url} 
                 target="_blank" 
                 rel="noopener noreferrer"
-                className="block p-4 bg-white/5 border border-cyan-500/30 rounded-lg text-cyan-400 hover:bg-cyan-500/10 transition-colors"
+                className="block p-4 bg-white/5 border border-[#B4552D]/30 rounded-lg text-[#C99B2F] hover:bg-[#B4552D]/10 transition-colors"
               >
                 View Attachment
               </a>

@@ -18,7 +18,7 @@ export default function ForgotPassword() {
 
   return (
     <div
-      className="min-h-[calc(100vh-64px)] pt-24 pb-16 bg-cyan-50/70 dark:bg-slate-900 flex flex-col items-center justify-center px-4"
+      className="min-h-[calc(100vh-64px)] pt-24 pb-16 bg-[#F6EFE3]/70 dark:bg-slate-900 flex flex-col items-center justify-center px-4"
       dir={lang === 'ar' ? 'rtl' : 'ltr'}
     >
       <motion.div
@@ -31,7 +31,7 @@ export default function ForgotPassword() {
         <button
           type="button"
           onClick={() => navigate('/login')}
-          className="mb-4 inline-flex items-center min-h-[44px] px-2 -mx-2 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-cyan-400 transition text-sm font-bold relative z-10"
+          className="mb-4 inline-flex items-center min-h-[44px] px-2 -mx-2 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-[#C99B2F] transition text-sm font-bold relative z-10"
         >
           <ArrowLeft className="w-4 h-4 me-2 rtl:rotate-180 shrink-0" />
           <span>{lang === 'ar' ? 'العودة لتسجيل الدخول' : 'Back to Login'}</span>
@@ -66,7 +66,7 @@ export default function ForgotPassword() {
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="block w-full min-h-[48px] ps-11 pe-4 py-3 text-base border border-slate-300 dark:border-slate-700 rounded-xl bg-slate-50 dark:bg-slate-800/70 text-[#0B132B] dark:text-white placeholder:text-slate-500 dark:placeholder:text-slate-400 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors"
+                  className="block w-full min-h-[48px] ps-11 pe-4 py-3 text-base border border-slate-300 dark:border-slate-700 rounded-xl bg-[#F6EFE3] dark:bg-slate-800/70 text-[#0B132B] dark:text-white placeholder:text-slate-500 dark:placeholder:text-slate-400 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors"
                   placeholder="name@example.com"
                 />
               </div>

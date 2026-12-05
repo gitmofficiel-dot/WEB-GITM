@@ -56,7 +56,7 @@ const LibraryWidget = () => {
   const title = lang === 'ar' ? 'مكتبة البرمجة' : 'Programming Library';
 
   return (
-    <div className="glass-card p-6 rounded-2xl bg-[#e0fcfc]/40 dark:bg-gray-800/40 backdrop-blur-md border border-white/20 dark:border-gray-700/50 shadow-lg hover-lift transition-transform">
+    <div className="glass-card p-6 rounded-2xl bg-[#F6EFE3]/40 dark:bg-gray-800/40 backdrop-blur-md border border-white/20 dark:border-gray-700/50 shadow-lg hover-lift transition-transform">
       <div className="flex items-center justify-between mb-4">
         <h3 className="text-xl font-bold font-sans font-bold tracking-tight flex items-center gap-2 text-[#1e3a5f] dark:text-white">
           <BookOpen className="text-blue-500" /> {title}
@@ -68,7 +68,7 @@ const LibraryWidget = () => {
               setSearchLang(e.target.value);
               fetchBooks(searchQuery, e.target.value);
             }}
-            className="px-3 py-1 rounded-lg border border-cyan-400 dark:border-slate-600 bg-white dark:bg-slate-800 text-sm outline-none focus:border-blue-500 text-[#1e3a5f] dark:text-white"
+            className="px-3 py-1 rounded-lg border border-[#C99B2F] dark:border-slate-600 bg-white dark:bg-slate-800 text-sm outline-none focus:border-blue-500 text-[#1e3a5f] dark:text-white"
           >
             <option value="">{lang === 'ar' ? 'كل اللغات' : 'All Langs'}</option>
             <option value="ar">{lang === 'ar' ? 'العربية' : 'Arabic'}</option>
@@ -83,7 +83,7 @@ const LibraryWidget = () => {
             onChange={(e) => setSearchQuery(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && fetchBooks(searchQuery, searchLang)}
             placeholder={lang === 'ar' ? 'ابحث عن كتاب...' : 'Search books...'}
-            className="px-3 py-1 rounded-lg border border-cyan-400 dark:border-slate-600 bg-white dark:bg-slate-800 text-sm outline-none focus:border-blue-500 text-[#1e3a5f] dark:text-white w-28 sm:w-48"
+            className="px-3 py-1 rounded-lg border border-[#C99B2F] dark:border-slate-600 bg-white dark:bg-slate-800 text-sm outline-none focus:border-blue-500 text-[#1e3a5f] dark:text-white w-28 sm:w-48"
           />
         </div>
       </div>
@@ -104,13 +104,13 @@ const LibraryWidget = () => {
             return (
             <div 
               key={book.key} 
-              className="flex items-start gap-3 p-3 rounded-xl bg-cyan-50 dark:bg-slate-900/50 hover:bg-cyan-100 dark:hover:bg-slate-50/ dark:bg-slate-800/ transition-colors border border-cyan-200 dark:border-slate-800 group relative"
+              className="flex items-start gap-3 p-3 rounded-xl bg-[#F6EFE3] dark:bg-slate-900/50 hover:bg-[#EFE3CB] dark:hover:bg-[#F6EFE3]/ dark:bg-slate-800/ transition-colors border border-[#E4D5B0] dark:border-slate-800 group relative"
             >
               <button onClick={() => navigate('/library/book', { state: { book } })} className="shrink-0 text-left">
                 {coverUrl ? (
                   <img src={coverUrl} alt={book.title} className="w-12 h-16 object-cover rounded shadow-sm" />
                 ) : (
-                  <div className="w-12 h-16 bg-cyan-200 dark:bg-slate-700 rounded flex items-center justify-center shadow-sm">
+                  <div className="w-12 h-16 bg-[#E4D5B0] dark:bg-slate-700 rounded flex items-center justify-center shadow-sm">
                     <Book size={20} className="text-slate-600 dark:text-slate-400" />
                   </div>
                 )}
@@ -127,7 +127,7 @@ const LibraryWidget = () => {
                 <div className="mt-2 flex justify-end gap-2">
                   <button 
                     onClick={() => toggleSave('books', book)}
-                    className={`p-1 rounded-full transition-colors ${isSaved ? 'bg-amber-100 text-amber-500' : 'text-slate-600 dark:text-slate-400 hover:bg-cyan-200 dark:hover:bg-slate-700'}`}
+                    className={`p-1 rounded-full transition-colors ${isSaved ? 'bg-[#F3E6C8] text-[#B4552D]' : 'text-slate-600 dark:text-slate-400 hover:bg-[#E4D5B0] dark:hover:bg-slate-700'}`}
                     title={isSaved ? 'Unsave' : 'Save'}
                   >
                     <Bookmark size={14} className={isSaved ? 'fill-current' : ''} />

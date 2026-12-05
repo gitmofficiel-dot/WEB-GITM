@@ -25,21 +25,21 @@ export default function ToastContainer() {
 
   const getIcon = (type) => {
     switch (type) {
-      case 'success': return <CheckCircle className="text-emerald-500 shrink-0" />;
+      case 'success': return <CheckCircle className="text-[#1E4D3B] shrink-0" />;
       case 'error': return <AlertCircle className="text-red-500 shrink-0" />;
-      case 'warning': return <AlertTriangle className="text-amber-500 shrink-0" />;
+      case 'warning': return <AlertTriangle className="text-[#B4552D] shrink-0" />;
       case 'info':
-      default: return <Info className="text-cyan-500 shrink-0" />;
+      default: return <Info className="text-[#B4552D] shrink-0" />;
     }
   };
 
   const getBgClass = (type) => {
     switch (type) {
-      case 'success': return 'border-emerald-500/20 bg-emerald-50/90 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-100';
+      case 'success': return 'border-[#1E4D3B]/20 bg-[#F6EFE3]/90 dark:bg-[#0E241B]/40 text-[#2B2118] dark:text-[#EDE3C8]';
       case 'error': return 'border-red-500/20 bg-red-50/90 dark:bg-red-950/40 text-red-900 dark:text-red-100';
-      case 'warning': return 'border-amber-500/20 bg-amber-50/90 dark:bg-amber-950/40 text-amber-900 dark:text-amber-100';
+      case 'warning': return 'border-[#B4552D]/20 bg-[#F6EFE3]/90 dark:bg-[#1E1710]/40 text-[#2B2118] dark:text-[#F3E6C8]';
       case 'info':
-      default: return 'border-cyan-500/20 bg-cyan-50/90 dark:bg-cyan-950/40 text-cyan-900 dark:text-cyan-100';
+      default: return 'border-[#B4552D]/20 bg-[#F6EFE3]/90 dark:bg-[#1E1710]/40 text-[#2B2118] dark:text-[#EFE3CB]';
     }
   };
 

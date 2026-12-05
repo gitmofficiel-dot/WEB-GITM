@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, {useState, useEffect, lazy, Suspense} from 'react';
 import { useLanguage } from '../../context/LanguageContext';
 import { useAuth } from '../../context/AuthContext';
 import {
@@ -12,11 +12,11 @@ import { uploadToCloudinary } from '../../utils/cloudinary';
 import { db } from '../../config/firebase';
 import { collection, addDoc, deleteDoc, doc, serverTimestamp, getDocs, query, orderBy, updateDoc } from 'firebase/firestore';
 import { toast } from '../../utils/toast';
-import SmartArticleEditor from './SmartArticleEditor';
-import SmartEventEditor from './SmartEventEditor';
-import SmartCourseBuilder from './SmartCourseBuilder';
-import SmartProjectBuilder from './SmartProjectBuilder';
-import VisitorAnalytics from './VisitorAnalytics';
+const SmartArticleEditor = lazy(() => import('./SmartArticleEditor'));
+const SmartEventEditor = lazy(() => import('./SmartEventEditor'));
+const SmartCourseBuilder = lazy(() => import('./SmartCourseBuilder'));
+const SmartProjectBuilder = lazy(() => import('./SmartProjectBuilder'));
+const VisitorAnalytics = lazy(() => import('./VisitorAnalytics'));
 import MembersDashboard from './MembersDashboard';
 import ActivityLog from './ActivityLog';
 
@@ -522,9 +522,9 @@ export default function ContentManagerDashboard() {
   };
 
   const statusColors = {
-    Published: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400',
-    Draft: 'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400',
-    Archived: 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400',
+    Published: 'bg-[#EDE3C8] text-[#122E22] dark:bg-[#2B2118]/30 dark:text-[#2E6B4F]',
+    Draft: 'bg-[#F3E6C8] text-[#7E3A1E] dark:bg-[#2B2118]/30 dark:text-[#C99B2F]',
+    Archived: 'bg-[#EFE6D2] text-slate-600 dark:bg-slate-800 dark:text-slate-400',
   };
 
   const tabs = [
@@ -559,7 +559,7 @@ export default function ContentManagerDashboard() {
           <div className="flex gap-3">
             <button
               onClick={() => setConfirmDialog({ isOpen: false, title: '', message: '', onConfirm: null })}
-              className="flex-1 min-h-[44px] py-3 font-bold text-sm text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 rounded-xl transition-colors"
+              className="flex-1 min-h-[44px] py-3 font-bold text-sm text-slate-700 dark:text-slate-200 bg-[#EFE6D2] dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 rounded-xl transition-colors"
             >
               {lang === 'ar' ? 'إلغاء' : 'Cancel'}
             </button>
@@ -610,7 +610,7 @@ export default function ContentManagerDashboard() {
                 className={`shrink-0 min-h-[44px] px-3.5 py-2 rounded-xl flex items-center gap-2 text-xs font-bold transition-all whitespace-nowrap border ${
                   isActive
                     ? 'bg-rose-600 text-white border-rose-600 shadow-sm'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800'
+                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:bg-[#F6EFE3] dark:hover:bg-slate-800'
                 }`}
               >
                 <Icon size={16} className="shrink-0" />
@@ -651,7 +651,7 @@ export default function ContentManagerDashboard() {
                   className={`w-full min-h-[44px] flex items-center gap-3 px-4 py-3 rounded-xl transition-all font-semibold text-sm ${
                     activeTab === tab.id
                       ? 'bg-rose-600 text-white shadow-sm'
-                      : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
+                      : 'text-slate-600 dark:text-slate-400 hover:bg-[#EFE6D2] dark:hover:bg-slate-800'
                   }`}
                 >
                   <Icon size={18} className="shrink-0" />
@@ -683,7 +683,7 @@ export default function ContentManagerDashboard() {
             {/* ═══════════════ ANALYTICS TAB ═══════════════ */}
             {activeTab === 'analytics' && (
               <div className="space-y-6 w-full min-w-0">
-                <VisitorAnalytics />
+                <Suspense fallback={<div className="p-6 text-center text-gray-500">Loading...</div>}><VisitorAnalytics /></Suspense>
               </div>
             )}
 
@@ -711,22 +711,22 @@ export default function ContentManagerDashboard() {
 
                 {showArticleModal ? (
                   <div className="w-full min-w-0 overflow-x-auto">
-                    <SmartArticleEditor
+                    <Suspense fallback={<div className="p-6 text-center text-gray-500">Loading...</div>}><SmartArticleEditor
                       initialData={editingArticle || null}
                       onCancel={() => setShowArticleModal(false)}
                       onSave={(data) => {
                         handleSaveArticleFromEditor(data);
                       }}
-                    />
+                    /></Suspense>
                   </div>
                 ) : (
                   <>
                     {/* Stats */}
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 md:gap-4">
                       {[
-                        { label: lang === 'ar' ? 'منشور' : 'Published', value: articles.filter(a => a.status === 'Published').length, color: 'text-emerald-600 dark:text-emerald-400', bg: 'bg-emerald-50 dark:bg-emerald-900/20' },
-                        { label: lang === 'ar' ? 'مسودة' : 'Drafts', value: articles.filter(a => a.status === 'Draft').length, color: 'text-amber-600 dark:text-amber-400', bg: 'bg-amber-50 dark:bg-amber-900/20' },
-                        { label: lang === 'ar' ? 'أرشيف' : 'Archived', value: articles.filter(a => a.status === 'Archived').length, color: 'text-slate-600 dark:text-slate-300', bg: 'bg-slate-50 dark:bg-slate-800/50' },
+                        { label: lang === 'ar' ? 'منشور' : 'Published', value: articles.filter(a => a.status === 'Published').length, color: 'text-[#173B2C] dark:text-[#2E6B4F]', bg: 'bg-[#F6EFE3] dark:bg-[#2B2118]/20' },
+                        { label: lang === 'ar' ? 'مسودة' : 'Drafts', value: articles.filter(a => a.status === 'Draft').length, color: 'text-[#9A4524] dark:text-[#C99B2F]', bg: 'bg-[#F6EFE3] dark:bg-[#2B2118]/20' },
+                        { label: lang === 'ar' ? 'أرشيف' : 'Archived', value: articles.filter(a => a.status === 'Archived').length, color: 'text-slate-600 dark:text-slate-300', bg: 'bg-[#F6EFE3] dark:bg-slate-800/50' },
                       ].map((s, i) => (
                         <motion.div
                           key={i}
@@ -850,11 +850,11 @@ export default function ContentManagerDashboard() {
 
                 {showEventEditor ? (
                   <div className="w-full min-w-0 overflow-x-auto">
-                    <SmartEventEditor
+                    <Suspense fallback={<div className="p-6 text-center text-gray-500">Loading...</div>}><SmartEventEditor
                       initialData={editingEvent || null}
                       onCancel={() => setShowEventEditor(false)}
                       onSave={handleSaveEventFromEditor}
-                    />
+                    /></Suspense>
                   </div>
                 ) : (
                   <div className="glass-card rounded-2xl p-4 md:p-6 overflow-hidden">
@@ -909,7 +909,7 @@ export default function ContentManagerDashboard() {
                               </div>
                             </div>
                             <div className="flex items-center gap-3 w-full md:w-auto justify-between md:justify-end pt-2 md:pt-0 border-t md:border-t-0 border-slate-100 dark:border-slate-800">
-                              <span className={`px-3 py-1 text-[11px] rounded-full uppercase font-bold shrink-0 ${ev.isRegistrationOpen ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400' : 'bg-rose-100 text-rose-700 dark:bg-rose-900/30 dark:text-rose-400'}`}>
+                              <span className={`px-3 py-1 text-[11px] rounded-full uppercase font-bold shrink-0 ${ev.isRegistrationOpen ? 'bg-[#EDE3C8] text-[#122E22] dark:bg-[#2B2118]/30 dark:text-[#2E6B4F]' : 'bg-rose-100 text-rose-700 dark:bg-rose-900/30 dark:text-rose-400'}`}>
                                 {ev.isRegistrationOpen ? 'Open' : 'Closed'}
                               </span>
                               <div className="flex items-center gap-1.5 md:border-s md:border-slate-200 md:dark:border-slate-700 md:ps-3">
@@ -943,7 +943,7 @@ export default function ContentManagerDashboard() {
               <div className="space-y-5 md:space-y-6 w-full min-w-0">
                 <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3">
                   <h3 className="text-xl md:text-2xl font-bold text-[#1e3a5f] dark:text-white flex items-center gap-2 min-w-0">
-                    <BookOpen className="text-teal-500 shrink-0" size={22} />
+                    <BookOpen className="text-[#B4552D] shrink-0" size={22} />
                     <span className="truncate">{lang === 'ar' ? 'هيكلة التداريب (Academy)' : 'Course Management'}</span>
                   </h3>
                   <button
@@ -951,7 +951,7 @@ export default function ContentManagerDashboard() {
                       setEditingCourse(null);
                       setShowCourseEditor(true);
                     }}
-                    className="w-full sm:w-auto min-h-[44px] justify-center bg-gradient-to-r from-teal-500 to-emerald-600 text-white px-5 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 hover:shadow-lg hover:shadow-teal-500/20 transition-all md:hover:scale-105"
+                    className="w-full sm:w-auto min-h-[44px] justify-center bg-gradient-to-r from-[#B4552D] to-[#173B2C] text-white px-5 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 hover:shadow-lg hover:shadow-[#B4552D]/20 transition-all md:hover:scale-105"
                   >
                     <Plus size={18} className="shrink-0" />
                     <span>{lang === 'ar' ? 'مسار جديد' : 'New Course'}</span>
@@ -960,19 +960,19 @@ export default function ContentManagerDashboard() {
 
                 {showCourseEditor ? (
                   <div className="w-full min-w-0 overflow-x-auto">
-                    <SmartCourseBuilder
+                    <Suspense fallback={<div className="p-6 text-center text-gray-500">Loading...</div>}><SmartCourseBuilder
                       initialData={editingCourse || null}
                       onCancel={() => setShowCourseEditor(false)}
                       onSave={handleSaveCourseFromEditor}
-                    />
+                    /></Suspense>
                   </div>
                 ) : (
                   <div className="glass-card rounded-2xl p-4 md:p-6 overflow-hidden">
                     {loadingCourses ? (
-                      <div className="flex justify-center p-8"><Loader2 className="animate-spin text-teal-500" size={32} /></div>
+                      <div className="flex justify-center p-8"><Loader2 className="animate-spin text-[#B4552D]" size={32} /></div>
                     ) : courses.length === 0 ? (
                       <div className="py-10 px-4 text-center">
-                        <div className="w-14 h-14 mx-auto mb-3 rounded-2xl bg-teal-50 dark:bg-teal-900/20 text-teal-500 flex items-center justify-center">
+                        <div className="w-14 h-14 mx-auto mb-3 rounded-2xl bg-[#F6EFE3] dark:bg-[#2B2118]/20 text-[#B4552D] flex items-center justify-center">
                           <BookOpen size={26} />
                         </div>
                         <h4 className="text-base font-bold text-[#1e3a5f] dark:text-white mb-1">
@@ -986,7 +986,7 @@ export default function ContentManagerDashboard() {
                             setEditingCourse(null);
                             setShowCourseEditor(true);
                           }}
-                          className="min-h-[44px] px-5 py-2.5 rounded-xl bg-teal-600 text-white text-xs font-bold inline-flex items-center gap-2 hover:bg-teal-700 transition-colors"
+                          className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[#9A4524] text-white text-xs font-bold inline-flex items-center gap-2 hover:bg-[#7E3A1E] transition-colors"
                         >
                           <Plus size={16} />
                           {lang === 'ar' ? 'إنشاء مسار جديد' : 'Create Course'}
@@ -1004,20 +1004,20 @@ export default function ContentManagerDashboard() {
                             className="flex flex-col md:flex-row justify-between items-start md:items-center p-4 border border-slate-200 dark:border-slate-700 rounded-xl bg-white dark:bg-slate-900/50 hover:shadow-md transition-shadow gap-3 overflow-hidden"
                           >
                             <div className="flex-1 min-w-0 w-full flex items-start sm:items-center gap-3 md:gap-4">
-                              <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-lg bg-teal-100 dark:bg-teal-900/30 flex items-center justify-center text-teal-600 dark:text-teal-400 shrink-0">
+                              <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-lg bg-[#EFE3CB] dark:bg-[#2B2118]/30 flex items-center justify-center text-[#9A4524] dark:text-[#C99B2F] shrink-0">
                                 <BookOpen size={22} />
                               </div>
                               <div className="min-w-0 flex-1">
                                 <h4 className="font-bold text-sm md:text-base text-[#1e3a5f] dark:text-white break-words">{course.title}</h4>
                                 <div className="flex flex-wrap gap-2 mt-1.5">
-                                  {course.track && <span className="text-xs font-bold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-2.5 py-0.5 rounded-md">{course.track}</span>}
-                                  {course.level && <span className="text-xs font-bold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-2.5 py-0.5 rounded-md">{course.level}</span>}
+                                  {course.track && <span className="text-xs font-bold text-slate-600 dark:text-slate-300 bg-[#EFE6D2] dark:bg-slate-800 px-2.5 py-0.5 rounded-md">{course.track}</span>}
+                                  {course.level && <span className="text-xs font-bold text-slate-600 dark:text-slate-300 bg-[#EFE6D2] dark:bg-slate-800 px-2.5 py-0.5 rounded-md">{course.level}</span>}
                                   <span className="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1">{course.modules?.length || 0} Modules</span>
                                 </div>
                               </div>
                             </div>
                             <div className="flex items-center gap-3 w-full md:w-auto justify-between md:justify-end pt-2 md:pt-0 border-t md:border-t-0 border-slate-100 dark:border-slate-800">
-                              <span className="px-3 py-1 text-[11px] rounded-full uppercase font-bold shrink-0 bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400">
+                              <span className="px-3 py-1 text-[11px] rounded-full uppercase font-bold shrink-0 bg-[#EDE3C8] text-[#122E22] dark:bg-[#2B2118]/30 dark:text-[#2E6B4F]">
                                 {course.status || 'Published'}
                               </span>
                               <div className="flex items-center gap-1.5 md:border-s md:border-slate-200 md:dark:border-slate-700 md:ps-3">
@@ -1068,11 +1068,11 @@ export default function ContentManagerDashboard() {
 
                 {showProjectEditor ? (
                   <div className="w-full min-w-0 overflow-x-auto">
-                    <SmartProjectBuilder
+                    <Suspense fallback={<div className="p-6 text-center text-gray-500">Loading...</div>}><SmartProjectBuilder
                       initialData={editingProject || null}
                       onCancel={() => setShowProjectEditor(false)}
                       onSave={handleSaveProjectFromEditor}
-                    />
+                    /></Suspense>
                   </div>
                 ) : (
                   <div className="glass-card rounded-2xl p-4 md:p-6 overflow-hidden">
@@ -1120,14 +1120,14 @@ export default function ContentManagerDashboard() {
                                   {lang === 'ar' ? (project.titleAr || project.titleEn) : (project.titleEn || project.titleAr)}
                                 </h4>
                                 <div className="flex flex-wrap gap-2 mt-1.5">
-                                  {project.category && <span className="text-xs font-bold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-2.5 py-0.5 rounded-md">{project.category}</span>}
+                                  {project.category && <span className="text-xs font-bold text-slate-600 dark:text-slate-300 bg-[#EFE6D2] dark:bg-slate-800 px-2.5 py-0.5 rounded-md">{project.category}</span>}
                                   <span className="text-xs font-bold bg-indigo-50 dark:bg-indigo-900/30 px-2.5 py-0.5 rounded-md text-indigo-600 dark:text-indigo-400">{project.progress}%</span>
                                   <span className="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1"><Users size={12} className="shrink-0" /> {project.teamMembers?.length || 0} Members</span>
                                 </div>
                               </div>
                             </div>
                             <div className="flex items-center gap-3 w-full md:w-auto justify-between md:justify-end pt-2 md:pt-0 border-t md:border-t-0 border-slate-100 dark:border-slate-800">
-                              <span className="px-3 py-1 text-[11px] rounded-full uppercase font-bold shrink-0 bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400">
+                              <span className="px-3 py-1 text-[11px] rounded-full uppercase font-bold shrink-0 bg-[#F3E6C8] text-[#7E3A1E] dark:bg-[#2B2118]/30 dark:text-[#C99B2F]">
                                 {project.status}
                               </span>
                               <div className="flex items-center gap-1.5 md:border-s md:border-slate-200 md:dark:border-slate-700 md:ps-3">
@@ -1219,7 +1219,7 @@ export default function ContentManagerDashboard() {
                         animate="visible"
                         className="glass-card rounded-2xl overflow-hidden border border-slate-200/50 dark:border-slate-800 group relative hover:shadow-lg transition-all"
                       >
-                        <div className="aspect-video md:aspect-auto md:h-32 relative bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                        <div className="aspect-video md:aspect-auto md:h-32 relative bg-[#EFE6D2] dark:bg-slate-800 overflow-hidden">
                           {item.type === 'image' && item.url ? (
                             <img src={item.url} alt={item.title} className="w-full h-full object-cover" />
                           ) : item.type === 'video' && item.url ? (
@@ -1262,7 +1262,7 @@ export default function ContentManagerDashboard() {
                               href={item.url}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="flex-1 min-h-[44px] rounded-xl bg-slate-100 dark:bg-slate-800 text-[#1e3a5f] dark:text-white text-xs font-bold flex items-center justify-center gap-1.5"
+                              className="flex-1 min-h-[44px] rounded-xl bg-[#EFE6D2] dark:bg-slate-800 text-[#1e3a5f] dark:text-white text-xs font-bold flex items-center justify-center gap-1.5"
                             >
                               <Eye size={16} />
                               <span>{lang === 'ar' ? 'عرض' : 'View'}</span>
@@ -1305,7 +1305,7 @@ export default function ContentManagerDashboard() {
                           <button
                             onClick={() => setShowMediaModal(false)}
                             aria-label={lang === 'ar' ? 'إغلاق' : 'Close'}
-                            className="min-h-[44px] min-w-[44px] flex items-center justify-center text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-colors"
+                            className="min-h-[44px] min-w-[44px] flex items-center justify-center text-slate-600 dark:text-slate-400 hover:bg-[#EFE6D2] dark:hover:bg-slate-800 rounded-xl transition-colors"
                           >
                             <X size={20} />
                           </button>
@@ -1364,7 +1364,7 @@ export default function ContentManagerDashboard() {
             {activeTab === 'seo' && (
               <div className="space-y-5 md:space-y-6 w-full min-w-0">
                 <h3 className="text-xl md:text-2xl font-bold text-[#1e3a5f] dark:text-white flex items-center gap-2">
-                  <Search className="text-emerald-500 shrink-0" size={22} />
+                  <Search className="text-[#1E4D3B] shrink-0" size={22} />
                   <span>{lang === 'ar' ? 'أدوات تحسين محركات البحث' : 'SEO Tools Dashboard'}</span>
                 </h3>
 
@@ -1372,8 +1372,8 @@ export default function ContentManagerDashboard() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
                   {[
                     { label: lang === 'ar' ? 'الصفحات المفهرسة' : 'Indexed Pages', value: seoData.indexedPages, icon: Globe, color: 'text-blue-500', bg: 'bg-blue-50 dark:bg-blue-900/20' },
-                    { label: lang === 'ar' ? 'آخر زحف' : 'Last Crawl', value: seoData.lastCrawl, icon: Calendar, color: 'text-emerald-500', bg: 'bg-emerald-50 dark:bg-emerald-900/20' },
-                    { label: lang === 'ar' ? 'حالة خريطة الموقع' : 'Sitemap', value: lang === 'ar' ? 'سليمة' : 'Healthy', icon: CheckCircle, color: 'text-emerald-500', bg: 'bg-emerald-50 dark:bg-emerald-900/20' },
+                    { label: lang === 'ar' ? 'آخر زحف' : 'Last Crawl', value: seoData.lastCrawl, icon: Calendar, color: 'text-[#1E4D3B]', bg: 'bg-[#F6EFE3] dark:bg-[#2B2118]/20' },
+                    { label: lang === 'ar' ? 'حالة خريطة الموقع' : 'Sitemap', value: lang === 'ar' ? 'سليمة' : 'Healthy', icon: CheckCircle, color: 'text-[#1E4D3B]', bg: 'bg-[#F6EFE3] dark:bg-[#2B2118]/20' },
                     { label: lang === 'ar' ? 'أخطاء' : 'Errors', value: seoData.errors, icon: AlertTriangle, color: 'text-red-500', bg: 'bg-red-50 dark:bg-red-900/20' },
                   ].map((stat, i) => (
                     <motion.div
@@ -1412,11 +1412,11 @@ export default function ContentManagerDashboard() {
                     <div className="flex flex-wrap items-center justify-between gap-3">
                       <div className="flex items-center gap-2 flex-1 min-w-[160px] max-w-xs">
                         <div className="flex-1 bg-slate-200 dark:bg-slate-700 rounded-full h-2.5 overflow-hidden">
-                          <div className="h-2.5 rounded-full bg-gradient-to-r from-emerald-500 to-teal-400" style={{ width: `${seoData.titleScore}%` }} />
+                          <div className="h-2.5 rounded-full bg-gradient-to-r from-[#1E4D3B] to-[#C99B2F]" style={{ width: `${seoData.titleScore}%` }} />
                         </div>
-                        <span className="text-xs sm:text-sm font-bold text-emerald-600 dark:text-emerald-400 shrink-0">{seoData.titleScore}/100</span>
+                        <span className="text-xs sm:text-sm font-bold text-[#173B2C] dark:text-[#2E6B4F] shrink-0">{seoData.titleScore}/100</span>
                       </div>
-                      <span className={`text-xs font-bold shrink-0 ${seoData.pageTitle.length <= 60 ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400'}`}>
+                      <span className={`text-xs font-bold shrink-0 ${seoData.pageTitle.length <= 60 ? 'text-[#173B2C] dark:text-[#2E6B4F]' : 'text-[#9A4524] dark:text-[#C99B2F]'}`}>
                         {seoData.pageTitle.length}/60 {lang === 'ar' ? 'حرف' : 'chars'}
                       </span>
                     </div>
@@ -1448,7 +1448,7 @@ export default function ContentManagerDashboard() {
                         </div>
                         <span className="text-xs sm:text-sm font-bold text-purple-600 dark:text-purple-400 shrink-0">{seoData.descriptionScore}/100</span>
                       </div>
-                      <span className={`text-xs font-bold shrink-0 ${seoData.metaDescription.length <= 160 ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-600 dark:text-red-400'}`}>
+                      <span className={`text-xs font-bold shrink-0 ${seoData.metaDescription.length <= 160 ? 'text-[#173B2C] dark:text-[#2E6B4F]' : 'text-red-600 dark:text-red-400'}`}>
                         {seoData.metaDescription.length}/160 {lang === 'ar' ? 'حرف' : 'chars'}
                       </span>
                     </div>
@@ -1463,29 +1463,29 @@ export default function ContentManagerDashboard() {
                   className="glass-card rounded-2xl p-4 md:p-6 overflow-hidden"
                 >
                   <h4 className="font-bold text-[#1e3a5f] dark:text-white mb-4 flex items-center gap-2">
-                    <Link2 size={18} className="text-emerald-500 shrink-0" />
+                    <Link2 size={18} className="text-[#1E4D3B] shrink-0" />
                     <span>{lang === 'ar' ? 'حالة خريطة الموقع' : 'Sitemap Status'}</span>
                   </h4>
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-4">
-                    <div className="p-4 bg-emerald-50 dark:bg-emerald-900/20 rounded-xl border border-emerald-200/50 dark:border-emerald-900/30 flex items-center gap-3 overflow-hidden">
-                      <CheckCircle className="text-emerald-500 shrink-0" size={24} />
+                    <div className="p-4 bg-[#F6EFE3] dark:bg-[#2B2118]/20 rounded-xl border border-[#D8C9A3]/50 dark:border-[#2B2118]/30 flex items-center gap-3 overflow-hidden">
+                      <CheckCircle className="text-[#1E4D3B] shrink-0" size={24} />
                       <div className="min-w-0">
                         <p className="font-bold text-sm text-[#1e3a5f] dark:text-white truncate">sitemap.xml</p>
-                        <p className="text-xs text-emerald-700 dark:text-emerald-400">{lang === 'ar' ? 'سليمة ومحدثة' : 'Valid & Up-to-date'}</p>
+                        <p className="text-xs text-[#122E22] dark:text-[#2E6B4F]">{lang === 'ar' ? 'سليمة ومحدثة' : 'Valid & Up-to-date'}</p>
                       </div>
                     </div>
-                    <div className="p-4 bg-emerald-50 dark:bg-emerald-900/20 rounded-xl border border-emerald-200/50 dark:border-emerald-900/30 flex items-center gap-3 overflow-hidden">
-                      <CheckCircle className="text-emerald-500 shrink-0" size={24} />
+                    <div className="p-4 bg-[#F6EFE3] dark:bg-[#2B2118]/20 rounded-xl border border-[#D8C9A3]/50 dark:border-[#2B2118]/30 flex items-center gap-3 overflow-hidden">
+                      <CheckCircle className="text-[#1E4D3B] shrink-0" size={24} />
                       <div className="min-w-0">
                         <p className="font-bold text-sm text-[#1e3a5f] dark:text-white truncate">robots.txt</p>
-                        <p className="text-xs text-emerald-700 dark:text-emerald-400">{lang === 'ar' ? 'مُعدّ بشكل صحيح' : 'Properly Configured'}</p>
+                        <p className="text-xs text-[#122E22] dark:text-[#2E6B4F]">{lang === 'ar' ? 'مُعدّ بشكل صحيح' : 'Properly Configured'}</p>
                       </div>
                     </div>
-                    <div className="p-4 bg-amber-50 dark:bg-amber-900/20 rounded-xl border border-amber-200/50 dark:border-amber-900/30 flex items-center gap-3 overflow-hidden">
-                      <AlertTriangle className="text-amber-500 shrink-0" size={24} />
+                    <div className="p-4 bg-[#F6EFE3] dark:bg-[#2B2118]/20 rounded-xl border border-[#EAD9A8]/50 dark:border-[#2B2118]/30 flex items-center gap-3 overflow-hidden">
+                      <AlertTriangle className="text-[#B4552D] shrink-0" size={24} />
                       <div className="min-w-0">
                         <p className="font-bold text-sm text-[#1e3a5f] dark:text-white truncate">canonical URLs</p>
-                        <p className="text-xs text-amber-700 dark:text-amber-400">{lang === 'ar' ? 'خطأان يحتاجان إصلاح' : '2 issues need fixing'}</p>
+                        <p className="text-xs text-[#7E3A1E] dark:text-[#C99B2F]">{lang === 'ar' ? 'خطأان يحتاجان إصلاح' : '2 issues need fixing'}</p>
                       </div>
                     </div>
                   </div>
@@ -1498,10 +1498,10 @@ export default function ContentManagerDashboard() {
               <div className="space-y-5 md:space-y-6 w-full min-w-0">
                 <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3">
                   <h3 className="text-xl md:text-2xl font-bold text-[#1e3a5f] dark:text-white flex items-center gap-2 min-w-0">
-                    <ListChecks className="text-amber-500 shrink-0" size={22} />
+                    <ListChecks className="text-[#B4552D] shrink-0" size={22} />
                     <span className="truncate">{lang === 'ar' ? 'طابور النشر' : 'Publishing Queue'}</span>
                   </h3>
-                  <span className="self-start sm:self-auto px-4 py-1.5 bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300 rounded-full text-xs sm:text-sm font-bold">
+                  <span className="self-start sm:self-auto px-4 py-1.5 bg-[#F3E6C8] dark:bg-[#2B2118]/30 text-[#7E3A1E] dark:text-[#D9B45C] rounded-full text-xs sm:text-sm font-bold">
                     {publishQueue.length} {lang === 'ar' ? 'بانتظار المراجعة' : 'Pending Review'}
                   </span>
                 </div>
@@ -1512,7 +1512,7 @@ export default function ContentManagerDashboard() {
                     animate={{ opacity: 1 }}
                     className="glass-card rounded-2xl p-8 md:p-12 text-center overflow-hidden"
                   >
-                    <CheckCircle className="mx-auto text-emerald-500 mb-4" size={44} />
+                    <CheckCircle className="mx-auto text-[#1E4D3B] mb-4" size={44} />
                     <h4 className="text-lg md:text-xl font-bold text-[#1e3a5f] dark:text-white mb-2">
                       {lang === 'ar' ? 'كل شيء محدث!' : 'All Caught Up!'}
                     </h4>
@@ -1537,12 +1537,12 @@ export default function ContentManagerDashboard() {
                               <span className={`px-2.5 py-0.5 text-[11px] rounded-full uppercase font-bold ${
                                 item.type === 'article' ? 'bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400'
                                 : item.type === 'press' ? 'bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-400'
-                                : 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400'
+                                : 'bg-[#EDE3C8] text-[#122E22] dark:bg-[#2B2118]/30 dark:text-[#2E6B4F]'
                               }`}>{item.type}</span>
                               <span className={`px-2.5 py-0.5 text-[11px] rounded-full uppercase font-bold ${
                                 item.priority === 'high' ? 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400'
-                                : item.priority === 'medium' ? 'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400'
-                                : 'bg-slate-100 text-slate-600 dark:bg-slate-700 dark:text-slate-400'
+                                : item.priority === 'medium' ? 'bg-[#F3E6C8] text-[#7E3A1E] dark:bg-[#2B2118]/30 dark:text-[#C99B2F]'
+                                : 'bg-[#EFE6D2] text-slate-600 dark:bg-slate-700 dark:text-slate-400'
                               }`}>{item.priority}</span>
                             </div>
                             <h4 className="font-bold text-sm md:text-base text-[#1e3a5f] dark:text-white break-words">
@@ -1556,13 +1556,13 @@ export default function ContentManagerDashboard() {
                           <div className="flex flex-col sm:flex-row gap-2 w-full md:w-auto">
                             <button
                               onClick={() => handleApproveQueue(item.id)}
-                              className="w-full sm:w-auto min-h-[44px] justify-center bg-gradient-to-r from-emerald-500 to-teal-500 text-white px-5 py-2.5 rounded-xl font-bold text-sm flex items-center gap-2 hover:shadow-lg transition-all md:hover:scale-105"
+                              className="w-full sm:w-auto min-h-[44px] justify-center bg-gradient-to-r from-[#1E4D3B] to-[#B4552D] text-white px-5 py-2.5 rounded-xl font-bold text-sm flex items-center gap-2 hover:shadow-lg transition-all md:hover:scale-105"
                             >
                               <CheckCircle size={16} /> {lang === 'ar' ? 'موافقة' : 'Approve'}
                             </button>
                             <button
                               onClick={() => handleRejectQueue(item.id)}
-                              className="w-full sm:w-auto min-h-[44px] justify-center bg-slate-100 dark:bg-slate-800 text-red-600 dark:text-red-400 px-5 py-2.5 rounded-xl font-bold text-sm flex items-center gap-2 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
+                              className="w-full sm:w-auto min-h-[44px] justify-center bg-[#EFE6D2] dark:bg-slate-800 text-red-600 dark:text-red-400 px-5 py-2.5 rounded-xl font-bold text-sm flex items-center gap-2 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
                             >
                               <XCircle size={16} /> {lang === 'ar' ? 'رفض' : 'Reject'}
                             </button>

@@ -49,11 +49,11 @@ export default function LiveGithubStats({ repoUrl }) {
         <span className="text-slate-500 flex items-center gap-1"><AlertCircle size={12}/> Offline</span>
       ) : (
         <>
-          <motion.div initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} className="flex items-center gap-1 text-yellow-500 bg-yellow-500/10 px-2 py-1 rounded-md border border-yellow-500/20">
-            <Star size={14} className="fill-yellow-500" />
+          <motion.div initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} className="flex items-center gap-1 text-[#B4552D] bg-[#B4552D]/10 px-2 py-1 rounded-md border border-[#B4552D]/20">
+            <Star size={14} className="fill-[#B4552D]" />
             <span>{stats.stars}</span>
           </motion.div>
-          <motion.div initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.1 }} className="flex items-center gap-1 text-slate-600 dark:text-slate-400 bg-slate-50 dark:bg-slate-800 px-2 py-1 rounded-md border border-slate-200 dark:border-slate-700">
+          <motion.div initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.1 }} className="flex items-center gap-1 text-slate-600 dark:text-slate-400 bg-[#F6EFE3] dark:bg-slate-800 px-2 py-1 rounded-md border border-slate-200 dark:border-slate-700">
             <GitFork size={14} />
             <span>{stats.forks}</span>
           </motion.div>

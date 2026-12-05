@@ -47,7 +47,7 @@ export default function PartnersSlider() {
           {duplicatedPartners.map((partner, index) => (
             <div
               key={`${partner.id || partner.name}-${index}`}
-              className="flex items-center gap-3 md:gap-4 min-w-[260px] sm:min-w-[320px] max-w-[340px] md:max-w-[400px] p-4 bg-gray-50 dark:bg-[#1a1a1a] border border-gray-200 dark:border-gitm-borderDark rounded-2xl cursor-pointer hover:border-gitm-red hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
+              className="flex items-center gap-3 md:gap-4 min-w-[260px] sm:min-w-[320px] max-w-[340px] md:max-w-[400px] p-4 bg-[#F6EFE3] dark:bg-[#1a1a1a] border border-gray-200 dark:border-gitm-borderDark rounded-2xl cursor-pointer hover:border-gitm-red hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
             >
               <div className="p-2.5 md:p-3 bg-white dark:bg-black rounded-xl shadow-sm shrink-0">
                 {partner.icon ? (

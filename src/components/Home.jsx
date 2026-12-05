@@ -3,7 +3,8 @@ import { useLanguage } from '../context/LanguageContext';
 import { ArrowRight, Newspaper, Calendar, GraduationCap, Users, UserPlus } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { SectionHeader } from './ui/designSystem';
+import { SectionHeader, ZelligeStar } from './ui/designSystem';
+import { translations } from '../translations/dictionary';
 
 import Hero from './Hero';
 const LatestNews = lazy(() => import('./LatestNews'));
@@ -32,7 +33,7 @@ const LazySection = ({ children, minHeight = 320 }) => {
   return (<div ref={ref} style={visible ? undefined : { minHeight }}>{visible ? children : null}</div>);
 };
 
-const Section = ({ title, subtitle, icon: Icon, children, bgClass, linkText, linkUrl, colorTheme }) => {
+const Section = ({ title, subtitle, icon: Icon, children, bgClass, linkText, linkUrl, colorTheme, eyebrow, arTitle }) => {
   const navigate = useNavigate();
   const tone = colorTheme === 'green' ? 'palm' : colorTheme === 'blue' || colorTheme === 'gold' ? 'gold' : 'clay';
   const band = tone === 'palm'
@@ -43,7 +44,7 @@ const Section = ({ title, subtitle, icon: Icon, children, bgClass, linkText, lin
   return (
     <section className={`py-14 md:py-20 ${band}`}>
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeader icon={Icon} title={title} subtitle={subtitle} tone={tone} action={linkUrl ? () => navigate(linkUrl) : undefined} actionLabel={linkText} />
+        <SectionHeader icon={Icon} title={title} subtitle={subtitle} tone={tone} action={linkUrl ? () => navigate(linkUrl) : undefined} actionLabel={linkText} eyebrow={eyebrow} arTitle={arTitle} />
         {children}
       </div>
     </section>
@@ -60,7 +61,15 @@ export default function Home() {
 
       <Hero />
 
-      <LazySection><Suspense fallback={null}><PartnersSlider /></Suspense></LazySection>
+      <LazySection><Suspense fallback={null}><PartnersSlider />
+      <div className="mx-auto mt-8 w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 border-y border-[#C99B2F]/40 py-5">
+          {[t('partners.cat1'), t('partners.cat2'), t('partners.cat3'), t('partners.cat4')].map((c) => (
+            <span key={c} className="flex items-center gap-2 text-sm font-semibold text-[#2B2118] dark:text-white"><ZelligeStar className="h-4 w-4 text-[#C99B2F]" />{c}</span>
+          ))}
+        </div>
+      </div>
+</Suspense></LazySection>
 
       {/* 1. News Section */}
       <Section
@@ -109,6 +118,21 @@ export default function Home() {
 
       {/* 4. Join GITM Section */}
       <Section
+        title={t('home.teamTitle')}
+        subtitle={t('home.teamSubtitle')}
+        icon={Users}
+        bgClass="bg-black/5 dark:bg-black/30 backdrop-blur-md"
+        colorTheme="red"
+        linkText={t('home.teamAbout')}
+        linkUrl="/about-us"
+      >
+        <div className="glass-card p-4 md:p-8 rounded-2xl md:rounded-3xl shadow-xl">
+          <LazySection><Suspense fallback={null}><TeamShowcase /></Suspense></LazySection>
+        </div>
+      </Section>
+
+      {/* 5. Team Section */}
+      <Section
         title={t('home.joinTitle')}
         subtitle={t('home.joinSubtitle')}
         icon={UserPlus}
@@ -126,15 +150,15 @@ export default function Home() {
             </h3>
             <ul className="space-y-3 mb-2 md:mb-6 text-sm md:text-base text-gitm-sand dark:text-gitm-sand leading-relaxed">
               <li className="flex items-start gap-2.5">
-                <ArrowRight size={18} className={`mt-1 text-blue-600 dark:text-blue-400 shrink-0 ${lang === 'ar' ? 'rotate-180' : ''}`} />
+                <ArrowRight size={18} className={`mt-1 text-[#C99B2F] dark:text-[#E8C87A] shrink-0 ${lang === 'ar' ? 'rotate-180' : ''}`} />
                 <span>{lang === 'ar' ? 'طالب هندسة أو تكنولوجيا، أو خريج شغوف بالابتكار.' : 'Engineering or technology student, or a graduate passionate about innovation.'}</span>
               </li>
               <li className="flex items-start gap-2.5">
-                <ArrowRight size={18} className={`mt-1 text-blue-600 dark:text-blue-400 shrink-0 ${lang === 'ar' ? 'rotate-180' : ''}`} />
+                <ArrowRight size={18} className={`mt-1 text-[#C99B2F] dark:text-[#E8C87A] shrink-0 ${lang === 'ar' ? 'rotate-180' : ''}`} />
                 <span>{lang === 'ar' ? 'الالتزام بحضور الفعاليات والمساهمة الفعالة في مشاريع الجمعية.' : "Commitment to attend events and actively contribute to the association's projects."}</span>
               </li>
               <li className="flex items-start gap-2.5">
-                <ArrowRight size={18} className={`mt-1 text-blue-600 dark:text-blue-400 shrink-0 ${lang === 'ar' ? 'rotate-180' : ''}`} />
+                <ArrowRight size={18} className={`mt-1 text-[#C99B2F] dark:text-[#E8C87A] shrink-0 ${lang === 'ar' ? 'rotate-180' : ''}`} />
                 <span>{lang === 'ar' ? 'الموافقة على سياسة الخصوصية وقانون الجمعية الداخلي.' : "Agreement to the privacy policy and the association's internal regulations."}</span>
               </li>
             </ul>
@@ -153,35 +177,13 @@ export default function Home() {
               <button
                 type="button"
                 onClick={() => navigate('/register')}
-                className="btn-gitm btn-gitm-gold w-full md:w-auto min-h-[48px] text-base md:text-lg"
+                className="inline-flex items-center justify-center gap-2 rounded-[3px] bg-[#F6EFE3] px-8 py-3.5 text-sm font-bold text-[#B4552D] shadow-lg transition hover:bg-white w-full md:w-auto min-h-[48px] text-base md:text-lg"
               >
                 <UserPlus size={20} className="md:w-[22px] md:h-[22px]" />
-                <span>{lang === 'ar' ? 'سجل كعضو جديد' : 'Register as a New Member'}</span>
+                <span>{t('home.joinCta')} ↗</span>
               </button>
             )}
-            <button
-              type="button"
-              onClick={() => navigate('/contact')}
-              className="w-full md:w-auto min-h-[48px] btn-gitm btn-gitm-ghost-light w-full md:w-auto min-h-[48px] text-base md:text-lg"
-            >
-              <span>{lang === 'ar' ? 'تواصل معنا للاستفسار' : 'Contact Us for Inquiries'}</span>
-            </button>
           </div>
-        </div>
-      </Section>
-
-      {/* 5. Team Section */}
-      <Section
-        title={t('home.teamTitle')}
-        subtitle={t('home.teamSubtitle')}
-        icon={Users}
-        bgClass="bg-black/5 dark:bg-black/30 backdrop-blur-md"
-        colorTheme="red"
-        linkText={t('home.teamAbout')}
-        linkUrl="/about-us"
-      >
-        <div className="glass-card p-4 md:p-8 rounded-2xl md:rounded-3xl shadow-xl">
-          <LazySection><Suspense fallback={null}><TeamShowcase /></Suspense></LazySection>
         </div>
       </Section>
 

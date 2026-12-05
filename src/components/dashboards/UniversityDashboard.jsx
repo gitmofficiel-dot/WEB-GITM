@@ -177,7 +177,7 @@ export default function UniversityDashboard() {
                   className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all font-semibold text-sm ${
                     activeTab === tab.id
                       ? 'bg-indigo-600 text-white shadow-sm'
-                      : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
+                      : 'text-slate-600 dark:text-slate-400 hover:bg-[#EFE6D2] dark:hover:bg-slate-800'
                   }`}
                 >
                   <Icon size={18} className="shrink-0" />
@@ -198,7 +198,7 @@ export default function UniversityDashboard() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                   {[
                     { title: lang === 'ar' ? 'الأبحاث المشتركة' : 'Joint Research', value: '3', icon: Microscope, color: 'text-indigo-600 bg-indigo-100 dark:bg-indigo-900/30' },
-                    { title: lang === 'ar' ? 'الأوراق العلمية' : 'Published Papers', value: '9', icon: FileText, color: 'text-emerald-600 bg-emerald-100 dark:bg-emerald-900/30' },
+                    { title: lang === 'ar' ? 'الأوراق العلمية' : 'Published Papers', value: '9', icon: FileText, color: 'text-[#173B2C] bg-[#EDE3C8] dark:bg-[#2B2118]/30' },
                     { title: lang === 'ar' ? 'الطلاب المشاركون' : 'Exchange Students', value: '26', icon: Users, color: 'text-blue-600 bg-blue-100 dark:bg-blue-900/30' },
                     { title: lang === 'ar' ? 'المقررات المشتركة' : 'Joint Courses', value: '4', icon: BookOpen, color: 'text-purple-600 bg-purple-100 dark:bg-purple-900/30' },
                   ].map((s, i) => (
@@ -224,12 +224,12 @@ export default function UniversityDashboard() {
                       <p className="text-2xl sm:text-3xl font-bold text-indigo-600 dark:text-indigo-400">92%</p>
                       <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">{lang === 'ar' ? 'معدل رضا الطلاب' : 'Student Satisfaction'}</p>
                     </div>
-                    <div className="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-900/20 text-center">
-                      <p className="text-2xl sm:text-3xl font-bold text-emerald-600 dark:text-emerald-400">4.7/5</p>
+                    <div className="p-4 rounded-xl bg-[#F6EFE3] dark:bg-[#2B2118]/20 text-center">
+                      <p className="text-2xl sm:text-3xl font-bold text-[#173B2C] dark:text-[#2E6B4F]">4.7/5</p>
                       <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">{lang === 'ar' ? 'تقييم المقررات' : 'Course Rating'}</p>
                     </div>
-                    <div className="p-4 rounded-xl bg-amber-50 dark:bg-amber-900/20 text-center">
-                      <p className="text-2xl sm:text-3xl font-bold text-amber-600 dark:text-amber-400">87%</p>
+                    <div className="p-4 rounded-xl bg-[#F6EFE3] dark:bg-[#2B2118]/20 text-center">
+                      <p className="text-2xl sm:text-3xl font-bold text-[#9A4524] dark:text-[#C99B2F]">87%</p>
                       <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">{lang === 'ar' ? 'معدل التخرج' : 'Graduation Rate'}</p>
                     </div>
                   </div>
@@ -274,7 +274,7 @@ export default function UniversityDashboard() {
                             className="w-full min-h-[48px] p-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-base sm:text-sm text-slate-900 dark:text-white focus:ring-2 focus:ring-indigo-500 outline-none"
                           />
                           <div className="flex flex-col-reverse sm:flex-row justify-end gap-2.5">
-                            <button type="button" onClick={() => setShowResearchModal(false)} className="w-full sm:w-auto min-h-[44px] px-4 py-2.5 rounded-xl text-slate-700 dark:text-slate-300 font-bold hover:bg-slate-100 dark:hover:bg-slate-800">{lang === 'ar' ? 'إلغاء' : 'Cancel'}</button>
+                            <button type="button" onClick={() => setShowResearchModal(false)} className="w-full sm:w-auto min-h-[44px] px-4 py-2.5 rounded-xl text-slate-700 dark:text-slate-300 font-bold hover:bg-[#EFE6D2] dark:hover:bg-slate-800">{lang === 'ar' ? 'إلغاء' : 'Cancel'}</button>
                             <button type="button" onClick={handleProposeResearch} className="w-full sm:w-auto min-h-[44px] bg-indigo-600 text-white px-6 py-2.5 rounded-xl font-bold hover:bg-indigo-700">{lang === 'ar' ? 'إرسال الاقتراح' : 'Submit Proposal'}</button>
                           </div>
                         </div>
@@ -291,7 +291,7 @@ export default function UniversityDashboard() {
                           <h4 className="font-bold text-base sm:text-lg text-[#1e3a5f] dark:text-white break-words">{r.title}</h4>
                           <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">{lang === 'ar' ? 'المشرف:' : 'Lead:'} {r.lead} • {r.students} {lang === 'ar' ? 'باحث' : 'Researchers'}</p>
                         </div>
-                        <span className={`px-3 py-1 rounded-full text-xs font-bold shrink-0 ${r.status === 'Active' ? 'bg-emerald-100 text-emerald-700' : 'bg-blue-100 text-blue-700'}`}>{r.status}</span>
+                        <span className={`px-3 py-1 rounded-full text-xs font-bold shrink-0 ${r.status === 'Active' ? 'bg-[#EDE3C8] text-[#122E22]' : 'bg-blue-100 text-blue-700'}`}>{r.status}</span>
                       </div>
                       <div className="flex items-center gap-4 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
                         <span className="flex items-center gap-1.5"><FileText size={14} /> {r.papers} {lang === 'ar' ? 'أوراق منشورة' : 'Published Papers'}</span>
@@ -313,15 +313,15 @@ export default function UniversityDashboard() {
                     <div key={p.id} className="glass-card rounded-2xl p-4 sm:p-6 overflow-hidden border border-slate-200/70 dark:border-slate-800">
                       <h4 className="font-bold text-base sm:text-lg text-[#1e3a5f] dark:text-white mb-4 break-words">{p.title}</h4>
                       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
-                        <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+                        <div className="p-3 rounded-xl bg-[#F6EFE3] dark:bg-slate-800/60">
                           <p className="text-xl sm:text-2xl font-bold text-indigo-600 dark:text-indigo-400">{p.duration}</p>
                           <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">{lang === 'ar' ? 'المدة' : 'Duration'}</p>
                         </div>
-                        <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60">
-                          <p className="text-xl sm:text-2xl font-bold text-emerald-600 dark:text-emerald-400">{p.filled}/{p.spots}</p>
+                        <div className="p-3 rounded-xl bg-[#F6EFE3] dark:bg-slate-800/60">
+                          <p className="text-xl sm:text-2xl font-bold text-[#173B2C] dark:text-[#2E6B4F]">{p.filled}/{p.spots}</p>
                           <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">{lang === 'ar' ? 'المقاعد' : 'Spots Filled'}</p>
                         </div>
-                        <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 flex flex-col justify-center">
+                        <div className="p-3 rounded-xl bg-[#F6EFE3] dark:bg-slate-800/60 flex flex-col justify-center">
                           <div className="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-3">
                             <div className="bg-indigo-500 h-3 rounded-full" style={{ width: `${(p.filled / p.spots) * 100}%` }} />
                           </div>
@@ -345,7 +345,7 @@ export default function UniversityDashboard() {
                     <div key={i} className="p-4 sm:p-5 border border-slate-200 dark:border-slate-800 rounded-2xl bg-white dark:bg-slate-900/50">
                       <div className="flex justify-between items-start gap-2 mb-2">
                         <h4 className="font-bold text-base text-[#1e3a5f] dark:text-white break-words">{c.name}</h4>
-                        <span className={`px-2.5 py-1 text-xs rounded-full uppercase font-bold shrink-0 ${c.status === 'Active' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}`}>{c.status}</span>
+                        <span className={`px-2.5 py-1 text-xs rounded-full uppercase font-bold shrink-0 ${c.status === 'Active' ? 'bg-[#EDE3C8] text-[#122E22]' : 'bg-[#F3E6C8] text-[#7E3A1E]'}`}>{c.status}</span>
                       </div>
                       <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 flex items-center gap-2 mb-1.5"><Users size={14} /> {c.students} {lang === 'ar' ? 'طالب' : 'Students'}</p>
                       <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 flex items-center gap-2"><GraduationCap size={14} /> {c.professor}</p>

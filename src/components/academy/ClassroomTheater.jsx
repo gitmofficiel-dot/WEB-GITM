@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, {useState, useEffect, lazy, Suspense} from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
@@ -9,9 +9,9 @@ import {
 import { db } from '../../config/firebase';
 import { doc, getDoc } from 'firebase/firestore';
 import { useLanguage } from '../../context/LanguageContext';
-import HardwareLab from './HardwareLab';
+const HardwareLab = lazy(() => import('./HardwareLab'));
 import CANBusSimulator from './CANBusSimulator';
-import IoTTelemetryDashboard from './IoTTelemetryDashboard';
+const IoTTelemetryDashboard = lazy(() => import('./IoTTelemetryDashboard'));
 import DOMPurify from 'dompurify';
 
 // Helper to extract YouTube ID
@@ -34,7 +34,7 @@ const CurriculumSidebar = ({ course, activeIds, setActiveIds, completedLessons }
 
   return (
     <div className="w-full lg:w-80 bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 flex flex-col h-full overflow-hidden">
-      <div className="p-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 sticky top-0 z-10">
+      <div className="p-4 border-b border-slate-200 dark:border-slate-800 bg-[#F6EFE3] dark:bg-slate-900 sticky top-0 z-10">
         <h3 className="font-bold text-[#1e3a5f] dark:text-white">{lang === 'ar' ? 'فهرس المسار' : 'Curriculum'}</h3>
         
         {/* Progress Bar */}
@@ -45,7 +45,7 @@ const CurriculumSidebar = ({ course, activeIds, setActiveIds, completedLessons }
           </div>
           <div className="w-full h-1.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
             <motion.div 
-              className="h-full bg-teal-500"
+              className="h-full bg-[#B4552D]"
               initial={{ width: 0 }}
               animate={{ width: `${(completedLessons.length / Math.max(1, course.modules.reduce((acc, m) => acc + m.lessons.length, 0))) * 100}%` }}
               transition={{ duration: 0.5 }}
@@ -59,10 +59,10 @@ const CurriculumSidebar = ({ course, activeIds, setActiveIds, completedLessons }
           <div key={mod.id} className="mb-2">
             <button 
               onClick={() => toggleModule(mod.id)}
-              className="w-full flex items-center justify-between p-3 bg-slate-50 dark:bg-slate-800/50 hover:bg-slate-100 dark:hover:bg-slate-50 dark:bg-slate-800 rounded-xl transition-colors text-left"
+              className="w-full flex items-center justify-between p-3 bg-[#F6EFE3] dark:bg-slate-800/50 hover:bg-[#EFE6D2] dark:hover:bg-[#F6EFE3] dark:bg-slate-800 rounded-xl transition-colors text-left"
             >
               <div className="flex flex-col">
-                 <span className="text-xs font-bold text-teal-600 dark:text-teal-400 mb-1">{lang === 'ar' ? 'الوحدة' : 'Module'} {modIdx + 1}</span>
+                 <span className="text-xs font-bold text-[#9A4524] dark:text-[#C99B2F] mb-1">{lang === 'ar' ? 'الوحدة' : 'Module'} {modIdx + 1}</span>
                  <span className="font-bold text-sm text-[#1e3a5f] dark:text-slate-200">{mod.title}</span>
               </div>
               {expandedModules.includes(mod.id) ? <ChevronDown size={18} className="text-slate-600 dark:text-slate-400" /> : <ChevronRight size={18} className="text-slate-600 dark:text-slate-400" />}
@@ -87,14 +87,14 @@ const CurriculumSidebar = ({ course, activeIds, setActiveIds, completedLessons }
                           onClick={() => setActiveIds({ moduleId: mod.id, lessonId: lesson.id })}
                           className={`w-full flex items-center gap-3 p-2.5 rounded-lg text-left transition-all ${
                             isActive 
-                              ? 'bg-teal-50 dark:bg-teal-900/30 text-teal-700 dark:text-teal-300' 
-                              : 'hover:bg-slate-50 dark:hover:bg-slate-50/ dark:bg-slate-800/ text-slate-600 dark:text-slate-400'
+                              ? 'bg-[#F6EFE3] dark:bg-[#2B2118]/30 text-[#7E3A1E] dark:text-[#C9A86A]' 
+                              : 'hover:bg-[#F6EFE3] dark:hover:bg-[#F6EFE3]/ dark:bg-slate-800/ text-slate-600 dark:text-slate-400'
                           }`}
                         >
                           {isCompleted ? (
-                            <CheckCircle size={16} className="text-emerald-500 shrink-0" />
+                            <CheckCircle size={16} className="text-[#1E4D3B] shrink-0" />
                           ) : (
-                            <PlayCircle size={16} className={`${isActive ? 'text-teal-500' : 'text-slate-600 dark:text-slate-400'} shrink-0`} />
+                            <PlayCircle size={16} className={`${isActive ? 'text-[#B4552D]' : 'text-slate-600 dark:text-slate-400'} shrink-0`} />
                           )}
                           <span className={`text-sm flex-1 ${isActive ? 'font-bold' : 'font-medium'}`}>
                             {lessonIdx + 1}. {lesson.title}
@@ -136,7 +136,7 @@ const ClassroomTabs = ({ lesson, courseDescription }) => {
             onClick={() => setActiveTab(tab.id)}
             className={`flex items-center gap-2 px-6 py-4 font-bold text-sm transition-colors border-b-2 whitespace-nowrap ${
               activeTab === tab.id 
-                ? 'border-teal-500 text-teal-600 dark:text-teal-400 bg-teal-50/50 dark:bg-teal-900/10' 
+                ? 'border-[#B4552D] text-[#9A4524] dark:text-[#C99B2F] bg-[#F6EFE3]/50 dark:bg-[#2B2118]/10' 
                 : 'border-transparent text-slate-500 hover:text-slate-700 dark:hover:text-slate-600 dark:text-slate-300'
             }`}
           >
@@ -166,24 +166,24 @@ const ClassroomTabs = ({ lesson, courseDescription }) => {
             )}
 
             {activeTab === 'ai-tutor' && (
-              <div className="bg-slate-50 dark:bg-slate-800/50 rounded-2xl border border-slate-200 dark:border-slate-700 h-[400px] flex flex-col overflow-hidden relative">
+              <div className="bg-[#F6EFE3] dark:bg-slate-800/50 rounded-2xl border border-slate-200 dark:border-slate-700 h-[400px] flex flex-col overflow-hidden relative">
                 <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-5 pointer-events-none">
                   <Bot size={200} />
                 </div>
-                <div className="p-4 bg-teal-500/10 border-b border-teal-500/20 flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-teal-500 text-white flex items-center justify-center">
+                <div className="p-4 bg-[#B4552D]/10 border-b border-[#B4552D]/20 flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-full bg-[#B4552D] text-white flex items-center justify-center">
                     <Bot size={20} />
                   </div>
                   <div>
                     <h4 className="font-bold text-[#1e3a5f] dark:text-white">GITM AI Tutor</h4>
-                    <p className="text-xs text-teal-600 dark:text-teal-400 font-medium">{lang === 'ar' ? 'اسألني أي شيء عن هذا الدرس' : 'Ask me anything about this lesson'}</p>
+                    <p className="text-xs text-[#9A4524] dark:text-[#C99B2F] font-medium">{lang === 'ar' ? 'اسألني أي شيء عن هذا الدرس' : 'Ask me anything about this lesson'}</p>
                   </div>
                 </div>
                 
                 <div className="flex-1 overflow-y-auto p-4 space-y-4">
                   {/* Mock message from AI */}
                   <div className="flex gap-3 max-w-[85%]">
-                    <div className="w-8 h-8 shrink-0 rounded-full bg-teal-500 text-white flex items-center justify-center">
+                    <div className="w-8 h-8 shrink-0 rounded-full bg-[#B4552D] text-white flex items-center justify-center">
                       <Bot size={16} />
                     </div>
                     <div className="bg-white dark:bg-slate-700 p-3 rounded-2xl rounded-tl-sm border border-slate-200 dark:border-slate-600 text-sm text-slate-700 dark:text-slate-200 shadow-sm">
@@ -197,9 +197,9 @@ const ClassroomTabs = ({ lesson, courseDescription }) => {
                     <input 
                       type="text" 
                       placeholder={lang === 'ar' ? 'اكتب سؤالك هنا...' : 'Type your question here...'} 
-                      className="w-full bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 pr-12 focus:outline-none focus:ring-2 focus:ring-teal-500 text-slate-700 dark:text-slate-200 text-sm"
+                      className="w-full bg-[#EFE6D2] dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 pr-12 focus:outline-none focus:ring-2 focus:ring-[#B4552D] text-slate-700 dark:text-slate-200 text-sm"
                     />
-                    <button className="absolute right-2 text-white bg-teal-500 hover:bg-teal-600 p-2 rounded-lg transition-colors">
+                    <button className="absolute right-2 text-white bg-[#B4552D] hover:bg-[#9A4524] p-2 rounded-lg transition-colors">
                       <Send size={16} className={lang === 'ar' ? 'rotate-180' : ''} />
                     </button>
                   </div>
@@ -210,7 +210,7 @@ const ClassroomTabs = ({ lesson, courseDescription }) => {
             {activeTab === 'downloads' && (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {lesson?.attachmentUrl ? (
-                  <a href={lesson.attachmentUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 p-4 border border-slate-200 dark:border-slate-700 rounded-xl hover:border-teal-500 transition-colors group">
+                  <a href={lesson.attachmentUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 p-4 border border-slate-200 dark:border-slate-700 rounded-xl hover:border-[#B4552D] transition-colors group">
                      <div className="w-12 h-12 bg-indigo-50 dark:bg-indigo-900/30 rounded-lg flex items-center justify-center text-indigo-500 group-hover:scale-110 transition-transform">
                        <Code size={24} />
                      </div>
@@ -218,7 +218,7 @@ const ClassroomTabs = ({ lesson, courseDescription }) => {
                        <h4 className="font-bold text-[#1e3a5f] dark:text-white">{lang === 'ar' ? 'ملفات المشروع' : 'Project Files'}</h4>
                        <p className="text-xs text-slate-500">ZIP / PDF Archive</p>
                      </div>
-                     <Download size={20} className="ml-auto text-slate-600 dark:text-slate-300 group-hover:text-teal-500" />
+                     <Download size={20} className="ml-auto text-slate-600 dark:text-slate-300 group-hover:text-[#B4552D]" />
                   </a>
                 ) : (
                   <p className="text-slate-500 italic">{lang === 'ar' ? 'لا توجد مرفقات لهذا الدرس' : 'No attachments for this lesson'}</p>
@@ -227,32 +227,32 @@ const ClassroomTabs = ({ lesson, courseDescription }) => {
             )}
 
             {activeTab === 'visuals' && (
-              <div className="flex flex-col gap-4 border border-slate-200 dark:border-slate-700 rounded-2xl bg-slate-50 dark:bg-slate-800/60 p-6">
+              <div className="flex flex-col gap-4 border border-slate-200 dark:border-slate-700 rounded-2xl bg-[#F6EFE3] dark:bg-slate-800/60 p-6">
                 <div className="flex justify-between items-center pb-3 border-b border-slate-200 dark:border-slate-700">
                   <div className="flex items-center gap-2">
-                    <ImageIcon size={20} className="text-cyan-500" />
+                    <ImageIcon size={20} className="text-[#B4552D]" />
                     <h4 className="font-bold text-sm text-[#1e3a5f] dark:text-white">
                       {lang === 'ar' ? 'المخطط الهندسي والبنية التفاعلية للدرس' : 'Lesson Schematic & Architecture Blueprint'}
                     </h4>
                   </div>
-                  <span className="text-xs px-2.5 py-1 rounded-full bg-cyan-500/10 text-cyan-500 font-mono font-bold">
+                  <span className="text-xs px-2.5 py-1 rounded-full bg-[#B4552D]/10 text-[#B4552D] font-mono font-bold">
                     {lesson?.title || 'Interactive Schematic v2.4'}
                   </span>
                 </div>
 
                 {/* Interactive Schematic Board */}
-                <div className="relative aspect-video max-h-72 w-full rounded-xl bg-slate-900 border border-cyan-500/30 overflow-hidden flex items-center justify-center p-4">
+                <div className="relative aspect-video max-h-72 w-full rounded-xl bg-slate-900 border border-[#B4552D]/30 overflow-hidden flex items-center justify-center p-4">
                   <div className="absolute inset-0 bg-grid-white/[0.05] bg-[size:20px_20px]" />
                   
                   {/* Schematic Interactive Elements */}
                   <div className="relative z-10 flex flex-wrap items-center justify-center gap-3 md:gap-6 text-center">
-                    <div className="p-3 bg-cyan-950/80 border border-cyan-400/50 rounded-xl shadow-lg hover:scale-105 transition-transform cursor-pointer">
+                    <div className="p-3 bg-[#1E1710]/80 border border-[#C99B2F]/50 rounded-xl shadow-lg hover:scale-105 transition-transform cursor-pointer">
                       <span className="text-xl">🎛️</span>
-                      <p className="text-xs font-mono font-bold text-cyan-300 mt-1">MCU Controller</p>
+                      <p className="text-xs font-mono font-bold text-[#C9A86A] mt-1">MCU Controller</p>
                       <span className="text-[10px] text-gray-400">STM32 / ESP32</span>
                     </div>
 
-                    <div className="text-cyan-400 font-mono text-sm">➔ [SPI / I2C] ➔</div>
+                    <div className="text-[#C99B2F] font-mono text-sm">➔ [SPI / I2C] ➔</div>
 
                     <div className="p-3 bg-blue-950/80 border border-blue-400/50 rounded-xl shadow-lg hover:scale-105 transition-transform cursor-pointer">
                       <span className="text-xl">📡</span>
@@ -262,9 +262,9 @@ const ClassroomTabs = ({ lesson, courseDescription }) => {
 
                     <div className="text-blue-400 font-mono text-sm">➔ [MQTT] ➔</div>
 
-                    <div className="p-3 bg-emerald-950/80 border border-emerald-400/50 rounded-xl shadow-lg hover:scale-105 transition-transform cursor-pointer">
+                    <div className="p-3 bg-[#0E241B]/80 border border-[#2E6B4F]/50 rounded-xl shadow-lg hover:scale-105 transition-transform cursor-pointer">
                       <span className="text-xl">☁️</span>
-                      <p className="text-xs font-mono font-bold text-emerald-300 mt-1">GITM Cloud Sync</p>
+                      <p className="text-xs font-mono font-bold text-[#7A9B7E] mt-1">GITM Cloud Sync</p>
                       <span className="text-[10px] text-gray-400">Real-time Telemetry</span>
                     </div>
                   </div>
@@ -276,7 +276,7 @@ const ClassroomTabs = ({ lesson, courseDescription }) => {
                     href={lesson?.attachmentUrl || '#'} 
                     target="_blank" 
                     rel="noreferrer"
-                    className="text-cyan-500 flex items-center gap-1.5 font-bold hover:underline"
+                    className="text-[#B4552D] flex items-center gap-1.5 font-bold hover:underline"
                   >
                     <ZoomIn size={14} /> {lang === 'ar' ? 'تحميل المخطط بدقة عالية (PDF)' : 'Download Full Blueprint (PDF)'}
                   </a>
@@ -286,7 +286,7 @@ const ClassroomTabs = ({ lesson, courseDescription }) => {
 
             {activeTab === 'lab' && (
               <div className="w-full">
-                 <HardwareLab />
+                 <Suspense fallback={<div className="p-6 text-center text-gray-500">Loading...</div>}><HardwareLab /></Suspense>
               </div>
             )}
 
@@ -298,7 +298,7 @@ const ClassroomTabs = ({ lesson, courseDescription }) => {
 
             {activeTab === 'telemetry' && (
               <div className="w-full">
-                 <IoTTelemetryDashboard />
+                 <Suspense fallback={<div className="p-6 text-center text-gray-500">Loading...</div>}><IoTTelemetryDashboard /></Suspense>
               </div>
             )}
           </motion.div>
@@ -353,7 +353,7 @@ export default function ClassroomTheater() {
   if (loading) {
     return (
       <div className="min-h-screen grid-bg flex items-center justify-center">
-        <Loader2 className="w-12 h-12 text-teal-500 animate-spin" />
+        <Loader2 className="w-12 h-12 text-[#B4552D] animate-spin" />
       </div>
     );
   }
@@ -381,17 +381,17 @@ export default function ClassroomTheater() {
   const videoId = getYoutubeId(activeLesson?.videoUrl);
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[#0a0f1a] flex flex-col" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
+    <div className="min-h-screen bg-[#F6EFE3] dark:bg-[#0a0f1a] flex flex-col" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
       {/* Top Navigation */}
       <div className="h-16 bg-[#1e3a5f] dark:bg-[#0a0f1a] border-b border-slate-200 dark:border-slate-700 flex items-center px-4 md:px-6 justify-between sticky top-0 z-50">
         <div className="flex items-center gap-4">
-          <button onClick={() => navigate('/academy')} className="text-slate-600 dark:text-slate-300 hover:text-white transition-colors p-2 hover:bg-slate-50 dark:bg-slate-800 rounded-lg">
+          <button onClick={() => navigate('/academy')} className="text-slate-600 dark:text-slate-300 hover:text-white transition-colors p-2 hover:bg-[#F6EFE3] dark:bg-slate-800 rounded-lg">
             <ArrowLeft size={20} className={lang === 'ar' ? 'rotate-180' : ''} />
           </button>
           <div className="hidden sm:block w-px h-6 bg-slate-700"></div>
           <div>
             <h1 className="text-white font-bold text-sm md:text-base line-clamp-1">{course.title}</h1>
-            <span className="text-teal-400 text-xs font-bold bg-teal-500/10 px-2 py-0.5 rounded">{course.track}</span>
+            <span className="text-[#C99B2F] text-xs font-bold bg-[#B4552D]/10 px-2 py-0.5 rounded">{course.track}</span>
           </div>
         </div>
       </div>
@@ -410,7 +410,7 @@ export default function ClassroomTheater() {
         </div>
 
         {/* Video Player & Tabs */}
-        <div className="flex-1 overflow-y-auto bg-slate-100 dark:bg-[#0f172a]">
+        <div className="flex-1 overflow-y-auto bg-[#EFE6D2] dark:bg-[#0f172a]">
           <div className="w-full max-w-5xl mx-auto p-4 md:p-6 lg:p-8">
             
             {/* Distraction-Free Video Player */}
@@ -445,8 +445,8 @@ export default function ClassroomTheater() {
                   onClick={() => toggleComplete(activeLesson.id)}
                   className={`px-6 py-2.5 rounded-xl font-bold flex items-center gap-2 transition-all shadow-lg ${
                     completedLessons.includes(activeLesson.id)
-                      ? 'bg-emerald-500 text-white shadow-emerald-500/30'
-                      : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-teal-500'
+                      ? 'bg-[#1E4D3B] text-white shadow-[#1E4D3B]/30'
+                      : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-[#B4552D]'
                   }`}
                 >
                   <CheckCircle size={18} />

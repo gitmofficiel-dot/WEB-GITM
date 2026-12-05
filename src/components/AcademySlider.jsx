@@ -10,10 +10,10 @@ const StarRating = ({ rating }) => (
       <Star
         key={star}
         size={14}
-        className={star <= Math.floor(rating) ? 'text-yellow-400 fill-yellow-400' : 'text-slate-400 dark:text-slate-600'}
+        className={star <= Math.floor(rating) ? 'text-[#C99B2F] fill-[#C99B2F]' : 'text-slate-400 dark:text-slate-600'}
       />
     ))}
-    <span className="text-xs sm:text-sm font-bold text-amber-600 dark:text-yellow-400 ml-1 rtl:ml-0 rtl:mr-1">{rating}</span>
+    <span className="text-xs sm:text-sm font-bold text-[#9A4524] dark:text-[#C99B2F] ml-1 rtl:ml-0 rtl:mr-1">{rating}</span>
   </div>
 );
 
@@ -88,7 +88,7 @@ const CourseCard = ({ course, lang }) => {
               </span>
               <div className="flex items-center gap-1.5">
                 {isCompleted && <Award size={14} className="text-gitm-clay" />}
-                <span className={`text-xs font-bold ${isCompleted ? 'text-gitm-clay dark:text-emerald-400' : isNew ? 'text-slate-600 dark:text-slate-300' : 'text-gitm-goldDeep dark:text-gitm-gold'}`}>
+                <span className={`text-xs font-bold ${isCompleted ? 'text-gitm-clay dark:text-[#2E6B4F]' : isNew ? 'text-slate-600 dark:text-slate-300' : 'text-gitm-goldDeep dark:text-gitm-gold'}`}>
                   {isCompleted
                     ? (lang === 'ar' ? '✓ مكتمل' : '✓ Completed')
                     : isNew
@@ -97,11 +97,11 @@ const CourseCard = ({ course, lang }) => {
                 </span>
               </div>
             </div>
-            <div className="w-full bg-slate-100 dark:bg-gitm-mutedLight/60 rounded-full h-2 overflow-hidden">
+            <div className="w-full bg-[#EFE6D2] dark:bg-gitm-mutedLight/60 rounded-full h-2 overflow-hidden">
               <div
                 className={`h-full rounded-full transition-all duration-700 ${
                   isCompleted
-                    ? 'bg-gradient-to-r from-emerald-400 to-gitm-clay'
+                    ? 'bg-gradient-to-r from-[#2E6B4F] to-gitm-clay'
                     : 'bg-gradient-to-r from-gitm-clay to-gitm-gold'
                 }`}
                 style={{ width: `${course.progress}%` }}
@@ -128,7 +128,7 @@ const AcademySlider = () => {
   };
 
   return (
-    <section className="py-4 md:py-16 bg-transparent md:bg-slate-50/50 md:dark:bg-gray-800/30 overflow-hidden">
+    <section className="py-4 md:py-16 bg-transparent md:bg-[#F6EFE3]/50 md:dark:bg-gray-800/30 overflow-hidden">
       <div className="container mx-auto px-0 md:px-4">
         {/* Header */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 md:mb-12 gap-4">
@@ -147,7 +147,7 @@ const AcademySlider = () => {
             <button
               type="button"
               onClick={() => scroll('left')}
-              className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-white dark:bg-gitm-cardDark border border-gitm-sandDeep dark:border-gitm-mutedLight hover:bg-emerald-50 dark:hover:bg-gitm-clayDeep/30 text-gitm-mutedLight dark:text-gitm-sandDeep hover:text-gitm-clay dark:hover:text-gitm-gold transition-all duration-300 shadow-sm hover:shadow-md"
+              className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-white dark:bg-gitm-cardDark border border-gitm-sandDeep dark:border-gitm-mutedLight hover:bg-[#F6EFE3] dark:hover:bg-gitm-clayDeep/30 text-gitm-mutedLight dark:text-gitm-sandDeep hover:text-gitm-clay dark:hover:text-gitm-gold transition-all duration-300 shadow-sm hover:shadow-md"
               aria-label="Scroll left"
             >
               <ChevronLeft size={20} />
@@ -155,7 +155,7 @@ const AcademySlider = () => {
             <button
               type="button"
               onClick={() => scroll('right')}
-              className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-white dark:bg-gitm-cardDark border border-gitm-sandDeep dark:border-gitm-mutedLight hover:bg-emerald-50 dark:hover:bg-gitm-clayDeep/30 text-gitm-mutedLight dark:text-gitm-sandDeep hover:text-gitm-clay dark:hover:text-gitm-gold transition-all duration-300 shadow-sm hover:shadow-md"
+              className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-white dark:bg-gitm-cardDark border border-gitm-sandDeep dark:border-gitm-mutedLight hover:bg-[#F6EFE3] dark:hover:bg-gitm-clayDeep/30 text-gitm-mutedLight dark:text-gitm-sandDeep hover:text-gitm-clay dark:hover:text-gitm-gold transition-all duration-300 shadow-sm hover:shadow-md"
               aria-label="Scroll right"
             >
               <ChevronRight size={20} />

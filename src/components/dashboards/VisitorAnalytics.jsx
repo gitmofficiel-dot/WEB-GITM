@@ -90,10 +90,10 @@ export default function VisitorAnalytics() {
       {/* KPI Cards — Single column on 375px mobile, 2 on sm, 4 on lg */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {[
-          { icon: Users, label: lang === 'ar' ? 'الأعضاء المسجلين' : 'Registered Members', value: stats.totalMembers, color: 'from-blue-500 to-cyan-500' },
-          { icon: MousePointerClick, label: lang === 'ar' ? 'سجلات المشاريع' : 'Project Records', value: stats.totalProjects, color: 'from-emerald-500 to-teal-500' },
+          { icon: Users, label: lang === 'ar' ? 'الأعضاء المسجلين' : 'Registered Members', value: stats.totalMembers, color: 'from-blue-500 to-[#B4552D]' },
+          { icon: MousePointerClick, label: lang === 'ar' ? 'سجلات المشاريع' : 'Project Records', value: stats.totalProjects, color: 'from-[#1E4D3B] to-[#B4552D]' },
           { icon: Clock, label: lang === 'ar' ? 'الفعاليات والمعارض' : 'Events & Exhibitions', value: stats.totalEvents, color: 'from-purple-500 to-indigo-500' },
-          { icon: Monitor, label: lang === 'ar' ? 'سجلات الأخبار' : 'News Records', value: stats.totalArticles, color: 'from-orange-500 to-rose-500' },
+          { icon: Monitor, label: lang === 'ar' ? 'سجلات الأخبار' : 'News Records', value: stats.totalArticles, color: 'from-[#B4552D] to-rose-500' },
         ].map((kpi, i) => (
           <motion.div
             key={i}
@@ -133,9 +133,9 @@ export default function VisitorAnalytics() {
           </h4>
 
           {loading ? (
-            <div className="h-[240px] sm:h-[300px] w-full rounded-xl bg-slate-100 dark:bg-slate-800 animate-pulse" />
+            <div className="h-[240px] sm:h-[300px] w-full rounded-xl bg-[#EFE6D2] dark:bg-slate-800 animate-pulse" />
           ) : eventData.length === 0 ? (
-            <div className="h-[180px] w-full flex items-center justify-center rounded-xl bg-slate-50 dark:bg-slate-900/50 border border-slate-200/70 dark:border-slate-800 text-sm text-slate-600 dark:text-slate-300 text-center px-4">
+            <div className="h-[180px] w-full flex items-center justify-center rounded-xl bg-[#F6EFE3] dark:bg-slate-900/50 border border-slate-200/70 dark:border-slate-800 text-sm text-slate-600 dark:text-slate-300 text-center px-4">
               {lang === 'ar' ? 'لا توجد بيانات تفاعل للفعاليات حالياً.' : 'No event engagement data available yet.'}
             </div>
           ) : (
@@ -147,7 +147,7 @@ export default function VisitorAnalytics() {
                   <YAxis dataKey="name" type="category" stroke="#64748b" fontSize={12} tickLine={false} axisLine={false} width={88} />
                   <Tooltip content={<CustomTooltip />} cursor={{ fill: 'transparent' }} />
                   <Bar dataKey="views" name={lang === 'ar' ? 'مشاهدات' : 'Views'} fill="#f43f5e" radius={[0, 4, 4, 0]} barSize={12} />
-                  <Bar dataKey="clicks" name={lang === 'ar' ? 'تسجيلات' : 'Registrations'} fill="#f59e0b" radius={[0, 4, 4, 0]} barSize={12} />
+                  <Bar dataKey="clicks" name={lang === 'ar' ? 'تسجيلات' : 'Registrations'} fill="#C99B2F" radius={[0, 4, 4, 0]} barSize={12} />
                 </BarChart>
               </ResponsiveContainer>
             </div>

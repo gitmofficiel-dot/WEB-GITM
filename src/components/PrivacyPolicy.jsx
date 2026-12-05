@@ -6,7 +6,7 @@ export default function PrivacyPolicy() {
   
   return (
     <div className="max-w-4xl mx-auto p-6 md:p-12 glass rounded-2xl mt-10">
-      <h1 className="text-3xl md:text-5xl font-bold mb-8 text-cyan-400">
+      <h1 className="text-3xl md:text-5xl font-bold mb-8 text-[#C99B2F]">
         {lang === 'ar' ? 'سياسة الخصوصية' : 'Privacy Policy'}
       </h1>
     <p className="text-sm text-gray-500 dark:text-gray-400 mb-6">{lang === 'ar' ? 'آخر تحديث: 4 ديسمبر 2026' : 'Last updated: 4 December 2026'}</p>

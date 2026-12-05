@@ -19,7 +19,7 @@ const NewsCoverImage = ({ src, alt }) => {
   }, [src]);
 
   return (
-    <div className="relative aspect-video w-full overflow-hidden bg-gradient-to-br from-teal-500/15 via-cyan-500/15 to-blue-600/20 dark:from-teal-950/60 dark:via-slate-800 dark:to-cyan-950/50">
+    <div className="relative aspect-video w-full overflow-hidden bg-gradient-to-br from-[#B4552D]/15 via-[#B4552D]/15 to-blue-600/20 dark:from-[#1E1710]/60 dark:via-slate-800 dark:to-[#1E1710]/50">
       {!loaded && !failed && src && (
         <div className="absolute inset-0 animate-pulse bg-slate-200 dark:bg-slate-800" />
       )}
@@ -34,8 +34,8 @@ const NewsCoverImage = ({ src, alt }) => {
           }`}
         />
       ) : (
-        <div className="w-full h-full flex items-center justify-center text-teal-700 dark:text-cyan-300">
-          <div className="w-12 h-12 rounded-2xl bg-white/85 dark:bg-slate-900/80 flex items-center justify-center shadow-sm border border-teal-200/70 dark:border-cyan-500/30">
+        <div className="w-full h-full flex items-center justify-center text-[#7E3A1E] dark:text-[#C9A86A]">
+          <div className="w-12 h-12 rounded-2xl bg-white/85 dark:bg-slate-900/80 flex items-center justify-center shadow-sm border border-[#E4D5B0]/70 dark:border-[#B4552D]/30">
             <Newspaper size={26} />
           </div>
         </div>
@@ -109,7 +109,7 @@ export default function NewsPage() {
         <h1 className="text-2xl sm:text-3xl md:text-5xl font-black text-slate-900 dark:text-white mb-3 md:mb-4 leading-tight">
           {lang === 'ar' ? 'أحدث الإعلانات والأخبار' : 'Latest Announcements & News'}
         </h1>
-        <div className="w-20 md:w-24 h-1.5 bg-gradient-to-r from-teal-500 to-cyan-500 md:mx-auto mb-4 md:mb-6 rounded-full" />
+        <div className="w-20 md:w-24 h-1.5 bg-gradient-to-r from-[#B4552D] to-[#B4552D] md:mx-auto mb-4 md:mb-6 rounded-full" />
         <p className="text-slate-700 dark:text-slate-300 text-sm sm:text-base md:text-lg leading-relaxed">
           {lang === 'ar'
             ? 'ابق على اطلاع بآخر أخبار التكنولوجيا والشراكات وإنجازات فريقنا.'
@@ -145,7 +145,7 @@ export default function NewsPage() {
           ))}
         </div>
       ) : currentNews.length === 0 ? (
-        <div className="text-center py-12 px-4 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+        <div className="text-center py-12 px-4 rounded-2xl bg-[#F6EFE3] dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
           <AlertCircle className="w-12 h-12 text-slate-400 mx-auto mb-3 opacity-70" />
           <h3 className="text-lg md:text-xl font-bold text-slate-900 dark:text-white mb-1">
             {lang === 'ar' ? 'لا توجد أخبار مطابقة.' : 'No news found.'}
@@ -166,7 +166,7 @@ export default function NewsPage() {
                     transition={{ duration: 0.3 }}
                     key={news.id}
                     onClick={() => navigate(`/news/${news.id}`)}
-                    className="group flex flex-col w-full rounded-2xl md:rounded-3xl overflow-hidden cursor-pointer bg-white dark:bg-slate-800 shadow-md hover:shadow-2xl hover:shadow-cyan-500/15 hover:-translate-y-1 transition-all duration-300 border border-slate-200 dark:border-slate-700 hover:border-cyan-300 dark:hover:border-cyan-500/50"
+                    className="group flex flex-col w-full rounded-2xl md:rounded-3xl overflow-hidden cursor-pointer bg-white dark:bg-slate-800 shadow-md hover:shadow-2xl hover:shadow-[#B4552D]/15 hover:-translate-y-1 transition-all duration-300 border border-slate-200 dark:border-slate-700 hover:border-[#C9A86A] dark:hover:border-[#B4552D]/50"
                   >
                     {/* 16:9 Cover Image with Unified Fallback & Skeleton */}
                     <NewsCoverImage
@@ -177,18 +177,18 @@ export default function NewsPage() {
                     <div className="p-4 md:p-6 flex flex-col flex-grow">
                       {/* Source & Date separated cleanly above title */}
                       <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5 text-xs text-slate-600 dark:text-slate-300">
-                        <div className="flex items-center gap-1.5 font-semibold text-teal-700 dark:text-cyan-400">
+                        <div className="flex items-center gap-1.5 font-semibold text-[#7E3A1E] dark:text-[#C99B2F]">
                           <CalendarIcon size={14} className="shrink-0" />
                           <span>{news.date || 'TBA'}</span>
                         </div>
                         {news.source && (
-                          <span className="font-bold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 px-2.5 py-1 rounded-full">
+                          <span className="font-bold bg-[#EFE6D2] dark:bg-slate-700 text-slate-700 dark:text-slate-200 px-2.5 py-1 rounded-full">
                             {news.source}
                           </span>
                         )}
                       </div>
 
-                      <h3 className="text-base sm:text-lg md:text-xl font-bold text-slate-900 dark:text-white leading-snug line-clamp-2 break-words group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors">
+                      <h3 className="text-base sm:text-lg md:text-xl font-bold text-slate-900 dark:text-white leading-snug line-clamp-2 break-words group-hover:text-[#9A4524] dark:group-hover:text-[#C99B2F] transition-colors">
                         {getLocalized(news, 'title', lang)}
                       </h3>
                     </div>

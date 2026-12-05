@@ -56,10 +56,10 @@ function TechNode({ position, color, label, icon: Icon, testData }) {
         >
           <boxGeometry args={[1, 1, 1]} />
           <meshStandardMaterial 
-            color={hovered ? '#06b6d4' : color} 
+            color={hovered ? '#B4552D' : color} 
             metalness={0.8}
             roughness={0.2}
-            emissive={active ? '#06b6d4' : '#000'}
+            emissive={active ? '#B4552D' : '#000'}
             emissiveIntensity={0.5}
           />
         </mesh>
@@ -67,21 +67,21 @@ function TechNode({ position, color, label, icon: Icon, testData }) {
         {/* HTML Overlay attached to the 3D object */}
         {(hovered || active) && (
           <Html position={[0, 1.5, 0]} center>
-              <div className="bg-white/ dark:bg-slate-900/ backdrop-blur-md border border-cyan-500/30 text-white p-3 rounded-xl shadow-2xl w-48 animate-fade-in-up pointer-events-none">
-                <div className="flex items-center gap-2 mb-2 text-cyan-400">
+              <div className="bg-white/ dark:bg-slate-900/ backdrop-blur-md border border-[#B4552D]/30 text-white p-3 rounded-xl shadow-2xl w-48 animate-fade-in-up pointer-events-none">
+                <div className="flex items-center gap-2 mb-2 text-[#C99B2F]">
                   <Icon size={16} />
                   <h4 className="font-bold text-sm font-sans font-bold tracking-tight">{label}</h4>
                 </div>
                 {active && testData ? (
                   <div className="text-xs text-slate-600 dark:text-slate-300 space-y-1">
-                    <p className="text-emerald-400 font-bold mb-2">Status: Active & Streaming</p>
-                    <div className="font-mono bg-slate-50 dark:bg-slate-800 p-2 rounded border border-slate-200 dark:border-slate-700 text-[10px] break-words overflow-y-auto max-h-32 scrollbar-thin scrollbar-thumb-slate-600">
+                    <p className="text-[#2E6B4F] font-bold mb-2">Status: Active & Streaming</p>
+                    <div className="font-mono bg-[#F6EFE3] dark:bg-slate-800 p-2 rounded border border-slate-200 dark:border-slate-700 text-[10px] break-words overflow-y-auto max-h-32 scrollbar-thin scrollbar-thumb-slate-600">
                       <span className="text-pink-400">ID:</span> {testData.id} <br/>
                       {testData.title && <><span className="text-purple-400">Title:</span> {testData.title}<br/></>}
                       {testData.name && <><span className="text-blue-400">Name:</span> {testData.name}<br/></>}
-                      {testData.email && <><span className="text-amber-400">Email:</span> {testData.email}<br/></>}
-                      {testData.body && <><span className="text-teal-400">Data:</span> {testData.body.substring(0, 50)}...<br/></>}
-                      {testData.completed !== undefined && <><span className="text-orange-400">Status:</span> {testData.completed ? 'Pass' : 'Fail'}<br/></>}
+                      {testData.email && <><span className="text-[#C99B2F]">Email:</span> {testData.email}<br/></>}
+                      {testData.body && <><span className="text-[#C99B2F]">Data:</span> {testData.body.substring(0, 50)}...<br/></>}
+                      {testData.completed !== undefined && <><span className="text-[#C99B2F]">Status:</span> {testData.completed ? 'Pass' : 'Fail'}<br/></>}
                     </div>
                   </div>
                 ) : (
@@ -156,10 +156,10 @@ export default function VirtualLab() {
         </p>
       </div>
 
-      <div className="flex-1 min-h-[600px] w-full relative rounded-3xl overflow-hidden glass-card border-2 border-cyan-500/20 shadow-sm group">
+      <div className="flex-1 min-h-[600px] w-full relative rounded-3xl overflow-hidden glass-card border-2 border-[#B4552D]/20 shadow-sm group">
         <div className="absolute top-4 left-4 z-10 flex gap-2">
-          <span className="px-3 py-1 bg-cyan-500/20 text-cyan-500 border border-cyan-500/30 rounded-full text-xs font-bold uppercase backdrop-blur-md">
-            <span className="inline-block w-2 h-2 rounded-full bg-cyan-500 animate-pulse mr-2 rtl:ml-2 rtl:mr-0"></span>
+          <span className="px-3 py-1 bg-[#B4552D]/20 text-[#B4552D] border border-[#B4552D]/30 rounded-full text-xs font-bold uppercase backdrop-blur-md">
+            <span className="inline-block w-2 h-2 rounded-full bg-[#B4552D] animate-pulse mr-2 rtl:ml-2 rtl:mr-0"></span>
             Live Render
           </span>
           <span className="px-3 py-1 bg-purple-500/20 text-purple-500 border border-purple-500/30 rounded-full text-xs font-bold uppercase backdrop-blur-md">
@@ -172,7 +172,7 @@ export default function VirtualLab() {
           <Canvas camera={{ position: [0, 2, 8], fov: 50 }} dpr={[1, 1.5]} performance={{ min: 0.5 }}>
             <color attach="background" args={['#0B132B']} />
             <ambientLight intensity={0.8} />
-            <spotLight position={[10, 10, 10]} angle={0.2} penumbra={1} intensity={2} color="#06b6d4" />
+            <spotLight position={[10, 10, 10]} angle={0.2} penumbra={1} intensity={2} color="#B4552D" />
             <pointLight position={[-10, -10, -10]} intensity={1.5} color="#8b5cf6" />
             
             <Suspense fallback={null}>
@@ -195,26 +195,26 @@ export default function VirtualLab() {
         </WebGLErrorBoundary>
 
         {/* Bottom controls overlay */}
-        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-4 bg-white/ dark:bg-slate-900/ backdrop-blur-md px-8 py-4 rounded-3xl border border-cyan-500/30 shadow-sm">
+        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-4 bg-white/ dark:bg-slate-900/ backdrop-blur-md px-8 py-4 rounded-3xl border border-[#B4552D]/30 shadow-sm">
           <div className="flex gap-2">
             <button 
               onClick={() => fetchData('telemetry')}
               disabled={loading}
-              className={`px-4 py-2 rounded-xl text-sm font-bold transition-all ${dataType === 'telemetry' ? 'bg-cyan-600 text-white shadow-sm' : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-700 border border-slate-200 dark:border-slate-700'}`}
+              className={`px-4 py-2 rounded-xl text-sm font-bold transition-all ${dataType === 'telemetry' ? 'bg-[#9A4524] text-white shadow-sm' : 'bg-[#F6EFE3] dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-700 border border-slate-200 dark:border-slate-700'}`}
             >
               Live Telemetry
             </button>
             <button 
               onClick={() => fetchData('nodes')}
               disabled={loading}
-              className={`px-4 py-2 rounded-xl text-sm font-bold transition-all ${dataType === 'nodes' ? 'bg-purple-600 text-white shadow-sm' : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-700 border border-slate-200 dark:border-slate-700'}`}
+              className={`px-4 py-2 rounded-xl text-sm font-bold transition-all ${dataType === 'nodes' ? 'bg-purple-600 text-white shadow-sm' : 'bg-[#F6EFE3] dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-700 border border-slate-200 dark:border-slate-700'}`}
             >
               Cluster Nodes
             </button>
             <button 
               onClick={() => fetchData('logs')}
               disabled={loading}
-              className={`px-4 py-2 rounded-xl text-sm font-bold transition-all ${dataType === 'logs' ? 'bg-emerald-600 text-white shadow-sm' : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-700 border border-slate-200 dark:border-slate-700'}`}
+              className={`px-4 py-2 rounded-xl text-sm font-bold transition-all ${dataType === 'logs' ? 'bg-[#173B2C] text-white shadow-sm' : 'bg-[#F6EFE3] dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-700 border border-slate-200 dark:border-slate-700'}`}
             >
               System Logs
             </button>

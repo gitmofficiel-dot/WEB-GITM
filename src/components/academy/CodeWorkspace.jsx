@@ -37,7 +37,7 @@ export default function CodeWorkspace({ axis, onComplete }) {
     <div className="w-full bg-[#0d1117] text-[#c9d1d9] rounded-xl overflow-hidden border border-slate-700/50 shadow-2xl flex flex-col font-mono">
       <div className="bg-[#161b22] px-4 py-3 border-b border-slate-700/50 flex justify-between items-center">
         <div className="flex items-center gap-2">
-          <Code2 className="text-cyan-400" size={20} />
+          <Code2 className="text-[#C99B2F]" size={20} />
           <span className="font-semibold">{lang === 'ar' ? 'بيئة التطوير (HackerRank Style)' : 'Code Environment'}</span>
         </div>
         <div className="flex gap-2">
@@ -54,7 +54,7 @@ export default function CodeWorkspace({ axis, onComplete }) {
           <textarea
             value={code}
             onChange={(e) => setCode(e.target.value)}
-            className="w-full h-full bg-transparent text-[#c9d1d9] p-4 font-mono text-sm resize-none focus:outline-none focus:ring-1 focus:ring-cyan-500/50"
+            className="w-full h-full bg-transparent text-[#c9d1d9] p-4 font-mono text-sm resize-none focus:outline-none focus:ring-1 focus:ring-[#B4552D]/50"
             spellCheck="false"
             placeholder={lang === 'ar' ? 'اكتب كودك هنا أو قم برفع ملف...' : 'Write your code here or upload a file...'}
           />
@@ -67,7 +67,7 @@ export default function CodeWorkspace({ axis, onComplete }) {
             <p className="text-sm text-slate-400 mb-4">{axis.instructions || (lang === 'ar' ? 'قم بكتابة دالة لحل المشكلة المذكورة في المحور.' : 'Write a function to solve the problem described.')}</p>
             
             {result && (
-              <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className={`p-3 rounded-lg ${result.status === 'success' ? 'bg-green-900/20 border border-green-500/30 text-green-400' : 'bg-red-900/20 border border-red-500/30 text-red-400'}`}>
+              <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className={`p-3 rounded-lg ${result.status === 'success' ? 'bg-[#2B2118]/20 border border-[#1E4D3B]/30 text-[#2E6B4F]' : 'bg-red-900/20 border border-red-500/30 text-red-400'}`}>
                 <div className="flex items-center gap-2 mb-2 font-bold">
                   {result.status === 'success' ? <CheckCircle2 size={16} /> : <AlertCircle size={16} />}
                   {result.message}
@@ -81,7 +81,7 @@ export default function CodeWorkspace({ axis, onComplete }) {
             <button 
               onClick={evaluateCode}
               disabled={isEvaluating || !code.trim()}
-              className="w-full py-2.5 bg-cyan-600 hover:bg-cyan-500 disabled:bg-slate-700 disabled:text-slate-500 text-white rounded-lg font-bold flex justify-center items-center gap-2 transition-colors"
+              className="w-full py-2.5 bg-[#9A4524] hover:bg-[#B4552D] disabled:bg-slate-700 disabled:text-slate-500 text-white rounded-lg font-bold flex justify-center items-center gap-2 transition-colors"
             >
               {isEvaluating ? <Loader2 className="animate-spin" size={18} /> : <Play size={18} fill="currentColor" />}
               {lang === 'ar' ? 'تشغيل الكود' : 'Run Code'}
@@ -89,7 +89,7 @@ export default function CodeWorkspace({ axis, onComplete }) {
             {result?.status === 'success' && (
               <button 
                 onClick={onComplete}
-                className="w-full mt-3 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg font-bold flex justify-center items-center gap-2 transition-colors"
+                className="w-full mt-3 py-2.5 bg-[#173B2C] hover:bg-[#1E4D3B] text-white rounded-lg font-bold flex justify-center items-center gap-2 transition-colors"
               >
                 <CheckCircle2 size={18} />
                 {lang === 'ar' ? 'المتابعة' : 'Continue'}

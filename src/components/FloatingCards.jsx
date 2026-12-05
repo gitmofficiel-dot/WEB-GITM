@@ -41,7 +41,7 @@ const FloatingCards = () => {
     },
     {
       id: 3,
-      icon: <Globe2 className="w-6 h-6 text-emerald-500" />,
+      icon: <Globe2 className="w-6 h-6 text-[#1E4D3B]" />,
       title: language === 'ar' ? 'شركاء عالميين' : language === 'fr' ? 'Partenaires Globaux' : language === 'zh' ? '全球合作伙伴' : 'Global Partners',
       value: '50+',
       depth: 2.2,
@@ -50,7 +50,7 @@ const FloatingCards = () => {
     },
     {
       id: 4,
-      icon: <Trophy className="w-6 h-6 text-amber-500" />,
+      icon: <Trophy className="w-6 h-6 text-[#B4552D]" />,
       title: language === 'ar' ? 'نسبة النجاح' : language === 'fr' ? 'Taux de Réussite' : language === 'zh' ? '成功率' : 'Success Rate',
       value: '98%',
       depth: 1.2,
@@ -125,10 +125,10 @@ const FloatingCards = () => {
             <div className={`
               ${card.animationClass}
               glass-card p-4 rounded-2xl border border-white/20 dark:border-white/10 
-              bg-[#e0fcfc]/40 dark:bg-gray-800/40 backdrop-blur-md shadow-xl hover:shadow-2xl
-              flex items-center gap-4 w-64 cursor-pointer hover:bg-[#e0fcfc]/60 dark:hover:bg-gray-800/60 transition-colors
+              bg-[#F6EFE3]/40 dark:bg-gray-800/40 backdrop-blur-md shadow-xl hover:shadow-2xl
+              flex items-center gap-4 w-64 cursor-pointer hover:bg-[#F6EFE3]/60 dark:hover:bg-gray-800/60 transition-colors
             `}>
-              <div className="p-3 bg-[#e0fcfc] dark:bg-gray-900 rounded-xl shadow-inner">
+              <div className="p-3 bg-[#F6EFE3] dark:bg-gray-900 rounded-xl shadow-inner">
                 {card.icon}
               </div>
               <div>

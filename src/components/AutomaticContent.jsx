@@ -19,7 +19,7 @@ function SourceImage({ src, title, fallback, kind }) {
   }, [src]);
 
   return (
-    <div className="relative aspect-video w-full overflow-hidden bg-gradient-to-br from-teal-500/15 via-cyan-500/15 to-blue-600/20 dark:from-teal-950/60 dark:via-slate-800 dark:to-cyan-950/50">
+    <div className="relative aspect-video w-full overflow-hidden bg-gradient-to-br from-[#B4552D]/15 via-[#B4552D]/15 to-blue-600/20 dark:from-[#1E1710]/60 dark:via-slate-800 dark:to-[#1E1710]/50">
       {!loaded && !failed && src && (
         <div className="absolute inset-0 animate-pulse bg-slate-200 dark:bg-slate-800" />
       )}
@@ -36,8 +36,8 @@ function SourceImage({ src, title, fallback, kind }) {
           }`}
         />
       ) : (
-        <div className="w-full h-full flex flex-col items-center justify-center gap-1.5 text-teal-700 dark:text-cyan-300" title={fallback}>
-          <div className="w-12 h-12 rounded-2xl bg-white/85 dark:bg-slate-900/80 flex items-center justify-center shadow-sm border border-teal-200/70 dark:border-cyan-500/30">
+        <div className="w-full h-full flex flex-col items-center justify-center gap-1.5 text-[#7E3A1E] dark:text-[#C9A86A]" title={fallback}>
+          <div className="w-12 h-12 rounded-2xl bg-white/85 dark:bg-slate-900/80 flex items-center justify-center shadow-sm border border-[#E4D5B0]/70 dark:border-[#B4552D]/30">
             <Icon size={26} />
           </div>
         </div>
@@ -96,7 +96,7 @@ export default function AutomaticContent({ kind }) {
 
   return (
     <section
-      className="mb-10 md:mb-14 rounded-2xl md:rounded-3xl border border-cyan-200 dark:border-slate-700 bg-white/80 dark:bg-slate-900/70 p-4 md:p-7"
+      className="mb-10 md:mb-14 rounded-2xl md:rounded-3xl border border-[#E4D5B0] dark:border-slate-700 bg-white/80 dark:bg-slate-900/70 p-4 md:p-7"
       dir={lang === 'ar' ? 'rtl' : 'ltr'}
       aria-label={heading}
     >
@@ -114,8 +114,8 @@ export default function AutomaticContent({ kind }) {
               onClick={() => { setScope(value); setLimit(9); setQuery(''); }}
               className={`min-h-[44px] px-4 md:px-5 py-2 rounded-xl text-sm font-bold transition-colors ${
                 scope === value
-                  ? 'bg-teal-600 text-white shadow-sm'
-                  : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700'
+                  ? 'bg-[#9A4524] text-white shadow-sm'
+                  : 'bg-[#EFE6D2] dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700'
               }`}
             >
               {t[value]}
@@ -128,7 +128,7 @@ export default function AutomaticContent({ kind }) {
           placeholder={t.search}
           value={query}
           onChange={event => { setQuery(event.target.value); setLimit(9); }}
-          className="min-w-0 w-full sm:w-auto sm:flex-1 sm:basis-56 min-h-[48px] sm:min-h-[44px] px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-base sm:text-sm placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-teal-500/40"
+          className="min-w-0 w-full sm:w-auto sm:flex-1 sm:basis-56 min-h-[48px] sm:min-h-[44px] px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-base sm:text-sm placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-[#B4552D]/40"
         />
       </div>
 
@@ -143,8 +143,8 @@ export default function AutomaticContent({ kind }) {
               onClick={() => { setTopic(value); setLimit(9); }}
               className={`min-h-[44px] px-4 py-2 rounded-full text-xs sm:text-sm font-bold border whitespace-nowrap transition-colors ${
                 topic === value
-                  ? 'bg-teal-600 text-white border-teal-600 shadow-sm'
-                  : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700'
+                  ? 'bg-[#9A4524] text-white border-[#9A4524] shadow-sm'
+                  : 'bg-[#EFE6D2] dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700'
               }`}
             >
               {value === 'all' ? (lang === 'ar' ? 'الكل' : lang === 'fr' ? 'Tout' : 'All') : (topicLabels[lang] || topicLabels.en)[value]}
@@ -160,11 +160,11 @@ export default function AutomaticContent({ kind }) {
         </p>
       )}
       {current && state.error && (
-        <div role="alert" className="p-4 mb-4 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-amber-900 dark:text-amber-200 text-sm flex flex-wrap items-center gap-2">
+        <div role="alert" className="p-4 mb-4 rounded-xl bg-[#F6EFE3] dark:bg-[#1E1710]/40 border border-[#EAD9A8] dark:border-[#5A2E18] text-[#2B2118] dark:text-[#EAD9A8] text-sm flex flex-wrap items-center gap-2">
           <span>{t.error}</span>
           <button
             type="button"
-            className="min-h-[44px] sm:min-h-0 px-3 py-1 rounded-lg bg-amber-200/70 dark:bg-amber-900/60 underline font-bold"
+            className="min-h-[44px] sm:min-h-0 px-3 py-1 rounded-lg bg-[#EAD9A8]/70 dark:bg-[#2B2118]/60 underline font-bold"
             onClick={() => setAttempt(value => value + 1)}
           >
             {t.retry}
@@ -202,14 +202,14 @@ export default function AutomaticContent({ kind }) {
                   {/* Topic Badge on its own row */}
                   {kind === 'news' && item.topic && (
                     <div>
-                      <span className="inline-block rounded-full bg-teal-50 dark:bg-teal-900/40 text-teal-700 dark:text-teal-300 px-3 py-1 text-xs font-bold">
+                      <span className="inline-block rounded-full bg-[#F6EFE3] dark:bg-[#2B2118]/40 text-[#7E3A1E] dark:text-[#C9A86A] px-3 py-1 text-xs font-bold">
                         {(topicLabels[lang] || topicLabels.en)[item.topic]}
                       </span>
                     </div>
                   )}
 
                   {/* Source + Date */}
-                  <p className="text-xs text-teal-700 dark:text-teal-300 font-medium">
+                  <p className="text-xs text-[#7E3A1E] dark:text-[#C9A86A] font-medium">
                     {t.source}:{' '}
                     <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline">
                       {item.source}
@@ -247,7 +247,7 @@ export default function AutomaticContent({ kind }) {
                     href={item.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-auto min-h-[44px] inline-flex items-center gap-1.5 pt-2 font-bold text-sm text-teal-700 dark:text-teal-300 underline underline-offset-4 hover:text-teal-800 dark:hover:text-teal-200"
+                    className="mt-auto min-h-[44px] inline-flex items-center gap-1.5 pt-2 font-bold text-sm text-[#7E3A1E] dark:text-[#C9A86A] underline underline-offset-4 hover:text-[#2B2118] dark:hover:text-[#E4D5B0]"
                   >
                     <span>{t.read}</span>
                     <ExternalLink size={14} className="shrink-0" />
@@ -260,7 +260,7 @@ export default function AutomaticContent({ kind }) {
           {items.length > limit && (
             <button
               type="button"
-              className="w-full sm:w-auto min-h-[48px] sm:min-h-[44px] block mx-auto mt-6 px-6 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm transition-colors"
+              className="w-full sm:w-auto min-h-[48px] sm:min-h-[44px] block mx-auto mt-6 px-6 py-2.5 rounded-xl bg-[#9A4524] hover:bg-[#7E3A1E] text-white font-bold text-sm transition-colors"
               onClick={() => setLimit(value => value + 9)}
             >
               {t.more}

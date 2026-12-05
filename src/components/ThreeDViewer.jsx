@@ -94,7 +94,7 @@ const ThreeDViewer = ({ type = 'drone' }) => {
     const ambientLight = new THREE.AmbientLight(0xffffff, 0.4);
     scene.add(ambientLight);
 
-    const dirLight1 = new THREE.DirectionalLight(0x00E5FF, 1.2); // Cyan glow directional
+    const dirLight1 = new THREE.DirectionalLight(0xC99B2F, 1.2); // Cyan glow directional
     dirLight1.position.set(5, 5, 2);
     scene.add(dirLight1);
 
@@ -118,7 +118,7 @@ const ThreeDViewer = ({ type = 'drone' }) => {
 
     // Add visual details (lines / chips)
     // Tracks on PCB (Circuit traces)
-    const traceMaterial = new THREE.MeshStandardMaterial({ color: 0x00E5FF, emissive: 0x00E5FF, emissiveIntensity: 0.3 });
+    const traceMaterial = new THREE.MeshStandardMaterial({ color: 0xC99B2F, emissive: 0xC99B2F, emissiveIntensity: 0.3 });
     for (let i = 0; i < 6; i++) {
       const traceGeom = new THREE.BoxGeometry(0.04, 0.11, 2.5);
       const traceMesh = new THREE.Mesh(traceGeom, traceMaterial);
@@ -161,7 +161,7 @@ const ThreeDViewer = ({ type = 'drone' }) => {
 
     // 3D Hotspot helpers (visual spheres)
     const hotspotMaterial = new THREE.MeshBasicMaterial({ 
-      color: 0x00E5FF, 
+      color: 0xC99B2F, 
       transparent: true, 
       opacity: 0.8 
     });
@@ -274,7 +274,7 @@ const ThreeDViewer = ({ type = 'drone' }) => {
             onMouseEnter={() => setHoveredHotspot(hs)}
             onMouseLeave={() => setHoveredHotspot(null)}
             style={{ left: `${hs.screenPos.x}%`, top: `${hs.screenPos.y}%` }}
-            className="absolute -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full border-2 border-[#00E5FF] bg-black/60 text-white font-mono text-[10px] flex items-center justify-center pointer-events-auto hover:bg-[#00E5FF] hover:text-black transition-all cursor-pointer shadow-glow-cyan"
+            className="absolute -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full border-2 border-[#C99B2F] bg-black/60 text-white font-mono text-[10px] flex items-center justify-center pointer-events-auto hover:bg-[#C99B2F] hover:text-black transition-all cursor-pointer shadow-glow-cyan"
           >
             {hs.id}
           </button>
@@ -285,7 +285,7 @@ const ThreeDViewer = ({ type = 'drone' }) => {
       <div className="w-full p-4 border-t border-[#3A506B]/20 dark:border-white/5 bg-[#0b132b]/80 backdrop-blur text-right rtl:text-right ltr:text-left text-xs min-h-[90px] flex flex-col justify-center">
         {clickedHotspot || hoveredHotspot ? (
           <div>
-            <h5 className="font-bold text-[#00E5FF] text-sm mb-1">
+            <h5 className="font-bold text-[#C99B2F] text-sm mb-1">
               {(clickedHotspot || hoveredHotspot).name}
             </h5>
             <p className="text-[#8A99AD] leading-relaxed">
@@ -302,7 +302,7 @@ const ThreeDViewer = ({ type = 'drone' }) => {
       </div>
 
       {/* Drag helper label */}
-      <span className="absolute top-3 left-3 px-2 py-1 rounded bg-[#0b132b]/85 border border-[#3A506B]/30 text-[9px] font-mono text-[#00E5FF] select-none tracking-wider">
+      <span className="absolute top-3 left-3 px-2 py-1 rounded bg-[#0b132b]/85 border border-[#3A506B]/30 text-[9px] font-mono text-[#C99B2F] select-none tracking-wider">
         3D_WEBGL: ROTATABLE
       </span>
     </div>

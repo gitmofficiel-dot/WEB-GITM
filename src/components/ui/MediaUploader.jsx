@@ -63,8 +63,8 @@ const MediaUploader = ({ onUploadSuccess, resourceType = 'auto', multiple = fals
       <div 
         className={`relative border-2 border-dashed rounded-xl p-8 flex flex-col items-center justify-center transition-all duration-300 ${
           dragActive 
-            ? 'border-cyan-500 bg-cyan-500/10' 
-            : 'border-gray-500/30 hover:border-cyan-500/50 hover:bg-white/5'
+            ? 'border-[#B4552D] bg-[#B4552D]/10' 
+            : 'border-gray-500/30 hover:border-[#B4552D]/50 hover:bg-white/5'
         } ${uploading ? 'opacity-50 pointer-events-none' : ''}`}
         onDragEnter={handleDrag}
         onDragLeave={handleDrag}
@@ -81,11 +81,11 @@ const MediaUploader = ({ onUploadSuccess, resourceType = 'auto', multiple = fals
         
         {uploading ? (
           <div className="flex flex-col items-center">
-            <Loader2 className="w-12 h-12 text-cyan-500 animate-spin mb-4" />
+            <Loader2 className="w-12 h-12 text-[#B4552D] animate-spin mb-4" />
             <p className="text-sm text-gray-400">Uploading... {progress}%</p>
             <div className="w-full max-w-xs h-2 bg-gray-700 rounded-full mt-2 overflow-hidden">
               <div 
-                className="h-full bg-gradient-to-r from-cyan-500 to-emerald-500 transition-all duration-300"
+                className="h-full bg-gradient-to-r from-[#B4552D] to-[#1E4D3B] transition-all duration-300"
                 style={{ width: `${progress}%` }}
               ></div>
             </div>
@@ -114,7 +114,7 @@ const MediaUploader = ({ onUploadSuccess, resourceType = 'auto', multiple = fals
                 <video src={url} className="w-full h-24 object-cover rounded" />
               ) : (
                 <div className="w-full h-24 flex flex-col items-center justify-center bg-black/20 rounded">
-                  <FileText className="w-8 h-8 text-cyan-500" />
+                  <FileText className="w-8 h-8 text-[#B4552D]" />
                   <span className="text-xs mt-1 truncate w-full text-center px-2">{localFiles[idx]?.name || 'Document'}</span>
                 </div>
               )}

@@ -61,8 +61,8 @@ export default function TechProjectsPage() {
             animate={{ opacity: 1, y: 0 }}
             className="inline-flex items-center gap-3 px-4 py-2 rounded-full glass-card border border-gitm-clay/30 mb-6"
           >
-            <Code className="w-5 h-5 text-teal-400" />
-            <span className="font-sans font-bold tracking-tight text-teal-300 font-medium tracking-wide">
+            <Code className="w-5 h-5 text-[#C99B2F]" />
+            <span className="font-sans font-bold tracking-tight text-[#C9A86A] font-medium tracking-wide">
               {lang === 'ar' ? 'مشاريعنا التقنية' : lang === 'fr' ? 'Nos Projets Tech' : 'Our Tech Projects'}
             </span>
           </motion.div>
@@ -89,8 +89,8 @@ export default function TechProjectsPage() {
         {/* Content */}
         {loading ? (
           <div className="flex flex-col items-center justify-center py-20">
-            <Loader2 className="w-12 h-12 text-teal-400 animate-spin mb-4" />
-            <p className="text-teal-300 font-sans font-bold tracking-tight animate-pulse">
+            <Loader2 className="w-12 h-12 text-[#C99B2F] animate-spin mb-4" />
+            <p className="text-[#C9A86A] font-sans font-bold tracking-tight animate-pulse">
               {lang === 'ar' ? 'جاري التحميل...' : lang === 'fr' ? 'Chargement...' : 'Loading...'}
             </p>
           </div>
@@ -111,7 +111,7 @@ export default function TechProjectsPage() {
             </p>
             <button 
               onClick={() => navigate('/contact')}
-              className="bg-gitm-clay hover:bg-teal-400 text-[#0B132B] font-bold py-3 px-8 rounded-full transition-colors flex items-center gap-2"
+              className="bg-gitm-clay hover:bg-[#C99B2F] text-[#0B132B] font-bold py-3 px-8 rounded-full transition-colors flex items-center gap-2"
             >
               {lang === 'ar' ? 'تواصل معنا' : 'Contact Us'}
             </button>

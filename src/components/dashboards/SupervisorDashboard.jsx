@@ -70,7 +70,7 @@ export default function SupervisorDashboard() {
             lead: data.creatorName || 'Unknown',
             tasks: totalTasks,
             completedTasks: completedTasks,
-            color: 'from-blue-500 to-cyan-500'
+            color: 'from-blue-500 to-[#B4552D]'
           });
         });
         setProgressReports(projectsList);
@@ -112,20 +112,20 @@ export default function SupervisorDashboard() {
   };
 
   const statusConfig = {
-    'on-track': { label: lang === 'ar' ? 'على المسار' : 'On Track', color: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400' },
-    'at-risk': { label: lang === 'ar' ? 'في خطر' : 'At Risk', color: 'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400' },
+    'on-track': { label: lang === 'ar' ? 'على المسار' : 'On Track', color: 'bg-[#EDE3C8] text-[#122E22] dark:bg-[#2B2118]/30 dark:text-[#2E6B4F]' },
+    'at-risk': { label: lang === 'ar' ? 'في خطر' : 'At Risk', color: 'bg-[#F3E6C8] text-[#7E3A1E] dark:bg-[#2B2118]/30 dark:text-[#C99B2F]' },
     'delayed': { label: lang === 'ar' ? 'متأخر' : 'Delayed', color: 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400' },
   };
 
   const notifColors = {
-    success: 'border-emerald-200 dark:border-emerald-900/40 bg-emerald-50/50 dark:bg-emerald-900/10',
-    warning: 'border-amber-200 dark:border-amber-900/40 bg-amber-50/50 dark:bg-amber-900/10',
+    success: 'border-[#D8C9A3] dark:border-[#2B2118]/40 bg-[#F6EFE3]/50 dark:bg-[#2B2118]/10',
+    warning: 'border-[#EAD9A8] dark:border-[#2B2118]/40 bg-[#F6EFE3]/50 dark:bg-[#2B2118]/10',
     info: 'border-blue-200 dark:border-blue-900/40 bg-blue-50/50 dark:bg-blue-900/10',
   };
 
   const notifIconColors = {
-    success: 'text-emerald-500',
-    warning: 'text-amber-500',
+    success: 'text-[#1E4D3B]',
+    warning: 'text-[#B4552D]',
     info: 'text-blue-500',
   };
 
@@ -208,7 +208,7 @@ export default function SupervisorDashboard() {
                   className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all font-semibold text-sm ${
                     activeTab === tab.id
                       ? 'bg-indigo-600 text-white shadow-sm'
-                      : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
+                      : 'text-slate-600 dark:text-slate-400 hover:bg-[#EFE6D2] dark:hover:bg-slate-800'
                   }`}
                 >
                   <Icon size={18} className="shrink-0" />
@@ -237,10 +237,10 @@ export default function SupervisorDashboard() {
                     <span>{lang === 'ar' ? 'نظرة عامة على الفريق' : 'Team Overview'}</span>
                   </h3>
                   <div className="flex flex-wrap gap-2">
-                    <span className="px-3 py-1.5 bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 rounded-full text-xs font-bold flex items-center gap-1.5">
+                    <span className="px-3 py-1.5 bg-[#EDE3C8] dark:bg-[#2B2118]/30 text-[#122E22] dark:text-[#7A9B7E] rounded-full text-xs font-bold flex items-center gap-1.5">
                       <CircleDot size={11} /> {teamMembers.filter(m => m.status === 'online').length} {lang === 'ar' ? 'متصل' : 'Online'}
                     </span>
-                    <span className="px-3 py-1.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 rounded-full text-xs font-bold">
+                    <span className="px-3 py-1.5 bg-[#EFE6D2] dark:bg-slate-800 text-slate-700 dark:text-slate-200 rounded-full text-xs font-bold">
                       {teamMembers.length} {lang === 'ar' ? 'أعضاء' : 'Members'}
                     </span>
                   </div>
@@ -267,7 +267,7 @@ export default function SupervisorDashboard() {
                               {member.avatar}
                             </div>
                             <div className={`absolute -bottom-1 -right-1 w-4 h-4 rounded-full border-2 border-white dark:border-slate-900 ${
-                              member.status === 'online' ? 'bg-emerald-500' : 'bg-slate-400'
+                              member.status === 'online' ? 'bg-[#1E4D3B]' : 'bg-slate-400'
                             }`} />
                           </div>
                           <div className="flex-1 min-w-0">
@@ -277,8 +277,8 @@ export default function SupervisorDashboard() {
                           <div className="text-end shrink-0">
                             <span className={`px-2.5 py-1 rounded-full text-xs font-bold inline-block ${
                               member.status === 'online'
-                                ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400'
-                                : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'
+                                ? 'bg-[#EDE3C8] text-[#122E22] dark:bg-[#2B2118]/30 dark:text-[#2E6B4F]'
+                                : 'bg-[#EFE6D2] text-slate-600 dark:bg-slate-800 dark:text-slate-300'
                             }`}>
                               {member.status === 'online' ? (lang === 'ar' ? 'متصل' : 'Online') : (lang === 'ar' ? 'غير متصل' : 'Offline')}
                             </span>
@@ -298,7 +298,7 @@ export default function SupervisorDashboard() {
             {activeTab === 'reports' && (
               <div className="space-y-5 md:space-y-6">
                 <h3 className="text-xl md:text-2xl font-bold text-[#1e3a5f] dark:text-white flex items-center gap-2">
-                  <TrendingUp className="text-emerald-500 shrink-0" />
+                  <TrendingUp className="text-[#1E4D3B] shrink-0" />
                   <span>{lang === 'ar' ? 'تقارير تقدم المشاريع' : 'Project Progress Reports'}</span>
                 </h3>
 
@@ -306,8 +306,8 @@ export default function SupervisorDashboard() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
                   {[
                     { label: lang === 'ar' ? 'المشاريع النشطة' : 'Active Projects', value: progressReports.length, icon: Folder, color: 'text-blue-500', bg: 'bg-blue-50 dark:bg-blue-900/20' },
-                    { label: lang === 'ar' ? 'على المسار' : 'On Track', value: progressReports.filter(p => p.status === 'on-track').length, icon: CheckCircle, color: 'text-emerald-500', bg: 'bg-emerald-50 dark:bg-emerald-900/20' },
-                    { label: lang === 'ar' ? 'في خطر' : 'At Risk', value: progressReports.filter(p => p.status === 'at-risk').length, icon: AlertTriangle, color: 'text-amber-500', bg: 'bg-amber-50 dark:bg-amber-900/20' },
+                    { label: lang === 'ar' ? 'على المسار' : 'On Track', value: progressReports.filter(p => p.status === 'on-track').length, icon: CheckCircle, color: 'text-[#1E4D3B]', bg: 'bg-[#F6EFE3] dark:bg-[#2B2118]/20' },
+                    { label: lang === 'ar' ? 'في خطر' : 'At Risk', value: progressReports.filter(p => p.status === 'at-risk').length, icon: AlertTriangle, color: 'text-[#B4552D]', bg: 'bg-[#F6EFE3] dark:bg-[#2B2118]/20' },
                     { label: lang === 'ar' ? 'متأخرة' : 'Delayed', value: progressReports.filter(p => p.status === 'delayed').length, icon: Clock, color: 'text-red-500', bg: 'bg-red-50 dark:bg-red-900/20' },
                   ].map((stat, i) => (
                     <motion.div
@@ -369,13 +369,13 @@ export default function SupervisorDashboard() {
                         </div>
 
                         <div className="grid grid-cols-2 gap-3">
-                          <div className="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-xl text-center">
+                          <div className="p-3 bg-[#F6EFE3] dark:bg-slate-800/60 rounded-xl text-center">
                             <p className="text-xs text-slate-600 dark:text-slate-400 mb-1">{lang === 'ar' ? 'الموعد النهائي' : 'Deadline'}</p>
                             <p className="text-xs sm:text-sm font-bold text-[#1e3a5f] dark:text-white flex items-center justify-center gap-1">
                               <Calendar size={12} /> {project.deadline}
                             </p>
                           </div>
-                          <div className="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-xl text-center">
+                          <div className="p-3 bg-[#F6EFE3] dark:bg-slate-800/60 rounded-xl text-center">
                             <p className="text-xs text-slate-600 dark:text-slate-400 mb-1">{lang === 'ar' ? 'المهام' : 'Tasks'}</p>
                             <p className="text-xs sm:text-sm font-bold text-[#1e3a5f] dark:text-white flex items-center justify-center gap-1">
                               <Target size={12} /> {project.completedTasks}/{project.tasks}
@@ -404,7 +404,7 @@ export default function SupervisorDashboard() {
 
                 {approvalRequests.length === 0 ? (
                   <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="glass-card rounded-2xl p-8 sm:p-12 text-center">
-                    <CheckCircle className="mx-auto text-emerald-500 mb-3" size={44} />
+                    <CheckCircle className="mx-auto text-[#1E4D3B] mb-3" size={44} />
                     <h4 className="text-lg sm:text-xl font-bold text-[#1e3a5f] dark:text-white mb-2">{lang === 'ar' ? 'لا توجد طلبات معلقة!' : 'No Pending Requests!'}</h4>
                     <p className="text-sm text-slate-600 dark:text-slate-300">{lang === 'ar' ? 'تمت معالجة جميع الطلبات.' : 'All approval requests have been processed.'}</p>
                   </motion.div>
@@ -427,19 +427,19 @@ export default function SupervisorDashboard() {
                                 <span className={`px-2.5 py-1 rounded-full text-xs uppercase font-bold ${
                                   req.type === 'member' ? 'bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300'
                                     : req.type === 'project' ? 'bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-300'
-                                      : 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300'
+                                      : 'bg-[#EDE3C8] text-[#122E22] dark:bg-[#2B2118]/30 dark:text-[#7A9B7E]'
                                 }`}>
                                   {lang === 'ar' ? req.typeAr : req.type}
                                 </span>
                                 <span className={`px-2.5 py-1 rounded-full text-xs uppercase font-bold ${
                                   req.priority === 'high' ? 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-300'
-                                    : req.priority === 'medium' ? 'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300'
-                                      : 'bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-300'
+                                    : req.priority === 'medium' ? 'bg-[#F3E6C8] text-[#7E3A1E] dark:bg-[#2B2118]/30 dark:text-[#D9B45C]'
+                                      : 'bg-[#EFE6D2] text-slate-700 dark:bg-slate-700 dark:text-slate-300'
                                 }`}>{req.priority}</span>
                               </div>
 
                               <div className="flex items-start gap-3">
-                                <div className="w-10 h-10 shrink-0 bg-slate-100 dark:bg-slate-800 rounded-xl flex items-center justify-center mt-0.5">
+                                <div className="w-10 h-10 shrink-0 bg-[#EFE6D2] dark:bg-slate-800 rounded-xl flex items-center justify-center mt-0.5">
                                   <ReqIcon size={20} className="text-indigo-500" />
                                 </div>
                                 <div className="min-w-0">
@@ -454,14 +454,14 @@ export default function SupervisorDashboard() {
                               <button
                                 type="button"
                                 onClick={() => handleApprove(req.id)}
-                                className="flex-1 md:flex-none min-h-[44px] bg-gradient-to-r from-emerald-500 to-teal-500 text-white px-5 py-2.5 rounded-xl font-bold text-sm flex items-center justify-center gap-2 hover:shadow-lg transition-all"
+                                className="flex-1 md:flex-none min-h-[44px] bg-gradient-to-r from-[#1E4D3B] to-[#B4552D] text-white px-5 py-2.5 rounded-xl font-bold text-sm flex items-center justify-center gap-2 hover:shadow-lg transition-all"
                               >
                                 <CheckCircle size={16} /> {lang === 'ar' ? 'موافقة' : 'Approve'}
                               </button>
                               <button
                                 type="button"
                                 onClick={() => handleReject(req.id)}
-                                className="flex-1 md:flex-none min-h-[44px] bg-slate-100 dark:bg-slate-800 text-red-600 dark:text-red-400 px-5 py-2.5 rounded-xl font-bold text-sm flex items-center justify-center gap-2 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
+                                className="flex-1 md:flex-none min-h-[44px] bg-[#EFE6D2] dark:bg-slate-800 text-red-600 dark:text-red-400 px-5 py-2.5 rounded-xl font-bold text-sm flex items-center justify-center gap-2 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
                               >
                                 <XCircle size={16} /> {lang === 'ar' ? 'رفض' : 'Reject'}
                               </button>
@@ -479,7 +479,7 @@ export default function SupervisorDashboard() {
             {activeTab === 'notifications' && (
               <div className="space-y-5 md:space-y-6">
                 <h3 className="text-xl md:text-2xl font-bold text-[#1e3a5f] dark:text-white flex items-center gap-2">
-                  <Bell className="text-amber-500 shrink-0" />
+                  <Bell className="text-[#B4552D] shrink-0" />
                   <span>{lang === 'ar' ? 'الإشعارات والتحديثات' : 'Notifications & Updates'}</span>
                 </h3>
 
@@ -497,8 +497,8 @@ export default function SupervisorDashboard() {
                       >
                         <div className="flex items-start gap-3">
                           <div className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
-                            notif.type === 'success' ? 'bg-emerald-100 dark:bg-emerald-900/30'
-                              : notif.type === 'warning' ? 'bg-amber-100 dark:bg-amber-900/30'
+                            notif.type === 'success' ? 'bg-[#EDE3C8] dark:bg-[#2B2118]/30'
+                              : notif.type === 'warning' ? 'bg-[#F3E6C8] dark:bg-[#2B2118]/30'
                                 : 'bg-blue-100 dark:bg-blue-900/30'
                           }`}>
                             <NotifIcon size={18} className={notifIconColors[notif.type]} />

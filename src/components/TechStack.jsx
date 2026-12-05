@@ -19,18 +19,18 @@ const TechStack = () => {
       id: 'hardware',
       title: t('tech.categories.hardware'),
       icon: Cpu,
-      color: 'from-emerald-500/20 to-teal-500/5',
-      borderColor: 'border-emerald-500/20',
-      textColor: 'text-emerald-400',
+      color: 'from-[#1E4D3B]/20 to-[#B4552D]/5',
+      borderColor: 'border-[#1E4D3B]/20',
+      textColor: 'text-[#2E6B4F]',
       items: t('tech.items.hardware')
     },
     {
       id: 'ai',
       title: t('tech.categories.ai'),
       icon: Brain,
-      color: 'from-cyan-500/20 to-sky-500/5',
-      borderColor: 'border-cyan-500/20',
-      textColor: 'text-cyan-400',
+      color: 'from-[#B4552D]/20 to-[#B4552D]/5',
+      borderColor: 'border-[#B4552D]/20',
+      textColor: 'text-[#C99B2F]',
       items: t('tech.items.ai')
     }
   ];
@@ -47,7 +47,7 @@ const TechStack = () => {
           <h2 className="text-3xl md:text-4xl font-extrabold text-white font-sans font-bold tracking-tight tracking-wide mb-4 uppercase">
             {t('tech.title')}
           </h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-emerald-400 to-cyan-400 mx-auto mb-4"></div>
+          <div className="w-20 h-1 bg-gradient-to-r from-[#2E6B4F] to-[#C99B2F] mx-auto mb-4"></div>
           <p className="text-cyber-muted text-sm md:text-base">
             {t('tech.subtitle')}
           </p>
@@ -65,7 +65,7 @@ const TechStack = () => {
                 <div>
                   {/* Category Header */}
                   <div className="flex items-center space-x-3 rtl:space-x-reverse mb-6">
-                    <div className={`p-2.5 rounded-xl bg-[#e0fcfc]/5 ${cat.textColor}`}>
+                    <div className={`p-2.5 rounded-xl bg-[#F6EFE3]/5 ${cat.textColor}`}>
                       <CatIcon size={22} className="animate-float" />
                     </div>
                     <h3 className="text-md md:text-lg font-bold text-white tracking-wide">

@@ -27,7 +27,7 @@ export default {
       inkSoft: '#4A3A28', // Moroccan Red
           green: '#006233', // Moroccan Green
           blue: '#2563eb', // Tech Blue
-          cyan: '#06b6d4', // Modern Tech Cyan
+          cyan: '#B4552D', // Modern Tech Cyan
           
           /* Dark backgrounds for Dark Mode */
           dark: '#171310', 
@@ -35,7 +35,7 @@ export default {
           borderDark: '#3A2F22',
           
           /* Light backgrounds (Restoring pure white as base) */
-          light: '#FBF7EE', // Restored pure white base
+          light: '#F6EFE3', // Restored pure white base
           cardLight: '#FFFDF7', // Very subtle off-white for cards
           borderLight: '#E7DCC6',
 

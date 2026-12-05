@@ -77,7 +77,7 @@ const TalentHub = () => {
 
         {/* Filters Controls */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-4 mb-10 items-center">
-          <div className="md:col-span-6 p-3 rounded-xl glass border border-[#3A506B]/20 flex items-center space-x-2 rtl:space-x-reverse bg-cyan-50 dark:bg-black/20">
+          <div className="md:col-span-6 p-3 rounded-xl glass border border-[#3A506B]/20 flex items-center space-x-2 rtl:space-x-reverse bg-[#F6EFE3] dark:bg-black/20">
             <Search className="text-slate-600 dark:text-slate-400 dark:text-cyber-muted" size={16} />
             <input
               type="text"
@@ -95,8 +95,8 @@ const TalentHub = () => {
                 onClick={() => setTrackFilter(track)}
                 className={`px-3 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-all border duration-150 ${
                   trackFilter === track
-                    ? 'bg-gradient-to-r from-[#00E5FF] to-cyan-500 text-black border-cyan-500'
-                    : 'bg-[#e0fcfc]/5 dark:bg-black/20 text-slate-600 dark:text-cyber-muted border-[#3A506B]/20 dark:border-white/5 hover:border-cyan-400'
+                    ? 'bg-gradient-to-r from-[#00E5FF] to-[#B4552D] text-black border-[#B4552D]'
+                    : 'bg-[#F6EFE3]/5 dark:bg-black/20 text-slate-600 dark:text-cyber-muted border-[#3A506B]/20 dark:border-white/5 hover:border-[#C99B2F]'
                 }`}
               >
                 {track === 'all' && (lang === 'ar' ? 'الكل' : 'All Candidates')}
@@ -120,7 +120,7 @@ const TalentHub = () => {
                 className={`p-6 rounded-xl border transition-spring cursor-pointer flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 ${
                   selectedStudent?.id === student.id
                     ? 'border-[#00E5FF] bg-[#00E5FF]/5'
-                    : 'border-[#3A506B]/20 dark:border-white/5 bg-[#e0fcfc] dark:bg-black/20 hover:border-[#3A506B]/40'
+                    : 'border-[#3A506B]/20 dark:border-white/5 bg-[#F6EFE3] dark:bg-black/20 hover:border-[#3A506B]/40'
                 }`}
               >
                 <div className="text-right rtl:text-right ltr:text-left">
@@ -135,7 +135,7 @@ const TalentHub = () => {
 
                   <div className="flex flex-wrap gap-1.5">
                     {student.skills.map(skill => (
-                      <span key={skill} className="px-2 py-0.5 rounded bg-cyan-100 dark:bg-[#e0fcfc]/5 border border-cyan-300 dark:border-white/5 text-[9px] font-mono text-slate-500 dark:text-cyber-muted">
+                      <span key={skill} className="px-2 py-0.5 rounded bg-[#EFE3CB] dark:bg-[#F6EFE3]/5 border border-[#C9A86A] dark:border-white/5 text-[9px] font-mono text-slate-500 dark:text-cyber-muted">
                         {skill}
                       </span>
                     ))}
@@ -201,7 +201,7 @@ const TalentHub = () => {
                   <div className="text-[10px] font-mono text-slate-500 dark:text-cyber-muted space-y-1 text-left" style={{ direction: 'ltr' }}>
                     <div>ISSUER: GROUPE INNOVATION TECHNOLOGIQUE MAROC</div>
                     <div className="truncate">BLOCKCHAIN_HASH: {selectedStudent.certHash}</div>
-                    <div className="text-emerald-400 font-bold">STATUS: SIGNED & VALID</div>
+                    <div className="text-[#2E6B4F] font-bold">STATUS: SIGNED & VALID</div>
                   </div>
 
                   <button
@@ -216,7 +216,7 @@ const TalentHub = () => {
                 {/* Contact button */}
                 <button
                   onClick={() => toast.success(lang === 'ar' ? `تم إرسال طلب تواصل للمترشح ${selectedStudent.name}.` : `Interview request sent to ${selectedStudent.name}.`)}
-                  className="w-full py-3 rounded-xl bg-gradient-to-r from-[#00E5FF] to-cyan-500 text-black font-black uppercase tracking-wider hover:shadow-glow-cyan transition-all text-center text-xs"
+                  className="w-full py-3 rounded-xl bg-gradient-to-r from-[#00E5FF] to-[#B4552D] text-black font-black uppercase tracking-wider hover:shadow-glow-cyan transition-all text-center text-xs"
                 >
                   <span className="flex items-center justify-center gap-2">
                     <Briefcase size={14} />

@@ -20,7 +20,7 @@ const CourseThumbnail = ({ src, alt, icon: Icon = BookOpen, contain = false }) =
   }, [src]);
 
   return (
-    <div className="relative aspect-video w-full overflow-hidden bg-gradient-to-br from-teal-500/15 via-cyan-500/15 to-blue-600/20 dark:from-teal-950/60 dark:via-slate-800 dark:to-cyan-950/50 flex items-center justify-center">
+    <div className="relative aspect-video w-full overflow-hidden bg-gradient-to-br from-[#B4552D]/15 via-[#B4552D]/15 to-blue-600/20 dark:from-[#1E1710]/60 dark:via-slate-800 dark:to-[#1E1710]/50 flex items-center justify-center">
       {!loaded && !failed && src && (
         <div className="absolute inset-0 animate-pulse bg-slate-200 dark:bg-slate-800" />
       )}
@@ -35,7 +35,7 @@ const CourseThumbnail = ({ src, alt, icon: Icon = BookOpen, contain = false }) =
           } ${loaded ? 'opacity-100' : 'opacity-0'}`}
         />
       ) : (
-        <div className="w-12 h-12 rounded-2xl bg-white/85 dark:bg-slate-900/80 flex items-center justify-center shadow-sm border border-teal-200/70 dark:border-cyan-500/30 text-teal-700 dark:text-cyan-300">
+        <div className="w-12 h-12 rounded-2xl bg-white/85 dark:bg-slate-900/80 flex items-center justify-center shadow-sm border border-[#E4D5B0]/70 dark:border-[#B4552D]/30 text-[#7E3A1E] dark:text-[#C9A86A]">
           <Icon size={26} />
         </div>
       )}
@@ -272,13 +272,13 @@ export default function Academy() {
 
   if (activeCourse) {
     return (
-      <div className="w-full min-h-screen bg-slate-50 dark:bg-[#09090b] pb-16">
+      <div className="w-full min-h-screen bg-[#F6EFE3] dark:bg-[#09090b] pb-16">
         {/* Course Header */}
         <div className="w-full bg-[#1e3a5f] dark:bg-slate-900 text-white pt-24 pb-10 md:py-16 px-4 md:px-12 relative overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-r from-teal-900/50 to-blue-900/50 z-0" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#2B2118]/50 to-blue-900/50 z-0" />
           <div className="max-w-7xl mx-auto relative z-10 flex flex-col md:flex-row gap-6 md:gap-8 items-start md:items-center">
             <div className="flex-1 min-w-0">
-              <div className="flex flex-wrap items-center gap-1.5 text-teal-300 text-xs sm:text-sm font-bold mb-3">
+              <div className="flex flex-wrap items-center gap-1.5 text-[#C9A86A] text-xs sm:text-sm font-bold mb-3">
                 <ChevronRight size={15} className="rtl:rotate-180 shrink-0" />
                 <span>{getCategoryLabel(activeCourse.track || 'Technology')}</span>
                 <ChevronRight size={15} className="rtl:rotate-180 shrink-0" />
@@ -314,14 +314,14 @@ export default function Academy() {
                   <button
                     type="button"
                     onClick={startCourseFlow}
-                    className="w-full sm:w-auto min-h-[48px] px-6 md:px-8 py-3.5 bg-teal-500 hover:bg-teal-400 text-white font-bold rounded-xl shadow-lg transition-all"
+                    className="w-full sm:w-auto min-h-[48px] px-6 md:px-8 py-3.5 bg-[#B4552D] hover:bg-[#C99B2F] text-white font-bold rounded-xl shadow-lg transition-all"
                   >
                     {t('سجل مجاناً وابدأ الدورة', 'Enroll & Start Course', "S'inscrire et commencer le cours")}
                   </button>
                 ) : (
                   <button
                     type="button"
-                    className="w-full sm:w-auto min-h-[48px] px-6 md:px-8 py-3.5 bg-emerald-500 text-white font-bold rounded-xl shadow-lg cursor-default flex items-center justify-center gap-2"
+                    className="w-full sm:w-auto min-h-[48px] px-6 md:px-8 py-3.5 bg-[#1E4D3B] text-white font-bold rounded-xl shadow-lg cursor-default flex items-center justify-center gap-2"
                   >
                     <CheckCircle size={20} /> {t('أنت مسجل في الدورة', 'Enrolled', 'Inscrit')}
                   </button>
@@ -364,7 +364,7 @@ export default function Academy() {
           {!isCourseStarted ? (
             <div className="bg-white dark:bg-slate-900 rounded-2xl md:rounded-3xl p-5 md:p-8 shadow-sm border border-slate-200 dark:border-slate-800">
               <h2 className="text-xl md:text-2xl font-bold mb-5 text-slate-900 dark:text-white border-b border-slate-100 dark:border-slate-700 pb-4 flex items-center gap-2">
-                <Library className="text-teal-500 shrink-0" />
+                <Library className="text-[#B4552D] shrink-0" />
                 <span>{t('حول هذه الدورة', 'About this Course', 'À propos de ce cours')}</span>
               </h2>
               <p className="text-slate-700 dark:text-slate-300 leading-relaxed text-sm sm:text-base md:text-lg">
@@ -407,7 +407,7 @@ export default function Academy() {
               <button
                 type="button"
                 onClick={() => setShowCourseIntro(false)}
-                className="w-full sm:w-auto min-h-[48px] px-10 py-3.5 bg-emerald-500 hover:bg-emerald-400 text-white font-bold rounded-xl shadow-lg hover:shadow-emerald-500/30 transition-all text-base md:text-lg"
+                className="w-full sm:w-auto min-h-[48px] px-10 py-3.5 bg-[#1E4D3B] hover:bg-[#2E6B4F] text-white font-bold rounded-xl shadow-lg hover:shadow-[#1E4D3B]/30 transition-all text-base md:text-lg"
               >
                 {t('ابدأ الدرس الأول', 'Start First Lesson', 'Commencer la première leçon')}
               </button>
@@ -434,15 +434,15 @@ export default function Academy() {
                         onClick={() => unlockedModules.includes(idx) && setCurrentModuleIndex(idx)}
                         className={`min-h-[48px] flex items-center justify-between p-3.5 md:p-4 rounded-xl border text-left rtl:text-right transition-all ${
                           currentModuleIndex === idx
-                            ? 'bg-teal-50 dark:bg-teal-500/10 border-teal-500 text-teal-700 dark:text-teal-400 shadow-sm'
+                            ? 'bg-[#F6EFE3] dark:bg-[#B4552D]/10 border-[#B4552D] text-[#7E3A1E] dark:text-[#C99B2F] shadow-sm'
                             : unlockedModules.includes(idx)
-                              ? 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 hover:border-teal-300'
-                              : 'bg-slate-50 dark:bg-slate-800/50 border-slate-100 dark:border-slate-800 opacity-60 cursor-not-allowed'
+                              ? 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 hover:border-[#C9A86A]'
+                              : 'bg-[#F6EFE3] dark:bg-slate-800/50 border-slate-100 dark:border-slate-800 opacity-60 cursor-not-allowed'
                         }`}
                       >
                         <div className="flex items-center gap-3">
                           {unlockedModules.includes(idx) ? (
-                            <PlayCircle size={18} className={currentModuleIndex === idx ? 'text-teal-500' : 'text-slate-400'} />
+                            <PlayCircle size={18} className={currentModuleIndex === idx ? 'text-[#B4552D]' : 'text-slate-400'} />
                           ) : (
                             <Lock size={18} className="text-slate-400" />
                           )}
@@ -450,7 +450,7 @@ export default function Academy() {
                             {t(`الدرس ${idx + 1}`, `Lesson ${idx + 1}`, `Leçon ${idx + 1}`)}
                           </span>
                         </div>
-                        {currentModuleIndex > idx && <CheckCircle size={16} className="text-green-500" />}
+                        {currentModuleIndex > idx && <CheckCircle size={16} className="text-[#1E4D3B]" />}
                       </button>
                     ))}
                   </div>
@@ -464,14 +464,14 @@ export default function Academy() {
   }
 
   return (
-    <div className="w-full bg-slate-50 dark:bg-[#09090b] min-h-screen pb-16">
+    <div className="w-full bg-[#F6EFE3] dark:bg-[#09090b] min-h-screen pb-16">
       {/* Academy Hero */}
       <div className="bg-[#1e3a5f] dark:bg-slate-900 text-white pt-24 pb-10 md:py-20 px-4 relative overflow-hidden">
         <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10" />
-        <div className="absolute inset-0 bg-gradient-to-r from-teal-900/80 to-blue-900/80" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#2B2118]/80 to-blue-900/80" />
         <div className="max-w-7xl mx-auto relative z-10 text-start md:text-center">
           <h1 className="text-2xl sm:text-4xl md:text-6xl font-bold mb-3 md:mb-6 font-sans tracking-tight leading-tight">
-            {t('تعلم بلا حدود مع', 'Learn Without Limits with', 'Apprenez sans limites avec')} <span className="text-teal-400">GITM</span>
+            {t('تعلم بلا حدود مع', 'Learn Without Limits with', 'Apprenez sans limites avec')} <span className="text-[#C99B2F]">GITM</span>
           </h1>
           <p className="text-sm sm:text-base md:text-2xl text-slate-200 max-w-3xl md:mx-auto mb-6 md:mb-10 leading-relaxed">
             {t('تصفح دورات أكاديمية GITM والمكتبة الرقمية المتاحة.', 'Browse available GITM Academy courses and digital library resources.', 'Parcourez les cours disponibles de la GITM Academy et la bibliothèque numérique.')}
@@ -484,11 +484,11 @@ export default function Academy() {
               value={searchQuery}
               onChange={(e) => { setSearchQuery(e.target.value); setCurrentPage(1); }}
               placeholder={t('ماذا تريد أن تتعلم اليوم؟', 'What do you want to learn today?', 'Que souhaitez-vous apprendre aujourd’hui ?')}
-              className="w-full min-h-[48px] pl-12 pr-24 rtl:pr-12 rtl:pl-24 md:pl-14 md:pr-32 md:rtl:pr-14 md:rtl:pl-32 py-3.5 md:py-5 rounded-full bg-white text-slate-900 placeholder:text-slate-500 focus:outline-none focus:ring-4 focus:ring-teal-500/30 text-base md:text-lg shadow-2xl"
+              className="w-full min-h-[48px] pl-12 pr-24 rtl:pr-12 rtl:pl-24 md:pl-14 md:pr-32 md:rtl:pr-14 md:rtl:pl-32 py-3.5 md:py-5 rounded-full bg-white text-slate-900 placeholder:text-slate-500 focus:outline-none focus:ring-4 focus:ring-[#B4552D]/30 text-base md:text-lg shadow-2xl"
             />
             <button
               type="button"
-              className="absolute right-1.5 rtl:right-auto rtl:left-1.5 min-h-[44px] px-4 md:px-6 py-2 md:py-3 bg-teal-500 hover:bg-teal-600 text-white font-bold text-sm rounded-full transition-colors"
+              className="absolute right-1.5 rtl:right-auto rtl:left-1.5 min-h-[44px] px-4 md:px-6 py-2 md:py-3 bg-[#B4552D] hover:bg-[#9A4524] text-white font-bold text-sm rounded-full transition-colors"
             >
               {t('بحث', 'Search', 'Rechercher')}
             </button>
@@ -512,7 +512,7 @@ export default function Academy() {
                   onClick={() => { setSelectedCategory(cat); setCurrentPage(1); }}
                   className={`min-h-[44px] px-4 py-2 rounded-full text-xs font-bold border whitespace-nowrap transition-colors ${
                     selectedCategory === cat
-                      ? 'bg-teal-600 text-white border-teal-600 shadow-sm'
+                      ? 'bg-[#9A4524] text-white border-[#9A4524] shadow-sm'
                       : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700'
                   }`}
                 >
@@ -535,7 +535,7 @@ export default function Academy() {
                     onClick={() => { setSelectedLevel(lvl); setCurrentPage(1); }}
                     className={`min-h-[44px] px-4 py-2 rounded-full text-xs font-bold border whitespace-nowrap transition-colors ${
                       selectedLevel === lvl
-                        ? 'bg-teal-600 text-white border-teal-600 shadow-sm'
+                        ? 'bg-[#9A4524] text-white border-[#9A4524] shadow-sm'
                         : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700'
                     }`}
                   >
@@ -589,9 +589,9 @@ export default function Academy() {
                       name="category"
                       checked={selectedCategory === cat}
                       onChange={() => { setSelectedCategory(cat); setCurrentPage(1); }}
-                      className="w-4 h-4 text-teal-500 focus:ring-teal-500 border-gray-300"
+                      className="w-4 h-4 text-[#B4552D] focus:ring-[#B4552D] border-gray-300"
                     />
-                    <span className={`text-slate-700 dark:text-slate-300 group-hover:text-teal-600 dark:group-hover:text-teal-400 transition-colors ${selectedCategory === cat ? 'font-bold text-teal-600 dark:text-teal-400' : ''}`}>
+                    <span className={`text-slate-700 dark:text-slate-300 group-hover:text-[#9A4524] dark:group-hover:text-[#C99B2F] transition-colors ${selectedCategory === cat ? 'font-bold text-[#9A4524] dark:text-[#C99B2F]' : ''}`}>
                       {getCategoryLabel(cat)}
                     </span>
                   </label>
@@ -612,9 +612,9 @@ export default function Academy() {
                         name="level"
                         checked={selectedLevel === lvl}
                         onChange={() => { setSelectedLevel(lvl); setCurrentPage(1); }}
-                        className="w-4 h-4 text-teal-500 focus:ring-teal-500 border-gray-300"
+                        className="w-4 h-4 text-[#B4552D] focus:ring-[#B4552D] border-gray-300"
                       />
-                      <span className={`text-slate-700 dark:text-slate-300 group-hover:text-teal-600 dark:group-hover:text-teal-400 transition-colors ${selectedLevel === lvl ? 'font-bold text-teal-600 dark:text-teal-400' : ''}`}>
+                      <span className={`text-slate-700 dark:text-slate-300 group-hover:text-[#9A4524] dark:group-hover:text-[#C99B2F] transition-colors ${selectedLevel === lvl ? 'font-bold text-[#9A4524] dark:text-[#C99B2F]' : ''}`}>
                         {getLevelLabel(lvl)}
                       </span>
                     </label>
@@ -668,7 +668,7 @@ export default function Academy() {
                 onClick={() => setActiveTab('courses')}
                 className={`min-h-[44px] sm:min-h-0 flex items-center justify-center gap-2 px-4 py-2 sm:py-1.5 rounded-lg text-sm font-bold transition-all ${
                   activeTab === 'courses'
-                    ? 'bg-white dark:bg-slate-700 shadow-sm text-teal-700 dark:text-teal-300'
+                    ? 'bg-white dark:bg-slate-700 shadow-sm text-[#7E3A1E] dark:text-[#C9A86A]'
                     : 'text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
@@ -714,7 +714,7 @@ export default function Academy() {
                 <button
                   type="button"
                   onClick={() => { setSelectedCategory('All'); setSelectedLevel('All'); setSearchQuery(''); }}
-                  className="mt-4 min-h-[44px] px-5 py-2 rounded-xl bg-teal-50 dark:bg-teal-900/30 text-teal-700 dark:text-teal-300 font-bold text-sm hover:bg-teal-100 transition-colors"
+                  className="mt-4 min-h-[44px] px-5 py-2 rounded-xl bg-[#F6EFE3] dark:bg-[#2B2118]/30 text-[#7E3A1E] dark:text-[#C9A86A] font-bold text-sm hover:bg-[#EFE3CB] transition-colors"
                 >
                   {t('مسح الفلاتر', 'Clear Filters', 'Réinitialiser les filtres')}
                 </button>
@@ -734,7 +734,7 @@ export default function Academy() {
                           transition={{ duration: 0.3 }}
                           key={course.id}
                           onClick={() => startCourse(course)}
-                          className="group flex flex-col w-full rounded-2xl md:rounded-3xl overflow-hidden cursor-pointer bg-white dark:bg-slate-800 shadow-md hover:shadow-2xl hover:shadow-teal-500/15 hover:-translate-y-1 transition-all duration-300 border border-slate-200 dark:border-slate-700 hover:border-teal-300 dark:hover:border-teal-500/50"
+                          className="group flex flex-col w-full rounded-2xl md:rounded-3xl overflow-hidden cursor-pointer bg-white dark:bg-slate-800 shadow-md hover:shadow-2xl hover:shadow-[#B4552D]/15 hover:-translate-y-1 transition-all duration-300 border border-slate-200 dark:border-slate-700 hover:border-[#C9A86A] dark:hover:border-[#B4552D]/50"
                         >
                           {/* 16:9 Course Cover with Unified Fallback & Skeleton */}
                           <CourseThumbnail
@@ -746,26 +746,26 @@ export default function Academy() {
                             {/* Level Badge cleanly separated above Title */}
                             {course.level && (
                               <div className="mb-2.5">
-                                <span className="inline-block px-3 py-1 rounded-full text-xs font-bold bg-teal-50 dark:bg-teal-900/40 text-teal-700 dark:text-teal-300 border border-teal-200/70 dark:border-teal-700/50">
+                                <span className="inline-block px-3 py-1 rounded-full text-xs font-bold bg-[#F6EFE3] dark:bg-[#2B2118]/40 text-[#7E3A1E] dark:text-[#C9A86A] border border-[#E4D5B0]/70 dark:border-[#7E3A1E]/50">
                                   {getLevelLabel(course.level)}
                                 </span>
                               </div>
                             )}
 
-                            <h3 className="text-base sm:text-lg md:text-xl font-bold text-slate-900 dark:text-white mb-3 leading-snug whitespace-normal break-words group-hover:text-teal-600 dark:group-hover:text-teal-400 transition-colors">
+                            <h3 className="text-base sm:text-lg md:text-xl font-bold text-slate-900 dark:text-white mb-3 leading-snug whitespace-normal break-words group-hover:text-[#9A4524] dark:group-hover:text-[#C99B2F] transition-colors">
                               {getLocalized(course, 'title', lang)}
                             </h3>
 
                             <div className="flex flex-wrap items-center gap-3 text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-auto pt-3 pb-4 border-t border-slate-100 dark:border-slate-700">
                               {course.duration && (
                                 <div className="flex items-center gap-1.5 font-medium">
-                                  <Clock size={14} className="text-teal-600 dark:text-teal-400 shrink-0" />
+                                  <Clock size={14} className="text-[#9A4524] dark:text-[#C99B2F] shrink-0" />
                                   <span>{course.duration}</span>
                                 </div>
                               )}
                               {course.modules?.length > 0 && (
                                 <div className="flex items-center gap-1.5 font-medium">
-                                  <PlayCircle size={14} className="text-teal-600 dark:text-teal-400 shrink-0" />
+                                  <PlayCircle size={14} className="text-[#9A4524] dark:text-[#C99B2F] shrink-0" />
                                   <span>{course.modules.length} {t('دروس', 'lessons', 'leçons')}</span>
                                 </div>
                               )}
@@ -777,7 +777,7 @@ export default function Academy() {
                                 e.stopPropagation();
                                 startCourse(course);
                               }}
-                              className="w-full min-h-[48px] px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm flex items-center justify-center gap-2 transition-colors"
+                              className="w-full min-h-[48px] px-4 py-2.5 rounded-xl bg-[#9A4524] hover:bg-[#7E3A1E] text-white font-bold text-sm flex items-center justify-center gap-2 transition-colors"
                             >
                               <PlayCircle size={17} />
                               <span>{t('ابدأ الدورة', 'Start Course', 'Commencer le cours')}</span>

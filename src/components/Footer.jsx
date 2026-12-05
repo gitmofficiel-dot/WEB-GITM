@@ -46,7 +46,7 @@ export default function Footer() {
             <div className="flex items-center gap-3">
               <span className="inline-flex items-center justify-center bg-white rounded-xl p-1.5 shadow-sm shrink-0">
                 <img
-                  src="/logo.png"
+                  src="/gitm-logo.png"
                   alt="GITM Logo"
                   className="w-9 h-9 md:w-10 md:h-10 object-contain"
                 />
@@ -58,6 +58,7 @@ export default function Footer() {
                 ? 'نصنع أنظمة ذكية تعيد تعريف المستقبل. نعمل على تطوير حلول في الذكاء الاصطناعي، إنترنت الأشياء، والروبوتات المتقدمة.'
                 : lang === 'fr' ? "Nous concevons des systèmes intelligents qui redéfinissent l'avenir. Nous développons des solutions en IA, IoT et robotique avancée." : 'We engineer smart systems that redefine the future. Developing cutting-edge solutions in AI, IoT, and Advanced Robotics.'}
             </p>
+            <p className="font-amiri text-lg leading-snug text-[#C99B2F]">من المغرب، نحو المستقبل</p>
             <div className="flex gap-3">
               <a
                 href="https://www.youtube.com/@GIT-MAROC"
@@ -176,7 +177,7 @@ export default function Footer() {
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-1.5">
               <span className="inline-flex items-center justify-center bg-white rounded-md p-0.5 shadow-sm shrink-0">
-                <img src="/logo.png" alt="GITM Logo" className="w-5 h-5 object-contain" />
+                <img src="/gitm-logo.png" alt="GITM Logo" className="w-5 h-5 object-contain" />
               </span>
               <span className="font-sans font-bold text-sm text-white tracking-wider">GITM</span>
             </div>

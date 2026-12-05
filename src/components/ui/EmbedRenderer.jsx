@@ -43,7 +43,7 @@ const EmbedRenderer = ({ url }) => {
       href={url} 
       target="_blank" 
       rel="noopener noreferrer"
-      className="inline-block px-4 py-2 bg-white/5 border border-cyan-500/30 rounded-lg text-cyan-400 hover:bg-cyan-500/10 transition-colors break-all"
+      className="inline-block px-4 py-2 bg-white/5 border border-[#B4552D]/30 rounded-lg text-[#C99B2F] hover:bg-[#B4552D]/10 transition-colors break-all"
     >
       {url}
     </a>

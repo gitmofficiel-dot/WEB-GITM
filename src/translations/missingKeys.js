@@ -51,11 +51,26 @@ export const missingKeys = {
       demoDesc: 'بدّل بين مختلف أدوار المنصة لاستكشاف لوحات التحكم والصلاحيات المتاحة لكل دور.',
     },
     hero: {
+      eyebrow: 'مجموعة الابتكار التكنولوجي بالمغرب',
       titles: [
         'منصة المهندسين المغاربة للإبداع',
         'نبتكر حلول الذكاء الاصطناعي والروبوتات',
         'نبني الجيل القادم من الأنظمة الذكية',
       ],
+    },
+    home: {
+      newsEyebrow: 'الأخبار',
+      eventsEyebrow: 'الفعاليات',
+      academyEyebrow: 'الأكاديمية',
+      teamEyebrow: 'الفريق',
+      joinCta: 'انضم إلى GITM',
+    },
+    partners: {
+      eyebrow: 'منظومة تنمو معًا',
+      cat1: 'الصناعة والأقاليم',
+      cat2: 'البحث والجامعات',
+      cat3: 'المواهب والتكوين',
+      cat4: 'الابتكار والأثر',
     },
     methodology: {
       title: 'منهجيتنا الهندسية',
@@ -191,11 +206,26 @@ export const missingKeys = {
       demoDesc: 'Switch between platform roles to explore each dashboard layout and its available capabilities.',
     },
     hero: {
+      eyebrow: 'TECHNOLOGICAL INNOVATION GROUP MOROCCO',
       titles: [
         'Moroccan Engineering & Innovation Platform',
         'Building AI, Robotics & Embedded Solutions',
         'Shaping the Next Generation of Smart Systems',
       ],
+    },
+    home: {
+      newsEyebrow: 'News',
+      eventsEyebrow: 'Events',
+      academyEyebrow: 'Academy',
+      teamEyebrow: 'Team',
+      joinCta: 'Join GITM',
+    },
+    partners: {
+      eyebrow: 'AN ECOSYSTEM GROWING TOGETHER',
+      cat1: 'Industry & territories',
+      cat2: 'Research & universities',
+      cat3: 'Talent & training',
+      cat4: 'Innovation & impact',
     },
     methodology: {
       title: 'Our Engineering Methodology',
@@ -331,11 +361,26 @@ export const missingKeys = {
       demoDesc: 'Basculez entre les différents rôles de la plateforme pour explorer chaque tableau de bord.',
     },
     hero: {
+      eyebrow: 'GROUPE INNOVATION TECHNOLOGIQUE MAROC',
       titles: [
         'Plateforme Marocaine d’Ingénierie et d’Innovation',
         'Solutions en IA, Robotique et Systèmes Embarqués',
         'Bâtir la Nouvelle Génération de Systèmes Intelligents',
       ],
+    },
+    home: {
+      newsEyebrow: 'Actualités',
+      eventsEyebrow: 'Événements',
+      academyEyebrow: 'Académie',
+      teamEyebrow: 'Équipe',
+      joinCta: 'Rejoindre GITM',
+    },
+    partners: {
+      eyebrow: 'UN ÉCOSYSTÈME QUI GRANDIT ENSEMBLE',
+      cat1: 'Industrie & territoires',
+      cat2: 'Recherche & universités',
+      cat3: 'Talents & formation',
+      cat4: 'Innovation & impact',
     },
     methodology: {
       title: 'Notre Méthodologie d’Ingénierie',

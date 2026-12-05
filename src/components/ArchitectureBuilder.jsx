@@ -129,13 +129,13 @@ const ArchitectureBuilder = () => {
         
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-12">
-          <span className="px-3 py-1 rounded-full text-[10px] font-bold bg-[#00E5FF]/10 text-[#00E5FF] border border-[#00E5FF]/20 uppercase tracking-wider mb-3 inline-block">
+          <span className="px-3 py-1 rounded-full text-[10px] font-bold bg-[#C99B2F]/10 text-[#C99B2F] border border-[#C99B2F]/20 uppercase tracking-wider mb-3 inline-block">
             {lang === 'ar' ? 'مخطط الأنظمة الهندسية' : 'GITM Architecture Builder'}
           </span>
           <h2 className="text-3xl md:text-4xl font-extrabold text-[#1e3a5f] dark:text-white font-sans font-bold tracking-tight tracking-wide mb-4 uppercase">
             {lang === 'ar' ? 'منشئ بنية النظم التفاعلي' : 'Interactive Architecture Builder'}
           </h2>
-          <div className="w-20 h-1 bg-[#00E5FF] mx-auto mb-4"></div>
+          <div className="w-20 h-1 bg-[#C99B2F] mx-auto mb-4"></div>
           <p className="text-slate-600 dark:text-cyber-muted text-sm leading-relaxed">
             {lang === 'ar' 
               ? 'صمم ورتب مخططات تدفق البيانات أو البنى التحتية السحابية والشبكات التابعة لمشروعك، وقم بحفظها مباشرة.' 
@@ -156,7 +156,7 @@ const ArchitectureBuilder = () => {
             </button>
             <button
               onClick={clearCanvas}
-              className="px-3 py-1.5 rounded-lg border border-cyan-400 dark:border-white/10 text-slate-500 hover:text-red-500 transition-all text-xs font-bold"
+              className="px-3 py-1.5 rounded-lg border border-[#C99B2F] dark:border-white/10 text-slate-500 hover:text-red-500 transition-all text-xs font-bold"
             >
               {lang === 'ar' ? 'مسح مساحة الرسم' : 'Clear Canvas'}
             </button>
@@ -165,14 +165,14 @@ const ArchitectureBuilder = () => {
           <div className="flex items-center space-x-3 rtl:space-x-reverse">
             <button
               onClick={() => toast.success(lang === 'ar' ? 'تم حفظ التخطيط بنجاح في ملفات المشروع!' : 'Architecture layout saved to project files successfully!')}
-              className="px-3 py-1.5 rounded-lg bg-[#3A506B]/20 border border-[#3A506B]/30 text-white hover:border-[#00E5FF]/40 transition-all text-xs font-bold flex items-center space-x-1.5"
+              className="px-3 py-1.5 rounded-lg bg-[#3A506B]/20 border border-[#3A506B]/30 text-white hover:border-[#C99B2F]/40 transition-all text-xs font-bold flex items-center space-x-1.5"
             >
-              <Save size={14} className="text-[#00E5FF]" />
+              <Save size={14} className="text-[#C99B2F]" />
               <span>{lang === 'ar' ? 'حفظ المخطط' : 'Save Spec'}</span>
             </button>
             <button
               onClick={() => toast.success(lang === 'ar' ? 'جاري تصدير المخطط بصيغة صورة PNG...' : 'Exporting diagram to PNG image...')}
-              className="px-3 py-1.5 rounded-lg bg-gradient-to-r from-[#00E5FF] to-cyan-500 text-black font-black transition-all text-xs flex items-center space-x-1.5"
+              className="px-3 py-1.5 rounded-lg bg-gradient-to-r from-[#C99B2F] to-[#B4552D] text-black font-black transition-all text-xs flex items-center space-x-1.5"
             >
               <Download size={14} />
               <span>{lang === 'ar' ? 'تصدير PNG' : 'Export PNG'}</span>
@@ -184,7 +184,7 @@ const ArchitectureBuilder = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           
           {/* Side Palette (Templates list) */}
-          <div className="lg:col-span-3 p-6 rounded-2xl glass border border-[#3A506B]/20 bg-cyan-50 dark:bg-black/20 flex flex-col justify-between">
+          <div className="lg:col-span-3 p-6 rounded-2xl glass border border-[#3A506B]/20 bg-[#F6EFE3] dark:bg-black/20 flex flex-col justify-between">
             <div>
               <h3 className="text-sm font-bold text-[#1e3a5f] dark:text-white uppercase tracking-wider font-sans font-bold tracking-tight mb-4">
                 {lang === 'ar' ? 'عناصر البنية التحتية' : 'System Node Palette'}
@@ -200,13 +200,13 @@ const ArchitectureBuilder = () => {
                   <button
                     key={template.name}
                     onClick={() => spawnNode(template)}
-                    className="w-full p-3 rounded-lg border border-[#3A506B]/20 dark:border-white/5 hover:border-[#00E5FF]/40 bg-[#e0fcfc]/5 hover:bg-[#00E5FF]/5 transition-all text-right rtl:text-right ltr:text-left flex justify-between items-center group text-xs font-semibold"
+                    className="w-full p-3 rounded-lg border border-[#3A506B]/20 dark:border-white/5 hover:border-[#C99B2F]/40 bg-[#F6EFE3]/5 hover:bg-[#C99B2F]/5 transition-all text-right rtl:text-right ltr:text-left flex justify-between items-center group text-xs font-semibold"
                   >
                     <div>
                       <span className="text-[10px] text-slate-600 dark:text-slate-400 dark:text-cyber-muted block font-mono uppercase">{template.type}</span>
-                      <span className="text-[#1e3a5f] dark:text-white group-hover:text-[#00E5FF] font-bold">{template.name.split(' ')[0]}</span>
+                      <span className="text-[#1e3a5f] dark:text-white group-hover:text-[#C99B2F] font-bold">{template.name.split(' ')[0]}</span>
                     </div>
-                    <Plus size={14} className="text-slate-600 dark:text-slate-400 group-hover:text-[#00E5FF]" />
+                    <Plus size={14} className="text-slate-600 dark:text-slate-400 group-hover:text-[#C99B2F]" />
                   </button>
                 ))}
               </div>
@@ -233,7 +233,7 @@ const ArchitectureBuilder = () => {
                   <path d="M 30 0 L 0 0 0 30" fill="none" stroke="rgba(255,255,255,0.02)" strokeWidth="1" />
                 </pattern>
                 <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                  <path d="M 0 0 L 10 5 L 0 10 z" fill="#00E5FF" />
+                  <path d="M 0 0 L 10 5 L 0 10 z" fill="#C99B2F" />
                 </marker>
               </defs>
               <rect width="100%" height="100%" fill="url(#builder-grid)" />
@@ -254,7 +254,7 @@ const ArchitectureBuilder = () => {
                     <line
                       x1={start.x} y1={start.y}
                       x2={end.x} y2={end.y}
-                      stroke="#00E5FF"
+                      stroke="#C99B2F"
                       strokeWidth="2"
                       markerEnd="url(#arrow)"
                     />
@@ -282,7 +282,7 @@ const ArchitectureBuilder = () => {
                   style={{ left: node.x, top: node.y }}
                   className={`absolute w-[160px] p-3 rounded-lg border backdrop-blur transition-all flex flex-col justify-between cursor-move text-right rtl:text-right ltr:text-left ${
                     isSelected 
-                      ? 'border-[#00E5FF] bg-[#00E5FF]/10 shadow-glow-cyan' 
+                      ? 'border-[#C99B2F] bg-[#C99B2F]/10 shadow-glow-cyan' 
                       : 'border-[#3A506B]/40 bg-[#0B132B]/85 hover:border-white/20'
                   }`}
                 >
@@ -299,7 +299,7 @@ const ArchitectureBuilder = () => {
                       className={`px-2 py-0.5 rounded text-[8px] font-mono font-bold tracking-wider uppercase transition-all ${
                         isLinkingSource 
                           ? 'bg-red-500 text-white' 
-                          : 'bg-[#e0fcfc]/10 text-[#00E5FF] hover:bg-[#00E5FF]/20'
+                          : 'bg-[#F6EFE3]/10 text-[#C99B2F] hover:bg-[#C99B2F]/20'
                       }`}
                     >
                       {isLinkingSource ? 'Cancel' : 'Link'}

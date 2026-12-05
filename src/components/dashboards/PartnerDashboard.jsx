@@ -126,7 +126,7 @@ export default function PartnerDashboard() {
               {currentUser?.name || 'Corporate Partner'}
             </p>
           </div>
-          <div className="w-10 h-10 shrink-0 rounded-full bg-gradient-to-tr from-emerald-500 to-teal-500 flex items-center justify-center text-white font-bold shadow-md">
+          <div className="w-10 h-10 shrink-0 rounded-full bg-gradient-to-tr from-[#1E4D3B] to-[#B4552D] flex items-center justify-center text-white font-bold shadow-md">
             {(currentUser?.name || 'C').charAt(0)}
           </div>
         </div>
@@ -145,7 +145,7 @@ export default function PartnerDashboard() {
                 onClick={() => setActiveTab(tab.id)}
                 className={`min-h-[44px] flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold border whitespace-nowrap transition-all ${
                   isActive
-                    ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm'
+                    ? 'bg-[#173B2C] text-white border-[#173B2C] shadow-sm'
                     : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-800'
                 }`}
               >
@@ -159,7 +159,7 @@ export default function PartnerDashboard() {
 
       {/* Desktop Sidebar */}
       <div className="hidden md:block w-full md:w-64 shrink-0 min-w-0">
-        <div className="glass-card rounded-3xl p-4 sticky top-24 border border-emerald-200 dark:border-emerald-900/30 shadow-xl">
+        <div className="glass-card rounded-3xl p-4 sticky top-24 border border-[#D8C9A3] dark:border-[#2B2118]/30 shadow-xl">
           <div className="mb-6 px-2">
             <h2 className="text-xl font-sans font-bold tracking-tight text-[#1e3a5f] dark:text-white">{lang === 'ar' ? 'بوابة الشريك' : 'Partner Portal'}</h2>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 truncate">{currentUser?.name || 'Corporate Partner'}</p>
@@ -174,8 +174,8 @@ export default function PartnerDashboard() {
                   onClick={() => setActiveTab(tab.id)}
                   className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all font-semibold text-sm ${
                     activeTab === tab.id
-                      ? 'bg-emerald-600 text-white shadow-sm'
-                      : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
+                      ? 'bg-[#173B2C] text-white shadow-sm'
+                      : 'text-slate-600 dark:text-slate-400 hover:bg-[#EFE6D2] dark:hover:bg-slate-800'
                   }`}
                 >
                   <Icon size={18} className="shrink-0" />
@@ -195,10 +195,10 @@ export default function PartnerDashboard() {
               <div className="space-y-5 md:space-y-6">
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                   {[
-                    { title: lang === 'ar' ? 'المشاريع المشتركة' : 'Shared Projects', value: partnershipMetrics.sharedProjects, icon: FolderOpen, color: 'bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600' },
+                    { title: lang === 'ar' ? 'المشاريع المشتركة' : 'Shared Projects', value: partnershipMetrics.sharedProjects, icon: FolderOpen, color: 'bg-[#EDE3C8] dark:bg-[#2B2118]/30 text-[#173B2C]' },
                     { title: lang === 'ar' ? 'الوصول الإجمالي' : 'Total Reach', value: partnershipMetrics.totalReach, icon: Users, color: 'bg-blue-100 dark:bg-blue-900/30 text-blue-600' },
                     { title: lang === 'ar' ? 'الفعاليات المشتركة' : 'Co-Hosted Events', value: partnershipMetrics.eventsCoHosted, icon: Calendar, color: 'bg-purple-100 dark:bg-purple-900/30 text-purple-600' },
-                    { title: lang === 'ar' ? 'معدل الرضا' : 'Satisfaction', value: partnershipMetrics.satisfactionScore + '/5', icon: Star, color: 'bg-amber-100 dark:bg-amber-900/30 text-amber-600' },
+                    { title: lang === 'ar' ? 'معدل الرضا' : 'Satisfaction', value: partnershipMetrics.satisfactionScore + '/5', icon: Star, color: 'bg-[#F3E6C8] dark:bg-[#2B2118]/30 text-[#9A4524]' },
                   ].map((stat, i) => (
                     <div key={i} className="glass-card rounded-2xl p-5 md:p-6 overflow-hidden border border-slate-200/70 dark:border-slate-800">
                       <div className="flex justify-between items-start gap-3">
@@ -212,9 +212,9 @@ export default function PartnerDashboard() {
                   ))}
                 </div>
 
-                <div className="glass-card rounded-2xl md:rounded-3xl p-5 md:p-6 bg-gradient-to-br from-emerald-50 to-teal-50 dark:from-emerald-900/10 dark:to-teal-900/10 overflow-hidden border border-emerald-200/60 dark:border-emerald-900/30">
+                <div className="glass-card rounded-2xl md:rounded-3xl p-5 md:p-6 bg-gradient-to-br from-[#F6EFE3] to-[#F6EFE3] dark:from-[#2B2118]/10 dark:to-[#2B2118]/10 overflow-hidden border border-[#D8C9A3]/60 dark:border-[#2B2118]/30">
                   <h3 className="text-lg md:text-xl font-bold text-[#1e3a5f] dark:text-white flex items-center gap-2 mb-3 md:mb-4">
-                    <TrendingUp className="text-emerald-500 shrink-0" size={22} />
+                    <TrendingUp className="text-[#1E4D3B] shrink-0" size={22} />
                     <span>{lang === 'ar' ? 'ملخص الشراكة' : 'Partnership Summary'}</span>
                   </h3>
                   <p className="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
@@ -230,13 +230,13 @@ export default function PartnerDashboard() {
               <div className="space-y-5 md:space-y-6">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <h3 className="text-xl md:text-2xl font-bold text-[#1e3a5f] dark:text-white flex items-center gap-2">
-                    <FolderOpen className="text-emerald-500 shrink-0" />
+                    <FolderOpen className="text-[#1E4D3B] shrink-0" />
                     <span>{lang === 'ar' ? 'المشاريع المشتركة' : 'Shared Projects'}</span>
                   </h3>
                   <button
                     type="button"
                     onClick={() => setShowProjectModal(true)}
-                    className="w-full sm:w-auto min-h-[44px] bg-emerald-600 text-white px-4 py-2.5 rounded-xl text-sm font-bold flex items-center justify-center gap-2 hover:bg-emerald-700 transition-colors shadow-md"
+                    className="w-full sm:w-auto min-h-[44px] bg-[#173B2C] text-white px-4 py-2.5 rounded-xl text-sm font-bold flex items-center justify-center gap-2 hover:bg-[#122E22] transition-colors shadow-md"
                   >
                     <Plus size={16} /> {lang === 'ar' ? 'اقتراح مشروع' : 'Propose Project'}
                   </button>
@@ -245,7 +245,7 @@ export default function PartnerDashboard() {
                 <AnimatePresence>
                   {showProjectModal && (
                     <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} className="overflow-hidden">
-                      <div className="glass-card rounded-2xl p-4 sm:p-6 border border-emerald-200 dark:border-emerald-900/30">
+                      <div className="glass-card rounded-2xl p-4 sm:p-6 border border-[#D8C9A3] dark:border-[#2B2118]/30">
                         <h4 className="font-bold text-base sm:text-lg mb-4 text-[#1e3a5f] dark:text-white">{lang === 'ar' ? 'اقتراح مشروع جديد' : 'Propose New Project'}</h4>
                         <div className="space-y-4">
                           <input
@@ -253,17 +253,17 @@ export default function PartnerDashboard() {
                             placeholder={lang === 'ar' ? 'عنوان المشروع' : 'Project Title'}
                             value={newProject.title}
                             onChange={e => setNewProject({ ...newProject, title: e.target.value })}
-                            className="w-full min-h-[48px] p-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-base sm:text-sm text-slate-900 dark:text-white focus:ring-2 focus:ring-emerald-500 outline-none"
+                            className="w-full min-h-[48px] p-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-base sm:text-sm text-slate-900 dark:text-white focus:ring-2 focus:ring-[#1E4D3B] outline-none"
                           />
                           <textarea
                             placeholder={lang === 'ar' ? 'تفاصيل المشروع وأهدافه' : 'Project details and objectives'}
                             value={newProject.description}
                             onChange={e => setNewProject({ ...newProject, description: e.target.value })}
-                            className="w-full p-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-base sm:text-sm text-slate-900 dark:text-white min-h-[100px] focus:ring-2 focus:ring-emerald-500 outline-none"
+                            className="w-full p-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-base sm:text-sm text-slate-900 dark:text-white min-h-[100px] focus:ring-2 focus:ring-[#1E4D3B] outline-none"
                           />
                           <div className="flex flex-col-reverse sm:flex-row justify-end gap-2.5">
-                            <button type="button" onClick={() => setShowProjectModal(false)} className="w-full sm:w-auto min-h-[44px] px-4 py-2.5 rounded-xl text-slate-700 dark:text-slate-300 font-bold hover:bg-slate-100 dark:hover:bg-slate-800">{lang === 'ar' ? 'إلغاء' : 'Cancel'}</button>
-                            <button type="button" onClick={handleProposeProject} className="w-full sm:w-auto min-h-[44px] bg-emerald-600 text-white px-6 py-2.5 rounded-xl font-bold hover:bg-emerald-700">{lang === 'ar' ? 'إرسال الاقتراح' : 'Submit Proposal'}</button>
+                            <button type="button" onClick={() => setShowProjectModal(false)} className="w-full sm:w-auto min-h-[44px] px-4 py-2.5 rounded-xl text-slate-700 dark:text-slate-300 font-bold hover:bg-[#EFE6D2] dark:hover:bg-slate-800">{lang === 'ar' ? 'إلغاء' : 'Cancel'}</button>
+                            <button type="button" onClick={handleProposeProject} className="w-full sm:w-auto min-h-[44px] bg-[#173B2C] text-white px-6 py-2.5 rounded-xl font-bold hover:bg-[#122E22]">{lang === 'ar' ? 'إرسال الاقتراح' : 'Submit Proposal'}</button>
                           </div>
                         </div>
                       </div>
@@ -279,10 +279,10 @@ export default function PartnerDashboard() {
                           <h4 className="font-bold text-base sm:text-lg text-[#1e3a5f] dark:text-white break-words">{project.title}</h4>
                           <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1 break-words">GITM Lead: {project.gitm_lead} • Partner Lead: {project.partner_lead}</p>
                         </div>
-                        <span className={`px-3 py-1 rounded-full text-xs font-bold shrink-0 ${project.status === 'Active' ? 'bg-emerald-100 text-emerald-700' : project.status === 'Completed' ? 'bg-blue-100 text-blue-700' : 'bg-amber-100 text-amber-700'}`}>{project.status}</span>
+                        <span className={`px-3 py-1 rounded-full text-xs font-bold shrink-0 ${project.status === 'Active' ? 'bg-[#EDE3C8] text-[#122E22]' : project.status === 'Completed' ? 'bg-blue-100 text-blue-700' : 'bg-[#F3E6C8] text-[#7E3A1E]'}`}>{project.status}</span>
                       </div>
                       <div className="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-2.5">
-                        <div className={`h-2.5 rounded-full ${project.progress === 100 ? 'bg-blue-500' : 'bg-emerald-500'}`} style={{ width: `${project.progress}%` }} />
+                        <div className={`h-2.5 rounded-full ${project.progress === 100 ? 'bg-blue-500' : 'bg-[#1E4D3B]'}`} style={{ width: `${project.progress}%` }} />
                       </div>
                       <p className="text-end text-xs mt-2 text-slate-600 dark:text-slate-300 font-bold">{project.progress}%</p>
                     </div>
@@ -329,9 +329,9 @@ export default function PartnerDashboard() {
                   <div className="p-4 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50">
                     <h4 className="font-bold text-[#1e3a5f] dark:text-white mb-4">{lang === 'ar' ? 'التأثير الاجتماعي' : 'Social Impact'}</h4>
                     <div className="space-y-3 text-sm">
-                      <div className="flex justify-between gap-2"><span className="text-slate-600 dark:text-slate-300">{lang === 'ar' ? 'طلاب مستفيدون' : 'Students Benefited'}</span><span className="font-bold text-emerald-600 dark:text-emerald-400">2,450</span></div>
-                      <div className="flex justify-between gap-2"><span className="text-slate-600 dark:text-slate-300">{lang === 'ar' ? 'ورش عمل منظمة' : 'Workshops Organized'}</span><span className="font-bold text-emerald-600 dark:text-emerald-400">14</span></div>
-                      <div className="flex justify-between gap-2"><span className="text-slate-600 dark:text-slate-300">{lang === 'ar' ? 'شهادات ممنوحة' : 'Certificates Issued'}</span><span className="font-bold text-emerald-600 dark:text-emerald-400">680</span></div>
+                      <div className="flex justify-between gap-2"><span className="text-slate-600 dark:text-slate-300">{lang === 'ar' ? 'طلاب مستفيدون' : 'Students Benefited'}</span><span className="font-bold text-[#173B2C] dark:text-[#2E6B4F]">2,450</span></div>
+                      <div className="flex justify-between gap-2"><span className="text-slate-600 dark:text-slate-300">{lang === 'ar' ? 'ورش عمل منظمة' : 'Workshops Organized'}</span><span className="font-bold text-[#173B2C] dark:text-[#2E6B4F]">14</span></div>
+                      <div className="flex justify-between gap-2"><span className="text-slate-600 dark:text-slate-300">{lang === 'ar' ? 'شهادات ممنوحة' : 'Certificates Issued'}</span><span className="font-bold text-[#173B2C] dark:text-[#2E6B4F]">680</span></div>
                     </div>
                   </div>
                   <div className="p-4 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50">

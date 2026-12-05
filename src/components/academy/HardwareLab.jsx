@@ -68,7 +68,7 @@ const AIReviewer = ({ code, onReviewComplete }) => {
       <AnimatePresence>
         {isAnalyzing && (
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="flex flex-col items-center justify-center py-4">
-             <div className="w-full h-1 bg-slate-50 dark:bg-slate-800 rounded-full overflow-hidden mb-2">
+             <div className="w-full h-1 bg-[#F6EFE3] dark:bg-slate-800 rounded-full overflow-hidden mb-2">
                 <motion.div 
                   className="h-full bg-indigo-500"
                   animate={{ x: ['-100%', '100%'] }}
@@ -81,9 +81,9 @@ const AIReviewer = ({ code, onReviewComplete }) => {
 
         {report && (
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-3">
-             <div className="flex items-center justify-between bg-slate-50/ dark:bg-slate-800/ p-2 rounded-lg">
+             <div className="flex items-center justify-between bg-[#F6EFE3]/ dark:bg-slate-800/ p-2 rounded-lg">
                 <span className="text-sm text-slate-600 dark:text-slate-300">{lang === 'ar' ? 'تقييم الجودة:' : 'Quality Score:'}</span>
-                <span className={`font-bold ${report.score >= 90 ? 'text-emerald-400' : 'text-amber-400'}`}>{report.score}/100</span>
+                <span className={`font-bold ${report.score >= 90 ? 'text-[#2E6B4F]' : 'text-[#C99B2F]'}`}>{report.score}/100</span>
              </div>
              
              {report.issues.length > 0 && (
@@ -95,8 +95,8 @@ const AIReviewer = ({ code, onReviewComplete }) => {
 
              {report.optimizations.length > 0 && (
                <div className="space-y-1">
-                 <span className="text-xs font-bold text-emerald-400 flex items-center gap-1"><CheckCircle size={12}/> {lang === 'ar' ? 'تحسينات مقترحة:' : 'Optimizations:'}</span>
-                 {report.optimizations.map((opt, i) => <p key={i} className="text-xs text-slate-600 dark:text-slate-300 bg-emerald-500/10 p-2 rounded border border-emerald-500/20">{opt}</p>)}
+                 <span className="text-xs font-bold text-[#2E6B4F] flex items-center gap-1"><CheckCircle size={12}/> {lang === 'ar' ? 'تحسينات مقترحة:' : 'Optimizations:'}</span>
+                 {report.optimizations.map((opt, i) => <p key={i} className="text-xs text-slate-600 dark:text-slate-300 bg-[#1E4D3B]/10 p-2 rounded border border-[#1E4D3B]/20">{opt}</p>)}
                </div>
              )}
           </motion.div>
@@ -157,10 +157,10 @@ export default function HardwareLab() {
       {/* Header */}
       <div className="h-14 bg-white dark:bg-slate-900 border-b border-slate-800 flex items-center justify-between px-4 shrink-0">
         <div className="flex items-center gap-3">
-          <Cpu className="text-teal-400" size={20} />
+          <Cpu className="text-[#C99B2F]" size={20} />
           <h2 className="text-white font-bold font-sans font-bold tracking-tight">{lang === 'ar' ? 'مختبر العتاد السحابي' : 'Remote Hardware Lab'}</h2>
-          <span className="px-2 py-0.5 bg-emerald-500/20 text-emerald-400 text-xs font-bold rounded flex items-center gap-1">
-             <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></div> Live
+          <span className="px-2 py-0.5 bg-[#1E4D3B]/20 text-[#2E6B4F] text-xs font-bold rounded flex items-center gap-1">
+             <div className="w-1.5 h-1.5 rounded-full bg-[#1E4D3B] animate-pulse"></div> Live
           </span>
         </div>
         
@@ -168,7 +168,7 @@ export default function HardwareLab() {
           <select 
             value={language} 
             onChange={handleLanguageChange}
-            className="bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 rounded-lg px-3 py-1.5 text-sm outline-none focus:border-teal-500"
+            className="bg-[#F6EFE3] dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 rounded-lg px-3 py-1.5 text-sm outline-none focus:border-[#B4552D]"
           >
             <option value="cpp">C++ (Arduino/ESP)</option>
             <option value="python">MicroPython</option>
@@ -206,7 +206,7 @@ export default function HardwareLab() {
                <button 
                  onClick={handleDeploy}
                  disabled={isDeploying}
-                 className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-teal-500 to-emerald-500 text-white rounded-xl font-bold shadow-lg hover:shadow-teal-500/30 hover:scale-105 transition-all disabled:opacity-50 disabled:scale-100"
+                 className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-[#B4552D] to-[#1E4D3B] text-white rounded-xl font-bold shadow-lg hover:shadow-[#B4552D]/30 hover:scale-105 transition-all disabled:opacity-50 disabled:scale-100"
                >
                  {isDeploying ? <RefreshCw size={18} className="animate-spin"/> : <Play size={18} className="fill-white"/>} 
                  {lang === 'ar' ? 'رفع الكود للعتاد' : 'Compile & Deploy'}
@@ -223,9 +223,9 @@ export default function HardwareLab() {
               {terminalOutput.map((log, i) => (
                 <div key={i} className={`
                   ${log.type === 'system' ? 'text-slate-600 dark:text-slate-400' : ''}
-                  ${log.type === 'success' ? 'text-emerald-400' : ''}
+                  ${log.type === 'success' ? 'text-[#2E6B4F]' : ''}
                   ${log.type === 'error' ? 'text-red-400' : ''}
-                  ${log.type === 'info' ? 'text-cyan-400' : ''}
+                  ${log.type === 'info' ? 'text-[#C99B2F]' : ''}
                 `}>
                   {log.text}
                 </div>
@@ -247,7 +247,7 @@ export default function HardwareLab() {
              </div>
              
              {/* Fake Video Content */}
-             <div className="absolute inset-0 bg-slate-50 dark:bg-slate-800 flex flex-col items-center justify-center">
+             <div className="absolute inset-0 bg-[#F6EFE3] dark:bg-slate-800 flex flex-col items-center justify-center">
                 <Camera size={32} className="text-slate-600 mb-2"/>
                 <span className="text-xs text-slate-500 font-sans font-bold tracking-tight text-center px-4">
                   Hardware Stream Active<br/>Waiting for deployment...
@@ -271,11 +271,11 @@ export default function HardwareLab() {
           <div className="mt-auto pt-4 border-t border-slate-800">
             <h4 className="text-xs font-bold text-slate-500 uppercase mb-2 flex items-center gap-1"><Settings size={12}/> {lang === 'ar' ? 'إعدادات اللوحة' : 'Board Config'}</h4>
             <div className="grid grid-cols-2 gap-2 text-xs">
-              <div className="bg-slate-50 dark:bg-slate-800 p-2 rounded border border-slate-200 dark:border-slate-700">
+              <div className="bg-[#F6EFE3] dark:bg-slate-800 p-2 rounded border border-slate-200 dark:border-slate-700">
                 <span className="text-slate-500 block mb-0.5">Board</span>
                 <span className="text-slate-200 font-mono">ESP32 Dev</span>
               </div>
-              <div className="bg-slate-50 dark:bg-slate-800 p-2 rounded border border-slate-200 dark:border-slate-700">
+              <div className="bg-[#F6EFE3] dark:bg-slate-800 p-2 rounded border border-slate-200 dark:border-slate-700">
                 <span className="text-slate-500 block mb-0.5">Port</span>
                 <span className="text-slate-200 font-mono">/dev/ttyUSB0</span>
               </div>

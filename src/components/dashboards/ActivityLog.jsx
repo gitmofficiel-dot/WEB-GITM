@@ -36,7 +36,7 @@ export default function ActivityLog() {
           fetchLatest('news', 'article', FileText, 'text-rose-500'),
           fetchLatest('events', 'event', Calendar, 'text-blue-500'),
           fetchLatest('projects', 'project', Rocket, 'text-indigo-500'),
-          fetchLatest('users', 'user', Users, 'text-emerald-500')
+          fetchLatest('users', 'user', Users, 'text-[#1E4D3B]')
         ]);
 
         const allActivities = [...news, ...events, ...projects, ...users]
@@ -63,13 +63,13 @@ export default function ActivityLog() {
     <div className="space-y-6">
       <div className="flex justify-between items-center border-b border-slate-200 dark:border-slate-700 pb-4">
         <h3 className="text-2xl font-bold text-[#1e3a5f] dark:text-white flex items-center gap-2">
-          <Activity className="text-cyan-500" /> {lang === 'ar' ? 'التحديثات الأخيرة' : 'Recent Activity Log'}
+          <Activity className="text-[#B4552D]" /> {lang === 'ar' ? 'التحديثات الأخيرة' : 'Recent Activity Log'}
         </h3>
       </div>
 
       <div className="glass-card rounded-2xl p-6">
         {loading ? (
-          <div className="flex justify-center p-8"><Loader2 className="animate-spin text-cyan-500" size={32}/></div>
+          <div className="flex justify-center p-8"><Loader2 className="animate-spin text-[#B4552D]" size={32}/></div>
         ) : activities.length > 0 ? (
           <div className="relative border-l-2 border-slate-200 dark:border-slate-800 ml-4 rtl:ml-0 rtl:mr-4 rtl:border-r-2 rtl:border-l-0 space-y-6 pb-4">
             {activities.map((act, i) => {
@@ -79,10 +79,10 @@ export default function ActivityLog() {
                   <div className={`absolute -left-[17px] rtl:-left-auto rtl:-right-[17px] top-1 w-8 h-8 rounded-full bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 flex items-center justify-center shadow-sm`}>
                     <Icon size={14} className={act.color} />
                   </div>
-                  <div className="bg-slate-50 dark:bg-slate-800/50 p-4 rounded-xl border border-slate-100 dark:border-slate-700/50 hover:shadow-md transition-all">
+                  <div className="bg-[#F6EFE3] dark:bg-slate-800/50 p-4 rounded-xl border border-slate-100 dark:border-slate-700/50 hover:shadow-md transition-all">
                     <p className="font-bold text-[#1e3a5f] dark:text-white text-sm">
                       {lang === 'ar' ? `تم إضافة ${act.type} جديد:` : `New ${act.type} added:`} 
-                      <span className="text-cyan-600 dark:text-cyan-400 ml-2 rtl:mr-2 rtl:ml-0">{act.title}</span>
+                      <span className="text-[#9A4524] dark:text-[#C99B2F] ml-2 rtl:mr-2 rtl:ml-0">{act.title}</span>
                     </p>
                     <div className="flex items-center gap-2 mt-2 text-xs text-slate-500 dark:text-slate-400 font-semibold">
                       <Clock size={12} />

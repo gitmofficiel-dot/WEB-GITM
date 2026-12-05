@@ -145,7 +145,7 @@ export default function ProjectDetails() {
         <button
           type="button"
           onClick={() => navigate(backTarget)}
-          className="mb-4 md:mb-6 inline-flex items-center min-h-[44px] px-2 -mx-2 text-slate-700 dark:text-slate-300 hover:text-gitm-blue dark:hover:text-cyan-400 transition font-bold text-sm md:text-base"
+          className="mb-4 md:mb-6 inline-flex items-center min-h-[44px] px-2 -mx-2 text-slate-700 dark:text-slate-300 hover:text-gitm-blue dark:hover:text-[#C99B2F] transition font-bold text-sm md:text-base"
         >
           <ArrowLeft className="w-5 h-5 mr-2 rtl:mr-0 rtl:ml-2 rtl:rotate-180 shrink-0" />
           <span>{label('العودة للمشاريع','Back to Projects','Retour aux projets')}</span>
@@ -165,7 +165,7 @@ export default function ProjectDetails() {
               <span
                 key={i}
                 dir="ltr"
-                className="inline-flex items-center px-3.5 py-1.5 bg-gitm-blue/10 dark:bg-gitm-blue/25 text-gitm-blue dark:text-cyan-300 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap"
+                className="inline-flex items-center px-3.5 py-1.5 bg-gitm-blue/10 dark:bg-gitm-blue/25 text-gitm-blue dark:text-[#C9A86A] rounded-full text-xs sm:text-sm font-bold whitespace-nowrap"
               >
                 #{projectCategory(tag,lang)}
               </span>
@@ -220,7 +220,7 @@ export default function ProjectDetails() {
 
             {/* Idea Explanation */}
             <div className="bg-white dark:bg-gitm-cardDark rounded-2xl md:rounded-3xl p-5 md:p-8 shadow-sm border border-slate-200 dark:border-gitm-borderDark">
-              <h2 className="text-xl md:text-2xl font-bold mb-4 md:mb-6 text-gitm-blue dark:text-cyan-400 flex items-center gap-2.5">
+              <h2 className="text-xl md:text-2xl font-bold mb-4 md:mb-6 text-gitm-blue dark:text-[#C99B2F] flex items-center gap-2.5">
                 <Lightbulb className="w-6 h-6 md:w-8 md:h-8 shrink-0" />
                 <span>{label('شرح فكرة المشروع','Project Overview','Présentation du projet')}</span>
               </h2>
@@ -259,14 +259,14 @@ export default function ProjectDetails() {
                     <button
                       type="button"
                       key={i}
-                      className="w-full min-h-[56px] flex items-center justify-between p-3.5 md:p-4 rounded-2xl bg-slate-50 dark:bg-[#1a1a1a] hover:bg-gitm-blue/5 dark:hover:bg-gitm-blue/10 transition-colors group border border-slate-200/70 dark:border-slate-800 hover:border-gitm-blue/30"
+                      className="w-full min-h-[56px] flex items-center justify-between p-3.5 md:p-4 rounded-2xl bg-[#F6EFE3] dark:bg-[#1a1a1a] hover:bg-gitm-blue/5 dark:hover:bg-gitm-blue/10 transition-colors group border border-slate-200/70 dark:border-slate-800 hover:border-gitm-blue/30"
                     >
                       <div className="flex items-center gap-3.5 overflow-hidden">
                         <div className="w-11 h-11 md:w-12 md:h-12 rounded-xl bg-gitm-blue/10 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-                          <Download className="w-5 h-5 md:w-6 md:h-6 text-gitm-blue dark:text-cyan-400" />
+                          <Download className="w-5 h-5 md:w-6 md:h-6 text-gitm-blue dark:text-[#C99B2F]" />
                         </div>
                         <div className="text-left rtl:text-right overflow-hidden">
-                          <p className="text-sm font-bold text-gitm-textLight dark:text-white truncate group-hover:text-gitm-blue dark:group-hover:text-cyan-400 transition-colors">
+                          <p className="text-sm font-bold text-gitm-textLight dark:text-white truncate group-hover:text-gitm-blue dark:group-hover:text-[#C99B2F] transition-colors">
                             {f.name}
                           </p>
                           <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">{f.size}</p>

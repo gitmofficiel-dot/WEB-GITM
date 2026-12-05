@@ -13,12 +13,6 @@ import { QRCodeSVG } from 'qrcode.react';
 
 const txt = (lang, en, ar, fr, zh) => lang === 'ar' ? ar : lang === 'fr' ? fr : lang === 'zh' ? zh : en;
 
-const IMAGES = [
-  'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=800&q=80',
-  'https://images.unsplash.com/photo-1639762681485-074b7f4ec651?w=800&q=80',
-  'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&q=80',
-  'https://images.unsplash.com/photo-1515187029135-18ee286d815b?w=800&q=80'
-];
 
 export default function EventDetails() {
   const { id } = useParams();
@@ -126,22 +120,22 @@ export default function EventDetails() {
           type="button"
           onClick={() => navigate('/events')}
           aria-label={txt(lang, 'Back to Events', 'العودة للفعاليات', 'Retour', '返回')}
-          className="mb-4 sm:mb-6 min-h-[44px] px-2 -ms-2 inline-flex items-center gap-2 text-slate-700 dark:text-slate-300 hover:text-cyan-700 dark:hover:text-cyan-400 font-semibold transition-colors w-fit"
+          className="mb-4 sm:mb-6 min-h-[44px] px-2 -ms-2 inline-flex items-center gap-2 text-slate-700 dark:text-slate-300 hover:text-[#7E3A1E] dark:hover:text-[#C99B2F] font-semibold transition-colors w-fit"
         >
           <ChevronLeft size={20} className={lang === 'ar' ? 'rotate-180' : ''} aria-hidden="true" />
           <span>{txt(lang, 'Back to Events', 'العودة للفعاليات', 'Retour', '返回')}</span>
         </button>
 
-        <div className="bg-[#e0fcfc] dark:bg-slate-900 w-full rounded-3xl shadow-2xl border border-cyan-300 dark:border-slate-800 overflow-hidden">
+        <div className="bg-[#F6EFE3] dark:bg-slate-900 w-full rounded-3xl shadow-2xl border border-[#C9A86A] dark:border-slate-800 overflow-hidden">
           <div className="relative h-56 sm:h-96 w-full overflow-hidden">
             {viewDetailsEvent.image ? (
     <img src={viewDetailsEvent.image} alt={eventTitle || 'Event Cover'} className="w-full h-full object-cover" />
   ) : (
-    <div className="w-full h-full bg-gradient-to-br from-cyan-700 via-teal-600 to-blue-800" aria-hidden="true" />
+    <div className="w-full h-full bg-gradient-to-br from-[#7E3A1E] via-[#9A4524] to-blue-800" aria-hidden="true" />
   )}
-            <div className="absolute inset-0 bg-gradient-to-t from-[#e0fcfc] via-[#e0fcfc]/60 dark:from-slate-900 dark:via-slate-900/60 to-transparent" aria-hidden="true" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#F6EFE3] via-[#F6EFE3]/60 dark:from-slate-900 dark:via-slate-900/60 to-transparent" aria-hidden="true" />
             <div className="absolute bottom-4 sm:bottom-6 inset-x-4 sm:inset-x-6">
-              <span className="inline-block px-3 py-1 bg-cyan-600 text-white rounded-full text-xs font-bold uppercase shadow-lg">
+              <span className="inline-block px-3 py-1 bg-[#9A4524] text-white rounded-full text-xs font-bold uppercase shadow-lg">
                 {viewDetailsEvent.type || (viewDetailsEvent.scope ? txt(lang, 'Competition', 'مسابقة', 'Compétition', '竞赛') : 'Event')}
               </span>
               <h1 className="text-2xl sm:text-3xl md:text-5xl font-sans font-bold tracking-tight text-[#0B132B] dark:text-white mt-2.5 sm:mt-3 break-words">
@@ -155,7 +149,7 @@ export default function EventDetails() {
               <div className="md:col-span-2 space-y-6 min-w-0">
                 <div>
                   <h2 className="text-lg sm:text-xl font-bold mb-3 flex items-center gap-2 text-[#1e3a5f] dark:text-white">
-                    <Megaphone className="text-cyan-600 dark:text-cyan-400 shrink-0" aria-hidden="true" />
+                    <Megaphone className="text-[#9A4524] dark:text-[#C99B2F] shrink-0" aria-hidden="true" />
                     <span>{txt(lang, 'About The Event', 'حول الفعالية', 'À propos', '关于')}</span>
                   </h2>
                   <p className="text-slate-700 dark:text-slate-300 leading-relaxed text-base sm:text-lg mb-6 break-words">
@@ -163,14 +157,14 @@ export default function EventDetails() {
                   </p>
 
                   {isHackathon && (
-                    <div className="bg-slate-50 dark:bg-slate-800/50 p-4 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-700 space-y-5 sm:space-y-6">
+                    <div className="bg-[#F6EFE3] dark:bg-slate-800/50 p-4 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-700 space-y-5 sm:space-y-6">
                       <h3 className="font-bold text-base sm:text-lg text-[#1e3a5f] dark:text-white border-b border-slate-200 dark:border-slate-700 pb-2">
                         {lang === 'ar' ? 'معلومات الهاكاثون الشاملة' : 'Comprehensive Hackathon Details'}
                       </h3>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6">
                         <div>
                           <p className="text-sm text-slate-700 dark:text-slate-200 font-bold mb-2 flex items-center gap-2">
-                            <Award size={16} className="text-yellow-600 dark:text-yellow-400 shrink-0" aria-hidden="true" />
+                            <Award size={16} className="text-[#9A4524] dark:text-[#C99B2F] shrink-0" aria-hidden="true" />
                             <span>{lang === 'ar' ? 'الجوائز الكبرى' : 'Grand Prizes'}</span>
                           </p>
                           <ul className="list-disc list-inside text-slate-700 dark:text-slate-300 space-y-1 text-sm font-medium">
@@ -181,7 +175,7 @@ export default function EventDetails() {
                         </div>
                         <div>
                           <p className="text-sm text-slate-700 dark:text-slate-200 font-bold mb-2 flex items-center gap-2">
-                            <Target size={16} className="text-cyan-600 dark:text-cyan-400 shrink-0" aria-hidden="true" />
+                            <Target size={16} className="text-[#9A4524] dark:text-[#C99B2F] shrink-0" aria-hidden="true" />
                             <span>{lang === 'ar' ? 'مسارات الهاكاثون' : 'Hackathon Tracks'}</span>
                           </p>
                           <ul className="list-disc list-inside text-slate-700 dark:text-slate-300 space-y-1 text-sm font-medium">
@@ -201,7 +195,7 @@ export default function EventDetails() {
                         </div>
                         <div>
                           <p className="text-sm text-slate-700 dark:text-slate-200 font-bold mb-2 flex items-center gap-2">
-                            <Globe size={16} className="text-emerald-600 dark:text-emerald-400 shrink-0" aria-hidden="true" />
+                            <Globe size={16} className="text-[#173B2C] dark:text-[#2E6B4F] shrink-0" aria-hidden="true" />
                             <span>{lang === 'ar' ? 'الفائدة المجتمعية (ماذا ستستفيد الأمة؟)' : 'Societal Impact'}</span>
                           </p>
                           <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed font-medium">
@@ -214,9 +208,9 @@ export default function EventDetails() {
                 </div>
 
                 {viewDetailsEvent.status === 'completed' && (
-                  <div className="bg-slate-100 dark:bg-slate-800 p-4 sm:p-6 rounded-2xl border border-cyan-200 dark:border-slate-700">
+                  <div className="bg-[#EFE6D2] dark:bg-slate-800 p-4 sm:p-6 rounded-2xl border border-[#E4D5B0] dark:border-slate-700">
                     <h2 className="text-lg font-bold mb-4 flex items-center gap-2 text-[#1e3a5f] dark:text-white">
-                      <PlayCircle className="text-cyan-600 dark:text-cyan-400 shrink-0" aria-hidden="true" />
+                      <PlayCircle className="text-[#9A4524] dark:text-[#C99B2F] shrink-0" aria-hidden="true" />
                       <span>{txt(lang, 'Event Recap', 'ملخص الفعالية', 'Résumé', '回顾')}</span>
                     </h2>
                     <div className="aspect-video bg-black/20 rounded-xl flex items-center justify-center relative overflow-hidden group cursor-pointer border border-white/10 shadow-lg">
@@ -227,46 +221,26 @@ export default function EventDetails() {
                 )}
 
                 {/* Media & Resources Section */}
-                <div className="bg-cyan-50/50 dark:bg-slate-800/30 p-4 sm:p-6 rounded-2xl border border-cyan-100 dark:border-slate-700/50 mt-6">
+                <div className="bg-[#F6EFE3]/50 dark:bg-slate-800/30 p-4 sm:p-6 rounded-2xl border border-[#EFE3CB] dark:border-slate-700/50 mt-6">
                   <h2 className="text-lg sm:text-xl font-bold mb-5 sm:mb-6 flex items-center gap-2 text-[#1e3a5f] dark:text-white">
-                    <Video className="text-cyan-600 dark:text-cyan-400 shrink-0" aria-hidden="true" />
+                    <Video className="text-[#9A4524] dark:text-[#C99B2F] shrink-0" aria-hidden="true" />
                     <span>{txt(lang, 'Media & Resources', 'الوسائط والموارد', 'Médias et ressources', '媒体与资源')}</span>
                   </h2>
-
-                  {/* Promotional Videos */}
-                  <div className="mb-7 sm:mb-8">
-                    <h3 className="font-bold text-base sm:text-lg text-[#1e3a5f] dark:text-slate-200 mb-3 sm:mb-4">
-                      {txt(lang, 'Promotional Videos', 'فيديوهات ترويجية', 'Vidéos promotionnelles', '宣传片')}
-                    </h3>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      {[IMAGES[1], IMAGES[2]].map((img, idx) => (
-                        <div key={idx} className="relative rounded-xl overflow-hidden aspect-video bg-white dark:bg-slate-900 group cursor-pointer shadow-md border border-slate-200 dark:border-slate-700">
-                          <img src={img} className="absolute inset-0 w-full h-full object-cover opacity-70 group-hover:scale-105 transition-transform duration-500" alt={`Promo Video ${idx + 1}`} />
-                          <div className="absolute inset-0 flex items-center justify-center">
-                            <div className="w-12 h-12 bg-cyan-600/90 backdrop-blur rounded-full flex items-center justify-center group-hover:bg-cyan-500 transition-colors shadow-lg">
-                              <PlayCircle size={24} className="text-white" aria-hidden="true" />
-                            </div>
-                          </div>
-                          <div className="absolute bottom-2 end-2 bg-black/70 px-2 py-1 rounded text-xs text-white font-semibold">
-                            0{idx + 2}:45
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
 
                   {/* Image Gallery */}
                   <div className="mb-7 sm:mb-8">
                     <h3 className="font-bold text-base sm:text-lg text-[#1e3a5f] dark:text-slate-200 mb-3 sm:mb-4">
                       {txt(lang, 'Image Gallery', 'معرض الصور', "Galerie d'images", '图片库')}
                     </h3>
-                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                      {IMAGES.map((img, idx) => (
-                        <div key={idx} className="aspect-square rounded-xl overflow-hidden cursor-pointer group shadow-sm border border-slate-200 dark:border-slate-700">
-                          <img src={img} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" alt={`Gallery ${idx + 1}`} />
-                        </div>
-                      ))}
-                    </div>
+{ev?.image ? (
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                  <div className="aspect-square rounded-xl overflow-hidden shadow-sm border border-[#C99B2F]/40">
+                    <img src={ev.image} className="w-full h-full object-cover" alt={ev.title} />
+                  </div>
+                </div>
+              ) : (
+                <div className="rounded-xl border border-dashed border-[#C99B2F]/60 bg-[#F6EFE3] p-8 text-center text-sm font-semibold text-[#2B2118]">{txt(lang, 'No images for this event yet', 'لا توجد صور لهذه الفعالية بعد', 'Aucune image pour cet événement pour le moment', '暂无图片')}</div>
+              )}
                   </div>
 
                   {/* Documents List */}
@@ -290,7 +264,7 @@ export default function EventDetails() {
                         <button
                           type="button"
                           aria-label={txt(lang, 'Download Project Presentation Template', 'تحميل قالب تقديم المشروع', 'Télécharger le modèle', '下载项目演示模板')}
-                          className="min-h-[44px] w-full sm:w-auto px-4 rounded-xl bg-cyan-50 dark:bg-cyan-900/20 text-cyan-700 dark:text-cyan-300 text-sm font-bold hover:bg-cyan-100 dark:hover:bg-cyan-900/40 transition-colors shrink-0"
+                          className="min-h-[44px] w-full sm:w-auto px-4 rounded-xl bg-[#F6EFE3] dark:bg-[#2B2118]/20 text-[#7E3A1E] dark:text-[#C9A86A] text-sm font-bold hover:bg-[#EFE3CB] dark:hover:bg-[#2B2118]/40 transition-colors shrink-0"
                         >
                           {txt(lang, 'Download', 'تحميل', 'Télécharger', '下载')}
                         </button>
@@ -311,7 +285,7 @@ export default function EventDetails() {
                         <button
                           type="button"
                           aria-label={txt(lang, 'Download Guidelines & Rules', 'تحميل القواعد والإرشادات', 'Télécharger le règlement', '下载指南与规则')}
-                          className="min-h-[44px] w-full sm:w-auto px-4 rounded-xl bg-cyan-50 dark:bg-cyan-900/20 text-cyan-700 dark:text-cyan-300 text-sm font-bold hover:bg-cyan-100 dark:hover:bg-cyan-900/40 transition-colors shrink-0"
+                          className="min-h-[44px] w-full sm:w-auto px-4 rounded-xl bg-[#F6EFE3] dark:bg-[#2B2118]/20 text-[#7E3A1E] dark:text-[#C9A86A] text-sm font-bold hover:bg-[#EFE3CB] dark:hover:bg-[#2B2118]/40 transition-colors shrink-0"
                         >
                           {txt(lang, 'Download', 'تحميل', 'Télécharger', '下载')}
                         </button>
@@ -322,9 +296,9 @@ export default function EventDetails() {
               </div>
 
               <div className="space-y-6 min-w-0">
-                <div className="bg-cyan-50 dark:bg-slate-800/50 p-5 sm:p-6 rounded-2xl border border-cyan-200 dark:border-slate-700 space-y-4">
+                <div className="bg-[#F6EFE3] dark:bg-slate-800/50 p-5 sm:p-6 rounded-2xl border border-[#E4D5B0] dark:border-slate-700 space-y-4">
                   <div className="flex items-start gap-3">
-                    <CalendarIcon className="text-cyan-600 dark:text-cyan-400 mt-1 shrink-0" aria-hidden="true" />
+                    <CalendarIcon className="text-[#9A4524] dark:text-[#C99B2F] mt-1 shrink-0" aria-hidden="true" />
                     <div className="min-w-0">
                       <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 font-semibold">{txt(lang, 'Start Date', 'تاريخ البدء', 'Début', '开始')}</p>
                       <p className="font-bold text-sm sm:text-base text-[#1e3a5f] dark:text-white break-words">
@@ -334,7 +308,7 @@ export default function EventDetails() {
                   </div>
                   {viewDetailsEvent.endDate && (
                     <div className="flex items-start gap-3">
-                      <Clock className="text-amber-600 dark:text-amber-400 mt-1 shrink-0" aria-hidden="true" />
+                      <Clock className="text-[#9A4524] dark:text-[#C99B2F] mt-1 shrink-0" aria-hidden="true" />
                       <div className="min-w-0">
                         <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 font-semibold">{txt(lang, 'End Date', 'تاريخ الانتهاء', 'Fin', '结束')}</p>
                         <p className="font-bold text-sm sm:text-base text-[#1e3a5f] dark:text-white">{new Date(viewDetailsEvent.endDate).toLocaleDateString()}</p>
@@ -354,7 +328,7 @@ export default function EventDetails() {
                     </div>
                   </div>
                   {viewDetailsEvent.contactDate && (
-                    <div className="flex items-start gap-3 border-t border-cyan-200 dark:border-slate-700 pt-4 mt-2">
+                    <div className="flex items-start gap-3 border-t border-[#E4D5B0] dark:border-slate-700 pt-4 mt-2">
                       <Mail className="text-purple-600 dark:text-purple-400 mt-1 shrink-0" aria-hidden="true" />
                       <div className="min-w-0">
                         <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 font-semibold">{txt(lang, 'Results Announcement', 'تاريخ إعلان النتائج', 'Annonce', '公告')}</p>
@@ -369,14 +343,14 @@ export default function EventDetails() {
 
           {/* Registration Section */}
           {(viewDetailsEvent.status === 'upcoming' || viewDetailsEvent.status === 'open') && (
-            <div className="mx-4 sm:mx-8 mb-6 sm:mb-8 mt-4 md:mt-8 bg-white dark:bg-slate-800 rounded-2xl p-5 sm:p-8 border border-cyan-200 dark:border-slate-700 shadow-lg" id="registration-section">
+            <div className="mx-4 sm:mx-8 mb-6 sm:mb-8 mt-4 md:mt-8 bg-white dark:bg-slate-800 rounded-2xl p-5 sm:p-8 border border-[#E4D5B0] dark:border-slate-700 shadow-lg" id="registration-section">
               <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 mb-6 border-b border-slate-100 dark:border-slate-700 pb-4">
                 <h2 className="text-xl sm:text-2xl font-bold flex items-center gap-2 text-[#1e3a5f] dark:text-white">
-                  <Ticket className="text-cyan-600 dark:text-cyan-400 shrink-0" aria-hidden="true" />
+                  <Ticket className="text-[#9A4524] dark:text-[#C99B2F] shrink-0" aria-hidden="true" />
                   <span>{txt(lang, 'Event Registration', 'التسجيل في الفعالية', 'Inscription', '注册活动')}</span>
                 </h2>
                 {isHackathon && step < 5 && (
-                  <span className="self-start sm:self-auto bg-cyan-100 text-cyan-900 dark:bg-cyan-900 dark:text-cyan-200 py-1 px-3 rounded-full text-xs sm:text-sm font-bold shadow-sm">
+                  <span className="self-start sm:self-auto bg-[#EFE3CB] text-[#2B2118] dark:bg-[#2B2118] dark:text-[#E4D5B0] py-1 px-3 rounded-full text-xs sm:text-sm font-bold shadow-sm">
                     {lang === 'ar' ? `الخطوة ${step} من 4` : `Step ${step} of 4`}
                   </span>
                 )}
@@ -389,14 +363,14 @@ export default function EventDetails() {
                     <div className="flex justify-between items-center mb-8 relative isolate" aria-label={lang === 'ar' ? `الخطوة ${step} من 4` : `Step ${step} of 4`}>
                       <div className="absolute inset-x-0 top-1/2 h-1 bg-slate-200 dark:bg-slate-700 -z-10 -translate-y-1/2"></div>
                       <div
-                        className="absolute start-0 top-1/2 h-1 bg-cyan-500 -z-10 -translate-y-1/2 transition-all duration-500"
+                        className="absolute start-0 top-1/2 h-1 bg-[#B4552D] -z-10 -translate-y-1/2 transition-all duration-500"
                         style={{ width: `${((step - 1) / 3) * 100}%` }}
                       ></div>
 
                       {[1, 2, 3, 4].map(num => (
                         <div
                           key={num}
-                          className={`w-10 h-10 rounded-full flex items-center justify-center font-bold border-4 transition-all duration-300 ${step >= num ? 'bg-cyan-600 border-cyan-200 text-white shadow-lg shadow-cyan-500/40' : 'bg-slate-100 border-slate-200 text-slate-600 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-400'}`}
+                          className={`w-10 h-10 rounded-full flex items-center justify-center font-bold border-4 transition-all duration-300 ${step >= num ? 'bg-[#9A4524] border-[#E4D5B0] text-white shadow-lg shadow-[#B4552D]/40' : 'bg-[#EFE6D2] border-slate-200 text-slate-600 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-400'}`}
                         >
                           {step > num ? <CheckCircle size={16} aria-hidden="true" /> : num}
                         </div>
@@ -408,7 +382,7 @@ export default function EventDetails() {
                   {(!isHackathon || step === 1) && (
                     <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} className="space-y-5 sm:space-y-6">
                       {isMember ? (
-                        <div className="bg-emerald-50 dark:bg-emerald-900/20 text-emerald-800 dark:text-emerald-300 p-4 rounded-xl flex items-start gap-3 border border-emerald-200 dark:border-emerald-800/50">
+                        <div className="bg-[#F6EFE3] dark:bg-[#2B2118]/20 text-[#0E241B] dark:text-[#7A9B7E] p-4 rounded-xl flex items-start gap-3 border border-[#D8C9A3] dark:border-[#0E241B]/50">
                           <CheckCircle className="shrink-0 mt-0.5" size={20} aria-hidden="true" />
                           <p className="text-sm font-bold">
                             {lang === 'ar' ? 'مرحباً بك! سيتم تسجيل حضورك بحسابك الرسمي.' : 'Welcome back! Your attendance will be linked to your account.'}
@@ -436,7 +410,7 @@ export default function EventDetails() {
                             value={name}
                             onChange={e => setName(e.target.value)}
                             disabled={isMember}
-                            className="w-full min-h-[48px] p-3.5 sm:p-4 text-base rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-[#1e3a5f] dark:text-white outline-none focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 disabled:opacity-60"
+                            className="w-full min-h-[48px] p-3.5 sm:p-4 text-base rounded-xl border border-slate-300 dark:border-slate-700 bg-[#F6EFE3] dark:bg-slate-900 text-[#1e3a5f] dark:text-white outline-none focus:border-[#B4552D] focus:ring-2 focus:ring-[#B4552D]/20 disabled:opacity-60"
                           />
                         </div>
                         <div>
@@ -451,7 +425,7 @@ export default function EventDetails() {
                             value={email}
                             onChange={e => setEmail(e.target.value)}
                             disabled={isMember}
-                            className="w-full min-h-[48px] p-3.5 sm:p-4 text-base rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-[#1e3a5f] dark:text-white outline-none focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 disabled:opacity-60"
+                            className="w-full min-h-[48px] p-3.5 sm:p-4 text-base rounded-xl border border-slate-300 dark:border-slate-700 bg-[#F6EFE3] dark:bg-slate-900 text-[#1e3a5f] dark:text-white outline-none focus:border-[#B4552D] focus:ring-2 focus:ring-[#B4552D]/20 disabled:opacity-60"
                           />
                         </div>
                       </div>
@@ -468,7 +442,7 @@ export default function EventDetails() {
                             onChange={e => setTeamMembers(e.target.value)}
                             required
                             placeholder={lang === 'ar' ? 'مثال: أحمد (مهندس برمجيات)، سارة (مصممة واجهات UI/UX)' : 'e.g. Ahmed (Software Engineer), Sara (UI/UX Designer)'}
-                            className="w-full p-3.5 sm:p-4 text-base rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-[#1e3a5f] dark:text-white outline-none focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 min-h-[100px]"
+                            className="w-full p-3.5 sm:p-4 text-base rounded-xl border border-slate-300 dark:border-slate-700 bg-[#F6EFE3] dark:bg-slate-900 text-[#1e3a5f] dark:text-white outline-none focus:border-[#B4552D] focus:ring-2 focus:ring-[#B4552D]/20 min-h-[100px]"
                           />
                         </div>
                       )}
@@ -488,7 +462,7 @@ export default function EventDetails() {
                           value={projectExplanation}
                           onChange={e => setProjectExplanation(e.target.value)}
                           required
-                          className="w-full p-3.5 sm:p-4 text-base rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-[#1e3a5f] dark:text-white outline-none focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 min-h-[120px]"
+                          className="w-full p-3.5 sm:p-4 text-base rounded-xl border border-slate-300 dark:border-slate-700 bg-[#F6EFE3] dark:bg-slate-900 text-[#1e3a5f] dark:text-white outline-none focus:border-[#B4552D] focus:ring-2 focus:ring-[#B4552D]/20 min-h-[120px]"
                         />
                       </div>
 
@@ -503,7 +477,7 @@ export default function EventDetails() {
                             value={personalBenefit}
                             onChange={e => setPersonalBenefit(e.target.value)}
                             required
-                            className="w-full p-3.5 sm:p-4 text-base rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-[#1e3a5f] dark:text-white outline-none focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 min-h-[100px]"
+                            className="w-full p-3.5 sm:p-4 text-base rounded-xl border border-slate-300 dark:border-slate-700 bg-[#F6EFE3] dark:bg-slate-900 text-[#1e3a5f] dark:text-white outline-none focus:border-[#B4552D] focus:ring-2 focus:ring-[#B4552D]/20 min-h-[100px]"
                           />
                         </div>
                         <div>
@@ -516,7 +490,7 @@ export default function EventDetails() {
                             value={nationalBenefit}
                             onChange={e => setNationalBenefit(e.target.value)}
                             required
-                            className="w-full p-3.5 sm:p-4 text-base rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-[#1e3a5f] dark:text-white outline-none focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 min-h-[100px]"
+                            className="w-full p-3.5 sm:p-4 text-base rounded-xl border border-slate-300 dark:border-slate-700 bg-[#F6EFE3] dark:bg-slate-900 text-[#1e3a5f] dark:text-white outline-none focus:border-[#B4552D] focus:ring-2 focus:ring-[#B4552D]/20 min-h-[100px]"
                           />
                         </div>
                       </div>
@@ -531,7 +505,7 @@ export default function EventDetails() {
                           <Upload size={18} className="shrink-0" aria-hidden="true" />
                           <span>{lang === 'ar' ? 'العرض التقديمي (Pitch Deck) أو المخطط التقني أو صور المخطط' : 'Pitch Deck, Technical Architecture, or Wireframes'}</span>
                         </span>
-                        <div className="w-full p-6 sm:p-8 rounded-xl border-2 border-dashed border-slate-300 dark:border-slate-600 hover:border-cyan-500 dark:hover:border-cyan-500 transition-colors bg-slate-50 dark:bg-slate-900 flex flex-col items-center justify-center cursor-pointer group">
+                        <div className="w-full p-6 sm:p-8 rounded-xl border-2 border-dashed border-slate-300 dark:border-slate-600 hover:border-[#B4552D] dark:hover:border-[#B4552D] transition-colors bg-[#F6EFE3] dark:bg-slate-900 flex flex-col items-center justify-center cursor-pointer group">
                           <input
                             type="file"
                             onChange={e => setProjectFile(e.target.files[0])}
@@ -541,7 +515,7 @@ export default function EventDetails() {
                             accept=".pdf,.pptx,.zip,.rar,.jpg,.jpeg,.png"
                           />
                           <label htmlFor="project-upload" className="cursor-pointer flex flex-col items-center text-center min-h-[44px] justify-center">
-                            <Upload className="w-11 h-11 sm:w-12 sm:h-12 text-slate-500 dark:text-slate-400 mb-3 group-hover:text-cyan-600 transition-colors" aria-hidden="true" />
+                            <Upload className="w-11 h-11 sm:w-12 sm:h-12 text-slate-500 dark:text-slate-400 mb-3 group-hover:text-[#9A4524] transition-colors" aria-hidden="true" />
                             <span className="text-base sm:text-lg text-slate-700 dark:text-slate-300 font-bold mb-2 break-all">
                               {projectFile ? projectFile.name : (lang === 'ar' ? 'انقر لرفع الملفات (PDF, PPTX, صور، ZIP)' : 'Click to upload files (PDF, PPTX, Images, ZIP)')}
                             </span>
@@ -559,7 +533,7 @@ export default function EventDetails() {
                   {/* HACKATHON STEP 4: REVIEW */}
                   {(isHackathon && step === 4) && (
                     <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} className="space-y-4">
-                      <div className="bg-slate-50 dark:bg-slate-900 p-5 sm:p-6 rounded-xl border border-slate-200 dark:border-slate-700">
+                      <div className="bg-[#F6EFE3] dark:bg-slate-900 p-5 sm:p-6 rounded-xl border border-slate-200 dark:border-slate-700">
                         <h3 className="font-bold text-base sm:text-lg mb-4 text-[#1e3a5f] dark:text-white border-b border-slate-200 dark:border-slate-700 pb-2">
                           {lang === 'ar' ? 'مراجعة بيانات التسجيل' : 'Review Registration Data'}
                         </h3>
@@ -581,7 +555,7 @@ export default function EventDetails() {
                         type="button"
                         onClick={prevStep}
                         disabled={isSubmitting}
-                        className="w-full sm:w-auto min-h-[48px] px-6 py-3 bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-200 font-bold rounded-xl hover:bg-slate-200 dark:hover:bg-slate-600 transition-colors"
+                        className="w-full sm:w-auto min-h-[48px] px-6 py-3 bg-[#EFE6D2] text-slate-700 dark:bg-slate-700 dark:text-slate-200 font-bold rounded-xl hover:bg-slate-200 dark:hover:bg-slate-600 transition-colors"
                       >
                         {lang === 'ar' ? 'السابق' : 'Previous'}
                       </button>
@@ -590,7 +564,7 @@ export default function EventDetails() {
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="w-full sm:w-auto min-h-[48px] px-8 sm:px-10 bg-gradient-to-r from-teal-600 to-cyan-600 text-white py-3 rounded-xl font-bold hover:shadow-lg hover:shadow-cyan-500/30 transition-all flex items-center justify-center gap-2 disabled:opacity-70"
+                      className="w-full sm:w-auto min-h-[48px] px-8 sm:px-10 bg-gradient-to-r from-[#9A4524] to-[#9A4524] text-white py-3 rounded-xl font-bold hover:shadow-lg hover:shadow-[#B4552D]/30 transition-all flex items-center justify-center gap-2 disabled:opacity-70"
                     >
                       {isSubmitting ? (
                         <span className="animate-pulse">{lang === 'ar' ? 'جاري المعالجة...' : 'Processing...'}</span>
@@ -607,7 +581,7 @@ export default function EventDetails() {
                 </form>
               ) : (
                 <div role="status" aria-live="polite" className="text-center space-y-6 py-8 sm:py-12">
-                  <div className="w-20 h-20 sm:w-24 sm:h-24 bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 rounded-full flex items-center justify-center mx-auto mb-4" aria-hidden="true">
+                  <div className="w-20 h-20 sm:w-24 sm:h-24 bg-[#EDE3C8] dark:bg-[#2B2118]/30 text-[#173B2C] dark:text-[#2E6B4F] rounded-full flex items-center justify-center mx-auto mb-4" aria-hidden="true">
                     <CheckCircle size={44} />
                   </div>
                   <div>

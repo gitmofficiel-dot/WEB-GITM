@@ -276,17 +276,17 @@ export default function SmartProjectBuilder({ initialData, onCancel, onSave, sta
   };
 
   if (isLoading) {
-    return <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-slate-900"><Activity className="animate-spin text-indigo-500" size={32}/></div>;
+    return <div className="min-h-screen flex items-center justify-center bg-[#F6EFE3] dark:bg-slate-900"><Activity className="animate-spin text-indigo-500" size={32}/></div>;
   }
 
   return (
-    <div className="w-full bg-slate-50 dark:bg-slate-900 min-h-screen pb-12">
+    <div className="w-full bg-[#F6EFE3] dark:bg-slate-900 min-h-screen pb-12">
       
       {/* Draft Modal */}
       {showDraftModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center px-4 bg-slate-900/50 backdrop-blur-sm">
           <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-2xl max-w-sm w-full">
-            <div className="w-12 h-12 bg-amber-100 dark:bg-amber-900/30 text-amber-500 rounded-full flex items-center justify-center mx-auto mb-4">
+            <div className="w-12 h-12 bg-[#F3E6C8] dark:bg-[#2B2118]/30 text-[#B4552D] rounded-full flex items-center justify-center mx-auto mb-4">
               <AlertCircle size={24} />
             </div>
             <h3 className="text-xl font-bold text-center text-slate-800 dark:text-white mb-2">
@@ -299,7 +299,7 @@ export default function SmartProjectBuilder({ initialData, onCancel, onSave, sta
               <button onClick={() => handleConfirmDraft(true)} disabled={isSaving || isUploading} className="w-full py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-bold transition-colors disabled:opacity-50">
                 {isSaving ? (lang === 'ar' ? 'جاري الحفظ...' : 'Saving...') : (lang === 'ar' ? 'حفظ كمسودة' : 'Save as Draft')}
               </button>
-              <button onClick={() => handleConfirmDraft(false)} className="w-full py-2.5 bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-white rounded-xl font-bold transition-colors">
+              <button onClick={() => handleConfirmDraft(false)} className="w-full py-2.5 bg-[#EFE6D2] dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-white rounded-xl font-bold transition-colors">
                 {lang === 'ar' ? 'الخروج بدون حفظ' : 'Discard & Leave'}
               </button>
               <button onClick={() => setShowDraftModal(false)} className="w-full py-2.5 text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 font-bold transition-colors">
@@ -313,7 +313,7 @@ export default function SmartProjectBuilder({ initialData, onCancel, onSave, sta
       {/* Topbar */}
       <div className="bg-white dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 sticky top-0 z-40 px-6 py-4 flex justify-between items-center shadow-sm">
         <div className="flex items-center gap-4">
-          <button onClick={handleCancelClick} className="p-2 bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 rounded-xl transition-colors">
+          <button onClick={handleCancelClick} className="p-2 bg-[#EFE6D2] hover:bg-slate-200 dark:bg-slate-700 rounded-xl transition-colors">
              <ArrowLeft size={20} className="text-slate-700 dark:text-slate-300"/>
           </button>
           <div>
@@ -347,23 +347,23 @@ export default function SmartProjectBuilder({ initialData, onCancel, onSave, sta
             <div className="space-y-4">
               <div>
                 <label className="text-sm font-bold text-slate-500 mb-1 block">Title (Arabic)</label>
-                <input type="text" value={formData.titleAr} onChange={e=>setFormData({...formData, titleAr: e.target.value})} className="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 outline-none focus:border-indigo-500" dir="rtl" />
+                <input type="text" value={formData.titleAr} onChange={e=>setFormData({...formData, titleAr: e.target.value})} className="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F6EFE3] dark:bg-slate-900 outline-none focus:border-indigo-500" dir="rtl" />
               </div>
               <div>
                 <label className="text-sm font-bold text-slate-500 mb-1 block">Title (English)</label>
-                <input type="text" value={formData.titleEn} onChange={e=>setFormData({...formData, titleEn: e.target.value})} className="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 outline-none focus:border-indigo-500" dir="ltr" />
+                <input type="text" value={formData.titleEn} onChange={e=>setFormData({...formData, titleEn: e.target.value})} className="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F6EFE3] dark:bg-slate-900 outline-none focus:border-indigo-500" dir="ltr" />
               </div>
               
               <div>
                 <label className="text-sm font-bold text-slate-500 mb-1 block">Description (Arabic)</label>
                 <div className="rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700">
-                  <ReactQuill theme="snow" value={formData.descriptionAr} onChange={(v,delta,source) => { if (source === 'user') setFormData(prev => ({...prev, descriptionAr: v})); }} className="h-32 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200" />
+                  <ReactQuill theme="snow" value={formData.descriptionAr} onChange={(v,delta,source) => { if (source === 'user') setFormData(prev => ({...prev, descriptionAr: v})); }} className="h-32 bg-[#F6EFE3] dark:bg-slate-900 text-slate-800 dark:text-slate-200" />
                 </div>
               </div>
               <div className="mt-10">
                 <label className="text-sm font-bold text-slate-500 mb-1 block">Description (English)</label>
                 <div className="rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700">
-                  <ReactQuill theme="snow" value={formData.descriptionEn} onChange={(v,delta,source) => { if (source === 'user') setFormData(prev => ({...prev, descriptionEn: v})); }} className="h-32 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200" />
+                  <ReactQuill theme="snow" value={formData.descriptionEn} onChange={(v,delta,source) => { if (source === 'user') setFormData(prev => ({...prev, descriptionEn: v})); }} className="h-32 bg-[#F6EFE3] dark:bg-slate-900 text-slate-800 dark:text-slate-200" />
                 </div>
               </div>
             </div>
@@ -374,7 +374,7 @@ export default function SmartProjectBuilder({ initialData, onCancel, onSave, sta
              
              <div className="space-y-3">
                {teamMembers.map((member, index) => (
-                 <div key={member.id} className="flex gap-3 items-center bg-slate-50 dark:bg-slate-900 p-3 rounded-xl border border-slate-200 dark:border-slate-700">
+                 <div key={member.id} className="flex gap-3 items-center bg-[#F6EFE3] dark:bg-slate-900 p-3 rounded-xl border border-slate-200 dark:border-slate-700">
                    <div className="w-10 h-10 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center font-bold text-xs shrink-0">
                      {member.initials || '?'}
                    </div>
@@ -416,7 +416,7 @@ export default function SmartProjectBuilder({ initialData, onCancel, onSave, sta
                    <button onClick={() => handleRemoveMember(member.id)} className="text-red-500 hover:bg-red-50 p-2 rounded-lg"><Trash2 size={18}/></button>
                  </div>
                ))}
-               <button onClick={handleAddMember} className="w-full py-2 border-2 border-dashed border-slate-300 dark:border-slate-700 rounded-xl text-slate-500 font-bold hover:bg-slate-50 dark:hover:bg-white dark:bg-slate-900 transition-colors flex justify-center items-center gap-2">
+               <button onClick={handleAddMember} className="w-full py-2 border-2 border-dashed border-slate-300 dark:border-slate-700 rounded-xl text-slate-500 font-bold hover:bg-[#F6EFE3] dark:hover:bg-white dark:bg-slate-900 transition-colors flex justify-center items-center gap-2">
                  <Plus size={18}/> Add Member
                </button>
              </div>
@@ -431,7 +431,7 @@ export default function SmartProjectBuilder({ initialData, onCancel, onSave, sta
             <div className="space-y-4">
               <div>
                 <label className="text-sm font-bold text-slate-500 mb-1 block">Status</label>
-                <select value={formData.status} onChange={e=>setFormData({...formData, status: e.target.value})} className="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 outline-none focus:border-indigo-500">
+                <select value={formData.status} onChange={e=>setFormData({...formData, status: e.target.value})} className="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F6EFE3] dark:bg-slate-900 outline-none focus:border-indigo-500">
                   <option value="planning">Planning (في مرحلة التخطيط)</option>
                   <option value="in-progress">In Progress (قيد التطوير)</option>
                   <option value="completed">Completed (مكتمل)</option>
@@ -448,7 +448,7 @@ export default function SmartProjectBuilder({ initialData, onCancel, onSave, sta
 
               <div>
                 <label className="text-sm font-bold text-slate-500 mb-1 block">Category</label>
-                <select value={formData.category} onChange={e=>setFormData({...formData, category: e.target.value})} className="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 outline-none focus:border-indigo-500">
+                <select value={formData.category} onChange={e=>setFormData({...formData, category: e.target.value})} className="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F6EFE3] dark:bg-slate-900 outline-none focus:border-indigo-500">
                   <option value="Robotics">Robotics & AI</option>
                   <option value="Web">Web & Mobile</option>
                   <option value="IoT">IoT & Hardware</option>
@@ -464,12 +464,12 @@ export default function SmartProjectBuilder({ initialData, onCancel, onSave, sta
             <div className="space-y-4">
               <div>
                 <label className="text-sm font-bold text-slate-500 mb-1 flex items-center gap-2"><Github size={16}/> GitHub Repository</label>
-                <input type="text" value={formData.githubUrl} onChange={e=>setFormData({...formData, githubUrl: e.target.value})} className="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 outline-none focus:border-indigo-500 text-sm" placeholder="https://github.com/gitm/..." dir="ltr" />
+                <input type="text" value={formData.githubUrl} onChange={e=>setFormData({...formData, githubUrl: e.target.value})} className="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F6EFE3] dark:bg-slate-900 outline-none focus:border-indigo-500 text-sm" placeholder="https://github.com/gitm/..." dir="ltr" />
               </div>
 
               <div>
                 <label className="text-sm font-bold text-slate-500 mb-1 block">Tech Stack (Comma separated)</label>
-                <textarea value={techStack} onChange={e=>setTechStack(e.target.value)} className="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 outline-none focus:border-indigo-500 text-sm h-24" placeholder="React, Node.js, Python, OpenCV..." dir="ltr" />
+                <textarea value={techStack} onChange={e=>setTechStack(e.target.value)} className="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F6EFE3] dark:bg-slate-900 outline-none focus:border-indigo-500 text-sm h-24" placeholder="React, Node.js, Python, OpenCV..." dir="ltr" />
               </div>
 
               <div>
@@ -485,7 +485,7 @@ export default function SmartProjectBuilder({ initialData, onCancel, onSave, sta
                      <Upload size={13} /> {lang === 'ar' ? 'رفع صورة' : 'Upload file'}
                    </button>
                  </div>
-                 <input type="text" value={formData.coverImage} onChange={e=>setFormData({...formData, coverImage: e.target.value})} className="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 outline-none focus:border-indigo-500 text-sm" placeholder="https://..." dir="ltr" />
+                 <input type="text" value={formData.coverImage} onChange={e=>setFormData({...formData, coverImage: e.target.value})} className="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F6EFE3] dark:bg-slate-900 outline-none focus:border-indigo-500 text-sm" placeholder="https://..." dir="ltr" />
                  {formData.coverImage && (
                    <div className="mt-2 relative rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 max-h-36">
                      <img src={formData.coverImage} alt="Cover preview" className="w-full h-36 object-cover" />
@@ -495,12 +495,12 @@ export default function SmartProjectBuilder({ initialData, onCancel, onSave, sta
               
               <div>
                  <label className="text-sm font-bold text-slate-500 mb-1 block">{lang === 'ar' ? 'تضمين فيديو فيسبوك (رابط)' : 'Facebook Video URL'}</label>
-                 <input type="text" value={formData.fbVideo} onChange={e=>setFormData({...formData, fbVideo: e.target.value})} className="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 outline-none focus:border-indigo-500 text-sm" placeholder="https://facebook.com/..." dir="ltr" />
+                 <input type="text" value={formData.fbVideo} onChange={e=>setFormData({...formData, fbVideo: e.target.value})} className="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F6EFE3] dark:bg-slate-900 outline-none focus:border-indigo-500 text-sm" placeholder="https://facebook.com/..." dir="ltr" />
               </div>
 
               <div>
                  <label className="text-sm font-bold text-slate-500 mb-1 block">{lang === 'ar' ? 'تضمين فيديو يوتيوب (رابط)' : 'YouTube Video URL'}</label>
-                 <input type="text" value={formData.ytVideo} onChange={e=>setFormData({...formData, ytVideo: e.target.value})} className="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 outline-none focus:border-indigo-500 text-sm" placeholder="https://youtube.com/watch?v=..." dir="ltr" />
+                 <input type="text" value={formData.ytVideo} onChange={e=>setFormData({...formData, ytVideo: e.target.value})} className="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F6EFE3] dark:bg-slate-900 outline-none focus:border-indigo-500 text-sm" placeholder="https://youtube.com/watch?v=..." dir="ltr" />
               </div>
             </div>
           </div>
@@ -524,7 +524,7 @@ export default function SmartProjectBuilder({ initialData, onCancel, onSave, sta
 
              <div className="space-y-3">
                {attachments.map((file, i) => (
-                 <div key={i} className="flex items-center justify-between p-2.5 bg-slate-50 dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700">
+                 <div key={i} className="flex items-center justify-between p-2.5 bg-[#F6EFE3] dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700">
                    <div className="flex items-center gap-2 overflow-hidden">
                      <span className="text-xs font-bold text-slate-700 dark:text-slate-300 truncate">{file.name}</span>
                      {file.size && <span className="text-[10px] text-slate-400">({file.size})</span>}

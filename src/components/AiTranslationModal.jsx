@@ -14,7 +14,7 @@ const AiTranslationModal = () => {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-cyber-bg/85 backdrop-blur-md transition-all duration-300">
       <div className="flex flex-col items-center space-y-4 p-8 rounded-xl glass border border-white/5 shadow-2xl">
-        <Loader2 size={32} className="text-emerald-400 animate-spin" />
+        <Loader2 size={32} className="text-[#2E6B4F] animate-spin" />
         <p className="text-xs font-semibold text-white/80 tracking-wide font-mono">
           {loadingText}
         </p>

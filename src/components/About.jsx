@@ -73,8 +73,8 @@ export default function About() {
             name_ar: data.nameAr || data.name || data.firstName || 'مجهول',
             role: data.role || 'member',
             role_ar: data.roleAr || data.role || 'عضو',
-            projectsCount: Math.floor(Math.random() * 15) + 1,
-            image: data.imageUrl || data.photoURL || `https://ui-avatars.com/api/?name=${encodeURIComponent(data.name || 'GITM')}&background=random`,
+            projectsCount: data.projectsCount || 0,
+            image: data.imageUrl || data.photoURL || null,
             socialLinks: data.socialLinks || {}
           };
 
@@ -84,17 +84,6 @@ export default function About() {
             internal.push(member);
           }
         });
-
-        if (official.length === 0 && internal.length === 0) {
-          official.push(
-            { id: 1, name: 'Dr. Yassine', name_ar: 'د. ياسين', role: 'President & Founder', role_ar: 'الرئيس والمؤسس', projectsCount: 12, image: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400', socialLinks: { linkedin: '#', github: '#' } },
-            { id: 2, name: 'Eng. Fatima', name_ar: 'م. فاطمة', role: 'Head of Robotics', role_ar: 'رئيسة قسم الروبوتات', projectsCount: 8, image: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400', socialLinks: { linkedin: '#' } }
-          );
-          internal.push(
-            { id: 4, name: 'Karim', name_ar: 'كريم', role: 'AI Researcher', role_ar: 'باحث في الذكاء الاصطناعي', projectsCount: 15, image: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400', socialLinks: { github: '#' } },
-            { id: 5, name: 'Sara', name_ar: 'سارة', role: 'UI/UX Lead', role_ar: 'قائدة تصميم الواجهات', projectsCount: 10, image: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400', socialLinks: {} }
-          );
-        }
 
         setTeamMembers({ official, internal });
       } catch (error) {
@@ -203,7 +192,7 @@ export default function About() {
         <p className="text-gitm-red font-semibold text-xs md:text-sm mb-3 break-words">
           {lang === 'ar' ? member.role_ar : member.role}
         </p>
-        <div className="flex items-center gap-1.5 text-xs md:text-sm text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-800/70 px-3 py-2 rounded-xl justify-center md:justify-start mb-3 mt-auto">
+        <div className="flex items-center gap-1.5 text-xs md:text-sm text-slate-700 dark:text-slate-300 bg-[#EFE6D2] dark:bg-slate-800/70 px-3 py-2 rounded-xl justify-center md:justify-start mb-3 mt-auto">
           <Activity size={14} className="text-gitm-green shrink-0" />
           <span className="font-bold">{member.projectsCount}</span>
           <span>{lang === 'ar' ? 'مشاريع' : 'Projects'}</span>
@@ -311,7 +300,7 @@ export default function About() {
             initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}
             className="rounded-2xl md:rounded-3xl p-5 md:p-8 group border border-slate-200 dark:border-slate-800 border-t-4 border-t-slate-900 dark:border-t-white bg-white dark:bg-gitm-cardDark shadow-soft"
           >
-            <div className="w-12 h-12 md:w-16 md:h-16 rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-900 dark:text-white mb-4 md:mb-6 group-hover:scale-105 transition-transform">
+            <div className="w-12 h-12 md:w-16 md:h-16 rounded-2xl bg-[#EFE6D2] dark:bg-slate-800 flex items-center justify-center text-slate-900 dark:text-white mb-4 md:mb-6 group-hover:scale-105 transition-transform">
               <Library size={26} className="md:w-8 md:h-8" />
             </div>
             <h2 className="text-lg md:text-2xl font-bold text-slate-900 dark:text-white mb-2.5 md:mb-4">
@@ -366,7 +355,7 @@ export default function About() {
           </h2>
 
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 md:gap-12 relative z-10">
-            <div className="flex flex-col items-center p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/60">
+            <div className="flex flex-col items-center p-4 rounded-2xl bg-[#F6EFE3] dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/60">
               <div className="p-2.5 md:p-4 bg-gitm-red/15 rounded-full mb-3 md:mb-5">
                 <Rocket size={26} className="text-gitm-red md:w-10 md:h-10" />
               </div>
@@ -378,7 +367,7 @@ export default function About() {
               </span>
             </div>
 
-            <div className="flex flex-col items-center p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/60">
+            <div className="flex flex-col items-center p-4 rounded-2xl bg-[#F6EFE3] dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/60">
               <div className="p-2.5 md:p-4 bg-slate-200 dark:bg-white/10 rounded-full mb-3 md:mb-5">
                 <Activity size={26} className="text-slate-900 dark:text-white md:w-10 md:h-10" />
               </div>
@@ -390,7 +379,7 @@ export default function About() {
               </span>
             </div>
 
-            <div className="col-span-2 sm:col-span-1 flex flex-col items-center p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/60">
+            <div className="col-span-2 sm:col-span-1 flex flex-col items-center p-4 rounded-2xl bg-[#F6EFE3] dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/60">
               <div className="p-2.5 md:p-4 bg-gitm-green/15 rounded-full mb-3 md:mb-5">
                 <Users size={26} className="text-gitm-green md:w-10 md:h-10" />
               </div>

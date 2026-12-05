@@ -271,17 +271,17 @@ export default function SmartEventEditor({ initialData, onCancel, onSave, standa
   };
 
   if (isLoading) {
-    return <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-slate-900"><Activity className="animate-spin text-blue-500" size={32}/></div>;
+    return <div className="min-h-screen flex items-center justify-center bg-[#F6EFE3] dark:bg-slate-900"><Activity className="animate-spin text-blue-500" size={32}/></div>;
   }
 
   return (
-    <div className="w-full bg-slate-50 dark:bg-slate-900 min-h-screen pb-12">
+    <div className="w-full bg-[#F6EFE3] dark:bg-slate-900 min-h-screen pb-12">
       
       {/* Draft Modal */}
       {showDraftModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center px-4 bg-slate-900/50 backdrop-blur-sm">
           <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-2xl max-w-sm w-full">
-            <div className="w-12 h-12 bg-amber-100 dark:bg-amber-900/30 text-amber-500 rounded-full flex items-center justify-center mx-auto mb-4">
+            <div className="w-12 h-12 bg-[#F3E6C8] dark:bg-[#2B2118]/30 text-[#B4552D] rounded-full flex items-center justify-center mx-auto mb-4">
               <AlertCircle size={24} />
             </div>
             <h3 className="text-xl font-bold text-center text-slate-800 dark:text-white mb-2">
@@ -294,7 +294,7 @@ export default function SmartEventEditor({ initialData, onCancel, onSave, standa
               <button onClick={() => handleConfirmDraft(true)} className="w-full py-2.5 bg-rose-600 hover:bg-rose-700 text-white rounded-xl font-bold transition-colors">
                 {lang === 'ar' ? 'حفظ كمسودة' : 'Save as Draft'}
               </button>
-              <button onClick={() => handleConfirmDraft(false)} className="w-full py-2.5 bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-white rounded-xl font-bold transition-colors">
+              <button onClick={() => handleConfirmDraft(false)} className="w-full py-2.5 bg-[#EFE6D2] dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-white rounded-xl font-bold transition-colors">
                 {lang === 'ar' ? 'الخروج بدون حفظ' : 'Discard & Leave'}
               </button>
               <button onClick={() => setShowDraftModal(false)} className="w-full py-2.5 text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 font-bold transition-colors">
@@ -309,7 +309,7 @@ export default function SmartEventEditor({ initialData, onCancel, onSave, standa
       <div className="bg-white dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 sticky top-0 z-40 px-6 py-4 flex justify-between items-center shadow-sm">
         <div className="flex items-center gap-4">
           {(standalone || onCancel) && (
-            <button onClick={handleCancelClick} className="p-2 bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 rounded-xl transition-colors">
+            <button onClick={handleCancelClick} className="p-2 bg-[#EFE6D2] hover:bg-slate-200 dark:bg-slate-700 rounded-xl transition-colors">
                <ArrowLeft size={20} className="text-slate-700 dark:text-slate-300"/>
             </button>
           )}
@@ -343,11 +343,11 @@ export default function SmartEventEditor({ initialData, onCancel, onSave, standa
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                   <label className="text-sm font-bold text-slate-500 mb-1 block">{lang === 'ar' ? 'عنوان الحدث (بالعربية)' : 'Event Title (Arabic)'}</label>
-                  <input type="text" value={title} onChange={e=>setTitle(e.target.value)} className="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 outline-none focus:border-rose-500" dir="auto" />
+                  <input type="text" value={title} onChange={e=>setTitle(e.target.value)} className="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F6EFE3] dark:bg-slate-900 outline-none focus:border-rose-500" dir="auto" />
                 </div>
                 <div>
                   <label className="text-sm font-bold text-slate-500 mb-1 block">{lang === 'ar' ? 'عنوان الحدث (بالإنجليزية)' : 'Event Title (English)'}</label>
-                  <input type="text" value={titleEn} onChange={e=>setTitleEn(e.target.value)} className="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 outline-none focus:border-rose-500" dir="ltr" />
+                  <input type="text" value={titleEn} onChange={e=>setTitleEn(e.target.value)} className="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F6EFE3] dark:bg-slate-900 outline-none focus:border-rose-500" dir="ltr" />
                 </div>
               </div>
               
@@ -355,7 +355,7 @@ export default function SmartEventEditor({ initialData, onCancel, onSave, standa
                 <label className="text-sm font-bold text-slate-500 mb-1 block">{lang === 'ar' ? 'نوع الحدث' : 'Event Type'}</label>
                 <div className="flex flex-wrap gap-2">
                   {EVENT_TYPES.map(type => (
-                    <button key={type} onClick={() => setEventType(type)} className={`px-4 py-2 rounded-xl text-sm font-bold transition-all ${eventType === type ? 'bg-rose-500 text-white shadow-md' : 'bg-slate-100 text-slate-600 dark:bg-slate-700 dark:text-slate-300 hover:bg-slate-200'}`}>
+                    <button key={type} onClick={() => setEventType(type)} className={`px-4 py-2 rounded-xl text-sm font-bold transition-all ${eventType === type ? 'bg-rose-500 text-white shadow-md' : 'bg-[#EFE6D2] text-slate-600 dark:bg-slate-700 dark:text-slate-300 hover:bg-slate-200'}`}>
                       {type}
                     </button>
                   ))}
@@ -365,7 +365,7 @@ export default function SmartEventEditor({ initialData, onCancel, onSave, standa
               <div>
                 <label className="text-sm font-bold text-slate-500 mb-1 block">{lang === 'ar' ? 'الوصف الشامل' : 'Full Description'}</label>
                 <div className="rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700">
-                  <ReactQuill theme="snow" value={description} onChange={setDescription} className="h-40 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200" />
+                  <ReactQuill theme="snow" value={description} onChange={setDescription} className="h-40 bg-[#F6EFE3] dark:bg-slate-900 text-slate-800 dark:text-slate-200" />
                 </div>
               </div>
             </div>
@@ -380,7 +380,7 @@ export default function SmartEventEditor({ initialData, onCancel, onSave, standa
             <div className="space-y-4">
               <AnimatePresence>
                 {agenda.map((item, index) => (
-                  <motion.div key={item.id} initial={{opacity:0, height:0}} animate={{opacity:1, height:'auto'}} exit={{opacity:0, height:0}} className="flex items-start gap-4 p-4 bg-slate-50 dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700 relative overflow-hidden">
+                  <motion.div key={item.id} initial={{opacity:0, height:0}} animate={{opacity:1, height:'auto'}} exit={{opacity:0, height:0}} className="flex items-start gap-4 p-4 bg-[#F6EFE3] dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700 relative overflow-hidden">
                     <div className="absolute left-0 top-0 bottom-0 w-1 bg-blue-500"></div>
                     <div className="font-bold text-blue-600 dark:text-blue-400 bg-blue-100 dark:bg-blue-900/30 px-3 py-1 rounded-lg shrink-0">{item.time}</div>
                     <div className="flex-1">
@@ -392,7 +392,7 @@ export default function SmartEventEditor({ initialData, onCancel, onSave, standa
                 ))}
               </AnimatePresence>
 
-              <div className="p-4 border-2 border-dashed border-slate-300 dark:border-slate-600 rounded-xl bg-slate-50 dark:bg-slate-900/50">
+              <div className="p-4 border-2 border-dashed border-slate-300 dark:border-slate-600 rounded-xl bg-[#F6EFE3] dark:bg-slate-900/50">
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-3 mb-3">
                   <input type="time" value={newAgendaItem.time} onChange={e=>setNewAgendaItem({...newAgendaItem, time: e.target.value})} className="p-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 outline-none" />
                   <input type="text" placeholder={lang === 'ar' ? 'عنوان الجلسة' : 'Session Title'} value={newAgendaItem.title} onChange={e=>setNewAgendaItem({...newAgendaItem, title: e.target.value})} className="md:col-span-3 p-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 outline-none" dir="auto" />
@@ -420,26 +420,26 @@ export default function SmartEventEditor({ initialData, onCancel, onSave, standa
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="text-xs font-bold text-slate-500 mb-1 block">Start Date</label>
-                  <input type="date" value={startDate} onChange={e=>setStartDate(e.target.value)} className="w-full p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-sm outline-none" />
+                  <input type="date" value={startDate} onChange={e=>setStartDate(e.target.value)} className="w-full p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-[#F6EFE3] dark:bg-slate-900 text-sm outline-none" />
                 </div>
                 <div>
                   <label className="text-xs font-bold text-slate-500 mb-1 block">Start Time</label>
-                  <input type="time" value={startTime} onChange={e=>setStartTime(e.target.value)} className="w-full p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-sm outline-none" />
+                  <input type="time" value={startTime} onChange={e=>setStartTime(e.target.value)} className="w-full p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-[#F6EFE3] dark:bg-slate-900 text-sm outline-none" />
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="text-xs font-bold text-slate-500 mb-1 block">End Date</label>
-                  <input type="date" value={endDate} onChange={e=>setEndDate(e.target.value)} className="w-full p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-sm outline-none" />
+                  <input type="date" value={endDate} onChange={e=>setEndDate(e.target.value)} className="w-full p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-[#F6EFE3] dark:bg-slate-900 text-sm outline-none" />
                 </div>
                 <div>
                   <label className="text-xs font-bold text-slate-500 mb-1 block">End Time</label>
-                  <input type="time" value={endTime} onChange={e=>setEndTime(e.target.value)} className="w-full p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-sm outline-none" />
+                  <input type="time" value={endTime} onChange={e=>setEndTime(e.target.value)} className="w-full p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-[#F6EFE3] dark:bg-slate-900 text-sm outline-none" />
                 </div>
               </div>
 
               <div className="pt-2 border-t border-slate-100 dark:border-slate-700">
-                <div className="flex bg-slate-100 dark:bg-slate-700 p-1 rounded-xl mb-3">
+                <div className="flex bg-[#EFE6D2] dark:bg-slate-700 p-1 rounded-xl mb-3">
                   {['Offline', 'Online', 'Hybrid'].map(m => (
                     <button key={m} onClick={() => setMode(m)} className={`flex-1 py-1.5 text-xs font-bold rounded-lg transition-colors ${mode === m ? 'bg-white dark:bg-slate-800 shadow text-slate-800 dark:text-white' : 'text-slate-500'}`}>
                       {m === 'Online' ? 'عن بُعد' : m === 'Offline' ? 'حضوري' : 'مدمج'}
@@ -450,13 +450,13 @@ export default function SmartEventEditor({ initialData, onCancel, onSave, standa
                 {(mode === 'Offline' || mode === 'Hybrid') && (
                   <div className="mb-3">
                     <label className="text-xs font-bold text-slate-500 mb-1 flex items-center gap-1"><MapPin size={12}/> {lang === 'ar' ? 'الموقع (ميداني)' : 'Location'}</label>
-                    <input type="text" placeholder="Casablanca Lab, Technopark..." value={locationStr} onChange={e=>setLocationStr(e.target.value)} className="w-full p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-sm outline-none" />
+                    <input type="text" placeholder="Casablanca Lab, Technopark..." value={locationStr} onChange={e=>setLocationStr(e.target.value)} className="w-full p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-[#F6EFE3] dark:bg-slate-900 text-sm outline-none" />
                   </div>
                 )}
                 {(mode === 'Online' || mode === 'Hybrid') && (
                   <div>
                     <label className="text-xs font-bold text-slate-500 mb-1 flex items-center gap-1"><Video size={12}/> {lang === 'ar' ? 'رابط البث (يظهر للمسجلين فقط)' : 'Stream Link (Registered only)'}</label>
-                    <input type="url" placeholder="https://zoom.us/j/..." value={virtualLink} onChange={e=>setVirtualLink(e.target.value)} className="w-full p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-sm outline-none text-blue-500" />
+                    <input type="url" placeholder="https://zoom.us/j/..." value={virtualLink} onChange={e=>setVirtualLink(e.target.value)} className="w-full p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-[#F6EFE3] dark:bg-slate-900 text-sm outline-none text-blue-500" />
                   </div>
                 )}
               </div>
@@ -467,14 +467,14 @@ export default function SmartEventEditor({ initialData, onCancel, onSave, standa
           <div className="glass-card rounded-2xl p-6 shadow-sm border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800">
             <h3 className="font-bold text-[#1e3a5f] dark:text-white mb-4 flex items-center gap-2"><Users size={18} className="text-indigo-500"/> {lang === 'ar' ? 'نظام التسجيل (RSVP)' : 'Registration & Tickets'}</h3>
             <div className="space-y-4">
-              <div className="flex items-center justify-between p-3 bg-slate-50 dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700">
+              <div className="flex items-center justify-between p-3 bg-[#F6EFE3] dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700">
                 <span className="text-sm font-bold text-slate-700 dark:text-slate-300">{lang === 'ar' ? 'السعة القصوى للحضور' : 'Max Capacity'}</span>
                 <input type="number" min="1" value={maxCapacity} onChange={e=>setMaxCapacity(e.target.value)} className="w-20 p-1 text-center rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-bold outline-none text-indigo-600 dark:text-indigo-400" />
               </div>
-              <label className="flex items-center gap-3 cursor-pointer p-3 bg-slate-50 dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700">
+              <label className="flex items-center gap-3 cursor-pointer p-3 bg-[#F6EFE3] dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700">
                 <div className="relative">
                   <input type="checkbox" className="sr-only" checked={isRegistrationOpen} onChange={() => setIsRegistrationOpen(!isRegistrationOpen)} />
-                  <div className={`block w-10 h-6 rounded-full transition-colors ${isRegistrationOpen ? 'bg-emerald-500' : 'bg-slate-300 dark:bg-slate-600'}`}></div>
+                  <div className={`block w-10 h-6 rounded-full transition-colors ${isRegistrationOpen ? 'bg-[#1E4D3B]' : 'bg-slate-300 dark:bg-slate-600'}`}></div>
                   <div className={`absolute left-1 top-1 bg-white w-4 h-4 rounded-full transition-transform ${isRegistrationOpen ? 'translate-x-4' : ''}`}></div>
                 </div>
                 <div className="text-sm font-bold text-slate-700 dark:text-slate-300">
@@ -489,7 +489,7 @@ export default function SmartEventEditor({ initialData, onCancel, onSave, standa
             <h3 className="font-bold text-[#1e3a5f] dark:text-white mb-4">{lang === 'ar' ? 'المتحدثون والمدربون' : 'Speakers & Trainers'}</h3>
             <div className="space-y-3">
               {speakers.map(sp => (
-                <div key={sp.id} className="flex gap-3 items-center bg-slate-50 dark:bg-slate-900 p-3 rounded-xl border border-slate-200 dark:border-slate-700">
+                <div key={sp.id} className="flex gap-3 items-center bg-[#F6EFE3] dark:bg-slate-900 p-3 rounded-xl border border-slate-200 dark:border-slate-700">
                   <div className="flex-1 flex flex-col md:flex-row gap-2">
                     <input type="text" placeholder="Name" value={sp.name} onChange={e=>handleUpdateSpeaker(sp.id, 'name', e.target.value)} className="flex-1 p-2 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 outline-none text-sm"/>
                     <input type="text" placeholder="Profile URL (e.g. LinkedIn)" value={sp.profileUrl || ''} onChange={e=>handleUpdateSpeaker(sp.id, 'profileUrl', e.target.value)} className="flex-1 p-2 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 outline-none text-sm" dir="ltr"/>
@@ -497,7 +497,7 @@ export default function SmartEventEditor({ initialData, onCancel, onSave, standa
                   <button onClick={() => handleRemoveSpeaker(sp.id)} className="text-red-500 hover:bg-red-50 p-2 rounded-lg"><Trash2 size={18}/></button>
                 </div>
               ))}
-              <button onClick={handleAddSpeaker} className="w-full py-2 border-2 border-dashed border-slate-300 dark:border-slate-700 rounded-xl text-slate-500 font-bold hover:bg-slate-50 dark:hover:bg-white dark:bg-slate-900 transition-colors flex justify-center items-center gap-2">
+              <button onClick={handleAddSpeaker} className="w-full py-2 border-2 border-dashed border-slate-300 dark:border-slate-700 rounded-xl text-slate-500 font-bold hover:bg-[#F6EFE3] dark:hover:bg-white dark:bg-slate-900 transition-colors flex justify-center items-center gap-2">
                 <Plus size={18}/> {lang === 'ar' ? 'إضافة متحدث' : 'Add Speaker'}
               </button>
             </div>
@@ -532,7 +532,7 @@ export default function SmartEventEditor({ initialData, onCancel, onSave, standa
                 </div>
               </div>
             ) : (
-              <label className="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed border-slate-300 dark:border-slate-600 rounded-xl cursor-pointer hover:bg-slate-50 dark:hover:bg-white/ dark:bg-slate-900/ transition-colors">
+              <label className="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed border-slate-300 dark:border-slate-600 rounded-xl cursor-pointer hover:bg-[#F6EFE3] dark:hover:bg-white/ dark:bg-slate-900/ transition-colors">
                 <div className="flex flex-col items-center justify-center pt-5 pb-6">
                   <ImageIcon size={24} className="text-slate-600 dark:text-slate-400 mb-2"/>
                   <p className="text-xs text-slate-500 font-bold">{lang === 'ar' ? 'انقر لرفع صورة' : 'Click to upload image'}</p>
@@ -548,17 +548,17 @@ export default function SmartEventEditor({ initialData, onCancel, onSave, standa
              <div className="space-y-4">
                 <div>
                    <label className="text-xs font-bold text-slate-500 mb-1 block">{lang === 'ar' ? 'تضمين فيديو فيسبوك (رابط)' : 'Facebook Video URL'}</label>
-                   <input type="text" value={fbVideo} onChange={e=>setFbVideo(e.target.value)} className="w-full p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 outline-none focus:border-rose-500 text-sm" placeholder="https://facebook.com/..." dir="ltr" />
+                   <input type="text" value={fbVideo} onChange={e=>setFbVideo(e.target.value)} className="w-full p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F6EFE3] dark:bg-slate-900 outline-none focus:border-rose-500 text-sm" placeholder="https://facebook.com/..." dir="ltr" />
                 </div>
 
                 <div>
                    <label className="text-xs font-bold text-slate-500 mb-1 block">{lang === 'ar' ? 'تضمين فيديو يوتيوب (رابط)' : 'YouTube Video URL'}</label>
-                   <input type="text" value={ytVideo} onChange={e=>setYtVideo(e.target.value)} className="w-full p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 outline-none focus:border-rose-500 text-sm" placeholder="https://youtube.com/watch?v=..." dir="ltr" />
+                   <input type="text" value={ytVideo} onChange={e=>setYtVideo(e.target.value)} className="w-full p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F6EFE3] dark:bg-slate-900 outline-none focus:border-rose-500 text-sm" placeholder="https://youtube.com/watch?v=..." dir="ltr" />
                 </div>
                 
                 <div className="pt-2 border-t border-slate-100 dark:border-slate-700 space-y-3">
                    {attachments.map((file, i) => (
-                     <div key={i} className="flex items-center justify-between p-2.5 bg-slate-50 dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700">
+                     <div key={i} className="flex items-center justify-between p-2.5 bg-[#F6EFE3] dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700">
                        <div className="flex items-center gap-2 overflow-hidden">
                          <span className="text-xs font-bold text-slate-700 dark:text-slate-300 truncate">{file.name}</span>
                        </div>

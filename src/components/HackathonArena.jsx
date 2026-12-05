@@ -158,7 +158,7 @@ const HackathonArena = () => {
             <Clock className="text-red-400 animate-spin-slow" size={24} />
           </div>
 
-          <div className="p-5 rounded-xl glass border border-[#3A506B]/20 bg-cyan-50 dark:bg-black/20 flex items-center justify-between">
+          <div className="p-5 rounded-xl glass border border-[#3A506B]/20 bg-[#F6EFE3] dark:bg-black/20 flex items-center justify-between">
             <div>
               <span className="text-[10px] text-slate-600 dark:text-slate-400 dark:text-cyber-muted block uppercase tracking-wider">{lang === 'ar' ? 'التحديات النشطة' : 'Active Challenges'}</span>
               <span className="text-2xl font-black font-sans font-bold tracking-tight text-[#1e3a5f] dark:text-white">{challenges.length} Tasks</span>
@@ -166,7 +166,7 @@ const HackathonArena = () => {
             <Code className="text-[#00E5FF]" size={24} />
           </div>
 
-          <div className="p-5 rounded-xl glass border border-[#3A506B]/20 bg-cyan-50 dark:bg-black/20 flex items-center justify-between">
+          <div className="p-5 rounded-xl glass border border-[#3A506B]/20 bg-[#F6EFE3] dark:bg-black/20 flex items-center justify-between">
             <div>
               <span className="text-[10px] text-slate-600 dark:text-slate-400 dark:text-cyber-muted block uppercase tracking-wider">{lang === 'ar' ? 'الفرق المسجلة' : 'Teams Registered'}</span>
               <span className="text-2xl font-black font-sans font-bold tracking-tight text-[#1e3a5f] dark:text-white">{scoreboard.length} Swarms</span>
@@ -209,7 +209,7 @@ const HackathonArena = () => {
                     className={`p-5 rounded-xl border transition-spring cursor-pointer ${
                       selectedChallenge?.id === ch.id
                         ? 'border-red-500 bg-red-500/5'
-                        : 'border-[#3A506B]/20 dark:border-white/5 bg-[#e0fcfc] dark:bg-black/20 hover:border-red-500/30'
+                        : 'border-[#3A506B]/20 dark:border-white/5 bg-[#F6EFE3] dark:bg-black/20 hover:border-red-500/30'
                     }`}
                   >
                     <div className="flex justify-between items-center mb-2">
@@ -228,7 +228,7 @@ const HackathonArena = () => {
               </div>
 
               {/* Submission Area */}
-              <div className="lg:col-span-5 p-6 rounded-2xl glass border border-[#3A506B]/20 bg-cyan-50 dark:bg-black/20 space-y-4">
+              <div className="lg:col-span-5 p-6 rounded-2xl glass border border-[#3A506B]/20 bg-[#F6EFE3] dark:bg-black/20 space-y-4">
                 <h3 className="text-sm font-bold text-[#1e3a5f] dark:text-white uppercase tracking-wider font-sans font-bold tracking-tight">
                   {lang === 'ar' ? 'تقديم الكود المصدري للحل' : 'Submit Challenge Solution'}
                 </h3>
@@ -251,7 +251,7 @@ const HackathonArena = () => {
                         placeholder={lang === 'ar' ? '// اكتب الحل البرمجي بلغة C++ أو Python هنا...' : '// Write solution code in C++ or Python here...'}
                         value={codeSolution}
                         onChange={(e) => setCodeSolution(e.target.value)}
-                        className="w-full h-64 p-3 rounded-lg border border-[#3A506B]/20 dark:border-white/5 bg-[#e0fcfc] dark:bg-black/40 text-slate-100 outline-none font-mono text-xs resize-none"
+                        className="w-full h-64 p-3 rounded-lg border border-[#3A506B]/20 dark:border-white/5 bg-[#F6EFE3] dark:bg-black/40 text-slate-100 outline-none font-mono text-xs resize-none"
                         style={{ direction: 'ltr', textAlign: 'left' }}
                       />
                     </div>
@@ -259,7 +259,7 @@ const HackathonArena = () => {
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="w-full py-2.5 rounded-lg bg-gradient-to-r from-red-500 to-orange-500 text-white font-bold uppercase tracking-wider hover:shadow-lg transition-all flex items-center justify-center space-x-1.5 rtl:space-x-reverse disabled:opacity-50"
+                      className="w-full py-2.5 rounded-lg bg-gradient-to-r from-red-500 to-[#B4552D] text-white font-bold uppercase tracking-wider hover:shadow-lg transition-all flex items-center justify-center space-x-1.5 rtl:space-x-reverse disabled:opacity-50"
                     >
                       <Send size={14} />
                       <span>{isSubmitting ? '...' : (lang === 'ar' ? 'إرسال الشفرة للاختبار' : 'Upload Solution')}</span>
@@ -275,9 +275,9 @@ const HackathonArena = () => {
           )}
 
           {activeTab === 'leaderboard' && (
-            <div className="p-6 rounded-2xl glass border border-[#3A506B]/20 bg-cyan-50 dark:bg-black/20">
+            <div className="p-6 rounded-2xl glass border border-[#3A506B]/20 bg-[#F6EFE3] dark:bg-black/20">
               <h3 className="text-sm font-bold text-[#1e3a5f] dark:text-white uppercase tracking-wider font-sans font-bold tracking-tight mb-6 flex items-center gap-2">
-                <Trophy className="text-yellow-500" size={16} />
+                <Trophy className="text-[#B4552D]" size={16} />
                 <span>{lang === 'ar' ? 'لوحة الصدارة الحية للهاكاثون' : 'Live Scoreboard Leaderboard'}</span>
               </h3>
 
@@ -294,7 +294,7 @@ const HackathonArena = () => {
                   </thead>
                   <tbody className="divide-y divide-[#3A506B]/10 dark:divide-white/5">
                     {scoreboard.map(row => (
-                      <tr key={row.rank} className="text-[#2d507b] dark:text-cyber-text hover:bg-[#e0fcfc]/5 transition-all">
+                      <tr key={row.rank} className="text-[#2d507b] dark:text-cyber-text hover:bg-[#F6EFE3]/5 transition-all">
                         <td className="py-3 font-bold text-center">
                           {row.rank === 1 ? '🥇 1' : row.rank === 2 ? '🥈 2' : row.rank === 3 ? '🥉 3' : row.rank}
                         </td>
@@ -311,7 +311,7 @@ const HackathonArena = () => {
           )}
 
           {activeTab === 'register' && (
-            <div className="max-w-md mx-auto p-6 rounded-2xl glass border border-[#3A506B]/20 bg-cyan-50 dark:bg-black/20 space-y-6">
+            <div className="max-w-md mx-auto p-6 rounded-2xl glass border border-[#3A506B]/20 bg-[#F6EFE3] dark:bg-black/20 space-y-6">
               <div className="text-center">
                 <Users size={32} className="text-red-500 mx-auto mb-3" />
                 <h3 className="text-base font-bold text-[#1e3a5f] dark:text-white uppercase tracking-wider font-sans font-bold tracking-tight">
@@ -331,7 +331,7 @@ const HackathonArena = () => {
                     placeholder={lang === 'ar' ? 'مثال: Atlas-Hackers' : 'e.g. Atlas-Hackers'}
                     value={teamName}
                     onChange={(e) => setTeamName(e.target.value)}
-                    className="w-full p-2.5 rounded-lg border border-[#3A506B]/20 dark:border-white/5 bg-[#e0fcfc] dark:bg-black/45 text-slate-100 outline-none font-bold"
+                    className="w-full p-2.5 rounded-lg border border-[#3A506B]/20 dark:border-white/5 bg-[#F6EFE3] dark:bg-black/45 text-slate-100 outline-none font-bold"
                   />
                 </div>
 
@@ -343,14 +343,14 @@ const HackathonArena = () => {
                     placeholder={lang === 'ar' ? 'مثال: عمر بنجلون، فاطمة الزهراء الإدريسي' : 'e.g. Omar, Fatima, Anass'}
                     value={members}
                     onChange={(e) => setMembers(e.target.value)}
-                    className="w-full p-2.5 rounded-lg border border-[#3A506B]/20 dark:border-white/5 bg-[#e0fcfc] dark:bg-black/45 text-slate-100 outline-none"
+                    className="w-full p-2.5 rounded-lg border border-[#3A506B]/20 dark:border-white/5 bg-[#F6EFE3] dark:bg-black/45 text-slate-100 outline-none"
                   />
                 </div>
 
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full py-3 rounded-lg bg-gradient-to-r from-red-500 to-orange-500 text-white font-black uppercase tracking-wider hover:shadow-lg transition-all text-center disabled:opacity-50"
+                  className="w-full py-3 rounded-lg bg-gradient-to-r from-red-500 to-[#B4552D] text-white font-black uppercase tracking-wider hover:shadow-lg transition-all text-center disabled:opacity-50"
                 >
                   {isSubmitting ? '...' : (lang === 'ar' ? 'تأكيد التسجيل والمشاركة' : 'Register Swarm Team')}
                 </button>

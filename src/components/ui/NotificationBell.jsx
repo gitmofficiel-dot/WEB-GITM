@@ -65,7 +65,7 @@ const NotificationBell = () => {
             {unreadCount > 0 && (
               <button 
                 onClick={markAllAsRead}
-                className="text-xs text-cyan-400 hover:text-cyan-300 flex items-center gap-1"
+                className="text-xs text-[#C99B2F] hover:text-[#C9A86A] flex items-center gap-1"
               >
                 <Check className="w-3 h-3" />
                 {t('markAllAsRead', 'Mark all as read')}
@@ -86,10 +86,10 @@ const NotificationBell = () => {
                     key={notification.id}
                     onClick={() => handleNotificationClick(notification)}
                     className={`p-4 border-b border-white/5 hover:bg-white/5 transition-colors cursor-pointer flex gap-3 ${
-                      !notification.read ? 'bg-cyan-900/20' : ''
+                      !notification.read ? 'bg-[#2B2118]/20' : ''
                     }`}
                   >
-                    <div className={`w-2 h-2 mt-2 rounded-full flex-shrink-0 ${!notification.read ? 'bg-cyan-500 shadow-sm' : 'bg-transparent'}`} />
+                    <div className={`w-2 h-2 mt-2 rounded-full flex-shrink-0 ${!notification.read ? 'bg-[#B4552D] shadow-sm' : 'bg-transparent'}`} />
                     <div className="flex-1">
                       <h4 className={`text-sm font-semibold ${!notification.read ? 'text-white' : 'text-gray-300'}`}>
                         {notification.title}
@@ -102,7 +102,7 @@ const NotificationBell = () => {
                           {formatTime(notification.createdAt)}
                         </span>
                         {notification.link && (
-                          <ExternalLink className="w-3 h-3 text-cyan-500" />
+                          <ExternalLink className="w-3 h-3 text-[#B4552D]" />
                         )}
                       </div>
                     </div>

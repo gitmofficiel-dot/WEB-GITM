@@ -68,7 +68,7 @@ export default function MembersDashboard() {
         <h3 className="text-2xl font-bold text-[#1e3a5f] dark:text-white flex items-center gap-2">
           <Users className="text-blue-500" /> {lang === 'ar' ? 'إدارة الأعضاء' : 'Members Management'}
         </h3>
-        {actionStatus === 'success' && <span className="text-emerald-500 font-bold flex items-center gap-2"><CheckCircle size={16}/> {lang === 'ar' ? 'تم التحديث بنجاح' : 'Updated successfully'}</span>}
+        {actionStatus === 'success' && <span className="text-[#1E4D3B] font-bold flex items-center gap-2"><CheckCircle size={16}/> {lang === 'ar' ? 'تم التحديث بنجاح' : 'Updated successfully'}</span>}
       </div>
 
       <div className="glass-card rounded-2xl p-6">

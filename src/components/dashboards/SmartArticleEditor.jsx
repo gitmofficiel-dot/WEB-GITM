@@ -359,14 +359,14 @@ export default function SmartArticleEditor({ initialData, onCancel, onSave, stan
   // --- Render ---
   if (isPreviewMode) {
     return (
-      <div className="relative min-h-screen bg-slate-50 dark:bg-slate-900 p-8 rounded-3xl overflow-hidden">
+      <div className="relative min-h-screen bg-[#F6EFE3] dark:bg-slate-900 p-8 rounded-3xl overflow-hidden">
         {/* Glassmorphism Background Elements */}
         <div className="absolute top-0 right-0 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl -z-10"></div>
-        <div className="absolute bottom-0 left-0 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl -z-10"></div>
+        <div className="absolute bottom-0 left-0 w-96 h-96 bg-[#B4552D]/10 rounded-full blur-3xl -z-10"></div>
         
         <button 
           onClick={() => setIsPreviewMode(false)}
-          className="mb-6 flex items-center gap-2 px-4 py-2 bg-white dark:bg-slate-800 rounded-xl shadow-lg hover:bg-slate-50 border border-slate-200 dark:border-slate-700 font-bold transition-colors text-slate-800 dark:text-white"
+          className="mb-6 flex items-center gap-2 px-4 py-2 bg-white dark:bg-slate-800 rounded-xl shadow-lg hover:bg-[#F6EFE3] border border-slate-200 dark:border-slate-700 font-bold transition-colors text-slate-800 dark:text-white"
         >
           <ArrowLeft size={20} /> {lang === 'ar' ? 'العودة للمحرر' : 'Back to Editor'}
         </button>
@@ -387,7 +387,7 @@ export default function SmartArticleEditor({ initialData, onCancel, onSave, stan
           />
 
           {(updates || additions) && (
-            <div className="mt-12 p-6 bg-slate-100 dark:bg-slate-800/50 rounded-2xl border border-slate-200 dark:border-slate-700">
+            <div className="mt-12 p-6 bg-[#EFE6D2] dark:bg-slate-800/50 rounded-2xl border border-slate-200 dark:border-slate-700">
               {updates && (
                 <div className="mb-6">
                   <h3 className="text-lg font-bold text-blue-600 dark:text-blue-400 mb-2 flex items-center gap-2"><Activity size={18}/> {lang === 'ar' ? 'تحديثات' : 'Updates'}</h3>
@@ -396,7 +396,7 @@ export default function SmartArticleEditor({ initialData, onCancel, onSave, stan
               )}
               {additions && (
                 <div>
-                  <h3 className="text-lg font-bold text-emerald-600 dark:text-emerald-400 mb-2 flex items-center gap-2"><Plus size={18}/> {lang === 'ar' ? 'إضافات' : 'Additions'}</h3>
+                  <h3 className="text-lg font-bold text-[#173B2C] dark:text-[#2E6B4F] mb-2 flex items-center gap-2"><Plus size={18}/> {lang === 'ar' ? 'إضافات' : 'Additions'}</h3>
                   <div className="text-slate-700 dark:text-slate-300 whitespace-pre-wrap">{additions}</div>
                 </div>
               )}
@@ -406,7 +406,7 @@ export default function SmartArticleEditor({ initialData, onCancel, onSave, stan
           {tags.length > 0 && (
             <div className="mt-12 pt-6 border-t border-slate-200 dark:border-slate-700 flex flex-wrap gap-2">
               {tags.map(tag => (
-                <span key={tag} className="px-3 py-1 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded-lg text-sm font-semibold flex items-center gap-1">
+                <span key={tag} className="px-3 py-1 bg-[#EFE6D2] dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded-lg text-sm font-semibold flex items-center gap-1">
                   <Tag size={14}/> {tag}
                 </span>
               ))}
@@ -420,7 +420,7 @@ export default function SmartArticleEditor({ initialData, onCancel, onSave, stan
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {attachments.map((file, i) => (
-                  <div key={i} className="flex items-center justify-between p-4 bg-slate-50 dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700">
+                  <div key={i} className="flex items-center justify-between p-4 bg-[#F6EFE3] dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700">
                     <div className="flex items-center gap-3">
                       <div className="p-2 bg-blue-100 dark:bg-blue-900/30 text-blue-600 rounded-lg"><FileText size={20}/></div>
                       <div>
@@ -439,17 +439,17 @@ export default function SmartArticleEditor({ initialData, onCancel, onSave, stan
   }
 
   if (isLoading) {
-    return <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-slate-900"><Activity className="animate-spin text-blue-500" size={32}/></div>;
+    return <div className="min-h-screen flex items-center justify-center bg-[#F6EFE3] dark:bg-slate-900"><Activity className="animate-spin text-blue-500" size={32}/></div>;
   }
 
   return (
-    <div className={`transition-all duration-500 ${isZenMode ? 'fixed inset-0 z-50 bg-slate-50 dark:bg-slate-900 p-4 sm:p-8 overflow-y-auto' : 'w-full min-h-screen bg-slate-50 dark:bg-slate-900 pb-12'}`}>
+    <div className={`transition-all duration-500 ${isZenMode ? 'fixed inset-0 z-50 bg-[#F6EFE3] dark:bg-slate-900 p-4 sm:p-8 overflow-y-auto' : 'w-full min-h-screen bg-[#F6EFE3] dark:bg-slate-900 pb-12'}`}>
       
       {/* Draft Modal */}
       {showDraftModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center px-4 bg-slate-900/50 backdrop-blur-sm">
           <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-2xl max-w-sm w-full">
-            <div className="w-12 h-12 bg-amber-100 dark:bg-amber-900/30 text-amber-500 rounded-full flex items-center justify-center mx-auto mb-4">
+            <div className="w-12 h-12 bg-[#F3E6C8] dark:bg-[#2B2118]/30 text-[#B4552D] rounded-full flex items-center justify-center mx-auto mb-4">
               <AlertCircle size={24} />
             </div>
             <h3 className="text-xl font-bold text-center text-slate-800 dark:text-white mb-2">
@@ -462,7 +462,7 @@ export default function SmartArticleEditor({ initialData, onCancel, onSave, stan
               <button onClick={() => handleConfirmDraft(true)} className="w-full py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-bold transition-colors">
                 {lang === 'ar' ? 'حفظ كمسودة' : 'Save as Draft'}
               </button>
-              <button onClick={() => handleConfirmDraft(false)} className="w-full py-2.5 bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-white rounded-xl font-bold transition-colors">
+              <button onClick={() => handleConfirmDraft(false)} className="w-full py-2.5 bg-[#EFE6D2] dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-white rounded-xl font-bold transition-colors">
                 {lang === 'ar' ? 'الخروج بدون حفظ' : 'Discard & Leave'}
               </button>
               <button onClick={() => setShowDraftModal(false)} className="w-full py-2.5 text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 font-bold transition-colors">
@@ -491,7 +491,7 @@ export default function SmartArticleEditor({ initialData, onCancel, onSave, stan
               value={aiPrompt}
               onChange={(e) => setAiPrompt(e.target.value)}
               placeholder={lang === 'ar' ? 'مثال: اكتب مقالاً عن أهمية الذكاء الاصطناعي في التعليم الجامعي بالمغرب...' : 'Example: Write an article about the impact of AI in Moroccan education...'}
-              className="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 outline-none focus:border-indigo-500 text-slate-800 dark:text-slate-200 resize-none mb-4"
+              className="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F6EFE3] dark:bg-slate-900 outline-none focus:border-indigo-500 text-slate-800 dark:text-slate-200 resize-none mb-4"
               dir="auto"
             />
             <button 
@@ -519,19 +519,19 @@ export default function SmartArticleEditor({ initialData, onCancel, onSave, stan
             {lang === 'ar' ? 'المحرر الذكي' : 'Smart Editor'}
           </h2>
           {saveStatus === 'saving' && <span className="text-xs font-bold text-slate-500 flex items-center gap-1"><Activity size={14} className="animate-spin"/> {lang === 'ar' ? 'جاري الحفظ...' : 'Saving...'}</span>}
-          {saveStatus === 'saved' && <span className="text-xs font-bold text-emerald-500 flex items-center gap-1"><CheckCircle size={14}/> {lang === 'ar' ? 'تم حفظ المسودة' : 'Draft saved'}</span>}
+          {saveStatus === 'saved' && <span className="text-xs font-bold text-[#1E4D3B] flex items-center gap-1"><CheckCircle size={14}/> {lang === 'ar' ? 'تم حفظ المسودة' : 'Draft saved'}</span>}
         </div>
         
         <div className="flex items-center gap-3 w-full sm:w-auto">
           <button 
             onClick={() => setIsPreviewMode(true)}
-            className="flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 rounded-xl font-bold transition-colors"
+            className="flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2 bg-[#EFE6D2] hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 rounded-xl font-bold transition-colors"
           >
             <Eye size={18}/> {lang === 'ar' ? 'معاينة حية' : 'Live Preview'}
           </button>
           <button 
             onClick={() => setIsZenMode(!isZenMode)}
-            className="p-2 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 rounded-xl font-bold transition-colors"
+            className="p-2 bg-[#EFE6D2] hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 rounded-xl font-bold transition-colors"
             title="Zen Mode"
           >
             {isZenMode ? <Minimize size={20}/> : <Maximize size={20}/>}
@@ -539,7 +539,7 @@ export default function SmartArticleEditor({ initialData, onCancel, onSave, stan
           <button 
             onClick={handlePublish}
             disabled={saveStatus === 'saving' || (!titleAr && !titleEn)}
-            className="flex-1 sm:flex-none flex items-center justify-center gap-2 px-6 py-2 bg-gradient-to-r from-blue-600 to-cyan-500 text-white rounded-xl font-bold shadow-lg hover:shadow-cyan-500/30 hover:scale-105 transition-all disabled:opacity-50"
+            className="flex-1 sm:flex-none flex items-center justify-center gap-2 px-6 py-2 bg-gradient-to-r from-blue-600 to-[#B4552D] text-white rounded-xl font-bold shadow-lg hover:shadow-[#B4552D]/30 hover:scale-105 transition-all disabled:opacity-50"
           >
             <Save size={18}/> {lang === 'ar' ? 'نشر المقال' : 'Publish'}
           </button>
@@ -588,20 +588,20 @@ export default function SmartArticleEditor({ initialData, onCancel, onSave, stan
                 value={updates}
                 onChange={e => setUpdates(e.target.value)}
                 placeholder={lang === 'ar' ? 'أضف تحديثات جديدة لهذا المقال بمرور الوقت...' : 'Add time-based updates for this article...'}
-                className="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 outline-none focus:border-blue-500 text-sm h-24 resize-none text-slate-700 dark:text-slate-300"
+                className="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F6EFE3] dark:bg-slate-800 outline-none focus:border-blue-500 text-sm h-24 resize-none text-slate-700 dark:text-slate-300"
                 dir="auto"
               />
             </div>
             
-            <div className="glass-card rounded-2xl p-5 shadow-lg border-l-4 border-emerald-500">
+            <div className="glass-card rounded-2xl p-5 shadow-lg border-l-4 border-[#1E4D3B]">
               <h3 className="font-bold text-[#1e3a5f] dark:text-white flex items-center gap-2 mb-3">
-                 <Layers size={18} className="text-emerald-500"/> {lang === 'ar' ? 'إضافات وملاحظات (Additions)' : 'Additions & Highlights'}
+                 <Layers size={18} className="text-[#1E4D3B]"/> {lang === 'ar' ? 'إضافات وملاحظات (Additions)' : 'Additions & Highlights'}
               </h3>
               <textarea
                 value={additions}
                 onChange={e => setAdditions(e.target.value)}
                 placeholder={lang === 'ar' ? 'أضف ملاحظات أو إضافات بارزة...' : 'Add extra highlights or notes...'}
-                className="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 outline-none focus:border-emerald-500 text-sm h-24 resize-none text-slate-700 dark:text-slate-300"
+                className="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F6EFE3] dark:bg-slate-800 outline-none focus:border-[#1E4D3B] text-sm h-24 resize-none text-slate-700 dark:text-slate-300"
                 dir="auto"
               />
             </div>
@@ -614,17 +614,17 @@ export default function SmartArticleEditor({ initialData, onCancel, onSave, stan
             
             <div>
               <label className="text-xs font-bold text-slate-500 mb-1 block">{lang === 'ar' ? 'صورة المقال (رابط)' : 'Main Image URL'}</label>
-              <input type="text" value={mainImage} onChange={(e) => setMainImage(e.target.value)} placeholder="https://..." className="w-full p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 outline-none focus:border-blue-500 text-sm" dir="ltr" />
+              <input type="text" value={mainImage} onChange={(e) => setMainImage(e.target.value)} placeholder="https://..." className="w-full p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F6EFE3] dark:bg-slate-800 outline-none focus:border-blue-500 text-sm" dir="ltr" />
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
                 <label className="text-xs font-bold text-slate-500 mb-1 block">{lang === 'ar' ? 'تضمين فيديو فيسبوك (رابط)' : 'Facebook Video URL'}</label>
-                <input type="text" value={fbVideo} onChange={(e) => setFbVideo(e.target.value)} placeholder="https://facebook.com/..." className="w-full p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 outline-none focus:border-blue-500 text-sm" dir="ltr" />
+                <input type="text" value={fbVideo} onChange={(e) => setFbVideo(e.target.value)} placeholder="https://facebook.com/..." className="w-full p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F6EFE3] dark:bg-slate-800 outline-none focus:border-blue-500 text-sm" dir="ltr" />
               </div>
               <div>
                 <label className="text-xs font-bold text-slate-500 mb-1 block">{lang === 'ar' ? 'تضمين فيديو يوتيوب (رابط)' : 'YouTube Video URL'}</label>
-                <input type="text" value={ytVideo} onChange={(e) => setYtVideo(e.target.value)} placeholder="https://youtube.com/watch?v=..." className="w-full p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 outline-none focus:border-blue-500 text-sm" dir="ltr" />
+                <input type="text" value={ytVideo} onChange={(e) => setYtVideo(e.target.value)} placeholder="https://youtube.com/watch?v=..." className="w-full p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F6EFE3] dark:bg-slate-800 outline-none focus:border-blue-500 text-sm" dir="ltr" />
               </div>
             </div>
           </div>
@@ -645,7 +645,7 @@ export default function SmartArticleEditor({ initialData, onCancel, onSave, stan
                 <button 
                   onClick={() => setShowAiModal(true)}
                   disabled={aiLoading !== ''}
-                  className="w-full flex justify-between items-center px-4 py-3 bg-white/50 dark:bg-slate-900/50 hover:bg-white dark:hover:bg-slate-50 dark:bg-slate-800 rounded-xl font-bold text-sm text-indigo-700 dark:text-indigo-300 transition-colors border border-indigo-200 dark:border-indigo-800"
+                  className="w-full flex justify-between items-center px-4 py-3 bg-white/50 dark:bg-slate-900/50 hover:bg-white dark:hover:bg-[#F6EFE3] dark:bg-slate-800 rounded-xl font-bold text-sm text-indigo-700 dark:text-indigo-300 transition-colors border border-indigo-200 dark:border-indigo-800"
                 >
                   {lang === 'ar' ? 'توليد مقال احترافي (OpenRouter)' : 'Generate Professional Article'}
                   {aiLoading === 'generate' ? <Activity size={16} className="animate-spin" /> : <Bot size={16} />}
@@ -654,7 +654,7 @@ export default function SmartArticleEditor({ initialData, onCancel, onSave, stan
                 <button 
                   onClick={handleProofread}
                   disabled={aiLoading !== ''}
-                  className="w-full flex justify-between items-center px-4 py-3 bg-white/50 dark:bg-slate-900/50 hover:bg-white dark:hover:bg-slate-50 dark:bg-slate-800 rounded-xl font-bold text-sm text-indigo-700 dark:text-indigo-300 transition-colors border border-indigo-200 dark:border-indigo-800"
+                  className="w-full flex justify-between items-center px-4 py-3 bg-white/50 dark:bg-slate-900/50 hover:bg-white dark:hover:bg-[#F6EFE3] dark:bg-slate-800 rounded-xl font-bold text-sm text-indigo-700 dark:text-indigo-300 transition-colors border border-indigo-200 dark:border-indigo-800"
                 >
                   {lang === 'ar' ? 'تدقيق لغوي وهندسي' : 'Technical Proofread'}
                   {aiLoading === 'proofread' ? <Activity size={16} className="animate-spin" /> : <CheckCircle size={16} />}
@@ -663,7 +663,7 @@ export default function SmartArticleEditor({ initialData, onCancel, onSave, stan
                 <button 
                   onClick={handleSEO}
                   disabled={aiLoading !== ''}
-                  className="w-full flex justify-between items-center px-4 py-3 bg-white/50 dark:bg-slate-900/50 hover:bg-white dark:hover:bg-slate-50 dark:bg-slate-800 rounded-xl font-bold text-sm text-indigo-700 dark:text-indigo-300 transition-colors border border-indigo-200 dark:border-indigo-800"
+                  className="w-full flex justify-between items-center px-4 py-3 bg-white/50 dark:bg-slate-900/50 hover:bg-white dark:hover:bg-[#F6EFE3] dark:bg-slate-800 rounded-xl font-bold text-sm text-indigo-700 dark:text-indigo-300 transition-colors border border-indigo-200 dark:border-indigo-800"
                 >
                   {lang === 'ar' ? 'تحسين الـ SEO' : 'Optimize SEO'}
                   {aiLoading === 'seo' ? <Activity size={16} className="animate-spin" /> : <Globe size={16} />}
@@ -674,10 +674,10 @@ export default function SmartArticleEditor({ initialData, onCancel, onSave, stan
                     <motion.div initial={{opacity:0, height:0}} animate={{opacity:1, height:'auto'}} className="pt-3">
                       <div className="flex justify-between text-xs font-bold mb-1">
                         <span className="text-slate-600 dark:text-slate-400">SEO Score</span>
-                        <span className="text-emerald-500">{seoScore}/100</span>
+                        <span className="text-[#1E4D3B]">{seoScore}/100</span>
                       </div>
                       <div className="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-2 overflow-hidden">
-                        <motion.div initial={{width:0}} animate={{width:`${seoScore}%`}} className="h-full bg-emerald-500 rounded-full" />
+                        <motion.div initial={{width:0}} animate={{width:`${seoScore}%`}} className="h-full bg-[#1E4D3B] rounded-full" />
                       </div>
                     </motion.div>
                   )}
@@ -697,7 +697,7 @@ export default function SmartArticleEditor({ initialData, onCancel, onSave, stan
                   <select 
                     value={selectedCategory} 
                     onChange={e => setSelectedCategory(e.target.value)}
-                    className="w-full p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 outline-none focus:border-blue-500 text-sm"
+                    className="w-full p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F6EFE3] dark:bg-slate-800 outline-none focus:border-blue-500 text-sm"
                   >
                     <option value="">{lang === 'ar' ? 'اختر القسم...' : 'Select category...'}</option>
                     {PREDEFINED_CATEGORIES.map(c => <option key={c} value={c}>{c}</option>)}
@@ -724,7 +724,7 @@ export default function SmartArticleEditor({ initialData, onCancel, onSave, stan
                       onChange={e => setTagInput(e.target.value)}
                       onKeyDown={handleAddTag}
                       placeholder={lang === 'ar' ? 'أضف وسماً واضغط Enter' : 'Add tag & press Enter'}
-                      className="w-full p-2.5 pr-10 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 outline-none focus:border-blue-500 text-sm"
+                      className="w-full p-2.5 pr-10 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F6EFE3] dark:bg-slate-800 outline-none focus:border-blue-500 text-sm"
                       dir="auto"
                     />
                   </div>
@@ -741,7 +741,7 @@ export default function SmartArticleEditor({ initialData, onCancel, onSave, stan
               <div className="space-y-3">
                 <AnimatePresence>
                   {attachments.map((file, i) => (
-                    <motion.div key={i} initial={{opacity:0,x:-10}} animate={{opacity:1,x:0}} exit={{opacity:0,x:10}} className="flex items-center justify-between p-2.5 bg-slate-50 dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700">
+                    <motion.div key={i} initial={{opacity:0,x:-10}} animate={{opacity:1,x:0}} exit={{opacity:0,x:10}} className="flex items-center justify-between p-2.5 bg-[#F6EFE3] dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700">
                       <div className="flex items-center gap-2 overflow-hidden">
                         <FileText size={16} className="text-blue-500 shrink-0"/>
                         <span className="text-xs font-bold text-slate-700 dark:text-slate-300 truncate">{file.name}</span>

@@ -110,7 +110,7 @@ export default function GalleryPage() {
             animate={{ opacity: 1, y: 0 }}
             className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-gitm-goldSoft dark:bg-gitm-gold/15 border border-gitm-gold/40 dark:border-gitm-gold/30 mb-4 md:mb-6"
           >
-            <Camera className="w-4 h-4 md:w-5 md:h-5 text-teal-600 dark:text-teal-400" />
+            <Camera className="w-4 h-4 md:w-5 md:h-5 text-[#9A4524] dark:text-[#C99B2F]" />
             <span className="font-sans font-bold text-xs sm:text-sm text-gitm-clay dark:text-gitm-gold tracking-wide">
               {lang === 'ar' ? 'معرض الصور' : lang === 'fr' ? 'Notre Galerie' : 'Our Gallery'}
             </span>
@@ -152,7 +152,7 @@ export default function GalleryPage() {
               className={`min-h-[44px] px-4 md:px-5 py-2 rounded-full text-xs sm:text-sm font-bold border whitespace-nowrap transition-all duration-300 ${
                 filter === f.id
                   ? 'bg-gitm-clay text-white border-gitm-clay shadow-sm'
-                  : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-gitm-clay hover:text-teal-600 dark:hover:text-teal-300'
+                  : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-gitm-clay hover:text-[#9A4524] dark:hover:text-[#C9A86A]'
               }`}
             >
               {f.label[lang] || f.label.en}
@@ -207,19 +207,19 @@ export default function GalleryPage() {
                     <div className="hidden md:flex items-center gap-4 text-xs text-slate-200 mt-1.5">
                       {getLocalized(item, 'location', lang) && (
                         <span className="flex items-center gap-1">
-                          <MapPin className="w-3.5 h-3.5 text-teal-400" />
+                          <MapPin className="w-3.5 h-3.5 text-[#C99B2F]" />
                           {getLocalized(item, 'location', lang)}
                         </span>
                       )}
                       {item.date && (
                         <span className="flex items-center gap-1">
-                          <Calendar className="w-3.5 h-3.5 text-teal-400" />
+                          <Calendar className="w-3.5 h-3.5 text-[#C99B2F]" />
                           {item.date}
                         </span>
                       )}
                     </div>
                     <div className="hidden md:flex absolute top-3 end-3 bg-slate-900/70 p-2 rounded-full backdrop-blur-md border border-white/20">
-                      <ZoomIn className="w-4 h-4 text-teal-300" />
+                      <ZoomIn className="w-4 h-4 text-[#C9A86A]" />
                     </div>
                   </div>
                 </motion.button>
@@ -254,7 +254,7 @@ export default function GalleryPage() {
               <button
                 type="button"
                 aria-label={lang === 'ar' ? 'إغلاق المعاينة' : 'Close preview'}
-                className="fixed top-4 end-4 z-20 flex items-center justify-center w-11 h-11 bg-slate-900/90 hover:bg-teal-600 rounded-full text-white transition-colors border border-white/25 shadow-lg active:scale-95"
+                className="fixed top-4 end-4 z-20 flex items-center justify-center w-11 h-11 bg-slate-900/90 hover:bg-[#9A4524] rounded-full text-white transition-colors border border-white/25 shadow-lg active:scale-95"
                 onClick={(e) => { e.stopPropagation(); setSelectedImg(null); }}
               >
                 <X className="w-6 h-6" />
@@ -280,13 +280,13 @@ export default function GalleryPage() {
                   <div className="flex flex-wrap items-center gap-3 sm:gap-6 text-xs sm:text-sm text-slate-300">
                     {getLocalized(selectedImg, 'location', lang) && (
                       <span className="flex items-center gap-1.5">
-                        <MapPin className="w-4 h-4 text-teal-400 shrink-0" />
+                        <MapPin className="w-4 h-4 text-[#C99B2F] shrink-0" />
                         {getLocalized(selectedImg, 'location', lang)}
                       </span>
                     )}
                     {selectedImg.date && (
                       <span className="flex items-center gap-1.5">
-                        <Calendar className="w-4 h-4 text-teal-400 shrink-0" />
+                        <Calendar className="w-4 h-4 text-[#C99B2F] shrink-0" />
                         {selectedImg.date}
                       </span>
                     )}

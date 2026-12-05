@@ -92,7 +92,7 @@ export default function IoTTelemetryDashboard() {
       <div className="h-16 border-b border-slate-800 bg-[#111827] flex items-center justify-between px-6 shrink-0">
         <div>
           <h2 className="text-white font-bold font-sans font-bold tracking-tight text-lg flex items-center gap-2">
-            <Activity className="text-cyan-400" />
+            <Activity className="text-[#C99B2F]" />
             {lang === 'ar' ? 'لوحة القياسات عن بعد (IoT Telemetry)' : 'IoT Telemetry Dashboard'}
           </h2>
           <p className="text-xs text-slate-600 dark:text-slate-400">Live NABD-X Engine Data Stream</p>
@@ -101,7 +101,7 @@ export default function IoTTelemetryDashboard() {
         <div className="flex items-center gap-4">
            <button 
              onClick={() => setIsSimulating(!isSimulating)}
-             className={`p-2 rounded-lg border transition-colors ${isSimulating ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400' : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400'}`}
+             className={`p-2 rounded-lg border transition-colors ${isSimulating ? 'bg-[#1E4D3B]/10 border-[#1E4D3B]/30 text-[#2E6B4F]' : 'bg-[#F6EFE3] dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400'}`}
            >
              <RefreshCw size={18} className={isSimulating ? 'animate-spin' : ''} />
            </button>
@@ -122,18 +122,18 @@ export default function IoTTelemetryDashboard() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
           <div className="bg-white dark:bg-slate-900 border border-slate-800 rounded-xl p-4 flex items-center justify-between relative overflow-hidden">
              <div className="relative z-10">
-               <p className="text-sm font-bold text-slate-600 dark:text-slate-400 mb-1 flex items-center gap-2"><Gauge size={16} className="text-cyan-400"/> {lang === 'ar' ? 'السرعة' : 'Speed'}</p>
+               <p className="text-sm font-bold text-slate-600 dark:text-slate-400 mb-1 flex items-center gap-2"><Gauge size={16} className="text-[#C99B2F]"/> {lang === 'ar' ? 'السرعة' : 'Speed'}</p>
                <h3 className="text-3xl font-bold font-mono text-white">{latest.speed} <span className="text-sm text-slate-500">km/h</span></h3>
              </div>
-             <Gauge size={64} className="text-cyan-500/10 absolute -right-4 -bottom-4" />
+             <Gauge size={64} className="text-[#B4552D]/10 absolute -right-4 -bottom-4" />
           </div>
 
           <div className={`bg-white dark:bg-slate-900 border rounded-xl p-4 flex items-center justify-between relative overflow-hidden transition-colors ${anomalyActive ? 'border-rose-500/50 bg-rose-500/5' : 'border-slate-800'}`}>
              <div className="relative z-10">
-               <p className="text-sm font-bold text-slate-600 dark:text-slate-400 mb-1 flex items-center gap-2"><Thermometer size={16} className={anomalyActive ? 'text-rose-400 animate-pulse' : 'text-amber-400'}/> {lang === 'ar' ? 'حرارة المحرك' : 'Engine Temp'}</p>
+               <p className="text-sm font-bold text-slate-600 dark:text-slate-400 mb-1 flex items-center gap-2"><Thermometer size={16} className={anomalyActive ? 'text-rose-400 animate-pulse' : 'text-[#C99B2F]'}/> {lang === 'ar' ? 'حرارة المحرك' : 'Engine Temp'}</p>
                <h3 className={`text-3xl font-bold font-mono ${anomalyActive ? 'text-rose-400' : 'text-white'}`}>{latest.temperature} <span className="text-sm text-slate-500">°C</span></h3>
              </div>
-             <Thermometer size={64} className={`${anomalyActive ? 'text-rose-500/20' : 'text-amber-500/10'} absolute -right-4 -bottom-4`} />
+             <Thermometer size={64} className={`${anomalyActive ? 'text-rose-500/20' : 'text-[#B4552D]/10'} absolute -right-4 -bottom-4`} />
           </div>
 
           <div className={`bg-white dark:bg-slate-900 border rounded-xl p-4 flex items-center justify-between relative overflow-hidden transition-colors ${anomalyActive ? 'border-rose-500/50 bg-rose-500/5' : 'border-slate-800'}`}>
@@ -155,8 +155,8 @@ export default function IoTTelemetryDashboard() {
                   <AreaChart data={data} margin={{ top: 0, right: 0, left: -20, bottom: 0 }}>
                     <defs>
                       <linearGradient id="colorSpeed" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor="#06b6d4" stopOpacity={0.3}/>
-                        <stop offset="95%" stopColor="#06b6d4" stopOpacity={0}/>
+                        <stop offset="5%" stopColor="#B4552D" stopOpacity={0.3}/>
+                        <stop offset="95%" stopColor="#B4552D" stopOpacity={0}/>
                       </linearGradient>
                     </defs>
                     <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" vertical={false} />
@@ -164,8 +164,8 @@ export default function IoTTelemetryDashboard() {
                     <YAxis yAxisId="left" stroke="#475569" tick={{fontSize: 10}} tickLine={false} axisLine={false} />
                     <YAxis yAxisId="right" orientation="right" stroke="#475569" tick={{fontSize: 10}} tickLine={false} axisLine={false} />
                     <Tooltip content={<CustomTooltip />} />
-                    <Area yAxisId="left" type="monotone" dataKey="speed" name="Speed" stroke="#06b6d4" strokeWidth={2} fillOpacity={1} fill="url(#colorSpeed)" isAnimationActive={false} />
-                    <Line yAxisId="right" type="monotone" dataKey="temperature" name="Temp" stroke="#f59e0b" strokeWidth={2} dot={false} isAnimationActive={false} />
+                    <Area yAxisId="left" type="monotone" dataKey="speed" name="Speed" stroke="#B4552D" strokeWidth={2} fillOpacity={1} fill="url(#colorSpeed)" isAnimationActive={false} />
+                    <Line yAxisId="right" type="monotone" dataKey="temperature" name="Temp" stroke="#C99B2F" strokeWidth={2} dot={false} isAnimationActive={false} />
                   </AreaChart>
                 </ResponsiveContainer>
               </div>

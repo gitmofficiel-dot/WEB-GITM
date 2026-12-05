@@ -112,7 +112,7 @@ export default function CodeSimulator({ lang = 'en' }) {
       {/* Toolbar */}
       <div className="flex items-center justify-between px-4 py-3 bg-[#181825] border-b border-slate-200 dark:border-slate-700">
         <div className="flex items-center gap-3">
-          <Code2 className="text-cyan-400" size={20} />
+          <Code2 className="text-[#C99B2F]" size={20} />
           <h3 className="font-sans font-bold tracking-tight font-bold text-white text-sm">
             {lang === 'ar' ? 'محاكي البرمجة (HackerRank Engine)' : 'Code Simulator (HackerRank Engine)'}
           </h3>
@@ -121,7 +121,7 @@ export default function CodeSimulator({ lang = 'en' }) {
           <select 
             value={language}
             onChange={(e) => handleLanguageChange(e.target.value)}
-            className="bg-[#313244] text-white text-xs font-mono px-3 py-1.5 rounded-lg border border-slate-600 focus:outline-none focus:border-cyan-500"
+            className="bg-[#313244] text-white text-xs font-mono px-3 py-1.5 rounded-lg border border-slate-600 focus:outline-none focus:border-[#B4552D]"
           >
             <option value="javascript">JavaScript (Node.js)</option>
             <option value="python">Python 3.10</option>
@@ -142,7 +142,7 @@ export default function CodeSimulator({ lang = 'en' }) {
             className={`flex items-center gap-2 px-4 py-1.5 rounded-lg text-sm font-bold transition-all ${
               isRunning 
                 ? 'bg-slate-600 text-slate-600 dark:text-slate-300 cursor-not-allowed'
-                : 'bg-gradient-to-r from-emerald-500 to-teal-500 text-white hover:shadow-lg hover:shadow-emerald-500/20'
+                : 'bg-gradient-to-r from-[#1E4D3B] to-[#B4552D] text-white hover:shadow-lg hover:shadow-[#1E4D3B]/20'
             }`}
           >
             {isRunning ? (
@@ -186,7 +186,7 @@ export default function CodeSimulator({ lang = 'en' }) {
             <span className="text-xs font-bold text-slate-600 dark:text-slate-400 flex items-center gap-2">
               <Terminal size={14} /> {lang === 'ar' ? 'المخرجات (Console)' : 'Output Console'}
             </span>
-            {status === 'success' && <CheckCircle size={14} className="text-emerald-500" />}
+            {status === 'success' && <CheckCircle size={14} className="text-[#1E4D3B]" />}
             {status === 'error' && <XCircle size={14} className="text-rose-500" />}
           </div>
           <div className="p-4 flex-1 overflow-y-auto">
@@ -205,11 +205,11 @@ export default function CodeSimulator({ lang = 'en' }) {
           </div>
           {/* Mock Validation Panel */}
           {status === 'success' && (
-            <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="m-4 p-3 bg-emerald-500/10 border border-emerald-500/30 rounded-xl">
-              <h4 className="text-emerald-400 font-bold text-sm mb-1 flex items-center gap-2">
+            <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="m-4 p-3 bg-[#1E4D3B]/10 border border-[#1E4D3B]/30 rounded-xl">
+              <h4 className="text-[#2E6B4F] font-bold text-sm mb-1 flex items-center gap-2">
                 <CheckCircle size={14} /> {lang === 'ar' ? 'اجتزت جميع الاختبارات!' : 'All test cases passed!'}
               </h4>
-              <p className="text-emerald-500/80 text-xs">
+              <p className="text-[#1E4D3B]/80 text-xs">
                 {lang === 'ar' ? 'تم إضافة 100 نقطة لرصيدك.' : '+100 XP added to your profile.'}
               </p>
             </motion.div>

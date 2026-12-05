@@ -165,7 +165,7 @@ const DigitalTwin = () => {
           <div className="lg:col-span-4 flex flex-col justify-between gap-6">
             
             {/* Box 1: KPI Statistics */}
-            <div className="p-6 rounded-2xl glass border border-[#3A506B]/20 bg-cyan-50 dark:bg-black/20 space-y-4">
+            <div className="p-6 rounded-2xl glass border border-[#3A506B]/20 bg-[#F6EFE3] dark:bg-black/20 space-y-4">
               <h3 className="text-sm font-bold text-[#1e3a5f] dark:text-white uppercase tracking-wider font-sans font-bold tracking-tight">
                 {lang === 'ar' ? 'البيانات الحية الميدانية' : 'Live Intersection Telemetry'}
               </h3>
@@ -204,7 +204,7 @@ const DigitalTwin = () => {
             </div>
 
             {/* Box 2: SVG Chart */}
-            <div className="p-6 rounded-2xl glass border border-[#3A506B]/20 bg-cyan-50 dark:bg-black/20 flex flex-col justify-between">
+            <div className="p-6 rounded-2xl glass border border-[#3A506B]/20 bg-[#F6EFE3] dark:bg-black/20 flex flex-col justify-between">
               <div>
                 <h3 className="text-sm font-bold text-[#1e3a5f] dark:text-white uppercase tracking-wider font-sans font-bold tracking-tight mb-4 flex items-center gap-2">
                   <BarChart2 size={16} className="text-[#00E5FF]" />

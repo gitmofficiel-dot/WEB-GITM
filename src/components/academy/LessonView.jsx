@@ -55,15 +55,15 @@ const LessonView = ({ lesson, onComplete, lang = 'en' }) => {
         className={`w-full max-w-4xl mx-auto p-4 md:p-8 ${isRtl ? 'rtl' : 'ltr'}`}
         dir={isRtl ? 'rtl' : 'ltr'}
       >
-        <div className="glass-card rounded-2xl dark:bg-gray-800/50 bg-white/80 shadow-2xl border border-cyan-200/50 dark:border-cyan-700/50 p-8 text-center">
-          <Brain className="w-20 h-20 text-cyan-500 mx-auto mb-6" />
+        <div className="glass-card rounded-2xl dark:bg-gray-800/50 bg-white/80 shadow-2xl border border-[#E4D5B0]/50 dark:border-[#7E3A1E]/50 p-8 text-center">
+          <Brain className="w-20 h-20 text-[#B4552D] mx-auto mb-6" />
           <h2 className="text-3xl font-bold mb-4 dark:text-white text-gray-900">{isRtl ? 'اختبار نهاية الدرس' : 'Lesson Quiz'}</h2>
           <p className="text-lg text-slate-600 dark:text-slate-300 mb-8">
             {isRtl ? 'لقد أكملت جميع محاور الدرس! سيتم الآن توليد أسئلة لاختبار فهمك لما تعلمته.' : 'You have completed all axes! Questions will now be generated to test your understanding.'}
           </p>
           <button
             onClick={onComplete}
-            className="inline-flex items-center gap-2 px-8 py-4 bg-cyan-600 hover:bg-cyan-500 text-white rounded-xl font-bold shadow-lg transition-all hover:scale-105"
+            className="inline-flex items-center gap-2 px-8 py-4 bg-[#9A4524] hover:bg-[#B4552D] text-white rounded-xl font-bold shadow-lg transition-all hover:scale-105"
           >
             <CheckCircle size={20} />
             {isRtl ? 'إنهاء الدرس والمتابعة' : 'Finish Lesson & Continue'}
@@ -89,12 +89,12 @@ const LessonView = ({ lesson, onComplete, lang = 'en' }) => {
               key={idx}
               onClick={() => unlockedAxes.includes(idx) && setCurrentAxisIndex(idx)}
               className={`px-5 py-2.5 rounded-xl text-sm font-bold whitespace-nowrap transition-all flex items-center gap-2 ${
-                currentAxisIndex === idx ? 'bg-teal-500 text-white shadow-lg shadow-teal-500/20' :
-                unlockedAxes.includes(idx) ? 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-teal-300' :
-                'bg-slate-50 dark:bg-slate-800/50 text-slate-400 border border-transparent cursor-not-allowed opacity-60'
+                currentAxisIndex === idx ? 'bg-[#B4552D] text-white shadow-lg shadow-[#B4552D]/20' :
+                unlockedAxes.includes(idx) ? 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-[#C9A86A]' :
+                'bg-[#F6EFE3] dark:bg-slate-800/50 text-slate-400 border border-transparent cursor-not-allowed opacity-60'
               }`}
             >
-              {unlockedAxes.includes(idx) ? <CheckCircle size={16} className={currentAxisIndex === idx ? 'text-white' : 'text-teal-500'} /> : null}
+              {unlockedAxes.includes(idx) ? <CheckCircle size={16} className={currentAxisIndex === idx ? 'text-white' : 'text-[#B4552D]'} /> : null}
               {isRtl ? `المحور ${idx + 1}` : `Axis ${idx + 1}`}
             </button>
           ))}
@@ -106,7 +106,7 @@ const LessonView = ({ lesson, onComplete, lang = 'en' }) => {
         {/* Header */}
         <div className="p-6 md:p-8 border-b border-gray-200 dark:border-gray-700">
           <div className="flex items-center space-x-2 space-x-reverse mb-3">
-            <span className="flex items-center px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400">
+            <span className="flex items-center px-3 py-1 rounded-full text-xs font-bold bg-[#EDE3C8] dark:bg-[#2B2118]/30 text-[#122E22] dark:text-[#2E6B4F]">
               {currentItem.type === 'video' && <><Video className={`w-4 h-4 ${isRtl ? 'ml-1' : 'mr-1'}`} /> {t.videoLesson}</>}
               {currentItem.type === 'code' && <><Code className={`w-4 h-4 ${isRtl ? 'ml-1' : 'mr-1'}`} /> {t.codeLesson}</>}
               {(!currentItem.type || currentItem.type === 'article') && <><FileText className={`w-4 h-4 ${isRtl ? 'ml-1' : 'mr-1'}`} /> {t.articleLesson}</>}
@@ -149,10 +149,10 @@ const LessonView = ({ lesson, onComplete, lang = 'en' }) => {
 
         {/* Footer Actions */}
         {currentItem.type !== 'code' && (
-          <div className="p-6 md:p-8 bg-gray-50 dark:bg-gray-800/80 border-t border-gray-200 dark:border-gray-700 flex justify-end">
+          <div className="p-6 md:p-8 bg-[#F6EFE3] dark:bg-gray-800/80 border-t border-gray-200 dark:border-gray-700 flex justify-end">
             <button
               onClick={handleNext}
-              className="flex items-center px-8 py-4 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-bold shadow-lg shadow-emerald-600/20 transition-all duration-200 hover:scale-105 active:scale-95"
+              className="flex items-center px-8 py-4 bg-[#173B2C] hover:bg-[#122E22] text-white rounded-xl font-bold shadow-lg shadow-[#173B2C]/20 transition-all duration-200 hover:scale-105 active:scale-95"
             >
               <CheckCircle className={`w-6 h-6 ${isRtl ? 'ml-2' : 'mr-2'}`} />
               {(hasAxes && currentAxisIndex < axes.length - 1) ? t.completeAxis : t.takeQuiz}

@@ -1,7 +1,7 @@
 import React from 'react';
 
 // A simple, dependency-free bar chart component using CSS
-export const SimpleBarChart = ({ data, height = 200, color = 'from-cyan-500 to-emerald-500' }) => {
+export const SimpleBarChart = ({ data, height = 200, color = 'from-[#B4552D] to-[#1E4D3B]' }) => {
   if (!data || data.length === 0) return null;
   
   const maxValue = Math.max(...data.map(d => d.value), 1); // Avoid division by zero
@@ -37,7 +37,7 @@ export const SimpleBarChart = ({ data, height = 200, color = 'from-cyan-500 to-e
 };
 
 // A simple progress ring component using SVG
-export const ProgressRing = ({ radius = 40, stroke = 8, progress = 0, color = 'text-cyan-500' }) => {
+export const ProgressRing = ({ radius = 40, stroke = 8, progress = 0, color = 'text-[#B4552D]' }) => {
   const normalizedRadius = radius - stroke * 2;
   const circumference = normalizedRadius * 2 * Math.PI;
   const strokeDashoffset = circumference - (progress / 100) * circumference;

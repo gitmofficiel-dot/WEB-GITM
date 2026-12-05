@@ -293,7 +293,7 @@ const ProjectsHub = () => {
           ))}
         </div>
       ) : currentProjects.length === 0 ? (
-        <div className="text-center py-14 px-4 rounded-2xl bg-slate-50 dark:bg-gitm-cardDark border border-slate-200 dark:border-gitm-borderDark">
+        <div className="text-center py-14 px-4 rounded-2xl bg-[#F6EFE3] dark:bg-gitm-cardDark border border-slate-200 dark:border-gitm-borderDark">
           <AlertCircle className="w-12 h-12 text-slate-400 mx-auto mb-4 opacity-70" />
           <h3 className="text-lg md:text-2xl font-bold text-gitm-textLight dark:text-white mb-1">
             {lang === 'ar' ? 'لا توجد مشاريع مطابقة.' : lang === 'fr' ? 'Aucun projet trouvé.' : 'No projects found.'}
@@ -333,7 +333,7 @@ const ProjectsHub = () => {
                         </span>
                       </div>
 
-                      <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-2 leading-snug line-clamp-2 break-words group-hover:text-gitm-blue dark:group-hover:text-cyan-400 transition-colors">
+                      <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-2 leading-snug line-clamp-2 break-words group-hover:text-gitm-blue dark:group-hover:text-[#C99B2F] transition-colors">
                         {title}
                       </h3>
 
@@ -351,7 +351,7 @@ const ProjectsHub = () => {
                           e.stopPropagation();
                           navigate(`/project-details/${proj.id}`, { state: { from: `${location.pathname}${location.search}` } });
                         }}
-                        className="w-full min-h-[44px] px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 group-hover:bg-gitm-blue text-slate-900 dark:text-white group-hover:text-white text-sm font-bold flex items-center justify-center gap-2 transition-colors"
+                        className="w-full min-h-[44px] px-4 py-2.5 rounded-xl bg-[#EFE6D2] dark:bg-slate-800 group-hover:bg-gitm-blue text-slate-900 dark:text-white group-hover:text-white text-sm font-bold flex items-center justify-center gap-2 transition-colors"
                       >
                         <span>
                           {lang === 'ar' ? 'عرض التفاصيل' : lang === 'fr' ? 'Voir les détails' : 'View Details'}

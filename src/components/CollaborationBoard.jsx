@@ -15,7 +15,7 @@ export default function CollaborationBoard() {
 
   // Mock multiplayer cursors
   const [cursors, setCursors] = useState([
-    { id: 1, name: 'Youssef M.', color: '#06b6d4', x: 200, y: 150 },
+    { id: 1, name: 'Youssef M.', color: '#B4552D', x: 200, y: 150 },
     { id: 2, name: 'Amina H.', color: '#8b5cf6', x: 500, y: 300 }
   ]);
 
@@ -44,7 +44,7 @@ export default function CollaborationBoard() {
       x, y,
       width: 100, height: 100,
       text: activeTool === 'text' ? 'New Text' : '',
-      color: '#06b6d4'
+      color: '#B4552D'
     };
 
     setElements([...elements, newElement]);
@@ -72,7 +72,7 @@ export default function CollaborationBoard() {
                 {c.name.charAt(0)}
               </div>
             ))}
-            <div className="w-8 h-8 rounded-full border-2 border-cyan-400 dark:border-slate-700 bg-cyan-100 dark:bg-slate-800 flex items-center justify-center text-xs font-bold text-slate-500 z-0">
+            <div className="w-8 h-8 rounded-full border-2 border-[#C99B2F] dark:border-slate-700 bg-[#EFE3CB] dark:bg-slate-800 flex items-center justify-center text-xs font-bold text-slate-500 z-0">
               <Plus size={14} />
             </div>
           </div>
@@ -98,7 +98,7 @@ export default function CollaborationBoard() {
             <button
               key={tool.id}
               onClick={() => setActiveTool(tool.id)}
-              className={`p-3 rounded-xl transition-colors ${activeTool === tool.id ? 'bg-cyan-500 text-white shadow-lg shadow-cyan-500/30' : 'text-slate-500 hover:bg-cyan-100 dark:hover:bg-slate-50 dark:bg-slate-800'}`}
+              className={`p-3 rounded-xl transition-colors ${activeTool === tool.id ? 'bg-[#B4552D] text-white shadow-lg shadow-[#B4552D]/30' : 'text-slate-500 hover:bg-[#EFE3CB] dark:hover:bg-[#F6EFE3] dark:bg-slate-800'}`}
             >
               <tool.icon size={20} />
             </button>
@@ -117,7 +117,7 @@ export default function CollaborationBoard() {
               key={el.id}
               initial={{ scale: 0, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              className={`absolute border-2 border-cyan-500 bg-cyan-500/10 flex items-center justify-center
+              className={`absolute border-2 border-[#B4552D] bg-[#B4552D]/10 flex items-center justify-center
                 ${el.type === 'circle' ? 'rounded-full' : 'rounded-lg'}
               `}
               style={{
@@ -148,7 +148,7 @@ export default function CollaborationBoard() {
 
           {elements.length === 0 && (
             <div className="absolute inset-0 flex items-center justify-center text-slate-600 dark:text-slate-400 pointer-events-none">
-              <p className="font-medium bg-[#e0fcfc]/80 dark:bg-slate-900/80 px-4 py-2 rounded-lg backdrop-blur-sm">
+              <p className="font-medium bg-[#F6EFE3]/80 dark:bg-slate-900/80 px-4 py-2 rounded-lg backdrop-blur-sm">
                 {txt(lang, 'Select a tool to start drawing architecture.', 'اختر أداة لبدء رسم المخطط المعماري.', 'Sélectionnez un outil', '选择一个工具')}
               </p>
             </div>

@@ -102,7 +102,7 @@ export default function GlobalSearch() {
     <>
       <button 
         onClick={() => setIsOpen(true)}
-        className="hidden md:flex fixed bottom-6 right-6 rtl:right-auto rtl:left-6 z-[90] items-center justify-center w-14 h-14 rounded-full bg-cyan-600 hover:bg-cyan-500 text-white shadow-xl shadow-cyan-500/30 hover:scale-105 transition-all duration-300 group"
+        className="hidden md:flex fixed bottom-6 right-6 rtl:right-auto rtl:left-6 z-[90] items-center justify-center w-14 h-14 rounded-full bg-[#9A4524] hover:bg-[#B4552D] text-white shadow-xl shadow-[#B4552D]/30 hover:scale-105 transition-all duration-300 group"
       >
         <Search size={24} className="group-hover:rotate-12 transition-transform" />
       </button>
@@ -123,7 +123,7 @@ export default function GlobalSearch() {
               className={`fixed top-[15%] left-1/2 -translate-x-1/2 w-[90%] max-w-2xl bg-white/90 dark:bg-[#11111b]/95 backdrop-blur-2xl border border-slate-200 dark:border-slate-700/50 rounded-2xl shadow-2xl z-[101] overflow-hidden ${lang === 'ar' ? 'rtl' : 'ltr'}`}
             >
               <div className="p-4 border-b border-slate-200 dark:border-slate-700/50 flex items-center gap-4 bg-transparent">
-                <Search className="text-cyan-500" size={24} />
+                <Search className="text-[#B4552D]" size={24} />
                 <input 
                   ref={inputRef}
                   type="text"
@@ -132,7 +132,7 @@ export default function GlobalSearch() {
                   placeholder={lang === 'ar' ? 'ابحث أو اكتب أمراً...' : 'Search or type a command...'}
                   className="flex-1 bg-transparent border-none outline-none text-xl text-slate-800 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 font-medium"
                 />
-                <button onClick={() => setIsOpen(false)} className="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-white/5 dark:hover:bg-white/10 text-slate-500 dark:text-slate-400 transition-colors">
+                <button onClick={() => setIsOpen(false)} className="p-1.5 rounded-lg bg-[#EFE6D2] hover:bg-slate-200 dark:bg-white/5 dark:hover:bg-white/10 text-slate-500 dark:text-slate-400 transition-colors">
                   <X size={20} />
                 </button>
               </div>
@@ -153,32 +153,32 @@ export default function GlobalSearch() {
                         onClick={() => handleSelect(result)}
                         className={`w-full flex items-center justify-between p-3 rounded-xl transition-all ${
                           activeIndex === idx 
-                            ? 'bg-cyan-50 dark:bg-cyan-500/10' 
-                            : 'hover:bg-slate-50 dark:hover:bg-white/5'
+                            ? 'bg-[#F6EFE3] dark:bg-[#B4552D]/10' 
+                            : 'hover:bg-[#F6EFE3] dark:hover:bg-white/5'
                         }`}
                       >
                         <div className="flex items-center gap-4">
                           <div className={`p-2.5 rounded-xl ${
                             activeIndex === idx 
-                              ? 'bg-cyan-500 text-white shadow-lg shadow-cyan-500/30' 
-                              : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400'
+                              ? 'bg-[#B4552D] text-white shadow-lg shadow-[#B4552D]/30' 
+                              : 'bg-[#EFE6D2] dark:bg-slate-800 text-slate-600 dark:text-slate-400'
                           }`}>
                             <result.icon size={20} />
                           </div>
                           <div className="text-left rtl:text-right">
-                            <h4 className={`font-semibold text-lg ${activeIndex === idx ? 'text-cyan-700 dark:text-cyan-400' : 'text-slate-800 dark:text-white'}`}>
+                            <h4 className={`font-semibold text-lg ${activeIndex === idx ? 'text-[#7E3A1E] dark:text-[#C99B2F]' : 'text-slate-800 dark:text-white'}`}>
                               {result.title[lang] || result.title.en}
                             </h4>
                             <p className="text-xs text-slate-500 capitalize tracking-wide font-medium">{result.type === 'page' ? (lang === 'ar' ? 'صفحة' : 'Page') : (lang === 'ar' ? 'إجراء سريع' : 'Quick Action')}</p>
                           </div>
                         </div>
-                        <ArrowRight className={`${activeIndex === idx ? 'text-cyan-600 dark:text-cyan-400' : 'text-slate-300 dark:text-slate-600'} transition-colors rtl:rotate-180`} size={20} />
+                        <ArrowRight className={`${activeIndex === idx ? 'text-[#9A4524] dark:text-[#C99B2F]' : 'text-slate-300 dark:text-slate-600'} transition-colors rtl:rotate-180`} size={20} />
                       </button>
                     ))}
                   </div>
                 )}
               </div>
-              <div className="p-3 border-t border-slate-200 dark:border-slate-700/50 bg-slate-50 dark:bg-black/20 flex justify-between items-center text-xs text-slate-500 font-medium">
+              <div className="p-3 border-t border-slate-200 dark:border-slate-700/50 bg-[#F6EFE3] dark:bg-black/20 flex justify-between items-center text-xs text-slate-500 font-medium">
                 <div className="flex items-center gap-3">
                   <div className="flex items-center gap-1">
                     <span className="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400">↑</span>
@@ -191,7 +191,7 @@ export default function GlobalSearch() {
                   </div>
                 </div>
                 <div className="flex items-center gap-1">
-                  <span className="text-cyan-600 dark:text-cyan-500 font-bold">GITM</span> Spotlight
+                  <span className="text-[#9A4524] dark:text-[#B4552D] font-bold">GITM</span> Spotlight
                 </div>
               </div>
             </motion.div>

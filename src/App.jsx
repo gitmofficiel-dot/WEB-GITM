@@ -54,16 +54,16 @@ const ContentManagerDashboard = lazy(() => import('./components/dashboards/Conte
 const SupervisorDashboard = lazy(() => import('./components/dashboards/SupervisorDashboard'));
 
 // Standalone Editors
-const SmartProjectBuilder = lazy(() => import('./components/dashboards/SmartProjectBuilder'));
-const SmartArticleEditor = lazy(() => import('./components/dashboards/SmartArticleEditor'));
-const SmartEventEditor = lazy(() => import('./components/dashboards/SmartEventEditor'));
-const SmartCourseBuilder = lazy(() => import('./components/dashboards/SmartCourseBuilder'));
+const EditorProjectPage = lazy(() => import('./pages/EditorProjectPage'));
+const EditorArticlePage = lazy(() => import('./pages/EditorArticlePage'));
+const EditorEventPage = lazy(() => import('./pages/EditorEventPage'));
+const EditorCoursePage = lazy(() => import('./pages/EditorCoursePage'));
 
 const LoadingFallback = () => (
   <div className="flex-1 flex items-center justify-center min-h-[60vh]">
     <div className="relative w-16 h-16">
-      <div className="absolute inset-0 border-4 border-cyan-500/20 rounded-full"></div>
-      <div className="absolute inset-0 border-4 border-cyan-500 rounded-full border-t-transparent animate-spin"></div>
+      <div className="absolute inset-0 border-4 border-[#B4552D]/20 rounded-full"></div>
+      <div className="absolute inset-0 border-4 border-[#B4552D] rounded-full border-t-transparent animate-spin"></div>
     </div>
   </div>
 );
@@ -133,14 +133,14 @@ const AppContent = () => {
         <Route path="/library/book" element={<LibraryBookDetails />} />
         <Route path="/dashboard" element={renderDashboard()} />
         <Route path="/dashboard/:hash" element={renderDashboard()} />
-        <Route path="/editor/project/new" element={<SmartProjectBuilder standalone />} />
-        <Route path="/editor/project/edit/:id" element={<SmartProjectBuilder standalone />} />
-        <Route path="/editor/article/new" element={<SmartArticleEditor standalone />} />
-        <Route path="/editor/article/edit/:id" element={<SmartArticleEditor standalone />} />
-        <Route path="/editor/event/new" element={<SmartEventEditor standalone />} />
-        <Route path="/editor/event/edit/:id" element={<SmartEventEditor standalone />} />
-        <Route path="/editor/course/new" element={<SmartCourseBuilder standalone />} />
-        <Route path="/editor/course/edit/:id" element={<SmartCourseBuilder standalone />} />
+        <Route path="/editor/project/new" element={<EditorProjectPage />} />
+        <Route path="/editor/project/edit/:id" element={<EditorProjectPage />} />
+        <Route path="/editor/article/new" element={<EditorArticlePage />} />
+        <Route path="/editor/article/edit/:id" element={<EditorArticlePage />} />
+        <Route path="/editor/event/new" element={<EditorEventPage />} />
+        <Route path="/editor/event/edit/:id" element={<EditorEventPage />} />
+        <Route path="/editor/course/new" element={<EditorCoursePage />} />
+        <Route path="/editor/course/edit/:id" element={<EditorCoursePage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     );
@@ -153,20 +153,7 @@ const AppContent = () => {
   }
 
   return (
-    <div className="min-h-screen bg-cyan-50 dark:bg-[#0B132B] text-[#0B132B] dark:text-white transition-colors duration-300 font-sans relative overflow-x-hidden flex flex-col">
-      {/* Global Background Elements */}
-      <div className="fixed inset-0 z-0 bg-grid-slate-200 dark:bg-grid-white/[0.02] bg-[size:30px_30px]" />
-      <div className="fixed inset-0 z-0 bg-gradient-to-br from-transparent to-teal-50/50 dark:to-cyan-900/10 pointer-events-none" />
-      
-      {/* 3D Particle Background - Only shown on home page or behind transparent layers */}
-      {location.pathname === '/' && (
-        <div className="fixed inset-0 z-0">
-          <Suspense fallback={null}>
-            <ParticleBackground />
-          </Suspense>
-        </div>
-      )}
-
+    <div className="min-h-screen bg-[#F6EFE3] dark:bg-[#0B132B] text-[#0B132B] dark:text-white transition-colors duration-300 font-sans relative overflow-x-hidden flex flex-col">
       {/* Main App Layout */}
       <div className="relative z-10 flex flex-col min-h-screen">
         <SEO />

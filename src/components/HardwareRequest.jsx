@@ -127,7 +127,7 @@ const HardwareRequest = () => {
           
           {/* Inventory Catalogue (Left/col-span-8) */}
           <div className="lg:col-span-8 space-y-6">
-            <div className="p-4 rounded-xl glass border border-[#3A506B]/20 flex items-center space-x-2 rtl:space-x-reverse bg-cyan-50 dark:bg-black/20">
+            <div className="p-4 rounded-xl glass border border-[#3A506B]/20 flex items-center space-x-2 rtl:space-x-reverse bg-[#F6EFE3] dark:bg-black/20">
               <Search className="text-slate-600 dark:text-slate-400 dark:text-cyber-muted" size={16} />
               <input
                 type="text"
@@ -149,7 +149,7 @@ const HardwareRequest = () => {
                   className={`p-5 rounded-xl border transition-spring cursor-pointer flex flex-col justify-between ${
                     selectedItem?.id === item.id 
                       ? 'border-[#00FF87] bg-[#00FF87]/5' 
-                      : 'border-[#3A506B]/20 dark:border-white/5 bg-[#e0fcfc] dark:bg-black/20 hover:border-[#3A506B]/40'
+                      : 'border-[#3A506B]/20 dark:border-white/5 bg-[#F6EFE3] dark:bg-black/20 hover:border-[#3A506B]/40'
                   }`}
                 >
                   <div>
@@ -181,7 +181,7 @@ const HardwareRequest = () => {
             </div>
 
             {/* Active Requests Tracker */}
-            <div className="p-6 rounded-2xl glass border border-[#3A506B]/20 bg-cyan-50 dark:bg-black/20">
+            <div className="p-6 rounded-2xl glass border border-[#3A506B]/20 bg-[#F6EFE3] dark:bg-black/20">
               <h3 className="text-sm font-bold text-[#1e3a5f] dark:text-white uppercase tracking-wider font-sans font-bold tracking-tight mb-4">
                 {lang === 'ar' ? 'سجل طلبات الاستعارة النشطة' : 'Active Hardware Loan Log'}
               </h3>
@@ -203,7 +203,7 @@ const HardwareRequest = () => {
                         <td className="py-2.5">{req.returnDate}</td>
                         <td className="py-2.5">
                           <span className={`px-2 py-0.5 rounded text-[9px] font-bold ${
-                            req.status === 'APPROVED' ? 'bg-[#00FF87]/15 text-[#00FF87]' : 'bg-yellow-500/15 text-yellow-400'
+                            req.status === 'APPROVED' ? 'bg-[#00FF87]/15 text-[#00FF87]' : 'bg-[#B4552D]/15 text-[#C99B2F]'
                           }`}>
                             {req.status}
                           </span>
@@ -217,7 +217,7 @@ const HardwareRequest = () => {
           </div>
 
           {/* Borrow Form panel (Right/col-span-4) */}
-          <div className="lg:col-span-4 p-6 rounded-2xl glass border border-[#3A506B]/20 bg-cyan-50 dark:bg-black/20 space-y-6">
+          <div className="lg:col-span-4 p-6 rounded-2xl glass border border-[#3A506B]/20 bg-[#F6EFE3] dark:bg-black/20 space-y-6">
             <div className="flex justify-between items-center">
               <h3 className="text-sm font-bold text-[#1e3a5f] dark:text-white uppercase tracking-wider font-sans font-bold tracking-tight">
                 {lang === 'ar' ? 'طلب إعارة عتاد جديد' : 'New Loan Request'}
@@ -234,7 +234,7 @@ const HardwareRequest = () => {
                   placeholder={lang === 'ar' ? 'مثال: سارة الفاسي' : 'e.g. Sara Fassi'}
                   value={formData.name}
                   onChange={(e) => setFormData(f => ({ ...f, name: e.target.value }))}
-                  className="w-full p-2.5 rounded-lg border border-[#3A506B]/20 dark:border-white/5 bg-[#e0fcfc] dark:bg-black/40 text-[#1e3a5f] dark:text-white outline-none"
+                  className="w-full p-2.5 rounded-lg border border-[#3A506B]/20 dark:border-white/5 bg-[#F6EFE3] dark:bg-black/40 text-[#1e3a5f] dark:text-white outline-none"
                 />
               </div>
 
@@ -246,7 +246,7 @@ const HardwareRequest = () => {
                   placeholder="name@gitm.ma"
                   value={formData.email}
                   onChange={(e) => setFormData(f => ({ ...f, email: e.target.value }))}
-                  className="w-full p-2.5 rounded-lg border border-[#3A506B]/20 dark:border-white/5 bg-[#e0fcfc] dark:bg-black/40 text-[#1e3a5f] dark:text-white outline-none font-mono"
+                  className="w-full p-2.5 rounded-lg border border-[#3A506B]/20 dark:border-white/5 bg-[#F6EFE3] dark:bg-black/40 text-[#1e3a5f] dark:text-white outline-none font-mono"
                 />
               </div>
 
@@ -261,7 +261,7 @@ const HardwareRequest = () => {
                     placeholder="e.g. MCU-F401-01"
                     value={formData.itemCode}
                     onChange={(e) => setFormData(f => ({ ...f, itemCode: e.target.value }))}
-                    className="flex-1 p-2.5 rounded-lg border border-[#3A506B]/20 dark:border-white/5 bg-[#e0fcfc] dark:bg-black/40 text-[#1e3a5f] dark:text-white outline-none font-mono"
+                    className="flex-1 p-2.5 rounded-lg border border-[#3A506B]/20 dark:border-white/5 bg-[#F6EFE3] dark:bg-black/40 text-[#1e3a5f] dark:text-white outline-none font-mono"
                   />
                   <button
                     type="button"
@@ -279,7 +279,7 @@ const HardwareRequest = () => {
                 <select
                   value={formData.duration}
                   onChange={(e) => setFormData(f => ({ ...f, duration: e.target.value }))}
-                  className="w-full p-2.5 rounded-lg border border-[#3A506B]/20 dark:border-white/5 bg-[#e0fcfc] dark:bg-black/40 text-[#1e3a5f] dark:text-white outline-none"
+                  className="w-full p-2.5 rounded-lg border border-[#3A506B]/20 dark:border-white/5 bg-[#F6EFE3] dark:bg-black/40 text-[#1e3a5f] dark:text-white outline-none"
                 >
                   <option value="3">{lang === 'ar' ? '3 أيام' : '3 Days'}</option>
                   <option value="7">{lang === 'ar' ? 'أسبوع واحد' : '1 Week'}</option>
@@ -291,7 +291,7 @@ const HardwareRequest = () => {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full py-3 mt-2 rounded-lg bg-gradient-to-r from-[#00FF87] to-emerald-500 text-black font-black uppercase tracking-wider hover:shadow-glow-emerald transition-all text-center disabled:opacity-50"
+                className="w-full py-3 mt-2 rounded-lg bg-gradient-to-r from-[#00FF87] to-[#1E4D3B] text-black font-black uppercase tracking-wider hover:shadow-glow-emerald transition-all text-center disabled:opacity-50"
               >
                 {isSubmitting ? '...' : (lang === 'ar' ? 'إرسال طلب الإعارة العتادية' : 'Submit Loan Request')}
               </button>
@@ -334,7 +334,7 @@ const HardwareRequest = () => {
               </p>
               
               {/* Progress bar */}
-              <div className="w-full h-1 bg-[#e0fcfc]/5 rounded-full overflow-hidden">
+              <div className="w-full h-1 bg-[#F6EFE3]/5 rounded-full overflow-hidden">
                 <div 
                   style={{ width: `${scannerProgress}%` }}
                   className="h-full bg-[#00FF87] transition-all"

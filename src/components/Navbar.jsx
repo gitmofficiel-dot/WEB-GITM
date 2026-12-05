@@ -197,7 +197,7 @@ const Navbar = () => {
             <button
               type="button"
               aria-label={lang === 'ar' ? 'فتح القائمة' : 'Open menu'}
-              className="md:hidden flex items-center justify-center min-w-[44px] min-h-[44px] rounded-xl text-gitm-textLight dark:text-gitm-textDark hover:bg-gray-100 dark:hover:bg-gray-800 active:scale-95 transition-colors"
+              className="md:hidden flex items-center justify-center min-w-[44px] min-h-[44px] rounded-xl text-gitm-textLight dark:text-gitm-textDark hover:bg-[#EFE6D2] dark:hover:bg-gray-800 active:scale-95 transition-colors"
               onClick={() => setMobileOpen(true)}
             >
               <Menu size={22} />
@@ -210,7 +210,7 @@ const Navbar = () => {
             >
               <span className="inline-flex items-center justify-center bg-white rounded-xl p-1 md:p-1.5 shadow-sm">
                 <img
-                  src="/logo.png"
+                  src="/gitm-logo.png"
                   alt="GITM Logo"
                   className="h-8 md:h-10 w-auto object-contain group-hover:scale-105 transition-transform"
                 />
@@ -229,7 +229,7 @@ const Navbar = () => {
                   className={`relative px-2 lg:px-4 py-2 rounded-lg text-sm font-semibold transition-colors ${
                     isActive
                       ? 'text-gitm-clay dark:text-gitm-gold bg-gitm-claySoft/60 dark:bg-gitm-gold/10'
-                      : 'text-gitm-textLight dark:text-gitm-textDark hover:text-gitm-clay dark:hover:text-gitm-gold hover:bg-gray-100/50 dark:hover:bg-gray-800/50'
+                      : 'text-gitm-textLight dark:text-gitm-textDark hover:text-gitm-clay dark:hover:text-gitm-gold hover:bg-[#EFE6D2]/50 dark:hover:bg-gray-800/50'
                   }`}
                 >
                   {t(item.tKey)}
@@ -244,7 +244,7 @@ const Navbar = () => {
                 className={`flex items-center gap-1 px-2 lg:px-3 py-2 rounded-lg text-sm font-semibold transition-colors ${
                   toolsDropdown
                     ? 'text-gitm-clay dark:text-gitm-gold bg-gitm-claySoft/60 dark:bg-gitm-gold/10'
-                    : 'text-gitm-textLight dark:text-gitm-textDark hover:text-gitm-clay dark:hover:text-gitm-gold hover:bg-gray-100/50 dark:hover:bg-gray-800/50'
+                    : 'text-gitm-textLight dark:text-gitm-textDark hover:text-gitm-clay dark:hover:text-gitm-gold hover:bg-[#EFE6D2]/50 dark:hover:bg-gray-800/50'
                 }`}
               >
                 <span>{t('nav.innovationHub')}</span>
@@ -299,7 +299,7 @@ const Navbar = () => {
                       placeholder={t('nav.searchFull')}
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
-                      className="w-full p-2 text-sm bg-gray-100 dark:bg-gray-800 border-none outline-none rounded-lg text-gitm-textLight dark:text-gitm-textDark focus:ring-2 focus:ring-gitm-clay"
+                      className="w-full p-2 text-sm bg-[#EFE6D2] dark:bg-gray-800 border-none outline-none rounded-lg text-gitm-textLight dark:text-gitm-textDark focus:ring-2 focus:ring-gitm-clay"
                       autoFocus
                     />
                   </motion.div>
@@ -309,7 +309,7 @@ const Navbar = () => {
                 type="button"
                 aria-label={t('nav.search') || 'Search'}
                 onClick={() => { setSearchOpen(!searchOpen); setSearchQuery(''); }}
-                className="p-2.5 rounded-lg text-gitm-mutedLight dark:text-gitm-mutedDark hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+                className="p-2.5 rounded-lg text-gitm-mutedLight dark:text-gitm-mutedDark hover:bg-[#EFE6D2] dark:hover:bg-gray-800 transition-colors"
               >
                 {searchOpen ? <X size={18} /> : <Search size={18} />}
               </button>
@@ -327,9 +327,9 @@ const Navbar = () => {
                         <button
                           key={res.id}
                           onClick={() => { navigate(searchResultPath(res)); setSearchOpen(false); setSearchQuery(''); }}
-                          className="w-full text-left rtl:text-right px-4 py-3 hover:bg-gray-50 dark:hover:bg-gray-800 flex flex-col border-b border-gray-100 dark:border-gray-800 last:border-0"
+                          className="w-full text-left rtl:text-right px-4 py-3 hover:bg-[#F6EFE3] dark:hover:bg-gray-800 flex flex-col border-b border-gray-100 dark:border-gray-800 last:border-0"
                         >
-                          <span className="font-bold text-sm text-gitm-textLight dark:text-gitm-textDark">{res.name}{res.type === 'event' && (<span className="ml-2 rounded-full bg-blue-100 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">Event</span>)}{res.type === 'project' && (<span className="ml-2 rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300">Project</span>)}</span>
+                          <span className="font-bold text-sm text-gitm-textLight dark:text-gitm-textDark">{res.name}{res.type === 'event' && (<span className="ml-2 rounded-full bg-blue-100 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">Event</span>)}{res.type === 'project' && (<span className="ml-2 rounded-full bg-[#EDE3C8] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[#122E22] dark:bg-[#2B2118]/40 dark:text-[#7A9B7E]">Project</span>)}</span>
                           <span className="text-xs text-gitm-mutedLight dark:text-gitm-mutedDark">{searchResultLabel(res)}</span>
                         </button>
                       ))
@@ -348,7 +348,7 @@ const Navbar = () => {
               type="button"
               aria-label={t('nav.darkMode') || 'Toggle theme'}
               onClick={toggleTheme}
-              className="flex items-center justify-center min-w-[44px] min-h-[44px] md:min-w-0 md:min-h-0 md:p-2.5 rounded-xl md:rounded-lg text-slate-700 dark:text-slate-200 hover:bg-gray-100 dark:hover:bg-gray-800 active:scale-95 transition-colors"
+              className="flex items-center justify-center min-w-[44px] min-h-[44px] md:min-w-0 md:min-h-0 md:p-2.5 rounded-xl md:rounded-lg text-slate-700 dark:text-slate-200 hover:bg-[#EFE6D2] dark:hover:bg-gray-800 active:scale-95 transition-colors"
             >
               {theme === 'dark' ? <Sun size={19} /> : <Moon size={19} />}
             </button>
@@ -359,7 +359,7 @@ const Navbar = () => {
                   type="button"
                   aria-label={t('nav.notifications') || 'Notifications'}
                   onClick={() => { setNotificationsOpen(!notificationsOpen); setProfileDropdown(false); setLangDropdown(false); }}
-                  className="flex items-center justify-center min-w-[44px] min-h-[44px] md:min-w-0 md:min-h-0 md:p-2.5 rounded-xl md:rounded-lg text-slate-700 dark:text-slate-200 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors relative"
+                  className="flex items-center justify-center min-w-[44px] min-h-[44px] md:min-w-0 md:min-h-0 md:p-2.5 rounded-xl md:rounded-lg text-slate-700 dark:text-slate-200 hover:bg-[#EFE6D2] dark:hover:bg-gray-800 transition-colors relative"
                 >
                   <Bell size={19} />
                   {unreadCount > 0 && (
@@ -397,7 +397,7 @@ const Navbar = () => {
                               <div
                                 key={n.id}
                                 onClick={() => { markAsRead(n.id); if (n.link) { navigate(n.link); setNotificationsOpen(false); } }}
-                                className={`p-4 border-b border-gray-50 dark:border-gray-800/50 hover:bg-gray-50 dark:hover:bg-gray-800/50 cursor-pointer ${!n.read ? 'bg-blue-50/30 dark:bg-blue-900/10' : ''}`}
+                                className={`p-4 border-b border-gray-50 dark:border-gray-800/50 hover:bg-[#F6EFE3] dark:hover:bg-gray-800/50 cursor-pointer ${!n.read ? 'bg-blue-50/30 dark:bg-blue-900/10' : ''}`}
                               >
                                 <h5 className="font-bold text-sm text-gitm-textLight dark:text-gitm-textDark mb-1">{n.title}</h5>
                                 <p className="text-xs text-gitm-mutedLight dark:text-gitm-mutedDark mb-1">{n.message}</p>
@@ -422,7 +422,7 @@ const Navbar = () => {
               <button
                 type="button"
                 onClick={() => { setLangDropdown(!langDropdown); setProfileDropdown(false); }}
-                className="flex items-center gap-1 p-2.5 rounded-lg text-sm font-semibold text-gitm-mutedLight dark:text-gitm-mutedDark hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+                className="flex items-center gap-1 p-2.5 rounded-lg text-sm font-semibold text-gitm-mutedLight dark:text-gitm-mutedDark hover:bg-[#EFE6D2] dark:hover:bg-gray-800 transition-colors"
               >
                 <Globe size={18} />
                 <span className="uppercase ml-1">{lang}</span>
@@ -443,7 +443,7 @@ const Navbar = () => {
                         <button
                           key={code}
                           onClick={() => { changeLanguage(code); setLangDropdown(false); }}
-                          className={`w-full text-left rtl:text-right px-4 py-2.5 text-sm font-medium hover:bg-gray-50 dark:hover:bg-gray-800 flex items-center gap-2 ${lang === code ? 'text-gitm-clay font-bold' : 'text-gray-800 dark:text-gray-100'}`}
+                          className={`w-full text-left rtl:text-right px-4 py-2.5 text-sm font-medium hover:bg-[#F6EFE3] dark:hover:bg-gray-800 flex items-center gap-2 ${lang === code ? 'text-gitm-clay font-bold' : 'text-gray-800 dark:text-gray-100'}`}
                         >
                           <span>{langInfo.flag}</span>
                           <span>{langInfo.name}</span>
@@ -461,7 +461,7 @@ const Navbar = () => {
                 <button
                   type="button"
                   onClick={() => { setProfileDropdown(!profileDropdown); setLangDropdown(false); }}
-                  className="flex items-center justify-center gap-2 min-w-[44px] min-h-[44px] md:min-w-0 md:min-h-0 px-1.5 md:pl-3 md:pr-1 md:py-1.5 rounded-full border border-gray-200 dark:border-gitm-borderDark hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors"
+                  className="flex items-center justify-center gap-2 min-w-[44px] min-h-[44px] md:min-w-0 md:min-h-0 px-1.5 md:pl-3 md:pr-1 md:py-1.5 rounded-full border border-gray-200 dark:border-gitm-borderDark hover:bg-[#F6EFE3] dark:hover:bg-gray-800 transition-colors"
                 >
                   <span className="text-sm font-semibold hidden md:block">{user.name}</span>
                   {user.photoURL ? (
@@ -497,7 +497,7 @@ const Navbar = () => {
                         </div>
                         <button
                           onClick={() => { navigate('/dashboard'); setProfileDropdown(false); }}
-                          className="w-full min-h-[44px] md:min-h-0 text-left rtl:text-right flex items-center gap-3 px-4 py-2 text-sm font-medium hover:bg-gray-50 dark:hover:bg-gray-800"
+                          className="w-full min-h-[44px] md:min-h-0 text-left rtl:text-right flex items-center gap-3 px-4 py-2 text-sm font-medium hover:bg-[#F6EFE3] dark:hover:bg-gray-800"
                         >
                           <LayoutDashboard size={16} className="text-gitm-clay" /> {t('nav.dashboard')}
                         </button>
@@ -551,7 +551,7 @@ const Navbar = () => {
                 <div className="flex items-center gap-2.5">
                   <span className="inline-flex items-center justify-center bg-white rounded-xl p-1 shadow-sm">
                     <img
-                      src="/logo.png"
+                      src="/gitm-logo.png"
                       alt="GITM"
                       className="h-7 w-auto object-contain"
                     />
@@ -562,7 +562,7 @@ const Navbar = () => {
                   type="button"
                   aria-label={lang === 'ar' ? 'إغلاق القائمة' : 'Close menu'}
                   onClick={() => setMobileOpen(false)}
-                  className="flex items-center justify-center min-w-[44px] min-h-[44px] bg-gray-100 dark:bg-gray-800 text-slate-700 dark:text-slate-200 rounded-xl active:scale-95 transition-transform"
+                  className="flex items-center justify-center min-w-[44px] min-h-[44px] bg-[#EFE6D2] dark:bg-gray-800 text-slate-700 dark:text-slate-200 rounded-xl active:scale-95 transition-transform"
                 >
                   <X size={20} />
                 </button>
@@ -577,7 +577,7 @@ const Navbar = () => {
                     placeholder={t('nav.search')}
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full min-h-[48px] py-2.5 pl-10 pr-3 rtl:pr-10 rtl:pl-3 text-base bg-gray-100 dark:bg-gitm-cardDark border border-gray-200 dark:border-gitm-borderDark rounded-xl text-gitm-textLight dark:text-gitm-textDark focus:ring-2 focus:ring-gitm-clay outline-none"
+                    className="w-full min-h-[48px] py-2.5 pl-10 pr-3 rtl:pr-10 rtl:pl-3 text-base bg-[#EFE6D2] dark:bg-gitm-cardDark border border-gray-200 dark:border-gitm-borderDark rounded-xl text-gitm-textLight dark:text-gitm-textDark focus:ring-2 focus:ring-gitm-clay outline-none"
                   />
                 </div>
 
@@ -589,9 +589,9 @@ const Navbar = () => {
                         <button
                           key={res.id}
                           onClick={() => { navigate(searchResultPath(res)); setMobileOpen(false); setSearchQuery(''); }}
-                          className="w-full min-h-[44px] text-left rtl:text-right px-3.5 py-2.5 hover:bg-gray-50 dark:hover:bg-gray-800 flex flex-col border-b border-gray-100 dark:border-gray-800 last:border-0"
+                          className="w-full min-h-[44px] text-left rtl:text-right px-3.5 py-2.5 hover:bg-[#F6EFE3] dark:hover:bg-gray-800 flex flex-col border-b border-gray-100 dark:border-gray-800 last:border-0"
                         >
-                          <span className="font-bold text-sm text-gitm-textLight dark:text-gitm-textDark">{res.name}{res.type === 'event' && (<span className="ml-2 rounded-full bg-blue-100 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">Event</span>)}{res.type === 'project' && (<span className="ml-2 rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300">Project</span>)}</span>
+                          <span className="font-bold text-sm text-gitm-textLight dark:text-gitm-textDark">{res.name}{res.type === 'event' && (<span className="ml-2 rounded-full bg-blue-100 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">Event</span>)}{res.type === 'project' && (<span className="ml-2 rounded-full bg-[#EDE3C8] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[#122E22] dark:bg-[#2B2118]/40 dark:text-[#7A9B7E]">Project</span>)}</span>
                           <span className="text-xs text-slate-600 dark:text-slate-300">{searchResultLabel(res)}</span>
                         </button>
                       ))
@@ -612,7 +612,7 @@ const Navbar = () => {
                       className={`min-h-[44px] text-base font-bold text-left rtl:text-right px-4 py-3 rounded-xl transition-colors active:scale-[0.98] ${
                         isActive
                           ? 'bg-gitm-clay/10 dark:bg-gitm-clay/20 text-gitm-clay dark:text-gitm-gold border border-gitm-clay/25'
-                          : 'bg-gray-50 dark:bg-gitm-cardDark text-slate-800 dark:text-slate-100 hover:bg-gray-100 dark:hover:bg-gray-800'
+                          : 'bg-[#F6EFE3] dark:bg-gitm-cardDark text-slate-800 dark:text-slate-100 hover:bg-[#EFE6D2] dark:hover:bg-gray-800'
                       }`}
                     >
                       {t(item.tKey)}
@@ -630,7 +630,7 @@ const Navbar = () => {
                       <button
                         key={tool.id}
                         onClick={() => { navigate(tool.path); setMobileOpen(false); }}
-                        className="min-h-[44px] flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-gray-50 dark:bg-gitm-cardDark hover:bg-gitm-goldSoft text-sm font-medium text-slate-800 dark:text-slate-100 transition-colors text-left rtl:text-right"
+                        className="min-h-[44px] flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-[#F6EFE3] dark:bg-gitm-cardDark hover:bg-gitm-goldSoft text-sm font-medium text-slate-800 dark:text-slate-100 transition-colors text-left rtl:text-right"
                       >
                         <span>{tool.icon}</span>
                         <span className="truncate">{t(tool.tKey)}</span>
@@ -644,7 +644,7 @@ const Navbar = () => {
                   <button
                     type="button"
                     onClick={toggleTheme}
-                    className="w-full min-h-[48px] flex items-center justify-between px-4 py-3 rounded-xl bg-gray-50 dark:bg-gitm-cardDark text-slate-800 dark:text-slate-100"
+                    className="w-full min-h-[48px] flex items-center justify-between px-4 py-3 rounded-xl bg-[#F6EFE3] dark:bg-gitm-cardDark text-slate-800 dark:text-slate-100"
                   >
                     <span className="font-bold text-sm">{t('nav.darkMode')}</span>
                     <div className={`w-12 h-7 rounded-full relative transition-colors ${theme === 'dark' ? 'bg-gitm-clay' : 'bg-gray-300'}`}>
@@ -667,7 +667,7 @@ const Navbar = () => {
                         className={`min-h-[44px] px-2 py-2.5 text-center rounded-xl text-xs font-bold transition-colors active:scale-95 ${
                           lang === code
                             ? 'bg-gitm-clay text-white shadow-md'
-                            : 'bg-gray-100 dark:bg-gray-800 text-slate-800 dark:text-slate-100'
+                            : 'bg-[#EFE6D2] dark:bg-gray-800 text-slate-800 dark:text-slate-100'
                         }`}
                       >
                         {langInfo.name}

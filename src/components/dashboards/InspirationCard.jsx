@@ -32,12 +32,12 @@ export default function InspirationCard({ lang = 'en' }) {
       animate={{ opacity: 1, y: 0 }}
       className="relative overflow-hidden bg-gradient-to-br from-[#1e3a5f] to-[#11111b] rounded-2xl p-6 text-white border border-slate-200/ dark:border-slate-700/ shadow-xl"
     >
-      <div className="absolute -top-10 -right-10 w-32 h-32 bg-cyan-500/20 rounded-full blur-3xl"></div>
+      <div className="absolute -top-10 -right-10 w-32 h-32 bg-[#B4552D]/20 rounded-full blur-3xl"></div>
       
       <div className="flex justify-between items-start mb-4 relative z-10">
         <div className="flex items-center gap-2">
-          <div className="p-2 bg-yellow-400/20 rounded-lg">
-            <Lightbulb size={20} className="text-yellow-400" />
+          <div className="p-2 bg-[#C99B2F]/20 rounded-lg">
+            <Lightbulb size={20} className="text-[#C99B2F]" />
           </div>
           <h3 className="font-bold text-lg font-sans font-bold tracking-tight">
             {lang === 'ar' ? 'إلهام اليوم' : 'Daily Inspiration'}
