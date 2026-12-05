@@ -315,11 +315,11 @@ const AIChatBot = () => {
         className="w-12 h-12 md:h-14 p-0 md:px-4 rounded-full md:rounded-2xl md:w-auto flex items-center justify-center gap-2.5 bg-[#171310] dark:bg-[#EFE6D2] text-white dark:text-[#171310] border border-[#3A2F24] dark:border-white shadow-lg transition-colors hover:bg-[#2B2118] dark:hover:bg-white active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B4552D] focus-visible:ring-offset-2"
       >
         {isOpen ? (
-          <X size={20} className="text-white dark:text-[#171310] shrink-0" />
+          <X size={20} className="text-white shrink-0" />
         ) : (
-          <BrainCircuit size={20} className="text-white dark:text-[#171310] shrink-0" strokeWidth={2} />
+          <BrainCircuit size={20} className="text-white shrink-0" strokeWidth={2} />
         )}
-        <span className="hidden md:inline text-white dark:text-[#171310] text-sm font-semibold tracking-wide" dir="ltr">
+        <span className="hidden md:inline text-white text-sm font-semibold tracking-wide" dir="ltr">
           GITM AI
         </span>
       </button>
@@ -334,7 +334,7 @@ const AIChatBot = () => {
           className="fixed inset-0 sm:absolute sm:inset-auto sm:bottom-20 sm:right-0 sm:rtl:left-0 sm:rtl:right-auto sm:w-96 sm:h-[500px] sm:min-h-[400px] sm:max-h-[calc(100dvh-120px)] w-full h-full sm:rounded-3xl bg-white dark:bg-[#171310] flex flex-col overflow-hidden shadow-2xl border-0 sm:border sm:border-[#EADFC6] sm:dark:border-[#2B2118] z-[70] sm:origin-bottom-right sm:rtl:origin-bottom-left animate-in zoom-in-95 duration-200"
         >
           {/* Header */}
-          <div className="px-4 py-3.5 bg-[#171310] text-white flex items-center justify-between gap-2">
+          <div className="px-4 py-3.5 bg-[#B4552D] text-white flex items-center justify-between gap-2">
             <div className="flex items-center gap-3 min-w-0">
               <div className="w-10 h-10 shrink-0 rounded-full bg-white/20 flex items-center justify-center border border-white/30 backdrop-blur-sm">
                 <Sparkles size={20} strokeWidth={1.7} />
