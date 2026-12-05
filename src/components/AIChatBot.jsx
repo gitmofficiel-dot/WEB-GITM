@@ -312,7 +312,7 @@ const AIChatBot = () => {
         aria-label={lang === 'ar' ? 'مساعد GITM الذكي' : 'GITM AI assistant'}
         aria-expanded={isOpen}
         aria-controls="gitm-ai-panel"
-        className="w-12 h-12 md:h-14 p-0 md:px-4 rounded-full md:rounded-2xl md:w-auto flex items-center justify-center gap-2.5 bg-[#171310] dark:bg-[#EFE6D2] text-white dark:text-[#171310] border border-[#3A2F24] dark:border-white shadow-lg transition-colors hover:bg-[#2B2118] dark:hover:bg-white active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B4552D] focus-visible:ring-offset-2"
+        className="w-12 h-12 md:h-14 p-0 md:px-4 rounded-full md:rounded-2xl md:w-auto flex items-center justify-center gap-2.5 bg-[#B4552D] dark:bg-[#B4552D] text-white dark:text-white border border-[#B4552D] dark:border-[#B4552D] shadow-lg transition-colors hover:bg-[#8F3E1E] dark:hover:bg-[#8F3E1E] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B4552D] focus-visible:ring-offset-2"
       >
         {isOpen ? (
           <X size={20} className="text-white shrink-0" />
