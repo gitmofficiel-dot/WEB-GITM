@@ -5,6 +5,7 @@ import posthog from 'posthog-js'
 import './index.css'
 import App from './App.jsx'
 import { AuthProvider } from './context/AuthContext'
+import { getRedirectResultOnce } from './config/firebase.js'
 import AppErrorBoundary from './components/AppErrorBoundary'
 import { installPreloadRecovery } from './utils/preloadRecovery'
 
