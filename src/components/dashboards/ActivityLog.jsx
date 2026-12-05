@@ -33,9 +33,9 @@ export default function ActivityLog() {
         };
 
         const [news, events, projects, users] = await Promise.all([
-          fetchLatest('news', 'article', FileText, 'text-rose-500'),
-          fetchLatest('events', 'event', Calendar, 'text-blue-500'),
-          fetchLatest('projects', 'project', Rocket, 'text-indigo-500'),
+          fetchLatest('news', 'article', FileText, 'text-[#B4552D]'),
+          fetchLatest('events', 'event', Calendar, 'text-[#B4552D]'),
+          fetchLatest('projects', 'project', Rocket, 'text-[#B4552D]'),
           fetchLatest('users', 'user', Users, 'text-[#1E4D3B]')
         ]);
 
@@ -61,8 +61,8 @@ export default function ActivityLog() {
 
   return (
     <div className="space-y-6">
-      <div className="flex justify-between items-center border-b border-slate-200 dark:border-slate-700 pb-4">
-        <h3 className="text-2xl font-bold text-[#1e3a5f] dark:text-white flex items-center gap-2">
+      <div className="flex justify-between items-center border-b border-[#EADFC6] dark:border-[#3A2F24] pb-4">
+        <h3 className="text-2xl font-bold text-[#1E4D3B] dark:text-white flex items-center gap-2">
           <Activity className="text-[#B4552D]" /> {lang === 'ar' ? 'التحديثات الأخيرة' : 'Recent Activity Log'}
         </h3>
       </div>
@@ -71,20 +71,20 @@ export default function ActivityLog() {
         {loading ? (
           <div className="flex justify-center p-8"><Loader2 className="animate-spin text-[#B4552D]" size={32}/></div>
         ) : activities.length > 0 ? (
-          <div className="relative border-l-2 border-slate-200 dark:border-slate-800 ml-4 rtl:ml-0 rtl:mr-4 rtl:border-r-2 rtl:border-l-0 space-y-6 pb-4">
+          <div className="relative border-l-2 border-[#EADFC6] dark:border-[#2B2118] ml-4 rtl:ml-0 rtl:mr-4 rtl:border-r-2 rtl:border-l-0 space-y-6 pb-4">
             {activities.map((act, i) => {
               const Icon = act.icon;
               return (
                 <motion.div key={`${act.type}-${act.id}`} custom={i} variants={cardVariants} initial="hidden" animate="visible" className="relative pl-6 rtl:pl-0 rtl:pr-6">
-                  <div className={`absolute -left-[17px] rtl:-left-auto rtl:-right-[17px] top-1 w-8 h-8 rounded-full bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 flex items-center justify-center shadow-sm`}>
+                  <div className={`absolute -left-[17px] rtl:-left-auto rtl:-right-[17px] top-1 w-8 h-8 rounded-full bg-white dark:bg-[#171310] border-2 border-[#EADFC6] dark:border-[#2B2118] flex items-center justify-center shadow-sm`}>
                     <Icon size={14} className={act.color} />
                   </div>
-                  <div className="bg-[#F6EFE3] dark:bg-slate-800/50 p-4 rounded-xl border border-slate-100 dark:border-slate-700/50 hover:shadow-md transition-all">
-                    <p className="font-bold text-[#1e3a5f] dark:text-white text-sm">
+                  <div className="bg-[#F6EFE3] dark:bg-[#2B2118]/50 p-4 rounded-xl border border-[#F6EFE3] dark:border-[#3A2F24]/50 hover:shadow-md transition-all">
+                    <p className="font-bold text-[#1E4D3B] dark:text-white text-sm">
                       {lang === 'ar' ? `تم إضافة ${act.type} جديد:` : `New ${act.type} added:`} 
                       <span className="text-[#9A4524] dark:text-[#C99B2F] ml-2 rtl:mr-2 rtl:ml-0">{act.title}</span>
                     </p>
-                    <div className="flex items-center gap-2 mt-2 text-xs text-slate-500 dark:text-slate-400 font-semibold">
+                    <div className="flex items-center gap-2 mt-2 text-xs text-[#6B5D4F] dark:text-[#A08B6D] font-semibold">
                       <Clock size={12} />
                       <span>{act.date.toLocaleString(lang === 'ar' ? 'ar-MA' : 'en-US')}</span>
                     </div>
@@ -94,7 +94,7 @@ export default function ActivityLog() {
             })}
           </div>
         ) : (
-          <p className="text-center text-slate-500 font-bold py-8">{lang === 'ar' ? 'لا توجد تحديثات أخيرة' : 'No recent activities found'}</p>
+          <p className="text-center text-[#6B5D4F] font-bold py-8">{lang === 'ar' ? 'لا توجد تحديثات أخيرة' : 'No recent activities found'}</p>
         )}
       </div>
     </div>

@@ -102,7 +102,7 @@ export default function FloatingAI() {
               </div>
 
               {/* Chat Body */}
-              <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-[#F6EFE3]/50 dark:bg-slate-900/50 backdrop-blur-xl">
+              <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-[#F6EFE3]/50 dark:bg-[#171310]/50 backdrop-blur-xl">
                 {messages.map(msg => (
                   <motion.div 
                     initial={{ opacity: 0, y: 10 }}
@@ -111,13 +111,13 @@ export default function FloatingAI() {
                     className={`flex ${msg.sender === 'user' ? 'justify-end' : 'justify-start'}`}
                   >
                     <div className={`flex gap-2 max-w-[85%] ${msg.sender === 'user' ? 'flex-row-reverse' : 'flex-row'}`}>
-                      <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${msg.sender === 'user' ? 'bg-[#E4D5B0] dark:bg-slate-700 text-slate-600 dark:text-slate-300' : 'bg-gradient-to-br from-[#C99B2F] to-[#B4552D] text-white'}`}>
+                      <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${msg.sender === 'user' ? 'bg-[#E4D5B0] dark:bg-[#3A2F24] text-[#4A3F33] dark:text-[#D9B98A]' : 'bg-gradient-to-br from-[#C99B2F] to-[#B4552D] text-white'}`}>
                         {msg.sender === 'user' ? <User className="w-4 h-4" /> : <Bot className="w-4 h-4" />}
                       </div>
                       <div className={`p-3 rounded-2xl text-sm ${
                         msg.sender === 'user' 
-                          ? 'bg-[#E4D5B0] dark:bg-slate-700 text-[#1e3a5f] dark:text-white rounded-tr-none rtl:rounded-tl-none rtl:rounded-tr-2xl' 
-                          : 'bg-[#F6EFE3] dark:bg-slate-800 text-[#2d507b] dark:text-slate-300 border border-[#C9A86A] dark:border-slate-700 rounded-tl-none rtl:rounded-tr-none rtl:rounded-tl-2xl shadow-sm'
+                          ? 'bg-[#E4D5B0] dark:bg-[#3A2F24] text-[#1E4D3B] dark:text-white rounded-tr-none rtl:rounded-tl-none rtl:rounded-tr-2xl' 
+                          : 'bg-[#F6EFE3] dark:bg-[#2B2118] text-[#1E4D3B] dark:text-[#D9B98A] border border-[#C9A86A] dark:border-[#3A2F24] rounded-tl-none rtl:rounded-tr-none rtl:rounded-tl-2xl shadow-sm'
                       }`}>
                         {msg.text}
                       </div>
@@ -131,10 +131,10 @@ export default function FloatingAI() {
                       <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#C99B2F] to-[#B4552D] text-white flex items-center justify-center shrink-0">
                         <Bot className="w-4 h-4" />
                       </div>
-                      <div className="p-4 rounded-2xl bg-[#F6EFE3] dark:bg-slate-800 border border-[#C9A86A] dark:border-slate-700 rounded-tl-none rtl:rounded-tr-none rtl:rounded-tl-2xl shadow-sm flex items-center gap-1">
-                        <div className="w-2 h-2 rounded-full bg-slate-400 animate-bounce" style={{ animationDelay: '0ms' }}></div>
-                        <div className="w-2 h-2 rounded-full bg-slate-400 animate-bounce" style={{ animationDelay: '150ms' }}></div>
-                        <div className="w-2 h-2 rounded-full bg-slate-400 animate-bounce" style={{ animationDelay: '300ms' }}></div>
+                      <div className="p-4 rounded-2xl bg-[#F6EFE3] dark:bg-[#2B2118] border border-[#C9A86A] dark:border-[#3A2F24] rounded-tl-none rtl:rounded-tr-none rtl:rounded-tl-2xl shadow-sm flex items-center gap-1">
+                        <div className="w-2 h-2 rounded-full bg-[#A08B6D] animate-bounce" style={{ animationDelay: '0ms' }}></div>
+                        <div className="w-2 h-2 rounded-full bg-[#A08B6D] animate-bounce" style={{ animationDelay: '150ms' }}></div>
+                        <div className="w-2 h-2 rounded-full bg-[#A08B6D] animate-bounce" style={{ animationDelay: '300ms' }}></div>
                       </div>
                     </div>
                   </motion.div>
@@ -143,19 +143,19 @@ export default function FloatingAI() {
               </div>
 
               {/* Chat Input */}
-              <div className="p-3 bg-[#F6EFE3] dark:bg-slate-800 border-t border-[#C9A86A] dark:border-slate-700 shrink-0">
+              <div className="p-3 bg-[#F6EFE3] dark:bg-[#2B2118] border-t border-[#C9A86A] dark:border-[#3A2F24] shrink-0">
                 <form onSubmit={handleSend} className="relative flex items-center">
                   <input 
                     type="text" 
                     value={input}
                     onChange={(e) => setInput(e.target.value)}
                     placeholder={lang === 'ar' ? 'اكتب رسالتك هنا...' : 'Type your message...'}
-                    className="w-full bg-[#EFE3CB] dark:bg-slate-900 border border-[#C9A86A] dark:border-slate-700 rounded-full py-2.5 pl-4 pr-12 rtl:pr-4 rtl:pl-12 text-sm focus:outline-none focus:border-[#B4552D] text-[#1e3a5f] dark:text-white"
+                    className="w-full bg-[#EFE3CB] dark:bg-[#171310] border border-[#C9A86A] dark:border-[#3A2F24] rounded-full py-2.5 pl-4 pr-12 rtl:pr-4 rtl:pl-12 text-sm focus:outline-none focus:border-[#B4552D] text-[#1E4D3B] dark:text-white"
                   />
                   <button 
                     type="submit"
                     disabled={!input.trim() || isTyping}
-                    className="absolute right-1.5 rtl:left-1.5 rtl:right-auto w-8 h-8 bg-[#B4552D] hover:bg-[#9A4524] disabled:bg-slate-400 text-white rounded-full flex items-center justify-center transition-colors"
+                    className="absolute right-1.5 rtl:left-1.5 rtl:right-auto w-8 h-8 bg-[#B4552D] hover:bg-[#9A4524] disabled:bg-[#A08B6D] text-white rounded-full flex items-center justify-center transition-colors"
                   >
                     <Send className="w-4 h-4 rtl:-scale-x-100" />
                   </button>
@@ -169,11 +169,11 @@ export default function FloatingAI() {
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
           onClick={() => setIsOpen(!isOpen)}
-          className={`w-14 h-14 rounded-full shadow-2xl flex items-center justify-center text-white transition-all duration-300 ${isOpen ? 'bg-slate-700 hover:bg-[#F6EFE3] dark:bg-slate-800 rotate-90' : 'bg-gradient-to-r from-[#B4552D] to-[#B4552D] hover:shadow-sm'}`}
+          className={`w-14 h-14 rounded-full shadow-2xl flex items-center justify-center text-white transition-all duration-300 ${isOpen ? 'bg-[#3A2F24] hover:bg-[#F6EFE3] dark:bg-[#2B2118] rotate-90' : 'bg-gradient-to-r from-[#B4552D] to-[#B4552D] hover:shadow-sm'}`}
         >
           {isOpen ? <X className="w-6 h-6" /> : <Bot className="w-7 h-7" />}
           {!isOpen && (
-            <span className="absolute -top-1 -right-1 w-4 h-4 bg-red-500 border-2 border-slate-50 dark:border-slate-900 rounded-full animate-pulse"></span>
+            <span className="absolute -top-1 -right-1 w-4 h-4 bg-[#B4552D] border-2 border-[#FFFDF7] dark:border-[#171310] rounded-full animate-pulse"></span>
           )}
         </motion.button>
       </div>

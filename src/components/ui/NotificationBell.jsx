@@ -48,11 +48,11 @@ const NotificationBell = () => {
     <div className="relative" ref={dropdownRef}>
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="relative p-2 text-gray-400 hover:text-white transition-colors focus:outline-none"
+        className="relative p-2 text-[#A08B6D] hover:text-white transition-colors focus:outline-none"
       >
         <Bell className="w-6 h-6" />
         {unreadCount > 0 && (
-          <span className="absolute top-1 right-1 w-4 h-4 bg-red-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center border-2 border-[#0B132B]">
+          <span className="absolute top-1 right-1 w-4 h-4 bg-[#B4552D] text-white text-[10px] font-bold rounded-full flex items-center justify-center border-2 border-[#171310]">
             {unreadCount > 9 ? '9+' : unreadCount}
           </span>
         )}
@@ -75,7 +75,7 @@ const NotificationBell = () => {
 
           <div className="max-h-[400px] overflow-y-auto">
             {notifications.length === 0 ? (
-              <div className="p-8 text-center text-gray-500">
+              <div className="p-8 text-center text-[#6B5D4F]">
                 <Bell className="w-8 h-8 mx-auto mb-2 opacity-20" />
                 <p>{t('noNotifications', 'No notifications yet')}</p>
               </div>
@@ -91,14 +91,14 @@ const NotificationBell = () => {
                   >
                     <div className={`w-2 h-2 mt-2 rounded-full flex-shrink-0 ${!notification.read ? 'bg-[#B4552D] shadow-sm' : 'bg-transparent'}`} />
                     <div className="flex-1">
-                      <h4 className={`text-sm font-semibold ${!notification.read ? 'text-white' : 'text-gray-300'}`}>
+                      <h4 className={`text-sm font-semibold ${!notification.read ? 'text-white' : 'text-[#D9B98A]'}`}>
                         {notification.title}
                       </h4>
-                      <p className="text-xs text-gray-400 mt-1 line-clamp-2">
+                      <p className="text-xs text-[#A08B6D] mt-1 line-clamp-2">
                         {notification.message}
                       </p>
                       <div className="flex justify-between items-center mt-2">
-                        <span className="text-[10px] text-gray-500">
+                        <span className="text-[10px] text-[#6B5D4F]">
                           {formatTime(notification.createdAt)}
                         </span>
                         {notification.link && (

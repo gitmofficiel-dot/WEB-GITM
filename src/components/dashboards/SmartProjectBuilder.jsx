@@ -276,33 +276,33 @@ export default function SmartProjectBuilder({ initialData, onCancel, onSave, sta
   };
 
   if (isLoading) {
-    return <div className="min-h-screen flex items-center justify-center bg-[#F6EFE3] dark:bg-slate-900"><Activity className="animate-spin text-indigo-500" size={32}/></div>;
+    return <div className="min-h-screen flex items-center justify-center bg-[#F6EFE3] dark:bg-[#171310]"><Activity className="animate-spin text-[#B4552D]" size={32}/></div>;
   }
 
   return (
-    <div className="w-full bg-[#F6EFE3] dark:bg-slate-900 min-h-screen pb-12">
+    <div className="w-full bg-[#F6EFE3] dark:bg-[#171310] min-h-screen pb-12">
       
       {/* Draft Modal */}
       {showDraftModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center px-4 bg-slate-900/50 backdrop-blur-sm">
-          <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-2xl max-w-sm w-full">
+        <div className="fixed inset-0 z-50 flex items-center justify-center px-4 bg-[#171310]/50 backdrop-blur-sm">
+          <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="bg-white dark:bg-[#2B2118] rounded-2xl p-6 shadow-2xl max-w-sm w-full">
             <div className="w-12 h-12 bg-[#F3E6C8] dark:bg-[#2B2118]/30 text-[#B4552D] rounded-full flex items-center justify-center mx-auto mb-4">
               <AlertCircle size={24} />
             </div>
-            <h3 className="text-xl font-bold text-center text-slate-800 dark:text-white mb-2">
+            <h3 className="text-xl font-bold text-center text-[#2B2118] dark:text-white mb-2">
               {lang === 'ar' ? 'حفظ كمسودة؟' : 'Save as Draft?'}
             </h3>
-            <p className="text-center text-slate-500 dark:text-slate-400 mb-6 text-sm">
+            <p className="text-center text-[#6B5D4F] dark:text-[#A08B6D] mb-6 text-sm">
               {lang === 'ar' ? 'لديك تغييرات غير محفوظة. هل تريد حفظها كمسودة قبل المغادرة؟' : 'You have unsaved changes. Do you want to save as draft before leaving?'}
             </p>
             <div className="flex flex-col gap-2">
-              <button onClick={() => handleConfirmDraft(true)} disabled={isSaving || isUploading} className="w-full py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-bold transition-colors disabled:opacity-50">
+              <button onClick={() => handleConfirmDraft(true)} disabled={isSaving || isUploading} className="w-full py-2.5 bg-[#B4552D] hover:bg-[#8A3E20] text-white rounded-xl font-bold transition-colors disabled:opacity-50">
                 {isSaving ? (lang === 'ar' ? 'جاري الحفظ...' : 'Saving...') : (lang === 'ar' ? 'حفظ كمسودة' : 'Save as Draft')}
               </button>
-              <button onClick={() => handleConfirmDraft(false)} className="w-full py-2.5 bg-[#EFE6D2] dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-white rounded-xl font-bold transition-colors">
+              <button onClick={() => handleConfirmDraft(false)} className="w-full py-2.5 bg-[#EFE6D2] dark:bg-[#3A2F24] hover:bg-[#EADFC6] dark:hover:bg-[#4A3F33] text-[#3A2F24] dark:text-white rounded-xl font-bold transition-colors">
                 {lang === 'ar' ? 'الخروج بدون حفظ' : 'Discard & Leave'}
               </button>
-              <button onClick={() => setShowDraftModal(false)} className="w-full py-2.5 text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 font-bold transition-colors">
+              <button onClick={() => setShowDraftModal(false)} className="w-full py-2.5 text-[#6B5D4F] hover:text-[#3A2F24] dark:hover:text-[#D9B98A] font-bold transition-colors">
                 {lang === 'ar' ? 'إلغاء' : 'Cancel'}
               </button>
             </div>
@@ -311,14 +311,14 @@ export default function SmartProjectBuilder({ initialData, onCancel, onSave, sta
       )}
 
       {/* Topbar */}
-      <div className="bg-white dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 sticky top-0 z-40 px-6 py-4 flex justify-between items-center shadow-sm">
+      <div className="bg-white dark:bg-[#2B2118] border-b border-[#EADFC6] dark:border-[#3A2F24] sticky top-0 z-40 px-6 py-4 flex justify-between items-center shadow-sm">
         <div className="flex items-center gap-4">
-          <button onClick={handleCancelClick} className="p-2 bg-[#EFE6D2] hover:bg-slate-200 dark:bg-slate-700 rounded-xl transition-colors">
-             <ArrowLeft size={20} className="text-slate-700 dark:text-slate-300"/>
+          <button onClick={handleCancelClick} className="p-2 bg-[#EFE6D2] hover:bg-[#EADFC6] dark:bg-[#3A2F24] rounded-xl transition-colors">
+             <ArrowLeft size={20} className="text-[#3A2F24] dark:text-[#D9B98A]"/>
           </button>
           <div>
-            <h2 className="text-xl font-bold flex items-center gap-2 text-[#1e3a5f] dark:text-white">
-              <Rocket className="text-indigo-500" size={24}/> 
+            <h2 className="text-xl font-bold flex items-center gap-2 text-[#1E4D3B] dark:text-white">
+              <Rocket className="text-[#B4552D]" size={24}/> 
               {lang === 'ar' ? 'إدارة المشاريع الهندسية' : 'Engineering Project Manager'}
             </h2>
           </div>
@@ -326,7 +326,7 @@ export default function SmartProjectBuilder({ initialData, onCancel, onSave, sta
         
         <button 
           onClick={handleSubmit} disabled={isSaving || isUploading || !formData.titleAr}
-          className="flex items-center gap-2 px-6 py-2 bg-gradient-to-r from-indigo-500 to-purple-500 text-white rounded-xl font-bold shadow-lg hover:shadow-indigo-500/30 hover:scale-105 transition-all disabled:opacity-50 disabled:scale-100"
+          className="flex items-center gap-2 px-6 py-2 bg-gradient-to-r from-[#B4552D] to-[#B4552D] text-white rounded-xl font-bold shadow-lg hover:shadow-[#B4552D]/30 hover:scale-105 transition-all disabled:opacity-50 disabled:scale-100"
         >
           {isSaving || isUploading ? <Activity size={18} className="animate-spin"/> : <Save size={18}/>} 
           {isUploading 
@@ -341,47 +341,47 @@ export default function SmartProjectBuilder({ initialData, onCancel, onSave, sta
         
         {/* Main Column */}
         <div className="lg:col-span-2 space-y-6">
-          <div className="glass-card rounded-2xl p-6 shadow-sm border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800">
-            <h3 className="text-lg font-bold text-[#1e3a5f] dark:text-white mb-4">{lang === 'ar' ? 'المعلومات الأساسية' : 'Basic Info'}</h3>
+          <div className="glass-card rounded-2xl p-6 shadow-sm border border-[#EADFC6] dark:border-[#3A2F24] bg-white dark:bg-[#2B2118]">
+            <h3 className="text-lg font-bold text-[#1E4D3B] dark:text-white mb-4">{lang === 'ar' ? 'المعلومات الأساسية' : 'Basic Info'}</h3>
             
             <div className="space-y-4">
               <div>
-                <label className="text-sm font-bold text-slate-500 mb-1 block">Title (Arabic)</label>
-                <input type="text" value={formData.titleAr} onChange={e=>setFormData({...formData, titleAr: e.target.value})} className="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F6EFE3] dark:bg-slate-900 outline-none focus:border-indigo-500" dir="rtl" />
+                <label className="text-sm font-bold text-[#6B5D4F] mb-1 block">Title (Arabic)</label>
+                <input type="text" value={formData.titleAr} onChange={e=>setFormData({...formData, titleAr: e.target.value})} className="w-full p-3 rounded-xl border border-[#EADFC6] dark:border-[#3A2F24] bg-[#F6EFE3] dark:bg-[#171310] outline-none focus:border-[#B4552D]" dir="rtl" />
               </div>
               <div>
-                <label className="text-sm font-bold text-slate-500 mb-1 block">Title (English)</label>
-                <input type="text" value={formData.titleEn} onChange={e=>setFormData({...formData, titleEn: e.target.value})} className="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F6EFE3] dark:bg-slate-900 outline-none focus:border-indigo-500" dir="ltr" />
+                <label className="text-sm font-bold text-[#6B5D4F] mb-1 block">Title (English)</label>
+                <input type="text" value={formData.titleEn} onChange={e=>setFormData({...formData, titleEn: e.target.value})} className="w-full p-3 rounded-xl border border-[#EADFC6] dark:border-[#3A2F24] bg-[#F6EFE3] dark:bg-[#171310] outline-none focus:border-[#B4552D]" dir="ltr" />
               </div>
               
               <div>
-                <label className="text-sm font-bold text-slate-500 mb-1 block">Description (Arabic)</label>
-                <div className="rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700">
-                  <ReactQuill theme="snow" value={formData.descriptionAr} onChange={(v,delta,source) => { if (source === 'user') setFormData(prev => ({...prev, descriptionAr: v})); }} className="h-32 bg-[#F6EFE3] dark:bg-slate-900 text-slate-800 dark:text-slate-200" />
+                <label className="text-sm font-bold text-[#6B5D4F] mb-1 block">Description (Arabic)</label>
+                <div className="rounded-xl overflow-hidden border border-[#EADFC6] dark:border-[#3A2F24]">
+                  <ReactQuill theme="snow" value={formData.descriptionAr} onChange={(v,delta,source) => { if (source === 'user') setFormData(prev => ({...prev, descriptionAr: v})); }} className="h-32 bg-[#F6EFE3] dark:bg-[#171310] text-[#2B2118] dark:text-[#EADFC6]" />
                 </div>
               </div>
               <div className="mt-10">
-                <label className="text-sm font-bold text-slate-500 mb-1 block">Description (English)</label>
-                <div className="rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700">
-                  <ReactQuill theme="snow" value={formData.descriptionEn} onChange={(v,delta,source) => { if (source === 'user') setFormData(prev => ({...prev, descriptionEn: v})); }} className="h-32 bg-[#F6EFE3] dark:bg-slate-900 text-slate-800 dark:text-slate-200" />
+                <label className="text-sm font-bold text-[#6B5D4F] mb-1 block">Description (English)</label>
+                <div className="rounded-xl overflow-hidden border border-[#EADFC6] dark:border-[#3A2F24]">
+                  <ReactQuill theme="snow" value={formData.descriptionEn} onChange={(v,delta,source) => { if (source === 'user') setFormData(prev => ({...prev, descriptionEn: v})); }} className="h-32 bg-[#F6EFE3] dark:bg-[#171310] text-[#2B2118] dark:text-[#EADFC6]" />
                 </div>
               </div>
             </div>
           </div>
 
-          <div className="glass-card rounded-2xl p-6 shadow-sm border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 mt-10">
-             <h3 className="text-lg font-bold text-[#1e3a5f] dark:text-white mb-4 flex items-center gap-2"><Users size={20} className="text-indigo-500"/> {lang === 'ar' ? 'فريق العمل' : 'Team Members'}</h3>
+          <div className="glass-card rounded-2xl p-6 shadow-sm border border-[#EADFC6] dark:border-[#3A2F24] bg-white dark:bg-[#2B2118] mt-10">
+             <h3 className="text-lg font-bold text-[#1E4D3B] dark:text-white mb-4 flex items-center gap-2"><Users size={20} className="text-[#B4552D]"/> {lang === 'ar' ? 'فريق العمل' : 'Team Members'}</h3>
              
              <div className="space-y-3">
                {teamMembers.map((member, index) => (
-                 <div key={member.id} className="flex gap-3 items-center bg-[#F6EFE3] dark:bg-slate-900 p-3 rounded-xl border border-slate-200 dark:border-slate-700">
-                   <div className="w-10 h-10 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center font-bold text-xs shrink-0">
+                 <div key={member.id} className="flex gap-3 items-center bg-[#F6EFE3] dark:bg-[#171310] p-3 rounded-xl border border-[#EADFC6] dark:border-[#3A2F24]">
+                   <div className="w-10 h-10 rounded-full bg-[#F3E6CF] text-[#B4552D] flex items-center justify-center font-bold text-xs shrink-0">
                      {member.initials || '?'}
                    </div>
                    <div className="flex-1 flex flex-col gap-2">
                      <div className="flex flex-col sm:flex-row gap-2">
                        <select 
-                         className="flex-1 p-2 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 outline-none text-sm"
+                         className="flex-1 p-2 rounded-lg bg-white dark:bg-[#2B2118] border border-[#EADFC6] dark:border-[#3A2F24] outline-none text-sm"
                          value={member.userId || ''}
                          onChange={e => {
                            const val = e.target.value;
@@ -407,16 +407,16 @@ export default function SmartProjectBuilder({ initialData, onCancel, onSave, sta
                        </select>
                        
                        {(!member.userId) && (
-                         <input type="text" placeholder="Name" value={member.name} onChange={e=>handleUpdateMember(member.id, 'name', e.target.value)} className="flex-1 p-2 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 outline-none text-sm"/>
+                         <input type="text" placeholder="Name" value={member.name} onChange={e=>handleUpdateMember(member.id, 'name', e.target.value)} className="flex-1 p-2 rounded-lg bg-white dark:bg-[#2B2118] border border-[#EADFC6] dark:border-[#3A2F24] outline-none text-sm"/>
                        )}
-                       <input type="text" placeholder="Role (e.g. Lead Dev)" value={member.role} onChange={e=>handleUpdateMember(member.id, 'role', e.target.value)} className="flex-1 p-2 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 outline-none text-sm"/>
+                       <input type="text" placeholder="Role (e.g. Lead Dev)" value={member.role} onChange={e=>handleUpdateMember(member.id, 'role', e.target.value)} className="flex-1 p-2 rounded-lg bg-white dark:bg-[#2B2118] border border-[#EADFC6] dark:border-[#3A2F24] outline-none text-sm"/>
                      </div>
-                     <input type="text" placeholder="Profile URL (e.g. LinkedIn)" value={member.profileUrl || ''} onChange={e=>handleUpdateMember(member.id, 'profileUrl', e.target.value)} className="w-full p-2 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 outline-none text-sm" dir="ltr"/>
+                     <input type="text" placeholder="Profile URL (e.g. LinkedIn)" value={member.profileUrl || ''} onChange={e=>handleUpdateMember(member.id, 'profileUrl', e.target.value)} className="w-full p-2 rounded-lg bg-white dark:bg-[#2B2118] border border-[#EADFC6] dark:border-[#3A2F24] outline-none text-sm" dir="ltr"/>
                    </div>
-                   <button onClick={() => handleRemoveMember(member.id)} className="text-red-500 hover:bg-red-50 p-2 rounded-lg"><Trash2 size={18}/></button>
+                   <button onClick={() => handleRemoveMember(member.id)} className="text-[#B4552D] hover:bg-[#F6EFE3] p-2 rounded-lg"><Trash2 size={18}/></button>
                  </div>
                ))}
-               <button onClick={handleAddMember} className="w-full py-2 border-2 border-dashed border-slate-300 dark:border-slate-700 rounded-xl text-slate-500 font-bold hover:bg-[#F6EFE3] dark:hover:bg-white dark:bg-slate-900 transition-colors flex justify-center items-center gap-2">
+               <button onClick={handleAddMember} className="w-full py-2 border-2 border-dashed border-[#D9B98A] dark:border-[#3A2F24] rounded-xl text-[#6B5D4F] font-bold hover:bg-[#F6EFE3] dark:hover:bg-white dark:bg-[#171310] transition-colors flex justify-center items-center gap-2">
                  <Plus size={18}/> Add Member
                </button>
              </div>
@@ -425,13 +425,13 @@ export default function SmartProjectBuilder({ initialData, onCancel, onSave, sta
 
         {/* Sidebar Column */}
         <div className="space-y-6">
-          <div className="glass-card rounded-2xl p-6 shadow-sm border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800">
-            <h3 className="text-lg font-bold text-[#1e3a5f] dark:text-white mb-4">{lang === 'ar' ? 'حالة المشروع' : 'Project Status'}</h3>
+          <div className="glass-card rounded-2xl p-6 shadow-sm border border-[#EADFC6] dark:border-[#3A2F24] bg-white dark:bg-[#2B2118]">
+            <h3 className="text-lg font-bold text-[#1E4D3B] dark:text-white mb-4">{lang === 'ar' ? 'حالة المشروع' : 'Project Status'}</h3>
             
             <div className="space-y-4">
               <div>
-                <label className="text-sm font-bold text-slate-500 mb-1 block">Status</label>
-                <select value={formData.status} onChange={e=>setFormData({...formData, status: e.target.value})} className="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F6EFE3] dark:bg-slate-900 outline-none focus:border-indigo-500">
+                <label className="text-sm font-bold text-[#6B5D4F] mb-1 block">Status</label>
+                <select value={formData.status} onChange={e=>setFormData({...formData, status: e.target.value})} className="w-full p-3 rounded-xl border border-[#EADFC6] dark:border-[#3A2F24] bg-[#F6EFE3] dark:bg-[#171310] outline-none focus:border-[#B4552D]">
                   <option value="planning">Planning (في مرحلة التخطيط)</option>
                   <option value="in-progress">In Progress (قيد التطوير)</option>
                   <option value="completed">Completed (مكتمل)</option>
@@ -439,16 +439,16 @@ export default function SmartProjectBuilder({ initialData, onCancel, onSave, sta
               </div>
 
               <div>
-                <label className="text-sm font-bold text-slate-500 mb-1 flex justify-between">
+                <label className="text-sm font-bold text-[#6B5D4F] mb-1 flex justify-between">
                   <span>Progress</span>
-                  <span className="text-indigo-500">{formData.progress}%</span>
+                  <span className="text-[#B4552D]">{formData.progress}%</span>
                 </label>
-                <input type="range" min="0" max="100" value={formData.progress} onChange={e=>setFormData({...formData, progress: parseInt(e.target.value)})} className="w-full accent-indigo-500" />
+                <input type="range" min="0" max="100" value={formData.progress} onChange={e=>setFormData({...formData, progress: parseInt(e.target.value)})} className="w-full accent-[#B4552D]" />
               </div>
 
               <div>
-                <label className="text-sm font-bold text-slate-500 mb-1 block">Category</label>
-                <select value={formData.category} onChange={e=>setFormData({...formData, category: e.target.value})} className="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F6EFE3] dark:bg-slate-900 outline-none focus:border-indigo-500">
+                <label className="text-sm font-bold text-[#6B5D4F] mb-1 block">Category</label>
+                <select value={formData.category} onChange={e=>setFormData({...formData, category: e.target.value})} className="w-full p-3 rounded-xl border border-[#EADFC6] dark:border-[#3A2F24] bg-[#F6EFE3] dark:bg-[#171310] outline-none focus:border-[#B4552D]">
                   <option value="Robotics">Robotics & AI</option>
                   <option value="Web">Web & Mobile</option>
                   <option value="IoT">IoT & Hardware</option>
@@ -458,65 +458,65 @@ export default function SmartProjectBuilder({ initialData, onCancel, onSave, sta
             </div>
           </div>
 
-          <div className="glass-card rounded-2xl p-6 shadow-sm border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800">
-            <h3 className="text-lg font-bold text-[#1e3a5f] dark:text-white mb-4">{lang === 'ar' ? 'الروابط والتقنيات' : 'Links & Tech'}</h3>
+          <div className="glass-card rounded-2xl p-6 shadow-sm border border-[#EADFC6] dark:border-[#3A2F24] bg-white dark:bg-[#2B2118]">
+            <h3 className="text-lg font-bold text-[#1E4D3B] dark:text-white mb-4">{lang === 'ar' ? 'الروابط والتقنيات' : 'Links & Tech'}</h3>
             
             <div className="space-y-4">
               <div>
-                <label className="text-sm font-bold text-slate-500 mb-1 flex items-center gap-2"><Github size={16}/> GitHub Repository</label>
-                <input type="text" value={formData.githubUrl} onChange={e=>setFormData({...formData, githubUrl: e.target.value})} className="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F6EFE3] dark:bg-slate-900 outline-none focus:border-indigo-500 text-sm" placeholder="https://github.com/gitm/..." dir="ltr" />
+                <label className="text-sm font-bold text-[#6B5D4F] mb-1 flex items-center gap-2"><Github size={16}/> GitHub Repository</label>
+                <input type="text" value={formData.githubUrl} onChange={e=>setFormData({...formData, githubUrl: e.target.value})} className="w-full p-3 rounded-xl border border-[#EADFC6] dark:border-[#3A2F24] bg-[#F6EFE3] dark:bg-[#171310] outline-none focus:border-[#B4552D] text-sm" placeholder="https://github.com/gitm/..." dir="ltr" />
               </div>
 
               <div>
-                <label className="text-sm font-bold text-slate-500 mb-1 block">Tech Stack (Comma separated)</label>
-                <textarea value={techStack} onChange={e=>setTechStack(e.target.value)} className="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F6EFE3] dark:bg-slate-900 outline-none focus:border-indigo-500 text-sm h-24" placeholder="React, Node.js, Python, OpenCV..." dir="ltr" />
+                <label className="text-sm font-bold text-[#6B5D4F] mb-1 block">Tech Stack (Comma separated)</label>
+                <textarea value={techStack} onChange={e=>setTechStack(e.target.value)} className="w-full p-3 rounded-xl border border-[#EADFC6] dark:border-[#3A2F24] bg-[#F6EFE3] dark:bg-[#171310] outline-none focus:border-[#B4552D] text-sm h-24" placeholder="React, Node.js, Python, OpenCV..." dir="ltr" />
               </div>
 
               <div>
                  <div className="flex items-center justify-between mb-1">
-                   <label className="text-sm font-bold text-slate-500 flex items-center gap-2"><ImageIcon size={16}/> Cover Image URL</label>
+                   <label className="text-sm font-bold text-[#6B5D4F] flex items-center gap-2"><ImageIcon size={16}/> Cover Image URL</label>
                    <input type="file" accept="image/*" ref={coverFileInputRef} onChange={handleCoverUpload} className="hidden" />
                    <button
                      type="button"
                      disabled={isUploading}
                      onClick={() => coverFileInputRef.current?.click()}
-                     className="text-xs font-bold text-indigo-500 hover:text-indigo-600 dark:hover:text-indigo-400 disabled:opacity-50 flex items-center gap-1"
+                     className="text-xs font-bold text-[#B4552D] hover:text-[#B4552D] dark:hover:text-[#C99B2F] disabled:opacity-50 flex items-center gap-1"
                    >
                      <Upload size={13} /> {lang === 'ar' ? 'رفع صورة' : 'Upload file'}
                    </button>
                  </div>
-                 <input type="text" value={formData.coverImage} onChange={e=>setFormData({...formData, coverImage: e.target.value})} className="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F6EFE3] dark:bg-slate-900 outline-none focus:border-indigo-500 text-sm" placeholder="https://..." dir="ltr" />
+                 <input type="text" value={formData.coverImage} onChange={e=>setFormData({...formData, coverImage: e.target.value})} className="w-full p-3 rounded-xl border border-[#EADFC6] dark:border-[#3A2F24] bg-[#F6EFE3] dark:bg-[#171310] outline-none focus:border-[#B4552D] text-sm" placeholder="https://..." dir="ltr" />
                  {formData.coverImage && (
-                   <div className="mt-2 relative rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 max-h-36">
+                   <div className="mt-2 relative rounded-xl overflow-hidden border border-[#EADFC6] dark:border-[#3A2F24] max-h-36">
                      <img src={formData.coverImage} alt="Cover preview" className="w-full h-36 object-cover" />
                    </div>
                  )}
               </div>
               
               <div>
-                 <label className="text-sm font-bold text-slate-500 mb-1 block">{lang === 'ar' ? 'تضمين فيديو فيسبوك (رابط)' : 'Facebook Video URL'}</label>
-                 <input type="text" value={formData.fbVideo} onChange={e=>setFormData({...formData, fbVideo: e.target.value})} className="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F6EFE3] dark:bg-slate-900 outline-none focus:border-indigo-500 text-sm" placeholder="https://facebook.com/..." dir="ltr" />
+                 <label className="text-sm font-bold text-[#6B5D4F] mb-1 block">{lang === 'ar' ? 'تضمين فيديو فيسبوك (رابط)' : 'Facebook Video URL'}</label>
+                 <input type="text" value={formData.fbVideo} onChange={e=>setFormData({...formData, fbVideo: e.target.value})} className="w-full p-3 rounded-xl border border-[#EADFC6] dark:border-[#3A2F24] bg-[#F6EFE3] dark:bg-[#171310] outline-none focus:border-[#B4552D] text-sm" placeholder="https://facebook.com/..." dir="ltr" />
               </div>
 
               <div>
-                 <label className="text-sm font-bold text-slate-500 mb-1 block">{lang === 'ar' ? 'تضمين فيديو يوتيوب (رابط)' : 'YouTube Video URL'}</label>
-                 <input type="text" value={formData.ytVideo} onChange={e=>setFormData({...formData, ytVideo: e.target.value})} className="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F6EFE3] dark:bg-slate-900 outline-none focus:border-indigo-500 text-sm" placeholder="https://youtube.com/watch?v=..." dir="ltr" />
+                 <label className="text-sm font-bold text-[#6B5D4F] mb-1 block">{lang === 'ar' ? 'تضمين فيديو يوتيوب (رابط)' : 'YouTube Video URL'}</label>
+                 <input type="text" value={formData.ytVideo} onChange={e=>setFormData({...formData, ytVideo: e.target.value})} className="w-full p-3 rounded-xl border border-[#EADFC6] dark:border-[#3A2F24] bg-[#F6EFE3] dark:bg-[#171310] outline-none focus:border-[#B4552D] text-sm" placeholder="https://youtube.com/watch?v=..." dir="ltr" />
               </div>
             </div>
           </div>
 
-          <div className="glass-card rounded-2xl p-6 shadow-sm border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800">
-             <h3 className="text-lg font-bold text-[#1e3a5f] dark:text-white mb-4">{lang === 'ar' ? 'المرفقات والصور (متعدد)' : 'Attachments & Gallery'}</h3>
+          <div className="glass-card rounded-2xl p-6 shadow-sm border border-[#EADFC6] dark:border-[#3A2F24] bg-white dark:bg-[#2B2118]">
+             <h3 className="text-lg font-bold text-[#1E4D3B] dark:text-white mb-4">{lang === 'ar' ? 'المرفقات والصور (متعدد)' : 'Attachments & Gallery'}</h3>
              
              {isUploading && (
-               <div className="mb-3 flex items-center gap-2 p-3 bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 rounded-xl text-xs font-semibold">
+               <div className="mb-3 flex items-center gap-2 p-3 bg-[#F6EFE3] dark:bg-[#1E4D3B]/30 text-[#B4552D] dark:text-[#C99B2F] rounded-xl text-xs font-semibold">
                  <Activity size={14} className="animate-spin shrink-0" />
                  <span>{lang === 'ar' ? 'جاري رفع الملفات إلى Cloudinary...' : 'Uploading files to Cloudinary...'}</span>
                </div>
              )}
 
              {uploadError && (
-               <div className="mb-3 flex items-center gap-2 p-3 bg-red-50 dark:bg-red-900/30 text-red-600 dark:text-red-400 rounded-xl text-xs font-semibold">
+               <div className="mb-3 flex items-center gap-2 p-3 bg-[#F6EFE3] dark:bg-[#1E4D3B]/30 text-[#B4552D] dark:text-[#C99B2F] rounded-xl text-xs font-semibold">
                  <AlertCircle size={14} className="shrink-0" />
                  <span className="truncate">{uploadError}</span>
                </div>
@@ -524,18 +524,18 @@ export default function SmartProjectBuilder({ initialData, onCancel, onSave, sta
 
              <div className="space-y-3">
                {attachments.map((file, i) => (
-                 <div key={i} className="flex items-center justify-between p-2.5 bg-[#F6EFE3] dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700">
+                 <div key={i} className="flex items-center justify-between p-2.5 bg-[#F6EFE3] dark:bg-[#171310] rounded-xl border border-[#EADFC6] dark:border-[#3A2F24]">
                    <div className="flex items-center gap-2 overflow-hidden">
-                     <span className="text-xs font-bold text-slate-700 dark:text-slate-300 truncate">{file.name}</span>
-                     {file.size && <span className="text-[10px] text-slate-400">({file.size})</span>}
+                     <span className="text-xs font-bold text-[#3A2F24] dark:text-[#D9B98A] truncate">{file.name}</span>
+                     {file.size && <span className="text-[10px] text-[#A08B6D]">({file.size})</span>}
                    </div>
                    <div className="flex items-center gap-1.5 shrink-0">
                      {file.url && (
-                       <a href={file.url} target="_blank" rel="noopener noreferrer" className="text-indigo-500 hover:text-indigo-600 text-xs px-1.5 py-0.5 rounded bg-indigo-50 dark:bg-indigo-900/30 font-medium">
+                       <a href={file.url} target="_blank" rel="noopener noreferrer" className="text-[#B4552D] hover:text-[#B4552D] text-xs px-1.5 py-0.5 rounded bg-[#F6EFE3] dark:bg-[#1E4D3B]/30 font-medium">
                          URL
                        </a>
                      )}
-                     <button onClick={() => setAttachments(attachments.filter((_, idx) => idx !== i))} className="text-slate-600 dark:text-slate-400 hover:text-red-500 shrink-0 p-1">
+                     <button onClick={() => setAttachments(attachments.filter((_, idx) => idx !== i))} className="text-[#4A3F33] dark:text-[#A08B6D] hover:text-[#B4552D] shrink-0 p-1">
                        <X size={14}/>
                      </button>
                    </div>
@@ -547,7 +547,7 @@ export default function SmartProjectBuilder({ initialData, onCancel, onSave, sta
                  type="button"
                  disabled={isUploading}
                  onClick={() => fileInputRef.current?.click()}
-                 className="w-full py-3 border-2 border-dashed border-slate-300 dark:border-slate-600 rounded-xl hover:border-indigo-500 hover:bg-indigo-50 dark:hover:bg-indigo-900/20 transition-colors text-slate-500 font-bold text-sm flex items-center justify-center gap-2 disabled:opacity-50"
+                 className="w-full py-3 border-2 border-dashed border-[#D9B98A] dark:border-[#4A3F33] rounded-xl hover:border-[#B4552D] hover:bg-[#F6EFE3] dark:hover:bg-[#1E4D3B]/20 transition-colors text-[#6B5D4F] font-bold text-sm flex items-center justify-center gap-2 disabled:opacity-50"
                >
                  {isUploading ? <Activity size={16} className="animate-spin" /> : <Plus size={16}/>}
                  {isUploading ? (lang === 'ar' ? 'جاري الرفع...' : 'Uploading...') : (lang === 'ar' ? 'رفع ملفات / صور متعددة' : 'Upload Files / Multiple Images')}

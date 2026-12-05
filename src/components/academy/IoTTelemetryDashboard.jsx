@@ -72,8 +72,8 @@ export default function IoTTelemetryDashboard() {
   const CustomTooltip = ({ active, payload, label }) => {
     if (active && payload && payload.length) {
       return (
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 p-3 rounded-lg shadow-xl text-xs font-mono">
-          <p className="text-slate-600 dark:text-slate-400 mb-1">T+{payload[0].payload.time}s</p>
+        <div className="bg-white dark:bg-[#171310] border border-[#EADFC6] dark:border-[#3A2F24] p-3 rounded-lg shadow-xl text-xs font-mono">
+          <p className="text-[#4A3F33] dark:text-[#A08B6D] mb-1">T+{payload[0].payload.time}s</p>
           {payload.map((entry, index) => (
             <p key={index} style={{ color: entry.color }} className="font-bold">
               {entry.name}: {entry.value}
@@ -86,22 +86,22 @@ export default function IoTTelemetryDashboard() {
   };
 
   return (
-    <div className="w-full bg-[#0B132B] border border-slate-200/ dark:border-slate-700/ rounded-2xl overflow-hidden font-sans flex flex-col h-[700px]">
+    <div className="w-full bg-[#171310] border border-[#EADFC6]/ dark:border-[#3A2F24]/ rounded-2xl overflow-hidden font-sans flex flex-col h-[700px]">
       
       {/* Header */}
-      <div className="h-16 border-b border-slate-800 bg-[#111827] flex items-center justify-between px-6 shrink-0">
+      <div className="h-16 border-b border-[#2B2118] bg-[#111827] flex items-center justify-between px-6 shrink-0">
         <div>
           <h2 className="text-white font-bold font-sans font-bold tracking-tight text-lg flex items-center gap-2">
             <Activity className="text-[#C99B2F]" />
             {lang === 'ar' ? 'لوحة القياسات عن بعد (IoT Telemetry)' : 'IoT Telemetry Dashboard'}
           </h2>
-          <p className="text-xs text-slate-600 dark:text-slate-400">Live NABD-X Engine Data Stream</p>
+          <p className="text-xs text-[#4A3F33] dark:text-[#A08B6D]">Live NABD-X Engine Data Stream</p>
         </div>
 
         <div className="flex items-center gap-4">
            <button 
              onClick={() => setIsSimulating(!isSimulating)}
-             className={`p-2 rounded-lg border transition-colors ${isSimulating ? 'bg-[#1E4D3B]/10 border-[#1E4D3B]/30 text-[#2E6B4F]' : 'bg-[#F6EFE3] dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400'}`}
+             className={`p-2 rounded-lg border transition-colors ${isSimulating ? 'bg-[#1E4D3B]/10 border-[#1E4D3B]/30 text-[#2E6B4F]' : 'bg-[#F6EFE3] dark:bg-[#2B2118] border-[#EADFC6] dark:border-[#3A2F24] text-[#4A3F33] dark:text-[#A08B6D]'}`}
            >
              <RefreshCw size={18} className={isSimulating ? 'animate-spin' : ''} />
            </button>
@@ -109,7 +109,7 @@ export default function IoTTelemetryDashboard() {
            <button 
              onClick={triggerAnomaly}
              disabled={anomalyActive || !isSimulating}
-             className="px-4 py-2 bg-rose-500/20 hover:bg-rose-500/30 text-rose-400 border border-rose-500/50 rounded-lg text-sm font-bold transition-all flex items-center gap-2 disabled:opacity-50"
+             className="px-4 py-2 bg-[#B4552D]/20 hover:bg-[#B4552D]/30 text-[#C99B2F] border border-[#B4552D]/50 rounded-lg text-sm font-bold transition-all flex items-center gap-2 disabled:opacity-50"
            >
              <AlertOctagon size={16} />
              {lang === 'ar' ? 'حقن خطأ (Anomaly)' : 'Inject Anomaly'}
@@ -120,36 +120,36 @@ export default function IoTTelemetryDashboard() {
       <div className="flex-1 p-6 overflow-y-auto">
         {/* KPI Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
-          <div className="bg-white dark:bg-slate-900 border border-slate-800 rounded-xl p-4 flex items-center justify-between relative overflow-hidden">
+          <div className="bg-white dark:bg-[#171310] border border-[#2B2118] rounded-xl p-4 flex items-center justify-between relative overflow-hidden">
              <div className="relative z-10">
-               <p className="text-sm font-bold text-slate-600 dark:text-slate-400 mb-1 flex items-center gap-2"><Gauge size={16} className="text-[#C99B2F]"/> {lang === 'ar' ? 'السرعة' : 'Speed'}</p>
-               <h3 className="text-3xl font-bold font-mono text-white">{latest.speed} <span className="text-sm text-slate-500">km/h</span></h3>
+               <p className="text-sm font-bold text-[#4A3F33] dark:text-[#A08B6D] mb-1 flex items-center gap-2"><Gauge size={16} className="text-[#C99B2F]"/> {lang === 'ar' ? 'السرعة' : 'Speed'}</p>
+               <h3 className="text-3xl font-bold font-mono text-white">{latest.speed} <span className="text-sm text-[#6B5D4F]">km/h</span></h3>
              </div>
              <Gauge size={64} className="text-[#B4552D]/10 absolute -right-4 -bottom-4" />
           </div>
 
-          <div className={`bg-white dark:bg-slate-900 border rounded-xl p-4 flex items-center justify-between relative overflow-hidden transition-colors ${anomalyActive ? 'border-rose-500/50 bg-rose-500/5' : 'border-slate-800'}`}>
+          <div className={`bg-white dark:bg-[#171310] border rounded-xl p-4 flex items-center justify-between relative overflow-hidden transition-colors ${anomalyActive ? 'border-[#B4552D]/50 bg-[#B4552D]/5' : 'border-[#2B2118]'}`}>
              <div className="relative z-10">
-               <p className="text-sm font-bold text-slate-600 dark:text-slate-400 mb-1 flex items-center gap-2"><Thermometer size={16} className={anomalyActive ? 'text-rose-400 animate-pulse' : 'text-[#C99B2F]'}/> {lang === 'ar' ? 'حرارة المحرك' : 'Engine Temp'}</p>
-               <h3 className={`text-3xl font-bold font-mono ${anomalyActive ? 'text-rose-400' : 'text-white'}`}>{latest.temperature} <span className="text-sm text-slate-500">°C</span></h3>
+               <p className="text-sm font-bold text-[#4A3F33] dark:text-[#A08B6D] mb-1 flex items-center gap-2"><Thermometer size={16} className={anomalyActive ? 'text-[#C99B2F] animate-pulse' : 'text-[#C99B2F]'}/> {lang === 'ar' ? 'حرارة المحرك' : 'Engine Temp'}</p>
+               <h3 className={`text-3xl font-bold font-mono ${anomalyActive ? 'text-[#C99B2F]' : 'text-white'}`}>{latest.temperature} <span className="text-sm text-[#6B5D4F]">°C</span></h3>
              </div>
-             <Thermometer size={64} className={`${anomalyActive ? 'text-rose-500/20' : 'text-[#B4552D]/10'} absolute -right-4 -bottom-4`} />
+             <Thermometer size={64} className={`${anomalyActive ? 'text-[#B4552D]/20' : 'text-[#B4552D]/10'} absolute -right-4 -bottom-4`} />
           </div>
 
-          <div className={`bg-white dark:bg-slate-900 border rounded-xl p-4 flex items-center justify-between relative overflow-hidden transition-colors ${anomalyActive ? 'border-rose-500/50 bg-rose-500/5' : 'border-slate-800'}`}>
+          <div className={`bg-white dark:bg-[#171310] border rounded-xl p-4 flex items-center justify-between relative overflow-hidden transition-colors ${anomalyActive ? 'border-[#B4552D]/50 bg-[#B4552D]/5' : 'border-[#2B2118]'}`}>
              <div className="relative z-10">
-               <p className="text-sm font-bold text-slate-600 dark:text-slate-400 mb-1 flex items-center gap-2"><Zap size={16} className={anomalyActive ? 'text-rose-400 animate-pulse' : 'text-purple-400'}/> {lang === 'ar' ? 'جهد البطارية' : 'Battery Volts'}</p>
-               <h3 className={`text-3xl font-bold font-mono ${anomalyActive ? 'text-rose-400' : 'text-white'}`}>{latest.voltage} <span className="text-sm text-slate-500">V</span></h3>
+               <p className="text-sm font-bold text-[#4A3F33] dark:text-[#A08B6D] mb-1 flex items-center gap-2"><Zap size={16} className={anomalyActive ? 'text-[#C99B2F] animate-pulse' : 'text-[#C99B2F]'}/> {lang === 'ar' ? 'جهد البطارية' : 'Battery Volts'}</p>
+               <h3 className={`text-3xl font-bold font-mono ${anomalyActive ? 'text-[#C99B2F]' : 'text-white'}`}>{latest.voltage} <span className="text-sm text-[#6B5D4F]">V</span></h3>
              </div>
-             <Zap size={64} className={`${anomalyActive ? 'text-rose-500/20' : 'text-purple-500/10'} absolute -right-4 -bottom-4`} />
+             <Zap size={64} className={`${anomalyActive ? 'text-[#B4552D]/20' : 'text-[#B4552D]/10'} absolute -right-4 -bottom-4`} />
           </div>
         </div>
 
         {/* Charts Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 h-64">
            {/* Speed & Temp Dual Chart */}
-           <div className="bg-white dark:bg-slate-900 border border-slate-800 rounded-xl p-4 flex flex-col h-full">
-              <h3 className="text-sm font-bold text-slate-600 dark:text-slate-300 mb-4">{lang === 'ar' ? 'السرعة و الحرارة' : 'Speed & Temperature Profile'}</h3>
+           <div className="bg-white dark:bg-[#171310] border border-[#2B2118] rounded-xl p-4 flex flex-col h-full">
+              <h3 className="text-sm font-bold text-[#4A3F33] dark:text-[#D9B98A] mb-4">{lang === 'ar' ? 'السرعة و الحرارة' : 'Speed & Temperature Profile'}</h3>
               <div className="flex-1 min-h-0">
                 <ResponsiveContainer width="100%" height="100%">
                   <AreaChart data={data} margin={{ top: 0, right: 0, left: -20, bottom: 0 }}>
@@ -159,10 +159,10 @@ export default function IoTTelemetryDashboard() {
                         <stop offset="95%" stopColor="#B4552D" stopOpacity={0}/>
                       </linearGradient>
                     </defs>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" vertical={false} />
-                    <XAxis dataKey="time" stroke="#475569" tick={{fontSize: 10}} tickLine={false} axisLine={false} />
-                    <YAxis yAxisId="left" stroke="#475569" tick={{fontSize: 10}} tickLine={false} axisLine={false} />
-                    <YAxis yAxisId="right" orientation="right" stroke="#475569" tick={{fontSize: 10}} tickLine={false} axisLine={false} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#2B2118" vertical={false} />
+                    <XAxis dataKey="time" stroke="#4A3F33" tick={{fontSize: 10}} tickLine={false} axisLine={false} />
+                    <YAxis yAxisId="left" stroke="#4A3F33" tick={{fontSize: 10}} tickLine={false} axisLine={false} />
+                    <YAxis yAxisId="right" orientation="right" stroke="#4A3F33" tick={{fontSize: 10}} tickLine={false} axisLine={false} />
                     <Tooltip content={<CustomTooltip />} />
                     <Area yAxisId="left" type="monotone" dataKey="speed" name="Speed" stroke="#B4552D" strokeWidth={2} fillOpacity={1} fill="url(#colorSpeed)" isAnimationActive={false} />
                     <Line yAxisId="right" type="monotone" dataKey="temperature" name="Temp" stroke="#C99B2F" strokeWidth={2} dot={false} isAnimationActive={false} />
@@ -172,16 +172,16 @@ export default function IoTTelemetryDashboard() {
            </div>
 
            {/* Voltage Chart */}
-           <div className="bg-white dark:bg-slate-900 border border-slate-800 rounded-xl p-4 flex flex-col h-full">
-              <h3 className="text-sm font-bold text-slate-600 dark:text-slate-300 mb-4">{lang === 'ar' ? 'استقرار الجهد الكهربائي' : 'Voltage Stability'}</h3>
+           <div className="bg-white dark:bg-[#171310] border border-[#2B2118] rounded-xl p-4 flex flex-col h-full">
+              <h3 className="text-sm font-bold text-[#4A3F33] dark:text-[#D9B98A] mb-4">{lang === 'ar' ? 'استقرار الجهد الكهربائي' : 'Voltage Stability'}</h3>
               <div className="flex-1 min-h-0">
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart data={data} margin={{ top: 0, right: 0, left: -20, bottom: 0 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" vertical={false} />
-                    <XAxis dataKey="time" stroke="#475569" tick={{fontSize: 10}} tickLine={false} axisLine={false} />
-                    <YAxis domain={[8, 16]} stroke="#475569" tick={{fontSize: 10}} tickLine={false} axisLine={false} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#2B2118" vertical={false} />
+                    <XAxis dataKey="time" stroke="#4A3F33" tick={{fontSize: 10}} tickLine={false} axisLine={false} />
+                    <YAxis domain={[8, 16]} stroke="#4A3F33" tick={{fontSize: 10}} tickLine={false} axisLine={false} />
                     <Tooltip content={<CustomTooltip />} />
-                    <Line type="stepAfter" dataKey="voltage" name="Voltage" stroke="#a855f7" strokeWidth={2} dot={false} isAnimationActive={false} />
+                    <Line type="stepAfter" dataKey="voltage" name="Voltage" stroke="#1E4D3B" strokeWidth={2} dot={false} isAnimationActive={false} />
                   </LineChart>
                 </ResponsiveContainer>
               </div>

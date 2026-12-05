@@ -44,7 +44,7 @@ export default function StudentDashboard() {
     const fetchRealData = async () => {
       try {
         const snap = await getDocs(collection(db, 'courses'));
-        const colors = ['from-blue-500 to-[#B4552D]', 'from-[#1E4D3B] to-[#B4552D]', 'from-purple-500 to-indigo-500', 'from-rose-500 to-pink-500'];
+        const colors = ['from-[#B4552D] to-[#B4552D]', 'from-[#1E4D3B] to-[#B4552D]', 'from-[#B4552D] to-[#B4552D]', 'from-[#B4552D] to-[#B4552D]'];
         const fetchedCourses = snap.docs.map((doc, i) => {
           const data = doc.data();
           const color = colors[i % colors.length];
@@ -93,14 +93,14 @@ export default function StudentDashboard() {
 
       {/* Mobile Header + Scrollable Top Tabs */}
       <div className="md:hidden space-y-3 w-full min-w-0">
-        <div className="flex items-center justify-between bg-white/95 dark:bg-slate-900/95 backdrop-blur-md p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div className="flex items-center justify-between bg-white/95 dark:bg-[#171310]/95 backdrop-blur-md p-4 rounded-2xl border border-[#EADFC6] dark:border-[#2B2118] shadow-sm">
           <div className="min-w-0">
-            <h2 className="text-lg font-sans font-bold tracking-tight text-[#1e3a5f] dark:text-white truncate">
+            <h2 className="text-lg font-sans font-bold tracking-tight text-[#1E4D3B] dark:text-white truncate">
               {lang === 'ar' ? 'لوحة الطالب' : 'Student Panel'}
             </h2>
-            <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5 truncate">{studentName}</p>
+            <p className="text-xs text-[#4A3F33] dark:text-[#D9B98A] mt-0.5 truncate">{studentName}</p>
           </div>
-          <div className="w-10 h-10 shrink-0 rounded-full bg-gradient-to-tr from-blue-500 to-[#B4552D] flex items-center justify-center text-white font-bold shadow-md">
+          <div className="w-10 h-10 shrink-0 rounded-full bg-gradient-to-tr from-[#B4552D] to-[#B4552D] flex items-center justify-center text-white font-bold shadow-md">
             {studentName.charAt(0)}
           </div>
         </div>
@@ -119,8 +119,8 @@ export default function StudentDashboard() {
                 onClick={() => setActiveTab(tab.id)}
                 className={`min-h-[44px] flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold border whitespace-nowrap transition-all ${
                   isActive
-                    ? 'bg-blue-600 text-white border-blue-600 shadow-sm'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-800'
+                    ? 'bg-[#B4552D] text-white border-[#B4552D] shadow-sm'
+                    : 'bg-white dark:bg-[#171310] text-[#3A2F24] dark:text-[#EADFC6] border-[#EADFC6] dark:border-[#2B2118]'
                 }`}
               >
                 <Icon size={16} className="shrink-0" />
@@ -133,12 +133,12 @@ export default function StudentDashboard() {
 
       {/* Sidebar (Desktop only) */}
       <div className="hidden md:block w-full md:w-64 shrink-0 min-w-0">
-        <div className="glass-card rounded-3xl p-4 sticky top-24 border border-[#E4D5B0] dark:border-slate-800 shadow-xl">
+        <div className="glass-card rounded-3xl p-4 sticky top-24 border border-[#E4D5B0] dark:border-[#2B2118] shadow-xl">
           <div className="mb-6 px-2">
-            <h2 className="text-xl font-sans font-bold tracking-tight text-[#1e3a5f] dark:text-white">
+            <h2 className="text-xl font-sans font-bold tracking-tight text-[#1E4D3B] dark:text-white">
               {lang === 'ar' ? 'لوحة الطالب' : 'Student Panel'}
             </h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 truncate">{studentName}</p>
+            <p className="text-xs text-[#6B5D4F] dark:text-[#A08B6D] mt-1 truncate">{studentName}</p>
           </div>
           <nav className="flex flex-col gap-2 w-full">
             {tabs.map(tab => {
@@ -150,8 +150,8 @@ export default function StudentDashboard() {
                   onClick={() => setActiveTab(tab.id)}
                   className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all font-semibold text-sm ${
                     activeTab === tab.id
-                      ? 'bg-blue-600 text-white shadow-sm'
-                      : 'text-slate-600 dark:text-slate-400 hover:bg-[#EFE6D2] dark:hover:bg-slate-800'
+                      ? 'bg-[#B4552D] text-white shadow-sm'
+                      : 'text-[#4A3F33] dark:text-[#A08B6D] hover:bg-[#EFE6D2] dark:hover:bg-[#2B2118]'
                   }`}
                 >
                   <Icon size={18} className="shrink-0" />
@@ -182,20 +182,20 @@ export default function StudentDashboard() {
                   <InspirationCard lang={lang} />
                 </div>
 
-                <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-[#1e3a5f] dark:text-white flex items-center gap-2">
-                  <BookOpen className="text-blue-500 shrink-0" size={22} />
+                <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-[#1E4D3B] dark:text-white flex items-center gap-2">
+                  <BookOpen className="text-[#B4552D] shrink-0" size={22} />
                   <span>{lang === 'ar' ? 'التقدم الأكاديمي' : 'Academic Progress'}</span>
                 </h3>
 
                 {enrolledCourses.length === 0 ? (
-                  <div className="glass-card rounded-2xl p-6 sm:p-8 text-center border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70">
-                    <div className="w-14 h-14 mx-auto mb-4 rounded-2xl bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-[#C99B2F] flex items-center justify-center">
+                  <div className="glass-card rounded-2xl p-6 sm:p-8 text-center border border-[#EADFC6] dark:border-[#2B2118] bg-white dark:bg-[#171310]/70">
+                    <div className="w-14 h-14 mx-auto mb-4 rounded-2xl bg-[#F6EFE3] dark:bg-[#1E4D3B]/30 text-[#B4552D] dark:text-[#C99B2F] flex items-center justify-center">
                       <BookOpen size={28} />
                     </div>
-                    <h4 className="text-base sm:text-lg font-bold text-[#1e3a5f] dark:text-white mb-2">
+                    <h4 className="text-base sm:text-lg font-bold text-[#1E4D3B] dark:text-white mb-2">
                       {lang === 'ar' ? 'لم تسجل في أي دورة بعد' : 'No enrolled courses yet'}
                     </h4>
-                    <p className="text-sm text-slate-600 dark:text-slate-300 max-w-md mx-auto mb-5 leading-relaxed">
+                    <p className="text-sm text-[#4A3F33] dark:text-[#D9B98A] max-w-md mx-auto mb-5 leading-relaxed">
                       {lang === 'ar'
                         ? 'استكشف دورات أكاديمية GITM التقنية وابدأ رحلة التعلم اليوم.'
                         : 'Explore GITM Academy technical courses and start your learning journey today.'}
@@ -203,7 +203,7 @@ export default function StudentDashboard() {
                     <button
                       type="button"
                       onClick={() => navigate('/academy')}
-                      className="w-full sm:w-auto min-h-[48px] px-6 py-3 rounded-xl bg-gradient-to-r from-blue-600 to-[#B4552D] hover:from-blue-700 hover:to-[#9A4524] text-white font-bold text-sm inline-flex items-center justify-center gap-2 shadow-md transition-all active:scale-[0.98]"
+                      className="w-full sm:w-auto min-h-[48px] px-6 py-3 rounded-xl bg-gradient-to-r from-[#B4552D] to-[#B4552D] hover:from-[#8A3E20] hover:to-[#9A4524] text-white font-bold text-sm inline-flex items-center justify-center gap-2 shadow-md transition-all active:scale-[0.98]"
                     >
                       <span>{lang === 'ar' ? 'تصفح الأكاديمية' : 'Browse Academy'}</span>
                       <ArrowRight size={16} className={lang === 'ar' ? 'rotate-180' : ''} />
@@ -218,7 +218,7 @@ export default function StudentDashboard() {
                         variants={cardVariants}
                         initial="hidden"
                         animate="visible"
-                        className="glass-card rounded-2xl p-4 sm:p-5 md:p-6 relative overflow-hidden group border border-slate-200/70 dark:border-slate-800"
+                        className="glass-card rounded-2xl p-4 sm:p-5 md:p-6 relative overflow-hidden group border border-[#EADFC6]/70 dark:border-[#2B2118]"
                       >
                         {course.status === 'Completed' && (
                           <div className={`absolute top-0 ${lang === 'ar' ? 'left-0' : 'right-0'} p-4`}>
@@ -227,16 +227,16 @@ export default function StudentDashboard() {
                         )}
                         <div className={`absolute top-0 ${lang === 'ar' ? 'right-0' : 'left-0'} w-1 h-full bg-gradient-to-b ${course.color}`} />
 
-                        <h4 className="font-bold text-base md:text-lg text-[#1e3a5f] dark:text-white mb-1.5 pe-8 break-words leading-snug">
+                        <h4 className="font-bold text-base md:text-lg text-[#1E4D3B] dark:text-white mb-1.5 pe-8 break-words leading-snug">
                           {lang === 'ar' ? course.titleAr : course.title}
                         </h4>
-                        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mb-4 break-words">
+                        <p className="text-xs sm:text-sm text-[#4A3F33] dark:text-[#D9B98A] mb-4 break-words">
                           {course.status === 'Completed'
                             ? (lang === 'ar' ? 'مكتملة' : 'Completed')
                             : (lang === 'ar' ? 'الدرس القادم: ' : 'Next: ') + (lang === 'ar' ? course.nextLessonAr : course.nextLesson)}
                         </p>
 
-                        <div className="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-2.5 mb-2">
+                        <div className="w-full bg-[#EADFC6] dark:bg-[#3A2F24] rounded-full h-2.5 mb-2">
                           <motion.div
                             initial={{ width: 0 }}
                             animate={{ width: `${course.progress}%` }}
@@ -244,7 +244,7 @@ export default function StudentDashboard() {
                             className={`h-2.5 rounded-full bg-gradient-to-r ${course.color}`}
                           />
                         </div>
-                        <div className="flex justify-between items-center text-xs font-bold text-slate-600 dark:text-slate-300 mb-4">
+                        <div className="flex justify-between items-center text-xs font-bold text-[#4A3F33] dark:text-[#D9B98A] mb-4">
                           <span>{course.progress}%</span>
                           {course.grade && <span className="text-[#173B2C] dark:text-[#2E6B4F]">{lang === 'ar' ? 'الدرجة: ' : 'Grade: '}{course.grade}</span>}
                         </div>
@@ -254,7 +254,7 @@ export default function StudentDashboard() {
                           onClick={() => navigate('/academy')}
                           className={`w-full min-h-[44px] py-2.5 px-4 rounded-xl text-sm font-bold flex items-center justify-center gap-2 transition-all active:scale-[0.98] ${
                             course.progress === 100
-                              ? 'bg-[#EFE6D2] text-slate-700 dark:bg-slate-800 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700'
+                              ? 'bg-[#EFE6D2] text-[#3A2F24] dark:bg-[#2B2118] dark:text-[#EADFC6] hover:bg-[#EADFC6] dark:hover:bg-[#3A2F24]'
                               : `bg-gradient-to-r ${course.color} text-white hover:shadow-lg`
                           }`}
                         >
@@ -275,7 +275,7 @@ export default function StudentDashboard() {
             {/* ═══════════════ ASSIGNMENTS TAB ═══════════════ */}
             {activeTab === 'assignments' && (
               <div className="space-y-5 md:space-y-6">
-                <h3 className="text-xl md:text-2xl font-bold text-[#1e3a5f] dark:text-white flex items-center gap-2">
+                <h3 className="text-xl md:text-2xl font-bold text-[#1E4D3B] dark:text-white flex items-center gap-2">
                   <FileText className="text-[#B4552D] shrink-0" />
                   <span>{lang === 'ar' ? 'الواجبات والمهام' : 'Assignments & Tasks'}</span>
                 </h3>
@@ -284,7 +284,7 @@ export default function StudentDashboard() {
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 md:gap-4">
                   {[
                     { label: lang === 'ar' ? 'بانتظار التسليم' : 'Pending', value: assignments.filter(a => a.status === 'Pending').length, color: 'text-[#9A4524] dark:text-[#C99B2F]', bg: 'bg-[#F6EFE3] dark:bg-[#2B2118]/20' },
-                    { label: lang === 'ar' ? 'قيد العمل' : 'In Progress', value: assignments.filter(a => a.status === 'In Progress').length, color: 'text-blue-600 dark:text-blue-400', bg: 'bg-blue-50 dark:bg-blue-900/20' },
+                    { label: lang === 'ar' ? 'قيد العمل' : 'In Progress', value: assignments.filter(a => a.status === 'In Progress').length, color: 'text-[#B4552D] dark:text-[#C99B2F]', bg: 'bg-[#F6EFE3] dark:bg-[#1E4D3B]/20' },
                     { label: lang === 'ar' ? 'تم التقييم' : 'Graded', value: assignments.filter(a => a.status.includes('Graded')).length, color: 'text-[#173B2C] dark:text-[#2E6B4F]', bg: 'bg-[#F6EFE3] dark:bg-[#2B2118]/20' },
                   ].map((stat, i) => (
                     <motion.div
@@ -293,10 +293,10 @@ export default function StudentDashboard() {
                       variants={cardVariants}
                       initial="hidden"
                       animate="visible"
-                      className={`glass-card rounded-2xl p-4 text-center border border-slate-200/60 dark:border-slate-800 ${stat.bg}`}
+                      className={`glass-card rounded-2xl p-4 text-center border border-[#EADFC6]/60 dark:border-[#2B2118] ${stat.bg}`}
                     >
                       <p className={`text-2xl font-bold ${stat.color}`}>{stat.value}</p>
-                      <p className="text-xs text-slate-600 dark:text-slate-300 font-semibold mt-1">{stat.label}</p>
+                      <p className="text-xs text-[#4A3F33] dark:text-[#D9B98A] font-semibold mt-1">{stat.label}</p>
                     </motion.div>
                   ))}
                 </div>
@@ -304,8 +304,8 @@ export default function StudentDashboard() {
                 <div className="glass-card rounded-2xl p-4 sm:p-6">
                   {assignments.length === 0 ? (
                     <div className="text-center py-8 px-4">
-                      <FileText className="w-11 h-11 text-slate-400 mx-auto mb-3" />
-                      <p className="text-sm text-slate-600 dark:text-slate-300 font-medium">
+                      <FileText className="w-11 h-11 text-[#A08B6D] mx-auto mb-3" />
+                      <p className="text-sm text-[#4A3F33] dark:text-[#D9B98A] font-medium">
                         {lang === 'ar' ? 'لا توجد واجبات مطلوبة حالياً.' : 'No assignments due right now.'}
                       </p>
                     </div>
@@ -318,24 +318,24 @@ export default function StudentDashboard() {
                           variants={cardVariants}
                           initial="hidden"
                           animate="visible"
-                          className="flex flex-col md:flex-row justify-between items-start md:items-center p-4 border border-slate-200 dark:border-slate-700 rounded-xl bg-white dark:bg-slate-900/50 hover:shadow-md transition-shadow gap-3"
+                          className="flex flex-col md:flex-row justify-between items-start md:items-center p-4 border border-[#EADFC6] dark:border-[#3A2F24] rounded-xl bg-white dark:bg-[#171310]/50 hover:shadow-md transition-shadow gap-3"
                         >
                           <div className="flex items-start gap-3 min-w-0">
                             <div className={`w-2 h-12 shrink-0 rounded-full ${
-                              task.priority === 'high' ? 'bg-red-500' : task.priority === 'done' ? 'bg-[#1E4D3B]' : 'bg-[#B4552D]'
+                              task.priority === 'high' ? 'bg-[#B4552D]' : task.priority === 'done' ? 'bg-[#1E4D3B]' : 'bg-[#B4552D]'
                             }`} />
                             <div className="min-w-0">
-                              <h4 className="font-bold text-sm sm:text-base text-[#1e3a5f] dark:text-white break-words">{lang === 'ar' ? task.titleAr : task.title}</h4>
-                              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300">{lang === 'ar' ? task.courseAr : task.course}</p>
+                              <h4 className="font-bold text-sm sm:text-base text-[#1E4D3B] dark:text-white break-words">{lang === 'ar' ? task.titleAr : task.title}</h4>
+                              <p className="text-xs sm:text-sm text-[#4A3F33] dark:text-[#D9B98A]">{lang === 'ar' ? task.courseAr : task.course}</p>
                             </div>
                           </div>
                           <div className="flex flex-wrap md:flex-col items-center md:items-end gap-2">
                             <span className={`text-xs font-bold px-3 py-1 rounded-full inline-block ${
                               task.status.includes('Graded') ? 'bg-[#EDE3C8] text-[#122E22] dark:bg-[#2B2118]/30 dark:text-[#2E6B4F]'
-                                : task.status === 'In Progress' ? 'bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400'
+                                : task.status === 'In Progress' ? 'bg-[#F3E6CF] text-[#8A3E20] dark:bg-[#1E4D3B]/30 dark:text-[#C99B2F]'
                                   : 'bg-[#F3E6C8] text-[#7E3A1E] dark:bg-[#2B2118]/30 dark:text-[#C99B2F]'
                             }`}>{task.status}</span>
-                            <p className="text-xs text-slate-600 dark:text-slate-300 flex items-center gap-1"><Clock size={12} /> {lang === 'ar' ? 'الموعد: ' : 'Due: '}{task.dueDate}</p>
+                            <p className="text-xs text-[#4A3F33] dark:text-[#D9B98A] flex items-center gap-1"><Clock size={12} /> {lang === 'ar' ? 'الموعد: ' : 'Due: '}{task.dueDate}</p>
                           </div>
                         </motion.div>
                       ))}
@@ -349,7 +349,7 @@ export default function StudentDashboard() {
             {activeTab === 'certificates' && (
               <div className="space-y-5 md:space-y-6">
                 <div className="flex flex-wrap justify-between items-center gap-3">
-                  <h3 className="text-xl md:text-2xl font-bold text-[#1e3a5f] dark:text-white flex items-center gap-2">
+                  <h3 className="text-xl md:text-2xl font-bold text-[#1E4D3B] dark:text-white flex items-center gap-2">
                     <Award className="text-[#B4552D] shrink-0" />
                     <span>{lang === 'ar' ? 'شهاداتي' : 'My Certificates'}</span>
                   </h3>
@@ -359,12 +359,12 @@ export default function StudentDashboard() {
                 </div>
 
                 {certificates.length === 0 ? (
-                  <div className="glass-card rounded-2xl p-6 sm:p-8 text-center border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70">
+                  <div className="glass-card rounded-2xl p-6 sm:p-8 text-center border border-[#EADFC6] dark:border-[#2B2118] bg-white dark:bg-[#171310]/70">
                     <Award className="w-12 h-12 text-[#B4552D] mx-auto mb-3 opacity-80" />
-                    <h4 className="text-base sm:text-lg font-bold text-[#1e3a5f] dark:text-white mb-1.5">
+                    <h4 className="text-base sm:text-lg font-bold text-[#1E4D3B] dark:text-white mb-1.5">
                       {lang === 'ar' ? 'لا توجد شهادات مكتسبة بعد' : 'No certificates earned yet'}
                     </h4>
-                    <p className="text-sm text-slate-600 dark:text-slate-300 mb-5">
+                    <p className="text-sm text-[#4A3F33] dark:text-[#D9B98A] mb-5">
                       {lang === 'ar' ? 'أكمل دورة في الأكاديمية للحصول على شهادتك الموثقة.' : 'Complete a course in the Academy to earn your verified certificate.'}
                     </p>
                     <button
@@ -384,7 +384,7 @@ export default function StudentDashboard() {
                         variants={cardVariants}
                         initial="hidden"
                         animate="visible"
-                        className="glass-card rounded-2xl overflow-hidden border border-slate-200/70 dark:border-slate-800"
+                        className="glass-card rounded-2xl overflow-hidden border border-[#EADFC6]/70 dark:border-[#2B2118]"
                       >
                         <div className={`bg-gradient-to-r ${cert.color} p-4 sm:p-5 relative overflow-hidden`}>
                           <div className="absolute inset-0 bg-black/10" />
@@ -405,15 +405,15 @@ export default function StudentDashboard() {
                         <div className="p-4 sm:p-5">
                           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mb-4">
                             <div>
-                              <p className="text-xs text-slate-600 dark:text-slate-400 font-semibold mb-1">{lang === 'ar' ? 'رقم الشهادة' : 'Certificate ID'}</p>
-                              <p className="font-mono text-sm font-bold text-[#1e3a5f] dark:text-white break-all">{cert.id}</p>
+                              <p className="text-xs text-[#4A3F33] dark:text-[#A08B6D] font-semibold mb-1">{lang === 'ar' ? 'رقم الشهادة' : 'Certificate ID'}</p>
+                              <p className="font-mono text-sm font-bold text-[#1E4D3B] dark:text-white break-all">{cert.id}</p>
                             </div>
                             <div>
-                              <p className="text-xs text-slate-600 dark:text-slate-400 font-semibold mb-1">{lang === 'ar' ? 'تاريخ الإصدار' : 'Issue Date'}</p>
-                              <p className="text-sm font-bold text-[#1e3a5f] dark:text-white flex items-center gap-1"><Calendar size={13} /> {cert.issueDate}</p>
+                              <p className="text-xs text-[#4A3F33] dark:text-[#A08B6D] font-semibold mb-1">{lang === 'ar' ? 'تاريخ الإصدار' : 'Issue Date'}</p>
+                              <p className="text-sm font-bold text-[#1E4D3B] dark:text-white flex items-center gap-1"><Calendar size={13} /> {cert.issueDate}</p>
                             </div>
                             <div>
-                              <p className="text-xs text-slate-600 dark:text-slate-400 font-semibold mb-1">{lang === 'ar' ? 'الحالة' : 'Status'}</p>
+                              <p className="text-xs text-[#4A3F33] dark:text-[#A08B6D] font-semibold mb-1">{lang === 'ar' ? 'الحالة' : 'Status'}</p>
                               <p className="text-sm font-bold text-[#173B2C] dark:text-[#2E6B4F] flex items-center gap-1"><CheckCircle size={13} /> {lang === 'ar' ? 'تم التحقق' : 'Verified'}</p>
                             </div>
                           </div>
@@ -422,14 +422,14 @@ export default function StudentDashboard() {
                             <button
                               type="button"
                               onClick={() => setSelectedCert(cert)}
-                              className="flex-1 min-h-[44px] py-2.5 bg-[#EFE6D2] dark:bg-slate-800 text-[#1e3a5f] dark:text-white rounded-xl font-bold text-sm flex items-center justify-center gap-2 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
+                              className="flex-1 min-h-[44px] py-2.5 bg-[#EFE6D2] dark:bg-[#2B2118] text-[#1E4D3B] dark:text-white rounded-xl font-bold text-sm flex items-center justify-center gap-2 hover:bg-[#EADFC6] dark:hover:bg-[#3A2F24] transition-colors"
                             >
                               <Eye size={16} /> {lang === 'ar' ? 'عرض الشهادة' : 'View Certificate'}
                             </button>
                             <button
                               type="button"
                               onClick={() => handleShareCert(cert.id)}
-                              className="flex-1 min-h-[44px] py-2.5 bg-gradient-to-r from-blue-500 to-[#B4552D] text-white rounded-xl font-bold text-sm flex items-center justify-center gap-2 hover:shadow-lg transition-all"
+                              className="flex-1 min-h-[44px] py-2.5 bg-gradient-to-r from-[#B4552D] to-[#B4552D] text-white rounded-xl font-bold text-sm flex items-center justify-center gap-2 hover:shadow-lg transition-all"
                             >
                               {copiedLink === cert.id ? (
                                 <><CheckCircle size={16} /> {lang === 'ar' ? 'تم النسخ!' : 'Copied!'}</>
@@ -449,18 +449,18 @@ export default function StudentDashboard() {
             {/* ═══════════════ LEARNING STATS TAB ═══════════════ */}
             {activeTab === 'stats' && (
               <div className="space-y-5 md:space-y-6">
-                <h3 className="text-xl md:text-2xl font-bold text-[#1e3a5f] dark:text-white flex items-center gap-2">
-                  <BarChart3 className="text-indigo-500 shrink-0" />
+                <h3 className="text-xl md:text-2xl font-bold text-[#1E4D3B] dark:text-white flex items-center gap-2">
+                  <BarChart3 className="text-[#B4552D] shrink-0" />
                   <span>{lang === 'ar' ? 'إحصائيات التعلم' : 'Learning Statistics'}</span>
                 </h3>
 
                 {/* Main KPIs */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
                   {[
-                    { label: lang === 'ar' ? 'ساعات الدراسة هذا الأسبوع' : 'Study Hours This Week', value: `${learningStats.studyHoursThisWeek}h`, icon: Clock, gradient: 'from-blue-500 to-[#B4552D]', bg: 'bg-blue-50 dark:bg-blue-900/20' },
+                    { label: lang === 'ar' ? 'ساعات الدراسة هذا الأسبوع' : 'Study Hours This Week', value: `${learningStats.studyHoursThisWeek}h`, icon: Clock, gradient: 'from-[#B4552D] to-[#B4552D]', bg: 'bg-[#F6EFE3] dark:bg-[#1E4D3B]/20' },
                     { label: lang === 'ar' ? 'الدورات المكتملة' : 'Courses Completed', value: learningStats.coursesCompleted, icon: CheckCircle, gradient: 'from-[#1E4D3B] to-[#B4552D]', bg: 'bg-[#F6EFE3] dark:bg-[#2B2118]/20' },
-                    { label: lang === 'ar' ? 'متوسط الاختبارات' : 'Quiz Average', value: `${learningStats.quizAverage}%`, icon: Target, gradient: 'from-purple-500 to-indigo-500', bg: 'bg-purple-50 dark:bg-purple-900/20' },
-                    { label: lang === 'ar' ? 'سلسلة الأيام' : 'Day Streak', value: `${learningStats.streak} 🔥`, icon: Flame, gradient: 'from-[#B4552D] to-red-500', bg: 'bg-[#F6EFE3] dark:bg-[#2B2118]/20' },
+                    { label: lang === 'ar' ? 'متوسط الاختبارات' : 'Quiz Average', value: `${learningStats.quizAverage}%`, icon: Target, gradient: 'from-[#B4552D] to-[#B4552D]', bg: 'bg-[#F6EFE3] dark:bg-[#1E4D3B]/20' },
+                    { label: lang === 'ar' ? 'سلسلة الأيام' : 'Day Streak', value: `${learningStats.streak} 🔥`, icon: Flame, gradient: 'from-[#B4552D] to-[#B4552D]', bg: 'bg-[#F6EFE3] dark:bg-[#2B2118]/20' },
                   ].map((kpi, i) => (
                     <motion.div
                       key={i}
@@ -468,13 +468,13 @@ export default function StudentDashboard() {
                       variants={cardVariants}
                       initial="hidden"
                       animate="visible"
-                      className={`glass-card rounded-2xl p-4 md:p-5 ${kpi.bg} border border-slate-200/70 dark:border-slate-800`}
+                      className={`glass-card rounded-2xl p-4 md:p-5 ${kpi.bg} border border-[#EADFC6]/70 dark:border-[#2B2118]`}
                     >
                       <div className={`w-9 h-9 md:w-10 md:h-10 rounded-xl bg-gradient-to-br ${kpi.gradient} flex items-center justify-center mb-2.5`}>
                         <kpi.icon size={18} className="text-white" />
                       </div>
-                      <p className="text-xl md:text-2xl font-bold text-[#1e3a5f] dark:text-white">{kpi.value}</p>
-                      <p className="text-xs text-slate-600 dark:text-slate-300 font-semibold mt-1 leading-snug">{kpi.label}</p>
+                      <p className="text-xl md:text-2xl font-bold text-[#1E4D3B] dark:text-white">{kpi.value}</p>
+                      <p className="text-xs text-[#4A3F33] dark:text-[#D9B98A] font-semibold mt-1 leading-snug">{kpi.label}</p>
                     </motion.div>
                   ))}
                 </div>
@@ -487,8 +487,8 @@ export default function StudentDashboard() {
                     transition={{ delay: 0.2 }}
                     className="glass-card rounded-2xl p-4 md:p-6 overflow-hidden"
                   >
-                    <h4 className="font-bold text-[#1e3a5f] dark:text-white mb-4 flex items-center gap-2">
-                      <TrendingUp size={18} className="text-blue-500 shrink-0" />
+                    <h4 className="font-bold text-[#1E4D3B] dark:text-white mb-4 flex items-center gap-2">
+                      <TrendingUp size={18} className="text-[#B4552D] shrink-0" />
                       <span>{lang === 'ar' ? 'ساعات الدراسة اليومية' : 'Daily Study Hours'}</span>
                     </h4>
                     <div className="flex items-end gap-2 sm:gap-3 h-36">
@@ -498,27 +498,27 @@ export default function StudentDashboard() {
                             initial={{ height: 0 }}
                             animate={{ height: `${(hours / 3) * 100}%` }}
                             transition={{ delay: 0.2 + i * 0.05, duration: 0.5 }}
-                            className="w-full bg-gradient-to-t from-blue-500 to-[#C99B2F] rounded-t-lg relative group cursor-pointer hover:from-blue-600 hover:to-[#B4552D] transition-all min-h-[4px]"
+                            className="w-full bg-gradient-to-t from-[#B4552D] to-[#C99B2F] rounded-t-lg relative group cursor-pointer hover:from-[#B4552D] hover:to-[#B4552D] transition-all min-h-[4px]"
                           >
-                            <div className="absolute -top-6 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">
+                            <div className="absolute -top-6 left-1/2 -translate-x-1/2 bg-[#171310] text-white text-xs px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">
                               {hours}h
                             </div>
                           </motion.div>
                         </div>
                       ))}
                     </div>
-                    <div className="flex justify-between mt-2 text-xs text-slate-600 dark:text-slate-300 font-bold">
+                    <div className="flex justify-between mt-2 text-xs text-[#4A3F33] dark:text-[#D9B98A] font-bold">
                       {(lang === 'ar' ? ['أحد', 'إثن', 'ثلا', 'أرب', 'خمي', 'جمع', 'سبت'] : ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']).map(d => (
                         <span key={d} className="flex-1 text-center truncate">{d}</span>
                       ))}
                     </div>
 
-                    <div className="mt-4 pt-4 border-t border-slate-200 dark:border-slate-800">
-                      <div className="flex justify-between text-xs font-bold text-slate-600 dark:text-slate-300 mb-2">
+                    <div className="mt-4 pt-4 border-t border-[#EADFC6] dark:border-[#2B2118]">
+                      <div className="flex justify-between text-xs font-bold text-[#4A3F33] dark:text-[#D9B98A] mb-2">
                         <span>{lang === 'ar' ? 'هدف الأسبوع' : 'Weekly Goal'}</span>
                         <span>{learningStats.studyHoursThisWeek}/{learningStats.weeklyGoal}h</span>
                       </div>
-                      <div className="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-2.5">
+                      <div className="w-full bg-[#EADFC6] dark:bg-[#3A2F24] rounded-full h-2.5">
                         <motion.div
                           initial={{ width: 0 }}
                           animate={{ width: `${Math.min((learningStats.studyHoursThisWeek / learningStats.weeklyGoal) * 100, 100)}%` }}
@@ -537,34 +537,34 @@ export default function StudentDashboard() {
                     className="glass-card rounded-2xl p-4 md:p-6 flex flex-col justify-between overflow-hidden"
                   >
                     <div>
-                      <h4 className="font-bold text-[#1e3a5f] dark:text-white mb-4 flex items-center gap-2">
+                      <h4 className="font-bold text-[#1E4D3B] dark:text-white mb-4 flex items-center gap-2">
                         <Star size={18} className="text-[#B4552D] shrink-0" />
                         <span>{lang === 'ar' ? 'الإنجازات' : 'Achievements'}</span>
                       </h4>
                       <div className="space-y-3">
-                        <div className="flex items-center justify-between p-3 bg-white dark:bg-slate-900/50 border border-slate-100 dark:border-slate-800 rounded-xl">
+                        <div className="flex items-center justify-between p-3 bg-white dark:bg-[#171310]/50 border border-[#F6EFE3] dark:border-[#2B2118] rounded-xl">
                           <div className="flex items-center gap-3">
                             <span className="text-2xl">🏆</span>
                             <div>
-                              <p className="font-semibold text-sm text-[#1e3a5f] dark:text-white">{lang === 'ar' ? 'إجمالي النقاط' : 'Total Points'}</p>
-                              <p className="text-xs text-slate-600 dark:text-slate-400">{lang === 'ar' ? 'الترتيب: #' : 'Rank: #'}{learningStats.rank}</p>
+                              <p className="font-semibold text-sm text-[#1E4D3B] dark:text-white">{lang === 'ar' ? 'إجمالي النقاط' : 'Total Points'}</p>
+                              <p className="text-xs text-[#4A3F33] dark:text-[#A08B6D]">{lang === 'ar' ? 'الترتيب: #' : 'Rank: #'}{learningStats.rank}</p>
                             </div>
                           </div>
                           <span className="text-xl font-bold text-[#B4552D]">{learningStats.totalPoints}</span>
                         </div>
-                        <div className="flex items-center justify-between p-3 bg-white dark:bg-slate-900/50 border border-slate-100 dark:border-slate-800 rounded-xl">
+                        <div className="flex items-center justify-between p-3 bg-white dark:bg-[#171310]/50 border border-[#F6EFE3] dark:border-[#2B2118] rounded-xl">
                           <div className="flex items-center gap-3">
                             <span className="text-2xl">📚</span>
-                            <p className="font-semibold text-sm text-[#1e3a5f] dark:text-white">{lang === 'ar' ? 'شهادات مكتسبة' : 'Certificates Earned'}</p>
+                            <p className="font-semibold text-sm text-[#1E4D3B] dark:text-white">{lang === 'ar' ? 'شهادات مكتسبة' : 'Certificates Earned'}</p>
                           </div>
                           <span className="text-xl font-bold text-[#1E4D3B]">{certificates.length}</span>
                         </div>
-                        <div className="flex items-center justify-between p-3 bg-white dark:bg-slate-900/50 border border-slate-100 dark:border-slate-800 rounded-xl">
+                        <div className="flex items-center justify-between p-3 bg-white dark:bg-[#171310]/50 border border-[#F6EFE3] dark:border-[#2B2118] rounded-xl">
                           <div className="flex items-center gap-3">
                             <span className="text-2xl">🧠</span>
-                            <p className="font-semibold text-sm text-[#1e3a5f] dark:text-white">{lang === 'ar' ? 'اختبارات تم اجتيازها' : 'Quizzes Passed'}</p>
+                            <p className="font-semibold text-sm text-[#1E4D3B] dark:text-white">{lang === 'ar' ? 'اختبارات تم اجتيازها' : 'Quizzes Passed'}</p>
                           </div>
-                          <span className="text-xl font-bold text-purple-500">18</span>
+                          <span className="text-xl font-bold text-[#B4552D]">18</span>
                         </div>
                       </div>
                     </div>
@@ -573,7 +573,7 @@ export default function StudentDashboard() {
                       initial={{ opacity: 0, scale: 0.96 }}
                       animate={{ opacity: 1, scale: 1 }}
                       transition={{ delay: 0.4 }}
-                      className="mt-5 p-4 bg-gradient-to-r from-indigo-500 to-purple-500 rounded-xl text-white relative overflow-hidden"
+                      className="mt-5 p-4 bg-gradient-to-r from-[#B4552D] to-[#B4552D] rounded-xl text-white relative overflow-hidden"
                     >
                       <div className="absolute -top-4 -right-4 w-20 h-20 bg-white/10 rounded-full blur-xl pointer-events-none" />
                       <div className="relative z-10">
@@ -606,7 +606,7 @@ export default function StudentDashboard() {
             {activeTab === 'lab' && (
               <div className="space-y-4 md:space-y-6">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                  <h3 className="text-xl md:text-2xl font-bold text-[#1e3a5f] dark:text-white flex items-center gap-2">
+                  <h3 className="text-xl md:text-2xl font-bold text-[#1E4D3B] dark:text-white flex items-center gap-2">
                     <Terminal className="text-[#B4552D] shrink-0" />
                     <span>{lang === 'ar' ? 'محاكي البرمجة والبيئة الافتراضية' : 'Virtual Lab & Code Simulator'}</span>
                   </h3>
@@ -614,13 +614,13 @@ export default function StudentDashboard() {
                     {lang === 'ar' ? 'HackerRank محرك' : 'HackerRank Engine'}
                   </span>
                 </div>
-                <p className="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
+                <p className="text-[#4A3F33] dark:text-[#D9B98A] text-sm leading-relaxed">
                   {lang === 'ar'
                     ? 'بيئة حية لتنفيذ الأكواد مباشرة من المتصفح دون الحاجة لتثبيت أي برامج.'
                     : 'A live environment to execute code directly from the browser without installing any software.'}
                 </p>
                 <div className="overflow-x-auto">
-                  <Suspense fallback={<div className="p-6 text-center text-gray-500">Loading...</div>}><CodeSimulator lang={lang} /></Suspense>
+                  <Suspense fallback={<div className="p-6 text-center text-[#6B5D4F]">Loading...</div>}><CodeSimulator lang={lang} /></Suspense>
                 </div>
               </div>
             )}
@@ -631,19 +631,19 @@ export default function StudentDashboard() {
 
       {/* Certificate Print Modal */}
       {selectedCert && (
-        <div className="fixed inset-0 z-[999] flex items-center justify-center bg-slate-900/80 backdrop-blur-sm p-3 sm:p-4 print:p-0 print:bg-white print:static print:inset-auto">
+        <div className="fixed inset-0 z-[999] flex items-center justify-center bg-[#171310]/80 backdrop-blur-sm p-3 sm:p-4 print:p-0 print:bg-white print:static print:inset-auto">
           <motion.div
             initial={{ scale: 0.94, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
-            className="bg-white dark:bg-slate-900 w-full max-w-4xl max-h-[90dvh] overflow-y-auto rounded-2xl sm:rounded-3xl shadow-2xl print:shadow-none print:max-w-none print:rounded-none"
+            className="bg-white dark:bg-[#171310] w-full max-w-4xl max-h-[90dvh] overflow-y-auto rounded-2xl sm:rounded-3xl shadow-2xl print:shadow-none print:max-w-none print:rounded-none"
           >
-            <div className="p-4 flex flex-wrap justify-between items-center gap-2 bg-[#F6EFE3] dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 print:hidden">
-              <h3 className="font-bold text-[#1e3a5f] dark:text-white">{lang === 'ar' ? 'عرض الشهادة' : 'Certificate View'}</h3>
+            <div className="p-4 flex flex-wrap justify-between items-center gap-2 bg-[#F6EFE3] dark:bg-[#2B2118] border-b border-[#EADFC6] dark:border-[#3A2F24] print:hidden">
+              <h3 className="font-bold text-[#1E4D3B] dark:text-white">{lang === 'ar' ? 'عرض الشهادة' : 'Certificate View'}</h3>
               <div className="flex gap-2">
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className="min-h-[44px] px-4 py-2 bg-gradient-to-r from-blue-500 to-[#B4552D] text-white rounded-xl font-bold text-sm flex items-center gap-2 hover:shadow-lg transition-transform"
+                  className="min-h-[44px] px-4 py-2 bg-gradient-to-r from-[#B4552D] to-[#B4552D] text-white rounded-xl font-bold text-sm flex items-center gap-2 hover:shadow-lg transition-transform"
                 >
                   <Printer size={18} /> {lang === 'ar' ? 'طباعة الشهادة' : 'Print Certificate'}
                 </button>
@@ -651,7 +651,7 @@ export default function StudentDashboard() {
                   type="button"
                   aria-label={lang === 'ar' ? 'إغلاق' : 'Close'}
                   onClick={() => setSelectedCert(null)}
-                  className="min-w-[44px] min-h-[44px] flex items-center justify-center bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl hover:bg-red-500 hover:text-white transition-colors"
+                  className="min-w-[44px] min-h-[44px] flex items-center justify-center bg-[#EADFC6] dark:bg-[#3A2F24] text-[#3A2F24] dark:text-[#EADFC6] rounded-xl hover:bg-[#B4552D] hover:text-white transition-colors"
                 >
                   <X size={20} />
                 </button>
@@ -667,26 +667,26 @@ export default function StudentDashboard() {
                 <div className="absolute inset-0 bg-white/40 print:bg-white/40 pointer-events-none z-0" />
 
                 <div className="relative z-10 mb-4 sm:mb-8 mt-4 sm:mt-12">
-                  <h1 className="text-2xl sm:text-4xl md:text-6xl font-black font-sans tracking-widest text-[#0a1f3d] mb-1 sm:mb-2 drop-shadow-md">CERTIFICATE</h1>
+                  <h1 className="text-2xl sm:text-4xl md:text-6xl font-black font-sans tracking-widest text-[#171310] mb-1 sm:mb-2 drop-shadow-md">CERTIFICATE</h1>
                   <h2 className="text-sm sm:text-xl md:text-2xl text-[#2B2118] font-bold uppercase tracking-[0.2em] drop-shadow-sm">Of Completion</h2>
                 </div>
 
                 <div className="space-y-2 sm:space-y-6 relative z-10 w-full max-w-2xl mx-auto">
-                  <p className="text-xs sm:text-lg text-slate-900 font-semibold uppercase tracking-widest drop-shadow-sm">This is to certify that</p>
-                  <h3 className="text-xl sm:text-3xl md:text-5xl font-black text-[#0a1f3d] border-b-2 border-[#0a1f3d]/40 pb-2 sm:pb-4 mb-2 sm:mb-4 drop-shadow-lg">{studentName}</h3>
+                  <p className="text-xs sm:text-lg text-[#171310] font-semibold uppercase tracking-widest drop-shadow-sm">This is to certify that</p>
+                  <h3 className="text-xl sm:text-3xl md:text-5xl font-black text-[#171310] border-b-2 border-[#171310]/40 pb-2 sm:pb-4 mb-2 sm:mb-4 drop-shadow-lg">{studentName}</h3>
 
-                  <p className="text-xs sm:text-lg text-slate-900 font-semibold drop-shadow-sm">Has successfully completed the advanced course</p>
+                  <p className="text-xs sm:text-lg text-[#171310] font-semibold drop-shadow-sm">Has successfully completed the advanced course</p>
                   <h4 className="text-lg sm:text-2xl md:text-4xl font-black text-[#2B2118] my-2 sm:my-4 drop-shadow-lg">{selectedCert.course}</h4>
 
-                  <div className="flex justify-center items-center gap-6 sm:gap-8 text-slate-900 pt-4 sm:pt-8 mt-4 sm:mt-8 border-t border-[#0a1f3d]/30">
+                  <div className="flex justify-center items-center gap-6 sm:gap-8 text-[#171310] pt-4 sm:pt-8 mt-4 sm:mt-8 border-t border-[#171310]/30">
                     <div className="text-center">
-                      <p className="font-bold text-xs sm:text-lg text-[#0a1f3d] drop-shadow-sm">{selectedCert.issueDate}</p>
-                      <p className="text-xs sm:text-sm font-bold uppercase tracking-widest border-t border-[#0a1f3d]/40 mt-1 pt-1 drop-shadow-sm">Date</p>
+                      <p className="font-bold text-xs sm:text-lg text-[#171310] drop-shadow-sm">{selectedCert.issueDate}</p>
+                      <p className="text-xs sm:text-sm font-bold uppercase tracking-widest border-t border-[#171310]/40 mt-1 pt-1 drop-shadow-sm">Date</p>
                     </div>
-                    <div className="w-px h-10 sm:h-12 bg-[#0a1f3d]/40" />
+                    <div className="w-px h-10 sm:h-12 bg-[#171310]/40" />
                     <div className="text-center">
-                      <p className="font-bold text-xs sm:text-lg text-[#0a1f3d] signature-font italic drop-shadow-sm">{selectedCert.instructor}</p>
-                      <p className="text-xs sm:text-sm font-bold uppercase tracking-widest border-t border-[#0a1f3d]/40 mt-1 pt-1 drop-shadow-sm">Instructor</p>
+                      <p className="font-bold text-xs sm:text-lg text-[#171310] signature-font italic drop-shadow-sm">{selectedCert.instructor}</p>
+                      <p className="text-xs sm:text-sm font-bold uppercase tracking-widest border-t border-[#171310]/40 mt-1 pt-1 drop-shadow-sm">Instructor</p>
                     </div>
                   </div>
                 </div>
@@ -696,7 +696,7 @@ export default function StudentDashboard() {
                     <QRCodeSVG
                       value={`https://gitm.ma/verify-certificate?id=${selectedCert.id}`}
                       size={84}
-                      fgColor="#0a1f3d"
+                      fgColor="#171310"
                     />
                   </div>
                   <p className="text-xs text-white font-mono mt-2 bg-black/60 px-2 py-0.5 rounded drop-shadow-md">{selectedCert.id}</p>
@@ -704,7 +704,7 @@ export default function StudentDashboard() {
 
                 <div className="hidden sm:block absolute bottom-8 md:bottom-12 left-8 md:left-12 z-10 drop-shadow-xl bg-white/80 p-3 md:p-4 rounded-xl border border-white/50 backdrop-blur-sm">
                   <h2 className="text-2xl md:text-3xl font-black font-sans tracking-tight text-[#2B2118]">GITM</h2>
-                  <p className="text-xs text-slate-900 font-bold tracking-widest">ACADEMY</p>
+                  <p className="text-xs text-[#171310] font-bold tracking-widest">ACADEMY</p>
                 </div>
               </div>
             </div>

@@ -90,7 +90,7 @@ export default function TeamShowcase() {
             className={`min-h-[44px] px-5 md:px-6 py-2.5 rounded-xl text-sm font-bold transition-all border whitespace-nowrap ${
               activeFilter === filter.id
                 ? 'bg-gitm-red text-white border-gitm-red shadow-lg shadow-gitm-red/20'
-                : 'bg-white dark:bg-gitm-cardDark text-slate-700 dark:text-gitm-sandDeep border-gray-200 dark:border-gitm-borderDark hover:border-gitm-red hover:text-gitm-red'
+                : 'bg-white dark:bg-gitm-cardDark text-[#3A2F24] dark:text-gitm-sandDeep border-[#EADFC6] dark:border-gitm-borderDark hover:border-gitm-red hover:text-gitm-red'
             }`}
           >
             {lang === 'ar' ? filter.labelAr : filter.labelEn}
@@ -102,10 +102,10 @@ export default function TeamShowcase() {
         <div className="grid grid-cols-1 min-[420px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-8">
           {[1, 2, 3, 4].map((n) => (
             <div key={n} className="rounded-2xl overflow-hidden bg-[#EFE6D2] dark:bg-gitm-cardDark animate-pulse">
-              <div className="aspect-[2/1] max-h-36 sm:max-h-none sm:aspect-[4/3] bg-gitm-sandDeep dark:bg-slate-700" />
+              <div className="aspect-[2/1] max-h-36 sm:max-h-none sm:aspect-[4/3] bg-gitm-sandDeep dark:bg-[#3A2F24]" />
               <div className="p-4 space-y-2">
-                <div className="h-4 bg-gitm-sandDeep dark:bg-slate-700 rounded w-2/3" />
-                <div className="h-3 bg-gitm-sandDeep dark:bg-slate-700 rounded w-1/2" />
+                <div className="h-4 bg-gitm-sandDeep dark:bg-[#3A2F24] rounded w-2/3" />
+                <div className="h-3 bg-gitm-sandDeep dark:bg-[#3A2F24] rounded w-1/2" />
               </div>
             </div>
           ))}
@@ -133,12 +133,12 @@ export default function TeamShowcase() {
                     onClick={(e) => e.stopPropagation()}
                   >
                     {member.socials?.linkedin && (
-                      <a href={member.socials.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" className="w-11 h-11 md:w-10 md:h-10 rounded-full bg-gitm-red flex items-center justify-center text-white hover:bg-red-700 transition-colors shadow-lg">
+                      <a href={member.socials.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" className="w-11 h-11 md:w-10 md:h-10 rounded-full bg-gitm-red flex items-center justify-center text-white hover:bg-[#8A3E20] transition-colors shadow-lg">
                         <Linkedin size={18} />
                       </a>
                     )}
                     {member.socials?.github && (
-                      <a href={member.socials.github} target="_blank" rel="noreferrer" aria-label="GitHub" className="w-11 h-11 md:w-10 md:h-10 rounded-full bg-black flex items-center justify-center text-white hover:bg-gray-800 transition-colors shadow-lg">
+                      <a href={member.socials.github} target="_blank" rel="noreferrer" aria-label="GitHub" className="w-11 h-11 md:w-10 md:h-10 rounded-full bg-black flex items-center justify-center text-white hover:bg-[#2B2118] transition-colors shadow-lg">
                         <Github size={18} />
                       </a>
                     )}
@@ -157,7 +157,7 @@ export default function TeamShowcase() {
                   <p className="text-xs md:text-base lg:text-lg text-gitm-green font-bold mb-2 md:mb-5">
                     {lang === 'ar' ? member.roleAr : member.roleEn}
                   </p>
-                  <p className="text-xs md:text-base text-slate-700 dark:text-slate-300 line-clamp-2 md:line-clamp-3 leading-relaxed border-t border-gray-100 dark:border-gitm-borderDark pt-2 md:pt-5">
+                  <p className="text-xs md:text-base text-[#3A2F24] dark:text-[#D9B98A] line-clamp-2 md:line-clamp-3 leading-relaxed border-t border-[#F6EFE3] dark:border-gitm-borderDark pt-2 md:pt-5">
                     {lang === 'ar' ? member.bioAr : member.bioEn}
                   </p>
                 </div>
@@ -165,7 +165,7 @@ export default function TeamShowcase() {
             ))}
           </AnimatePresence>
           {filteredTeam.length === 0 && (
-            <div className="col-span-full py-10 text-center text-sm md:text-base text-slate-500 dark:text-slate-400">
+            <div className="col-span-full py-10 text-center text-sm md:text-base text-[#6B5D4F] dark:text-[#A08B6D]">
               {lang === 'ar' ? 'لا يوجد أعضاء في هذه الفئة حالياً.' : 'No members in this category yet.'}
             </div>
           )}

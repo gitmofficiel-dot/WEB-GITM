@@ -10,7 +10,7 @@ const StarRating = ({ rating }) => (
       <Star
         key={star}
         size={14}
-        className={star <= Math.floor(rating) ? 'text-[#C99B2F] fill-[#C99B2F]' : 'text-slate-400 dark:text-slate-600'}
+        className={star <= Math.floor(rating) ? 'text-[#C99B2F] fill-[#C99B2F]' : 'text-[#A08B6D] dark:text-[#4A3F33]'}
       />
     ))}
     <span className="text-xs sm:text-sm font-bold text-[#9A4524] dark:text-[#C99B2F] ml-1 rtl:ml-0 rtl:mr-1">{rating}</span>
@@ -46,10 +46,10 @@ const CourseCard = ({ course, lang }) => {
         <div className="p-4 md:p-6 flex-1 flex flex-col">
           {/* Category Badge — cleanly separated above title */}
           <div className="flex items-center justify-between gap-2 mb-3">
-            <span className={`inline-block px-3 py-1 rounded-full text-xs font-bold ${course.badgeColor || 'bg-gitm-goldSoft text-blue-700 dark:bg-blue-900/40 dark:text-blue-300'}`}>
+            <span className={`inline-block px-3 py-1 rounded-full text-xs font-bold ${course.badgeColor || 'bg-gitm-goldSoft text-[#8A3E20] dark:bg-[#1E4D3B]/40 dark:text-[#D9B98A]'}`}>
               {course.category || 'General'}
             </span>
-            <div className="flex items-center gap-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 shrink-0">
+            <div className="flex items-center gap-1.5 text-xs sm:text-sm text-[#4A3F33] dark:text-[#D9B98A] shrink-0">
               <Clock size={14} className="text-gitm-clay dark:text-gitm-gold" />
               <span className="font-semibold">{course.hours}h</span>
             </div>
@@ -67,10 +67,10 @@ const CourseCard = ({ course, lang }) => {
                 {course.initials}
               </div>
               <div className="min-w-0">
-                <p className="text-xs text-slate-600 dark:text-slate-300 font-medium">
+                <p className="text-xs text-[#4A3F33] dark:text-[#D9B98A] font-medium">
                   {lang === 'ar' ? 'المدرب' : 'Instructor'}
                 </p>
-                <p className="text-xs sm:text-sm font-semibold text-gitm-cardDark dark:text-slate-100 truncate">
+                <p className="text-xs sm:text-sm font-semibold text-gitm-cardDark dark:text-[#F6EFE3] truncate">
                   {course.instructor?.[lang] || course.instructor?.en || course.instructor || 'Unknown'}
                 </p>
               </div>
@@ -83,12 +83,12 @@ const CourseCard = ({ course, lang }) => {
           {/* Progress Section */}
           <div>
             <div className="flex items-center justify-between mb-2">
-              <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">
+              <span className="text-xs font-semibold text-[#4A3F33] dark:text-[#D9B98A]">
                 {lang === 'ar' ? 'التقدم' : 'Progress'}
               </span>
               <div className="flex items-center gap-1.5">
                 {isCompleted && <Award size={14} className="text-gitm-clay" />}
-                <span className={`text-xs font-bold ${isCompleted ? 'text-gitm-clay dark:text-[#2E6B4F]' : isNew ? 'text-slate-600 dark:text-slate-300' : 'text-gitm-goldDeep dark:text-gitm-gold'}`}>
+                <span className={`text-xs font-bold ${isCompleted ? 'text-gitm-clay dark:text-[#2E6B4F]' : isNew ? 'text-[#4A3F33] dark:text-[#D9B98A]' : 'text-gitm-goldDeep dark:text-gitm-gold'}`}>
                   {isCompleted
                     ? (lang === 'ar' ? '✓ مكتمل' : '✓ Completed')
                     : isNew
@@ -128,22 +128,11 @@ const AcademySlider = () => {
   };
 
   return (
-    <section className="py-4 md:py-16 bg-transparent md:bg-[#F6EFE3]/50 md:dark:bg-gray-800/30 overflow-hidden">
+    <section className="py-4 md:py-16 bg-transparent md:bg-[#F6EFE3]/50 md:dark:bg-[#2B2118]/30 overflow-hidden">
       <div className="container mx-auto px-0 md:px-4">
         {/* Header */}
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 md:mb-12 gap-4">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gitm-clayDeep dark:text-gitm-gold mb-1.5">
-              {lang === 'ar' ? 'تعلّم وتطور' : 'Learn & Grow'}
-            </p>
-            <h2 className="text-xl sm:text-2xl md:text-4xl font-bold font-sans tracking-tight text-gitm-cardDark dark:text-white mb-2.5">
-              {lang === 'ar' ? 'أكاديمية GITM' : 'GITM Academy'}
-            </h2>
-            <div className="w-20 h-1 bg-gradient-to-r from-gitm-clay to-gitm-gold rounded-full" />
-          </div>
-
-          {/* Navigation Arrows (>=44px touch targets) */}
-          <div className="flex items-center gap-2.5">
+      {/* Slider controls only - the section title is rendered once by Home (SectionHeader, 03). */}
+      <div className="flex items-center justify-end gap-2.5 mb-4 md:mb-6">
             <button
               type="button"
               onClick={() => scroll('left')}
@@ -160,9 +149,7 @@ const AcademySlider = () => {
             >
               <ChevronRight size={20} />
             </button>
-          </div>
-        </div>
-
+      </div>
         {/* Slider */}
         <div
           ref={sliderRef}
@@ -179,7 +166,7 @@ const AcademySlider = () => {
                 key={course.id}
                 course={{
                   ...course,
-                  avatarGradient: course.avatarGradient || 'from-blue-500 to-gitm-clay',
+                  avatarGradient: course.avatarGradient || 'from-[#B4552D] to-gitm-clay',
                   initials: course.initials || instructorName.substring(0, 2).toUpperCase(),
                   progress: course.progress || 0,
                   rating: course.rating || 4.5,
@@ -190,7 +177,7 @@ const AcademySlider = () => {
             );
           })}
           {(!courses || courses.length === 0) && (
-            <div className="w-full text-center py-6 text-sm text-slate-600 dark:text-slate-300">
+            <div className="w-full text-center py-6 text-sm text-[#4A3F33] dark:text-[#D9B98A]">
               {lang === 'ar' ? 'لا توجد دورات حالياً.' : 'No courses available.'}
             </div>
           )}

@@ -9,7 +9,7 @@ const RichContentRenderer = ({ content, mediaUrls = [] }) => {
     <div className="rich-content prose prose-invert max-w-none">
       {content && (
         <div 
-          className="text-gray-300 leading-relaxed"
+          className="text-[#D9B98A] leading-relaxed"
           dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(content) }} 
         />
       )}

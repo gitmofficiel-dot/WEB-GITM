@@ -61,14 +61,14 @@ const TalentHub = () => {
         
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-12">
-          <span className="px-3 py-1 rounded-full text-[10px] font-bold bg-[#00E5FF]/10 text-[#00E5FF] border border-[#00E5FF]/20 uppercase tracking-wider mb-3 inline-block">
+          <span className="px-3 py-1 rounded-full text-[10px] font-bold bg-[#C99B2F]/10 text-[#C99B2F] border border-[#C99B2F]/20 uppercase tracking-wider mb-3 inline-block">
             {lang === 'ar' ? 'بوابة المواهب والتوظيف' : 'GITM Talent Placement Hub'}
           </span>
-          <h2 className="text-3xl md:text-4xl font-extrabold text-[#1e3a5f] dark:text-white font-sans font-bold tracking-tight tracking-wide mb-4 uppercase">
+          <h2 className="text-3xl md:text-4xl font-extrabold text-[#1E4D3B] dark:text-white font-sans font-bold tracking-tight tracking-wide mb-4 uppercase">
             {lang === 'ar' ? 'خريجو الأكاديمية المتميزون' : 'Academy Graduate Portfolios'}
           </h2>
-          <div className="w-20 h-1 bg-[#00E5FF] mx-auto mb-4"></div>
-          <p className="text-slate-600 dark:text-cyber-muted text-sm leading-relaxed">
+          <div className="w-20 h-1 bg-[#C99B2F] mx-auto mb-4"></div>
+          <p className="text-[#4A3F33] dark:text-cyber-muted text-sm leading-relaxed">
             {lang === 'ar' 
               ? 'تتيح هذه البوابة للشركات والشركاء الاستراتيجيين استعراض السير الذاتية، ومستوى الأداء، والشهادات الموثقة لأفضل طلاب الأكاديمية.' 
               : 'Enables corporate sponsors and strategic partners to discover top-performing students, explore their lab outputs, and verify certificates.'}
@@ -77,14 +77,14 @@ const TalentHub = () => {
 
         {/* Filters Controls */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-4 mb-10 items-center">
-          <div className="md:col-span-6 p-3 rounded-xl glass border border-[#3A506B]/20 flex items-center space-x-2 rtl:space-x-reverse bg-[#F6EFE3] dark:bg-black/20">
-            <Search className="text-slate-600 dark:text-slate-400 dark:text-cyber-muted" size={16} />
+          <div className="md:col-span-6 p-3 rounded-xl glass border border-[#1E4D3B]/20 flex items-center space-x-2 rtl:space-x-reverse bg-[#F6EFE3] dark:bg-black/20">
+            <Search className="text-[#4A3F33] dark:text-[#A08B6D] dark:text-cyber-muted" size={16} />
             <input
               type="text"
               placeholder={lang === 'ar' ? 'ابحث بالاسم أو المهارات (مثال: C++, ROS2)...' : 'Search by name or skills (e.g. C++, ROS2)...'}
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="bg-transparent border-none outline-none text-xs flex-1 text-[#1e3a5f] dark:text-white"
+              className="bg-transparent border-none outline-none text-xs flex-1 text-[#1E4D3B] dark:text-white"
             />
           </div>
 
@@ -95,8 +95,8 @@ const TalentHub = () => {
                 onClick={() => setTrackFilter(track)}
                 className={`px-3 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-all border duration-150 ${
                   trackFilter === track
-                    ? 'bg-gradient-to-r from-[#00E5FF] to-[#B4552D] text-black border-[#B4552D]'
-                    : 'bg-[#F6EFE3]/5 dark:bg-black/20 text-slate-600 dark:text-cyber-muted border-[#3A506B]/20 dark:border-white/5 hover:border-[#C99B2F]'
+                    ? 'bg-gradient-to-r from-[#C99B2F] to-[#B4552D] text-black border-[#B4552D]'
+                    : 'bg-[#F6EFE3]/5 dark:bg-black/20 text-[#4A3F33] dark:text-cyber-muted border-[#1E4D3B]/20 dark:border-white/5 hover:border-[#C99B2F]'
                 }`}
               >
                 {track === 'all' && (lang === 'ar' ? 'الكل' : 'All Candidates')}
@@ -119,23 +119,23 @@ const TalentHub = () => {
                 onClick={() => setSelectedStudent(student)}
                 className={`p-6 rounded-xl border transition-spring cursor-pointer flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 ${
                   selectedStudent?.id === student.id
-                    ? 'border-[#00E5FF] bg-[#00E5FF]/5'
-                    : 'border-[#3A506B]/20 dark:border-white/5 bg-[#F6EFE3] dark:bg-black/20 hover:border-[#3A506B]/40'
+                    ? 'border-[#C99B2F] bg-[#C99B2F]/5'
+                    : 'border-[#1E4D3B]/20 dark:border-white/5 bg-[#F6EFE3] dark:bg-black/20 hover:border-[#1E4D3B]/40'
                 }`}
               >
                 <div className="text-right rtl:text-right ltr:text-left">
                   <div className="flex items-center gap-2 mb-1.5 flex-wrap">
-                    <h3 className="text-base font-extrabold text-[#1e3a5f] dark:text-white">{student.name}</h3>
-                    <span className="text-[9px] font-mono font-bold bg-[#00E5FF]/10 text-[#00E5FF] px-2 py-0.5 rounded border border-[#00E5FF]/20 uppercase">
+                    <h3 className="text-base font-extrabold text-[#1E4D3B] dark:text-white">{student.name}</h3>
+                    <span className="text-[9px] font-mono font-bold bg-[#C99B2F]/10 text-[#C99B2F] px-2 py-0.5 rounded border border-[#C99B2F]/20 uppercase">
                       {student.trackLabel}
                     </span>
                   </div>
 
-                  <p className="text-xs text-slate-500 dark:text-cyber-muted line-clamp-1 mb-3">{student.bio}</p>
+                  <p className="text-xs text-[#6B5D4F] dark:text-cyber-muted line-clamp-1 mb-3">{student.bio}</p>
 
                   <div className="flex flex-wrap gap-1.5">
                     {student.skills.map(skill => (
-                      <span key={skill} className="px-2 py-0.5 rounded bg-[#EFE3CB] dark:bg-[#F6EFE3]/5 border border-[#C9A86A] dark:border-white/5 text-[9px] font-mono text-slate-500 dark:text-cyber-muted">
+                      <span key={skill} className="px-2 py-0.5 rounded bg-[#EFE3CB] dark:bg-[#F6EFE3]/5 border border-[#C9A86A] dark:border-white/5 text-[9px] font-mono text-[#6B5D4F] dark:text-cyber-muted">
                         {skill}
                       </span>
                     ))}
@@ -143,8 +143,8 @@ const TalentHub = () => {
                 </div>
 
                 <div className="flex items-center space-x-2 shrink-0">
-                  <GraduationCap size={18} className="text-slate-600 dark:text-slate-400 dark:text-cyber-muted" />
-                  <span className="text-xs font-mono font-bold text-slate-600 dark:text-cyber-muted">
+                  <GraduationCap size={18} className="text-[#4A3F33] dark:text-[#A08B6D] dark:text-cyber-muted" />
+                  <span className="text-xs font-mono font-bold text-[#4A3F33] dark:text-cyber-muted">
                     GPA: {student.gpa.split(' ')[0]}
                   </span>
                 </div>
@@ -153,28 +153,28 @@ const TalentHub = () => {
           </div>
 
           {/* Detailed Resume Portfolio (Right/col-span-5) */}
-          <div className="lg:col-span-5 p-6 rounded-2xl glass border border-[#3A506B]/20 bg-[#0b132b]/30 space-y-6">
+          <div className="lg:col-span-5 p-6 rounded-2xl glass border border-[#1E4D3B]/20 bg-[#171310]/30 space-y-6">
             {selectedStudent ? (
               <div className="space-y-6 text-right rtl:text-right ltr:text-left">
                 
                 {/* Header */}
-                <div className="border-b border-[#3A506B]/20 pb-4">
-                  <div className="w-16 h-16 rounded-full bg-[#00E5FF]/10 border border-[#00E5FF]/20 text-[#00E5FF] font-bold flex items-center justify-center text-xl font-sans font-bold tracking-tight mb-3">
+                <div className="border-b border-[#1E4D3B]/20 pb-4">
+                  <div className="w-16 h-16 rounded-full bg-[#C99B2F]/10 border border-[#C99B2F]/20 text-[#C99B2F] font-bold flex items-center justify-center text-xl font-sans font-bold tracking-tight mb-3">
                     {selectedStudent.name[0]}
                   </div>
-                  <h3 className="text-lg font-black text-[#1e3a5f] dark:text-white font-sans font-bold tracking-tight">{selectedStudent.name}</h3>
-                  <span className="text-xs font-mono text-[#00E5FF]">{selectedStudent.trackLabel}</span>
+                  <h3 className="text-lg font-black text-[#1E4D3B] dark:text-white font-sans font-bold tracking-tight">{selectedStudent.name}</h3>
+                  <span className="text-xs font-mono text-[#C99B2F]">{selectedStudent.trackLabel}</span>
                 </div>
 
                 {/* Bio / Email */}
                 <div className="space-y-3 text-xs">
                   <div>
-                    <span className="text-slate-600 dark:text-slate-400 dark:text-[#8A99AD] block uppercase text-[9px] tracking-wider mb-0.5">{lang === 'ar' ? 'نبذة تعريفية' : 'About Candidate'}</span>
-                    <p className="text-[#2d507b] dark:text-cyber-text leading-relaxed">{selectedStudent.bio}</p>
+                    <span className="text-[#4A3F33] dark:text-[#A08B6D] dark:text-[#A08B6D] block uppercase text-[9px] tracking-wider mb-0.5">{lang === 'ar' ? 'نبذة تعريفية' : 'About Candidate'}</span>
+                    <p className="text-[#1E4D3B] dark:text-cyber-text leading-relaxed">{selectedStudent.bio}</p>
                   </div>
 
-                  <div className="flex items-center gap-1.5 text-slate-600 dark:text-cyber-muted">
-                    <Mail size={14} className="text-[#00E5FF]" />
+                  <div className="flex items-center gap-1.5 text-[#4A3F33] dark:text-cyber-muted">
+                    <Mail size={14} className="text-[#C99B2F]" />
                     <span className="font-mono">{selectedStudent.email}</span>
                   </div>
                 </div>
@@ -187,18 +187,18 @@ const TalentHub = () => {
                   </div>
                   <div>
                     <span className="text-white/40 block text-[9px]">COMPLETED LABS:</span>
-                    <span className="text-[#00FF87] font-bold">{selectedStudent.completedLabs} Units</span>
+                    <span className="text-[#C99B2F] font-bold">{selectedStudent.completedLabs} Units</span>
                   </div>
                 </div>
 
                 {/* Verifiable Credentials */}
-                <div className="p-4 rounded-xl border border-[#00E5FF]/20 bg-[#00E5FF]/5 space-y-3">
-                  <div className="flex items-center gap-2 text-xs font-bold text-[#00E5FF]">
+                <div className="p-4 rounded-xl border border-[#C99B2F]/20 bg-[#C99B2F]/5 space-y-3">
+                  <div className="flex items-center gap-2 text-xs font-bold text-[#C99B2F]">
                     <Award size={16} />
                     <span>{lang === 'ar' ? 'شهادة التخرج الإلكترونية الموثقة' : 'Verifiable Digital Credential'}</span>
                   </div>
 
-                  <div className="text-[10px] font-mono text-slate-500 dark:text-cyber-muted space-y-1 text-left" style={{ direction: 'ltr' }}>
+                  <div className="text-[10px] font-mono text-[#6B5D4F] dark:text-cyber-muted space-y-1 text-left" style={{ direction: 'ltr' }}>
                     <div>ISSUER: GROUPE INNOVATION TECHNOLOGIQUE MAROC</div>
                     <div className="truncate">BLOCKCHAIN_HASH: {selectedStudent.certHash}</div>
                     <div className="text-[#2E6B4F] font-bold">STATUS: SIGNED & VALID</div>
@@ -206,9 +206,9 @@ const TalentHub = () => {
 
                   <button
                     onClick={() => toast.info(lang === 'ar' ? `فتح الشهادة الرقمية للمترشح... الرمز: ${selectedStudent.certHash}` : `Opening verifiable document for student... ID: ${selectedStudent.certHash}`)}
-                    className="w-full py-2 bg-white dark:bg-slate-900 border border-[#00E5FF]/20 hover:border-[#00E5FF]/60 text-white rounded-lg text-[10px] font-bold uppercase tracking-wider flex items-center justify-center space-x-1.5 rtl:space-x-reverse transition-all"
+                    className="w-full py-2 bg-white dark:bg-[#171310] border border-[#C99B2F]/20 hover:border-[#C99B2F]/60 text-white rounded-lg text-[10px] font-bold uppercase tracking-wider flex items-center justify-center space-x-1.5 rtl:space-x-reverse transition-all"
                   >
-                    <ExternalLink size={12} className="text-[#00E5FF]" />
+                    <ExternalLink size={12} className="text-[#C99B2F]" />
                     <span>{lang === 'ar' ? 'استعراض مستند الشهادة الموثقة' : 'View Verified Certificate'}</span>
                   </button>
                 </div>
@@ -216,7 +216,7 @@ const TalentHub = () => {
                 {/* Contact button */}
                 <button
                   onClick={() => toast.success(lang === 'ar' ? `تم إرسال طلب تواصل للمترشح ${selectedStudent.name}.` : `Interview request sent to ${selectedStudent.name}.`)}
-                  className="w-full py-3 rounded-xl bg-gradient-to-r from-[#00E5FF] to-[#B4552D] text-black font-black uppercase tracking-wider hover:shadow-glow-cyan transition-all text-center text-xs"
+                  className="w-full py-3 rounded-xl bg-gradient-to-r from-[#C99B2F] to-[#B4552D] text-black font-black uppercase tracking-wider hover:shadow-glow-cyan transition-all text-center text-xs"
                 >
                   <span className="flex items-center justify-center gap-2">
                     <Briefcase size={14} />
@@ -226,7 +226,7 @@ const TalentHub = () => {
 
               </div>
             ) : (
-              <div className="py-16 text-center text-slate-500 dark:text-cyber-muted italic text-xs">
+              <div className="py-16 text-center text-[#6B5D4F] dark:text-cyber-muted italic text-xs">
                 {lang === 'ar'
                   ? 'اختر خريجاً من القائمة الجانبية لاستعراض ملفه الفني، وشهادته الموثقة، والتواصل معه مباشرة.'
                   : 'Select a graduate candidate from the list to view their detailed technical profile.'}

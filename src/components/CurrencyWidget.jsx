@@ -29,34 +29,34 @@ const CurrencyWidget = () => {
   const title = lang === 'ar' ? 'أسعار العملات (USD)' : 'Currency Rates (USD)';
 
   if (loading) return (
-    <div className="glass-card p-4 rounded-xl flex items-center justify-center h-24 bg-[#F6EFE3]/30 dark:bg-gray-800/30 backdrop-blur-md border border-white/20 dark:border-gray-700">
-      <Loader className="animate-spin text-purple-500" />
+    <div className="glass-card p-4 rounded-xl flex items-center justify-center h-24 bg-[#F6EFE3]/30 dark:bg-[#2B2118]/30 backdrop-blur-md border border-white/20 dark:border-[#3A2F24]">
+      <Loader className="animate-spin text-[#B4552D]" />
     </div>
   );
 
   if (error) return (
-    <div className="glass-card p-4 rounded-xl flex items-center justify-center h-24 bg-red-100/30 dark:bg-red-900/30 backdrop-blur-md border border-red-200 dark:border-red-800 text-red-600 dark:text-red-400">
+    <div className="glass-card p-4 rounded-xl flex items-center justify-center h-24 bg-[#F3E6CF]/30 dark:bg-[#1E4D3B]/30 backdrop-blur-md border border-[#EADFC6] dark:border-[#1E4D3B] text-[#B4552D] dark:text-[#C99B2F]">
       <AlertCircle className="mr-2" /> {lang === 'ar' ? 'خطأ في جلب العملات' : 'Error loading rates'}
     </div>
   );
 
   return (
-    <div className="glass-card p-4 rounded-xl bg-[#F6EFE3]/40 dark:bg-gray-800/40 backdrop-blur-md border border-white/20 dark:border-gray-700/50 shadow-lg hover-lift transition-transform">
-      <h4 className="text-xs font-semibold text-gray-500 dark:text-gray-400 mb-2 uppercase tracking-wider flex items-center gap-1">
+    <div className="glass-card p-4 rounded-xl bg-[#F6EFE3]/40 dark:bg-[#2B2118]/40 backdrop-blur-md border border-white/20 dark:border-[#3A2F24]/50 shadow-lg hover-lift transition-transform">
+      <h4 className="text-xs font-semibold text-[#6B5D4F] dark:text-[#A08B6D] mb-2 uppercase tracking-wider flex items-center gap-1">
         <DollarSign size={14} className="text-[#1E4D3B]" /> {title}
       </h4>
       <div className="flex flex-col gap-2">
         <div className="flex items-center justify-between">
-          <span className="font-bold text-gray-700 dark:text-gray-200">EUR</span>
+          <span className="font-bold text-[#3A2F24] dark:text-[#EADFC6]">EUR</span>
           <div className="flex items-center gap-1">
-            <span className="font-mono text-sm text-gray-800 dark:text-white">{rates?.EUR?.toFixed(2)}</span>
-            <ArrowDownRight size={14} className="text-red-500" />
+            <span className="font-mono text-sm text-[#2B2118] dark:text-white">{rates?.EUR?.toFixed(2)}</span>
+            <ArrowDownRight size={14} className="text-[#B4552D]" />
           </div>
         </div>
         <div className="flex items-center justify-between">
-          <span className="font-bold text-gray-700 dark:text-gray-200">GBP</span>
+          <span className="font-bold text-[#3A2F24] dark:text-[#EADFC6]">GBP</span>
           <div className="flex items-center gap-1">
-            <span className="font-mono text-sm text-gray-800 dark:text-white">{rates?.GBP?.toFixed(2)}</span>
+            <span className="font-mono text-sm text-[#2B2118] dark:text-white">{rates?.GBP?.toFixed(2)}</span>
             <ArrowUpRight size={14} className="text-[#1E4D3B]" />
           </div>
         </div>

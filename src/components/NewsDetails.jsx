@@ -59,7 +59,7 @@ export default function NewsDetails() {
         dir={lang === 'ar' ? 'rtl' : 'ltr'}
         className="min-h-[60vh] flex flex-col items-center justify-center p-6 pb-24 text-center overflow-x-hidden"
       >
-        <h2 className="text-2xl font-bold text-red-600 dark:text-red-400 mb-4">
+        <h2 className="text-2xl font-bold text-[#B4552D] dark:text-[#C99B2F] mb-4">
           {txt(lang, 'Article not found', 'المقال غير موجود', 'Article non trouvé', '文章未找到')}
         </h2>
         <button
@@ -78,10 +78,10 @@ export default function NewsDetails() {
     return (
       <div
         dir={lang === 'ar' ? 'rtl' : 'ltr'}
-        className="min-h-screen pt-20 md:pt-32 pb-24 md:pb-20 px-4 flex flex-col items-center justify-center grid-bg text-[#1e3a5f] dark:text-slate-200 overflow-x-hidden"
+        className="min-h-screen pt-20 md:pt-32 pb-24 md:pb-20 px-4 flex flex-col items-center justify-center grid-bg text-[#1E4D3B] dark:text-[#EADFC6] overflow-x-hidden"
       >
-        <div className="max-w-md w-full glass-card p-6 sm:p-10 rounded-3xl text-center shadow-2xl border border-[#E4D5B0] dark:border-slate-800 animate-fade-in-up">
-          <div className="w-20 h-20 sm:w-24 sm:h-24 bg-[#EFE3CB] dark:bg-slate-800 rounded-full flex items-center justify-center mx-auto mb-6 sm:mb-8 shadow-inner" aria-hidden="true">
+        <div className="max-w-md w-full glass-card p-6 sm:p-10 rounded-3xl text-center shadow-2xl border border-[#E4D5B0] dark:border-[#2B2118] animate-fade-in-up">
+          <div className="w-20 h-20 sm:w-24 sm:h-24 bg-[#EFE3CB] dark:bg-[#2B2118] rounded-full flex items-center justify-center mx-auto mb-6 sm:mb-8 shadow-inner" aria-hidden="true">
             <svg className="w-10 h-10 sm:w-12 sm:h-12 text-[#9A4524] dark:text-[#C99B2F]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
             </svg>
@@ -89,7 +89,7 @@ export default function NewsDetails() {
           <h2 className="text-2xl sm:text-3xl font-sans font-bold tracking-tight mb-4">
             {txt(lang, 'Members Only', 'محتوى حصري للأعضاء', 'Membres Uniquement', '仅限会员')}
           </h2>
-          <p className="text-slate-700 dark:text-slate-300 text-sm sm:text-base mb-6 sm:mb-8 leading-relaxed">
+          <p className="text-[#3A2F24] dark:text-[#D9B98A] text-sm sm:text-base mb-6 sm:mb-8 leading-relaxed">
             {txt(lang, 'You must create a free account or log in to read full articles and access the library.', 'يجب عليك تسجيل الدخول أو إنشاء حساب مجاني لتتمكن من قراءة المقالات وتصفح المكتبة.', 'Vous devez créer un compte gratuit ou vous connecter pour lire.', '您必须创建一个免费帐户或登录。')}
           </p>
           <div className="flex flex-col gap-3 sm:gap-4">
@@ -103,14 +103,14 @@ export default function NewsDetails() {
             <button
               type="button"
               onClick={() => navigate('/register')}
-              className="min-h-[48px] bg-white dark:bg-slate-800 text-[#7E3A1E] dark:text-[#C99B2F] border-2 border-[#C9A86A] dark:border-slate-700 py-3.5 sm:py-4 rounded-xl font-bold w-full hover:bg-[#F6EFE3] dark:hover:bg-slate-700 transition-all text-base sm:text-lg"
+              className="min-h-[48px] bg-white dark:bg-[#2B2118] text-[#7E3A1E] dark:text-[#C99B2F] border-2 border-[#C9A86A] dark:border-[#3A2F24] py-3.5 sm:py-4 rounded-xl font-bold w-full hover:bg-[#F6EFE3] dark:hover:bg-[#3A2F24] transition-all text-base sm:text-lg"
             >
               {txt(lang, 'Create Free Account', 'إنشاء حساب مجاني', 'Créer un compte', '创建免费帐户')}
             </button>
             <button
               type="button"
               onClick={() => navigate(-1)}
-              className="min-h-[44px] mt-2 text-slate-600 dark:text-slate-300 hover:text-[#7E3A1E] dark:hover:text-[#C99B2F] text-sm font-semibold transition-colors"
+              className="min-h-[44px] mt-2 text-[#4A3F33] dark:text-[#D9B98A] hover:text-[#7E3A1E] dark:hover:text-[#C99B2F] text-sm font-semibold transition-colors"
             >
               {txt(lang, 'Go Back', 'العودة', 'Retour', '返回')}
             </button>
@@ -125,7 +125,7 @@ export default function NewsDetails() {
   return (
     <div
       dir={lang === 'ar' ? 'rtl' : 'ltr'}
-      className="min-h-screen py-6 pb-24 md:pb-12 px-4 sm:px-6 lg:px-8 grid-bg relative overflow-x-hidden text-[#1e3a5f] dark:text-slate-200 transition-colors duration-300"
+      className="min-h-screen py-6 pb-24 md:pb-12 px-4 sm:px-6 lg:px-8 grid-bg relative overflow-x-hidden text-[#1E4D3B] dark:text-[#EADFC6] transition-colors duration-300"
     >
       <div className="max-w-4xl mx-auto relative z-10 animate-fade-in-up">
 
@@ -133,17 +133,17 @@ export default function NewsDetails() {
           type="button"
           onClick={() => navigate('/news')}
           aria-label={txt(lang, 'Back to News', 'العودة للأخبار', 'Retour aux actualités', '返回新闻')}
-          className="mb-4 sm:mb-6 min-h-[44px] px-2 -ms-2 inline-flex items-center gap-2 text-slate-700 dark:text-slate-300 hover:text-[#7E3A1E] dark:hover:text-[#C99B2F] font-semibold transition-colors w-fit"
+          className="mb-4 sm:mb-6 min-h-[44px] px-2 -ms-2 inline-flex items-center gap-2 text-[#3A2F24] dark:text-[#D9B98A] hover:text-[#7E3A1E] dark:hover:text-[#C99B2F] font-semibold transition-colors w-fit"
         >
           <ChevronLeft size={20} className={lang === 'ar' ? 'rotate-180' : ''} aria-hidden="true" />
           <span>{txt(lang, 'Back to News', 'العودة للأخبار', 'Retour aux actualités', '返回新闻')}</span>
         </button>
 
-        <article className="bg-[#F6EFE3] dark:bg-slate-900 w-full rounded-3xl shadow-2xl flex flex-col overflow-hidden border border-[#C9A86A] dark:border-slate-800">
-          <div className="flex items-center justify-between gap-3 p-4 sm:p-6 border-b border-[#C9A86A] dark:border-slate-800 bg-[#F6EFE3] dark:bg-slate-900/50">
+        <article className="bg-[#F6EFE3] dark:bg-[#171310] w-full rounded-3xl shadow-2xl flex flex-col overflow-hidden border border-[#C9A86A] dark:border-[#2B2118]">
+          <div className="flex items-center justify-between gap-3 p-4 sm:p-6 border-b border-[#C9A86A] dark:border-[#2B2118] bg-[#F6EFE3] dark:bg-[#171310]/50">
             <div className="flex items-center gap-2 min-w-0">
               <ShieldCheck className="text-[#9A4524] dark:text-[#C99B2F] shrink-0" size={22} aria-hidden="true" />
-              <span className="font-bold text-sm sm:text-base text-[#1e3a5f] dark:text-slate-200 truncate">
+              <span className="font-bold text-sm sm:text-base text-[#1E4D3B] dark:text-[#EADFC6] truncate">
                 {txt(lang, 'Official News', 'خبر رسمي', 'Nouvelles officielles', '官方新闻')}
               </span>
             </div>
@@ -153,7 +153,7 @@ export default function NewsDetails() {
                 onClick={handleTranslate}
                 disabled={isTranslating}
                 aria-label={txt(lang, 'Translate article', 'ترجمة المقال', 'Traduire l’article', '翻译文章')}
-                className="min-h-[44px] min-w-[44px] px-3 text-slate-700 dark:text-slate-200 hover:text-[#7E3A1E] dark:hover:text-[#C99B2F] rounded-xl transition-colors bg-[#EFE3CB] dark:bg-slate-800 flex items-center justify-center gap-2 font-bold text-sm disabled:opacity-60"
+                className="min-h-[44px] min-w-[44px] px-3 text-[#3A2F24] dark:text-[#EADFC6] hover:text-[#7E3A1E] dark:hover:text-[#C99B2F] rounded-xl transition-colors bg-[#EFE3CB] dark:bg-[#2B2118] flex items-center justify-center gap-2 font-bold text-sm disabled:opacity-60"
               >
                 {isTranslating ? <Loader2 size={20} className="animate-spin" aria-hidden="true" /> : <Languages size={20} aria-hidden="true" />}
                 <span className="hidden sm:inline">{txt(lang, 'Translate', 'ترجمة فورية', 'Traduire', '翻译')}</span>
@@ -162,14 +162,14 @@ export default function NewsDetails() {
                 type="button"
                 aria-label={txt(lang, 'Copy article link', 'نسخ رابط المقال', 'Copier le lien', '复制链接')}
                 onClick={() => navigator.clipboard.writeText(window.location.href).then(() => toast.success(lang === 'ar' ? 'تم نسخ الرابط' : 'Link copied'))}
-                className="min-h-[44px] min-w-[44px] flex items-center justify-center text-slate-700 dark:text-slate-200 hover:text-[#7E3A1E] dark:hover:text-[#C99B2F] rounded-xl transition-colors bg-[#EFE3CB] dark:bg-slate-800"
+                className="min-h-[44px] min-w-[44px] flex items-center justify-center text-[#3A2F24] dark:text-[#EADFC6] hover:text-[#7E3A1E] dark:hover:text-[#C99B2F] rounded-xl transition-colors bg-[#EFE3CB] dark:bg-[#2B2118]"
               >
                 <Share2 size={20} aria-hidden="true" />
               </button>
             </div>
           </div>
 
-          <div className="p-5 sm:p-8 md:p-12 text-[#1e3a5f] dark:text-slate-200">
+          <div className="p-5 sm:p-8 md:p-12 text-[#1E4D3B] dark:text-[#EADFC6]">
             <div className="flex flex-wrap items-center gap-2.5 sm:gap-4 text-xs sm:text-sm font-semibold mb-5 sm:mb-6">
               {article.date && (
                 <span className="flex items-center gap-1.5 bg-[#EFE3CB]/80 dark:bg-[#2B2118]/30 text-[#2B2118] dark:text-[#C9A86A] px-3 py-1 rounded-full">
@@ -177,18 +177,18 @@ export default function NewsDetails() {
                 </span>
               )}
               {article.category && (
-                <span className="flex items-center gap-1.5 bg-blue-100/80 dark:bg-blue-900/30 text-blue-800 dark:text-blue-300 px-3 py-1 rounded-full">
+                <span className="flex items-center gap-1.5 bg-[#F3E6CF]/80 dark:bg-[#1E4D3B]/30 text-[#1E4D3B] dark:text-[#D9B98A] px-3 py-1 rounded-full">
                   <Tag size={15} aria-hidden="true" /> {article.category}
                 </span>
               )}
               {article.author && (
-                <span className="flex items-center gap-1.5 bg-purple-100/80 dark:bg-purple-900/30 text-purple-800 dark:text-purple-300 px-3 py-1 rounded-full">
+                <span className="flex items-center gap-1.5 bg-[#F3E6CF]/80 dark:bg-[#1E4D3B]/30 text-[#1E4D3B] dark:text-[#D9B98A] px-3 py-1 rounded-full">
                   <User size={15} aria-hidden="true" /> {article.author}
                 </span>
               )}
             </div>
 
-            <h1 className="text-2xl sm:text-3xl md:text-5xl font-sans font-bold tracking-tight mb-6 sm:mb-8 text-[#0B132B] dark:text-white leading-tight break-words">
+            <h1 className="text-2xl sm:text-3xl md:text-5xl font-sans font-bold tracking-tight mb-6 sm:mb-8 text-[#171310] dark:text-white leading-tight break-words">
               {displayTitle}
             </h1>
 
@@ -200,11 +200,11 @@ export default function NewsDetails() {
               />
             )}
 
-            <div className="w-full h-px bg-[#E4D5B0] dark:bg-slate-800 mb-6 sm:mb-8" aria-hidden="true"></div>
+            <div className="w-full h-px bg-[#E4D5B0] dark:bg-[#2B2118] mb-6 sm:mb-8" aria-hidden="true"></div>
 
             <div className="prose dark:prose-invert max-w-none text-base sm:text-lg leading-relaxed space-y-6 quill-content ql-editor break-words overflow-x-auto">
               {(translatedSummary || article.summary_ar || article.summary_en) && (
-                <p className="text-lg sm:text-xl font-medium text-slate-700 dark:text-slate-300 border-s-4 border-[#9A4524] ps-4">
+                <p className="text-lg sm:text-xl font-medium text-[#3A2F24] dark:text-[#D9B98A] border-s-4 border-[#9A4524] ps-4">
                   {translatedSummary || (lang === 'ar' ? article.summary_ar : article.summary_en)}
                 </p>
               )}
@@ -223,34 +223,34 @@ export default function NewsDetails() {
             </div>
 
             {(article.updates || article.additions) && (
-              <div className="mt-10 sm:mt-12 p-5 sm:p-8 bg-[#EFE6D2] dark:bg-slate-800/50 rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-slate-700 break-words">
+              <div className="mt-10 sm:mt-12 p-5 sm:p-8 bg-[#EFE6D2] dark:bg-[#2B2118]/50 rounded-2xl sm:rounded-3xl border border-[#EADFC6] dark:border-[#3A2F24] break-words">
                 {article.updates && (
                   <div className="mb-6">
-                    <h2 className="text-lg sm:text-xl font-bold text-blue-700 dark:text-blue-400 mb-3 flex items-center gap-2">
-                      <span className="p-2 bg-blue-100 dark:bg-blue-900/30 rounded-lg shrink-0" aria-hidden="true"><Calendar size={18} /></span>
+                    <h2 className="text-lg sm:text-xl font-bold text-[#8A3E20] dark:text-[#C99B2F] mb-3 flex items-center gap-2">
+                      <span className="p-2 bg-[#F3E6CF] dark:bg-[#1E4D3B]/30 rounded-lg shrink-0" aria-hidden="true"><Calendar size={18} /></span>
                       <span>{lang === 'ar' ? 'تحديثات للمقال' : 'Article Updates'}</span>
                     </h2>
-                    <div className="text-sm sm:text-base text-slate-700 dark:text-slate-300 whitespace-pre-wrap">{article.updates}</div>
+                    <div className="text-sm sm:text-base text-[#3A2F24] dark:text-[#D9B98A] whitespace-pre-wrap">{article.updates}</div>
                   </div>
                 )}
                 {article.additions && (
-                  <div className="mt-6 border-t border-slate-200 dark:border-slate-700 pt-6">
+                  <div className="mt-6 border-t border-[#EADFC6] dark:border-[#3A2F24] pt-6">
                     <h2 className="text-lg sm:text-xl font-bold text-[#122E22] dark:text-[#2E6B4F] mb-3 flex items-center gap-2">
                       <span className="p-2 bg-[#EDE3C8] dark:bg-[#2B2118]/30 rounded-lg shrink-0" aria-hidden="true"><ShieldCheck size={18} /></span>
                       <span>{lang === 'ar' ? 'إضافات وملاحظات' : 'Additions & Highlights'}</span>
                     </h2>
-                    <div className="text-sm sm:text-base text-slate-700 dark:text-slate-300 whitespace-pre-wrap">{article.additions}</div>
+                    <div className="text-sm sm:text-base text-[#3A2F24] dark:text-[#D9B98A] whitespace-pre-wrap">{article.additions}</div>
                   </div>
                 )}
               </div>
             )}
 
             {article.tags && article.tags.length > 0 && (
-              <div className="mt-10 sm:mt-12 pt-6 sm:pt-8 border-t border-slate-200 dark:border-slate-800 flex flex-wrap gap-2">
+              <div className="mt-10 sm:mt-12 pt-6 sm:pt-8 border-t border-[#EADFC6] dark:border-[#2B2118] flex flex-wrap gap-2">
                 {article.tags.map((tag, i) => (
                   <span
                     key={i}
-                    className="px-3.5 py-2 bg-[#EFE6D2] dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 transition-colors hover:bg-[#F6EFE3] hover:text-[#7E3A1E] dark:hover:text-[#C99B2F] break-words"
+                    className="px-3.5 py-2 bg-[#EFE6D2] dark:bg-[#2B2118] text-[#3A2F24] dark:text-[#D9B98A] rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 transition-colors hover:bg-[#F6EFE3] hover:text-[#7E3A1E] dark:hover:text-[#C99B2F] break-words"
                   >
                     <Tag size={15} aria-hidden="true" /> {tag}
                   </span>

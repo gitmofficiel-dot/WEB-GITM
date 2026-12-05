@@ -60,7 +60,7 @@ const Contact = () => {
             {t('contact.title')}
           </h2>
           <div className="w-20 h-1 bg-gitm-red mx-auto mb-5 md:mb-6" aria-hidden="true"></div>
-          <p className="text-slate-600 dark:text-slate-300 text-base md:text-lg font-medium">
+          <p className="text-[#4A3F33] dark:text-[#D9B98A] text-base md:text-lg font-medium">
             {t('contact.subtitle')}
           </p>
         </div>
@@ -68,16 +68,16 @@ const Contact = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-8 lg:gap-12 items-stretch">
 
           {/* Info Column */}
-          <div className="lg:col-span-5 bg-white dark:bg-gitm-cardDark p-5 sm:p-8 rounded-3xl shadow-soft border border-gray-100 dark:border-gray-800 flex flex-col justify-between overflow-hidden min-w-0">
+          <div className="lg:col-span-5 bg-white dark:bg-gitm-cardDark p-5 sm:p-8 rounded-3xl shadow-soft border border-[#F6EFE3] dark:border-[#2B2118] flex flex-col justify-between overflow-hidden min-w-0">
             <div className="space-y-5 sm:space-y-6">
               <h3 className="text-xl sm:text-2xl font-bold text-gitm-textLight dark:text-white">
                 {t('contact.infoTitle')}
               </h3>
-              <p className="text-slate-600 dark:text-slate-300 text-sm sm:text-base font-medium leading-relaxed">
+              <p className="text-[#4A3F33] dark:text-[#D9B98A] text-sm sm:text-base font-medium leading-relaxed">
                 {t('contact.infoDesc')}
               </p>
 
-              <div className="space-y-5 pt-5 mt-5 border-t border-gray-100 dark:border-gray-800">
+              <div className="space-y-5 pt-5 mt-5 border-t border-[#F6EFE3] dark:border-[#2B2118]">
                 <div className="flex items-center gap-3.5 sm:gap-4 text-gitm-textLight dark:text-white min-w-0">
                   <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-gitm-red/10 flex items-center justify-center text-gitm-red shrink-0" aria-hidden="true">
                     <Mail size={22} />
@@ -120,7 +120,7 @@ const Contact = () => {
           </div>
 
           {/* Form Column */}
-          <div id="contact-form" className="lg:col-span-7 bg-white dark:bg-gitm-cardDark p-5 sm:p-8 rounded-3xl shadow-soft border border-gray-100 dark:border-gray-800 overflow-hidden min-w-0">
+          <div id="contact-form" className="lg:col-span-7 bg-white dark:bg-gitm-cardDark p-5 sm:p-8 rounded-3xl shadow-soft border border-[#F6EFE3] dark:border-[#2B2118] overflow-hidden min-w-0">
             <h3 className="text-xl sm:text-2xl font-bold text-gitm-textLight dark:text-white mb-6 sm:mb-8">
               {t('contact.formTitle')}
             </h3>
@@ -137,7 +137,7 @@ const Contact = () => {
                 <h4 className="text-xl sm:text-2xl font-bold text-gitm-textLight dark:text-white">
                   {lang === 'ar' ? 'تم الإرسال بنجاح' : 'Sent Successfully'}
                 </h4>
-                <p className="text-slate-600 dark:text-slate-300 text-sm sm:text-base max-w-md">
+                <p className="text-[#4A3F33] dark:text-[#D9B98A] text-sm sm:text-base max-w-md">
                   {t('contact.success')}
                 </p>
               </div>
@@ -155,7 +155,7 @@ const Contact = () => {
                     disabled={status === 'sending'}
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full min-h-[48px] px-4 py-3 text-base rounded-xl bg-[#F6EFE3] dark:bg-gray-800/50 border border-gray-300 dark:border-gray-700 focus:border-gitm-red focus:ring-2 focus:ring-gitm-red/30 text-gitm-textLight dark:text-white transition-all outline-none"
+                    className="w-full min-h-[48px] px-4 py-3 text-base rounded-xl bg-[#F6EFE3] dark:bg-[#2B2118]/50 border border-[#D9B98A] dark:border-[#3A2F24] focus:border-gitm-red focus:ring-2 focus:ring-gitm-red/30 text-gitm-textLight dark:text-white transition-all outline-none"
                   />
                 </div>
 
@@ -171,7 +171,7 @@ const Contact = () => {
                     disabled={status === 'sending'}
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full min-h-[48px] px-4 py-3 text-base rounded-xl bg-[#F6EFE3] dark:bg-gray-800/50 border border-gray-300 dark:border-gray-700 focus:border-gitm-red focus:ring-2 focus:ring-gitm-red/30 text-gitm-textLight dark:text-white transition-all outline-none"
+                    className="w-full min-h-[48px] px-4 py-3 text-base rounded-xl bg-[#F6EFE3] dark:bg-[#2B2118]/50 border border-[#D9B98A] dark:border-[#3A2F24] focus:border-gitm-red focus:ring-2 focus:ring-gitm-red/30 text-gitm-textLight dark:text-white transition-all outline-none"
                   />
                 </div>
 
@@ -185,7 +185,7 @@ const Contact = () => {
                     disabled={status === 'sending'}
                     value={formData.subject}
                     onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                    className="w-full min-h-[48px] px-4 py-3 text-base rounded-xl bg-[#F6EFE3] dark:bg-gray-800/50 border border-gray-300 dark:border-gray-700 focus:border-gitm-red focus:ring-2 focus:ring-gitm-red/30 text-gitm-textLight dark:text-white transition-all outline-none"
+                    className="w-full min-h-[48px] px-4 py-3 text-base rounded-xl bg-[#F6EFE3] dark:bg-[#2B2118]/50 border border-[#D9B98A] dark:border-[#3A2F24] focus:border-gitm-red focus:ring-2 focus:ring-gitm-red/30 text-gitm-textLight dark:text-white transition-all outline-none"
                   />
                 </div>
 
@@ -200,14 +200,14 @@ const Contact = () => {
                     disabled={status === 'sending'}
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    className="w-full px-4 py-3 text-base rounded-xl bg-[#F6EFE3] dark:bg-gray-800/50 border border-gray-300 dark:border-gray-700 focus:border-gitm-red focus:ring-2 focus:ring-gitm-red/30 text-gitm-textLight dark:text-white transition-all outline-none resize-none"
+                    className="w-full px-4 py-3 text-base rounded-xl bg-[#F6EFE3] dark:bg-[#2B2118]/50 border border-[#D9B98A] dark:border-[#3A2F24] focus:border-gitm-red focus:ring-2 focus:ring-gitm-red/30 text-gitm-textLight dark:text-white transition-all outline-none resize-none"
                   />
                 </div>
 
                 <button
                   type="submit"
                   disabled={status === 'sending'}
-                  className="w-full min-h-[48px] py-3.5 sm:py-4 px-5 rounded-xl bg-gitm-red hover:bg-red-700 disabled:opacity-70 text-white font-bold text-base sm:text-lg transition-colors flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gitm-red focus-visible:ring-offset-2"
+                  className="w-full min-h-[48px] py-3.5 sm:py-4 px-5 rounded-xl bg-gitm-red hover:bg-[#8A3E20] disabled:opacity-70 text-white font-bold text-base sm:text-lg transition-colors flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gitm-red focus-visible:ring-offset-2"
                 >
                   {status === 'sending' ? (
                     <>

@@ -27,7 +27,7 @@ const Archive = () => {
       desc: t('archive.smartCityDeployDesc'),
       icon: Camera,
       meta: 'STREET_DEPLOY // CASABLANCA_EDGE',
-      color: 'from-indigo-500/20 to-indigo-950/20',
+      color: 'from-[#B4552D]/20 to-[#2B2118]/20',
       badge: 'Edge AI Deployment'
     },
     {
@@ -35,7 +35,7 @@ const Archive = () => {
       desc: t('archive.cloudTelemetryDesc'),
       icon: Terminal,
       meta: 'CONTROL_ROOM // WEBSOCKET_INGEST',
-      color: 'from-purple-500/20 to-purple-950/20',
+      color: 'from-[#B4552D]/20 to-[#2B2118]/20',
       badge: 'Telemetry Command'
     },
     {
@@ -43,7 +43,7 @@ const Archive = () => {
       desc: t('archive.labAIDesc'),
       icon: Layers,
       meta: 'AI_LAB // MODEL_TRAINING',
-      color: 'from-blue-500/20 to-blue-950/20',
+      color: 'from-[#B4552D]/20 to-[#2B2118]/20',
       badge: 'Supercomputing Suite'
     },
     {
@@ -62,11 +62,11 @@ const Archive = () => {
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <h2 className="text-3xl md:text-4xl font-extrabold text-[#0f172a] dark:text-white font-sans font-bold tracking-tight tracking-wide mb-4 uppercase">
+          <h2 className="text-3xl md:text-4xl font-extrabold text-[#171310] dark:text-white font-sans font-bold tracking-tight tracking-wide mb-4 uppercase">
             {t('archive.title')}
           </h2>
           <div className="w-20 h-1 bg-gradient-to-r from-[#2E6B4F] to-[#C99B2F] mx-auto mb-4"></div>
-          <p className="text-slate-600 dark:text-cyber-muted text-sm md:text-base">
+          <p className="text-[#4A3F33] dark:text-cyber-muted text-sm md:text-base">
             {t('archive.subtitle')}
           </p>
         </div>
@@ -88,7 +88,7 @@ const Archive = () => {
                   <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-white/10 dark:from-white/2 to-transparent opacity-40"></div>
                   
                   {/* Central Icon Illustration */}
-                  <div className="p-4 rounded-full bg-white/ dark:bg-slate-900/ dark:bg-black/60 border border-white/10 group-hover:scale-110 transition-transform duration-500">
+                  <div className="p-4 rounded-full bg-white/ dark:bg-[#171310]/ dark:bg-black/60 border border-white/10 group-hover:scale-110 transition-transform duration-500">
                     <ItemIcon className="w-10 h-10 text-[#2E6B4F] group-hover:animate-float" />
                   </div>
 
@@ -105,15 +105,15 @@ const Archive = () => {
 
                 {/* Text Content */}
                 <div className="p-6 text-right rtl:text-right ltr:text-left">
-                  <h3 className="text-base md:text-lg font-bold text-[#1e3a5f] dark:text-white mb-2 group-hover:text-[#173B2C] dark:group-hover:text-[#2E6B4F] transition-colors">
+                  <h3 className="text-base md:text-lg font-bold text-[#1E4D3B] dark:text-white mb-2 group-hover:text-[#173B2C] dark:group-hover:text-[#2E6B4F] transition-colors">
                     {item.title}
                   </h3>
-                  <p className="text-xs md:text-sm text-slate-600 dark:text-cyber-muted leading-relaxed mb-4">
+                  <p className="text-xs md:text-sm text-[#4A3F33] dark:text-cyber-muted leading-relaxed mb-4">
                     {item.desc}
                   </p>
 
                   <div className="flex justify-end pt-2 border-t border-[#E4D5B0] dark:border-white/5">
-                    <button className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-cyber-muted hover:text-[#173B2C] dark:hover:text-[#2E6B4F] transition-colors flex items-center space-x-1 rtl:space-x-reverse">
+                    <button className="text-[10px] font-bold uppercase tracking-wider text-[#6B5D4F] dark:text-cyber-muted hover:text-[#173B2C] dark:hover:text-[#2E6B4F] transition-colors flex items-center space-x-1 rtl:space-x-reverse">
                       <Eye size={12} />
                       <span>{lang === 'ar' ? 'عرض السجل الفني' : 'View Technical Record'}</span>
                     </button>

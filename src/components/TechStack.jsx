@@ -10,9 +10,9 @@ const TechStack = () => {
       id: 'software',
       title: t('tech.categories.software'),
       icon: Globe,
-      color: 'from-blue-500/20 to-indigo-500/5',
-      borderColor: 'border-indigo-500/20',
-      textColor: 'text-indigo-400',
+      color: 'from-[#B4552D]/20 to-[#B4552D]/5',
+      borderColor: 'border-[#B4552D]/20',
+      textColor: 'text-[#C99B2F]',
       items: t('tech.items.software')
     },
     {
@@ -38,7 +38,7 @@ const TechStack = () => {
   return (
     <section id="tech" className="py-24 relative overflow-hidden">
       {/* Background Neon Orbs */}
-      <div className="absolute top-1/4 right-0 w-[400px] h-[400px] bg-indigo-500/5 rounded-full blur-3xl animate-pulse-slow"></div>
+      <div className="absolute top-1/4 right-0 w-[400px] h-[400px] bg-[#B4552D]/5 rounded-full blur-3xl animate-pulse-slow"></div>
 
       <div className="max-w-7xl mx-auto px-6">
         
@@ -89,17 +89,17 @@ const TechStack = () => {
         </div>
 
         {/* Exclusions & Scope Boundary Box */}
-        <div className="max-w-4xl mx-auto p-6 rounded-2xl glass border border-red-500/10 shadow-sm relative overflow-hidden">
+        <div className="max-w-4xl mx-auto p-6 rounded-2xl glass border border-[#B4552D]/10 shadow-sm relative overflow-hidden">
           {/* Subtle warning glow */}
-          <div className="absolute top-0 right-0 w-24 h-24 bg-red-500/5 rounded-full blur-2xl"></div>
+          <div className="absolute top-0 right-0 w-24 h-24 bg-[#B4552D]/5 rounded-full blur-2xl"></div>
 
           <div className="flex flex-col md:flex-row items-center md:items-start space-y-4 md:space-y-0 md:space-x-5 rtl:space-x-reverse">
-            <div className="p-3 rounded-xl bg-red-500/10 text-red-400 flex-shrink-0">
+            <div className="p-3 rounded-xl bg-[#B4552D]/10 text-[#C99B2F] flex-shrink-0">
               <ShieldAlert size={24} className="animate-pulse" />
             </div>
             <div className="text-center md:text-right rtl:text-right ltr:text-left">
               <h4 className="text-sm font-bold text-white font-sans font-bold tracking-tight tracking-wider uppercase mb-1.5 flex items-center justify-center md:justify-start space-x-2 rtl:space-x-reverse">
-                <span className="text-red-400">⛔</span>
+                <span className="text-[#C99B2F]">⛔</span>
                 <span>{t('tech.boundaryTitle')}</span>
               </h4>
               <p className="text-xs md:text-sm text-cyber-muted leading-relaxed">

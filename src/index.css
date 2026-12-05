@@ -333,3 +333,8 @@ body.mobile-drawer-open {
   .animate-marquee { animation: none !important; }
   * { scroll-behavior: auto !important; }
 }
+
+/* Unified card system (Figma): one grid, equal heights, aligned content, newest first via sorted data */
+.gitm-card-grid { align-items: stretch; }
+.gitm-card-grid > * { height: 100%; display: flex; flex-direction: column; }
+.gitm-card-grid > * > * { height: 100%; }

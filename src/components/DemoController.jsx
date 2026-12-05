@@ -42,16 +42,16 @@ const DemoController = () => {
       <div className="flex items-center justify-between border-b border-[#C9A86A] dark:border-white/5 pb-2 mb-3">
         <button 
           onClick={() => setIsCollapsed(true)} 
-          className="text-slate-600 dark:text-slate-400 hover:text-slate-600 dark:hover:text-white transition-colors"
+          className="text-[#4A3F33] dark:text-[#A08B6D] hover:text-[#4A3F33] dark:hover:text-white transition-colors"
         >
           <Minimize2 size={14} />
         </button>
-        <span className="text-[10px] font-bold text-[#1e3a5f] dark:text-white uppercase tracking-wider font-sans font-bold tracking-tight flex items-center space-x-1 rtl:space-x-reverse">
+        <span className="text-[10px] font-bold text-[#1E4D3B] dark:text-white uppercase tracking-wider font-sans font-bold tracking-tight flex items-center space-x-1 rtl:space-x-reverse">
           <span>{t('dashboards.demoControl')}</span>
         </span>
       </div>
 
-      <p className="text-[9px] text-slate-500 dark:text-cyber-muted leading-tight mb-4">
+      <p className="text-[9px] text-[#6B5D4F] dark:text-cyber-muted leading-tight mb-4">
         {t('dashboards.demoDesc')}
       </p>
 
@@ -65,10 +65,10 @@ const DemoController = () => {
               className={`w-full px-3 py-2 rounded-xl text-xs font-semibold text-right rtl:text-right ltr:text-left transition-all flex items-center justify-between border ${
                 isActive
                   ? 'bg-[#173B2C]/10 border-[#173B2C] text-[#173B2C] dark:bg-[#1E4D3B]/10 dark:border-[#1E4D3B] dark:text-[#2E6B4F] shadow-sm'
-                  : 'bg-[#F6EFE3] dark:bg-[#F6EFE3]/5 border-transparent text-[#2d507b] dark:text-cyber-muted hover:bg-[#EFE3CB] dark:hover:bg-[#F6EFE3]/10 hover:text-[#0B132B] dark:hover:text-white'
+                  : 'bg-[#F6EFE3] dark:bg-[#F6EFE3]/5 border-transparent text-[#1E4D3B] dark:text-cyber-muted hover:bg-[#EFE3CB] dark:hover:bg-[#F6EFE3]/10 hover:text-[#171310] dark:hover:text-white'
               }`}
             >
-              <span className="font-mono text-[8px] uppercase tracking-wider text-slate-600 dark:text-slate-400 dark:text-cyber-muted">
+              <span className="font-mono text-[8px] uppercase tracking-wider text-[#4A3F33] dark:text-[#A08B6D] dark:text-cyber-muted">
                 {role.id}
               </span>
               <span className="truncate">{role.label.split(' / ')[0]}</span>

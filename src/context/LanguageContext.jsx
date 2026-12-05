@@ -3,7 +3,7 @@ import { translations, languages } from '../translations/dictionary';
 import { auth } from '../config/firebaseAuth';
 import { onAuthStateChanged, signOut, updateProfile } from 'firebase/auth';
 import { db } from '../config/firebase';
-import { doc, getDoc, setDoc, onSnapshot, collection } from 'firebase/firestore';
+import {doc, getDoc, setDoc, onSnapshot, collection, query, orderBy} from 'firebase/firestore';
 import { useAuth } from './AuthContext';
 import safeStorage from '../utils/safeStorage';
 import deferAfterPaint from '../utils/deferAfterPaint';
@@ -209,7 +209,7 @@ export const LanguageProvider = ({ children }) => {
     unsubNews = onSnapshot(collection(db, 'news'), snap => setNews(snap.docs.map(d => ({id: d.id, ...d.data()}))));
     unsubEvents = onSnapshot(collection(db, 'events'), snap => { setEvents(snap.docs.map(d => ({id: d.id, ...d.data()}))); setEventsLoaded(true); }, () => setEventsLoaded(true));
     unsubGallery = onSnapshot(collection(db, 'gallery'), snap => setGallery(snap.docs.map(d => ({id: d.id, ...d.data()}))));
-    unsubCourses = onSnapshot(collection(db, 'courses'), snap => setCourses(snap.docs.map(d => ({id: d.id, ...d.data()}))));
+    unsubCourses = onSnapshot(query(collection(db, 'courses'), orderBy('createdAt', 'desc')), snap => setCourses(snap.docs.map(d => ({id: d.id, ...d.data()}))));
     unsubPartners = onSnapshot(collection(db, 'partners'), snap => setPartners(snap.docs.map(d => ({id: d.id, ...d.data()}))));
 
     });

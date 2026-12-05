@@ -35,10 +35,10 @@ export default function CertificateGenerator({ studentName, courseName, issueDat
 
       <div 
         ref={certificateRef}
-        className="w-full aspect-[1.414/1] relative rounded-lg overflow-hidden shadow-2xl border-8 border-slate-800 dark:border-[#E4D5B0] bg-[#F6EFE3] dark:bg-slate-900 print:shadow-none print:border-none"
+        className="w-full aspect-[1.414/1] relative rounded-lg overflow-hidden shadow-2xl border-8 border-[#2B2118] dark:border-[#E4D5B0] bg-[#F6EFE3] dark:bg-[#171310] print:shadow-none print:border-none"
       >
         {/* Certificate Background Pattern */}
-        <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'radial-gradient(circle at 2px 2px, #0f172a 1px, transparent 0)', backgroundSize: '24px 24px' }}></div>
+        <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'radial-gradient(circle at 2px 2px, #171310 1px, transparent 0)', backgroundSize: '24px 24px' }}></div>
         <div className="absolute top-0 right-0 w-64 h-64 bg-[#1E4D3B]/20 rounded-full blur-3xl -mr-20 -mt-20"></div>
         <div className="absolute bottom-0 left-0 w-64 h-64 bg-[#B4552D]/20 rounded-full blur-3xl -ml-20 -mb-20"></div>
         
@@ -52,32 +52,32 @@ export default function CertificateGenerator({ studentName, courseName, issueDat
             <Award className="w-10 h-10 text-white -rotate-45" />
           </div>
 
-          <h1 className="text-4xl md:text-5xl font-black font-sans font-bold tracking-tight text-[#1e3a5f] dark:text-white uppercase tracking-widest mb-2">
+          <h1 className="text-4xl md:text-5xl font-black font-sans font-bold tracking-tight text-[#1E4D3B] dark:text-white uppercase tracking-widest mb-2">
             Certificate
           </h1>
           <h2 className="text-xl md:text-2xl text-[#173B2C] dark:text-[#C99B2F] tracking-wider mb-8 uppercase font-bold">
             of Completion
           </h2>
 
-          <p className="text-slate-500 dark:text-slate-400 mb-2 italic">This is to certify that</p>
-          <h3 className="text-3xl md:text-4xl font-bold text-[#1e3a5f] dark:text-white mb-6 border-b-2 border-[#C9A86A] dark:border-slate-700 pb-2 px-12">
+          <p className="text-[#6B5D4F] dark:text-[#A08B6D] mb-2 italic">This is to certify that</p>
+          <h3 className="text-3xl md:text-4xl font-bold text-[#1E4D3B] dark:text-white mb-6 border-b-2 border-[#C9A86A] dark:border-[#3A2F24] pb-2 px-12">
             {studentName}
           </h3>
 
-          <p className="text-slate-500 dark:text-slate-400 mb-2 italic">has successfully completed the course</p>
+          <p className="text-[#6B5D4F] dark:text-[#A08B6D] mb-2 italic">has successfully completed the course</p>
           <h4 className="text-2xl font-bold text-[#9A4524] dark:text-[#C99B2F] mb-10 max-w-lg">
             {courseName}
           </h4>
 
           <div className="flex justify-between w-full max-w-xl px-12 mt-auto">
             <div className="flex flex-col items-center">
-              <span className="text-[#1e3a5f] dark:text-white font-bold border-b border-slate-400 pb-1 w-32">{issueDate}</span>
-              <span className="text-xs text-slate-500 uppercase tracking-wider mt-2">Issue Date</span>
+              <span className="text-[#1E4D3B] dark:text-white font-bold border-b border-[#A08B6D] pb-1 w-32">{issueDate}</span>
+              <span className="text-xs text-[#6B5D4F] uppercase tracking-wider mt-2">Issue Date</span>
             </div>
             
             <div className="flex flex-col items-center">
-              <span className="text-[#1e3a5f] dark:text-white font-bold border-b border-slate-400 pb-1 w-32 font-signature text-xl">Dr. Youssef</span>
-              <span className="text-xs text-slate-500 uppercase tracking-wider mt-2">GITM President</span>
+              <span className="text-[#1E4D3B] dark:text-white font-bold border-b border-[#A08B6D] pb-1 w-32 font-signature text-xl">Dr. Youssef</span>
+              <span className="text-xs text-[#6B5D4F] uppercase tracking-wider mt-2">GITM President</span>
             </div>
           </div>
         </div>
@@ -92,7 +92,7 @@ export default function CertificateGenerator({ studentName, courseName, issueDat
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Enter your email to receive the certificate" 
-              className="flex-1 px-4 py-3 rounded-xl border border-[#C99B2F] dark:border-slate-700 bg-[#F6EFE3] dark:bg-slate-800 text-[#0B132B] dark:text-white outline-none focus:border-[#1E4D3B]"
+              className="flex-1 px-4 py-3 rounded-xl border border-[#C99B2F] dark:border-[#3A2F24] bg-[#F6EFE3] dark:bg-[#2B2118] text-[#171310] dark:text-white outline-none focus:border-[#1E4D3B]"
             />
             <button type="submit" disabled={isSending} className="btn-primary px-6 py-3 rounded-xl font-bold flex items-center justify-center gap-2 whitespace-nowrap disabled:opacity-50">
               {isSending ? <Loader className="animate-spin w-5 h-5" /> : <Mail size={18} />} 
@@ -107,7 +107,7 @@ export default function CertificateGenerator({ studentName, courseName, issueDat
       </div>
       
       <div className="flex gap-4 mt-2">
-        <button className="btn-glass px-6 py-3 rounded-xl font-bold flex items-center gap-2 text-[#2d507b] dark:text-white">
+        <button className="btn-glass px-6 py-3 rounded-xl font-bold flex items-center gap-2 text-[#1E4D3B] dark:text-white">
           <Share2 size={18} /> Share to LinkedIn
         </button>
       </div>

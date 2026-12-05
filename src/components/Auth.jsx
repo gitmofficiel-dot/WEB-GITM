@@ -50,11 +50,11 @@ const Auth = () => {
       <div className="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-8 items-stretch">
 
         {/* Core Form Card */}
-        <div className="lg:col-span-6 p-5 sm:p-8 rounded-2xl bg-white/95 dark:bg-slate-900/90 backdrop-blur-md border border-slate-200 dark:border-slate-800 flex flex-col justify-between relative overflow-hidden shadow-xl">
+        <div className="lg:col-span-6 p-5 sm:p-8 rounded-2xl bg-white/95 dark:bg-[#171310]/90 backdrop-blur-md border border-[#EADFC6] dark:border-[#2B2118] flex flex-col justify-between relative overflow-hidden shadow-xl">
           <div className="absolute -top-24 -left-24 w-48 h-48 rounded-full bg-[#1E4D3B]/5 blur-3xl pointer-events-none" />
 
           <div>
-            <h1 className="text-xl md:text-2xl font-black text-[#1e3a5f] dark:text-white mb-2 font-sans tracking-tight text-start">
+            <h1 className="text-xl md:text-2xl font-black text-[#1E4D3B] dark:text-white mb-2 font-sans tracking-tight text-start">
               {mode === 'login' && t('auth.loginTitle')}
               {mode === 'register' && t('auth.registerTitle')}
               {mode === 'forgot' && t('auth.forgotPassword')}
@@ -62,7 +62,7 @@ const Auth = () => {
             <div className="w-16 h-1 bg-gradient-to-r from-[#1E4D3B] to-[#B4552D] mb-6 md:mb-8 rounded-full" />
 
             {error && (
-              <div className="mb-4 p-3 rounded-xl bg-red-500/10 border border-red-500/25 text-red-600 dark:text-red-400 text-xs sm:text-sm font-bold text-center">
+              <div className="mb-4 p-3 rounded-xl bg-[#B4552D]/10 border border-[#B4552D]/25 text-[#B4552D] dark:text-[#C99B2F] text-xs sm:text-sm font-bold text-center">
                 {error}
               </div>
             )}
@@ -70,51 +70,51 @@ const Auth = () => {
             <form onSubmit={handleAction} className="space-y-4 text-start">
               {mode === 'register' && (
                 <div className="space-y-1.5">
-                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
+                  <label className="block text-xs font-bold text-[#3A2F24] dark:text-[#D9B98A] uppercase tracking-wider">
                     {t('auth.name')}
                   </label>
                   <div className="relative">
-                    <User className="absolute start-3.5 top-1/2 -translate-y-1/2 text-slate-500 dark:text-slate-400 w-4 h-4 pointer-events-none" />
+                    <User className="absolute start-3.5 top-1/2 -translate-y-1/2 text-[#6B5D4F] dark:text-[#A08B6D] w-4 h-4 pointer-events-none" />
                     <input
                       type="text"
                       required
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      className="w-full min-h-[48px] ps-10 pe-4 py-3 rounded-xl bg-[#F6EFE3] dark:bg-slate-800/80 border border-slate-300 dark:border-slate-700 focus:border-[#173B2C] dark:focus:border-[#2E6B4F] text-[#0B132B] dark:text-white text-base md:text-sm focus:outline-none focus:ring-2 focus:ring-[#B4552D]/25 transition-all"
+                      className="w-full min-h-[48px] ps-10 pe-4 py-3 rounded-xl bg-[#F6EFE3] dark:bg-[#2B2118]/80 border border-[#D9B98A] dark:border-[#3A2F24] focus:border-[#173B2C] dark:focus:border-[#2E6B4F] text-[#171310] dark:text-white text-base md:text-sm focus:outline-none focus:ring-2 focus:ring-[#B4552D]/25 transition-all"
                     />
                   </div>
                 </div>
               )}
 
               <div className="space-y-1.5">
-                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
+                <label className="block text-xs font-bold text-[#3A2F24] dark:text-[#D9B98A] uppercase tracking-wider">
                   {t('auth.email')}
                 </label>
                 <div className="relative">
-                  <Mail className="absolute start-3.5 top-1/2 -translate-y-1/2 text-slate-500 dark:text-slate-400 w-4 h-4 pointer-events-none" />
+                  <Mail className="absolute start-3.5 top-1/2 -translate-y-1/2 text-[#6B5D4F] dark:text-[#A08B6D] w-4 h-4 pointer-events-none" />
                   <input
                     type="email"
                     required
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full min-h-[48px] ps-10 pe-4 py-3 rounded-xl bg-[#F6EFE3] dark:bg-slate-800/80 border border-slate-300 dark:border-slate-700 focus:border-[#173B2C] dark:focus:border-[#2E6B4F] text-[#0B132B] dark:text-white text-base md:text-sm focus:outline-none focus:ring-2 focus:ring-[#B4552D]/25 transition-all"
+                    className="w-full min-h-[48px] ps-10 pe-4 py-3 rounded-xl bg-[#F6EFE3] dark:bg-[#2B2118]/80 border border-[#D9B98A] dark:border-[#3A2F24] focus:border-[#173B2C] dark:focus:border-[#2E6B4F] text-[#171310] dark:text-white text-base md:text-sm focus:outline-none focus:ring-2 focus:ring-[#B4552D]/25 transition-all"
                   />
                 </div>
               </div>
 
               {mode !== 'forgot' && (
                 <div className="space-y-1.5">
-                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
+                  <label className="block text-xs font-bold text-[#3A2F24] dark:text-[#D9B98A] uppercase tracking-wider">
                     {t('auth.password')}
                   </label>
                   <div className="relative">
-                    <Lock className="absolute start-3.5 top-1/2 -translate-y-1/2 text-slate-500 dark:text-slate-400 w-4 h-4 pointer-events-none" />
+                    <Lock className="absolute start-3.5 top-1/2 -translate-y-1/2 text-[#6B5D4F] dark:text-[#A08B6D] w-4 h-4 pointer-events-none" />
                     <input
                       type="password"
                       required
                       value={formData.password}
                       onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-                      className="w-full min-h-[48px] ps-10 pe-4 py-3 rounded-xl bg-[#F6EFE3] dark:bg-slate-800/80 border border-slate-300 dark:border-slate-700 focus:border-[#173B2C] dark:focus:border-[#2E6B4F] text-[#0B132B] dark:text-white text-base md:text-sm focus:outline-none focus:ring-2 focus:ring-[#B4552D]/25 transition-all"
+                      className="w-full min-h-[48px] ps-10 pe-4 py-3 rounded-xl bg-[#F6EFE3] dark:bg-[#2B2118]/80 border border-[#D9B98A] dark:border-[#3A2F24] focus:border-[#173B2C] dark:focus:border-[#2E6B4F] text-[#171310] dark:text-white text-base md:text-sm focus:outline-none focus:ring-2 focus:ring-[#B4552D]/25 transition-all"
                     />
                   </div>
                 </div>
@@ -122,7 +122,7 @@ const Auth = () => {
 
               <button
                 type="submit"
-                className="w-full min-h-[48px] py-3.5 px-4 rounded-xl bg-gradient-to-r from-[#173B2C] to-[#B4552D] dark:from-[#2E6B4F] dark:to-[#C99B2F] text-white dark:text-slate-950 text-sm font-bold tracking-wide transition-all hover:shadow-lg active:scale-[0.98] flex items-center justify-center gap-2"
+                className="w-full min-h-[48px] py-3.5 px-4 rounded-xl bg-gradient-to-r from-[#173B2C] to-[#B4552D] dark:from-[#2E6B4F] dark:to-[#C99B2F] text-white dark:text-[#171310] text-sm font-bold tracking-wide transition-all hover:shadow-lg active:scale-[0.98] flex items-center justify-center gap-2"
               >
                 <span>{mode === 'login' ? t('auth.loginBtn') : mode === 'register' ? t('auth.registerBtn') : t('auth.forgotPassword')}</span>
               </button>
@@ -130,7 +130,7 @@ const Auth = () => {
           </div>
 
           {/* Footer switches (>=44px touch targets) */}
-          <div className="mt-6 pt-4 border-t border-slate-200 dark:border-slate-800 text-center text-sm space-y-1">
+          <div className="mt-6 pt-4 border-t border-[#EADFC6] dark:border-[#2B2118] text-center text-sm space-y-1">
             {mode === 'login' ? (
               <>
                 <button
@@ -144,7 +144,7 @@ const Auth = () => {
                   <button
                     type="button"
                     onClick={() => setMode('forgot')}
-                    className="min-h-[44px] px-3 text-slate-600 dark:text-slate-300 hover:text-[#173B2C] dark:hover:text-white transition-colors inline-flex items-center justify-center"
+                    className="min-h-[44px] px-3 text-[#4A3F33] dark:text-[#D9B98A] hover:text-[#173B2C] dark:hover:text-white transition-colors inline-flex items-center justify-center"
                   >
                     {t('auth.forgotPassword')}
                   </button>
@@ -163,7 +163,7 @@ const Auth = () => {
         </div>
 
         {/* Instant Demo Accounts Roster */}
-        <div className="lg:col-span-6 p-5 sm:p-8 rounded-2xl bg-slate-900 border border-slate-800 flex flex-col justify-between relative overflow-hidden shadow-xl">
+        <div className="lg:col-span-6 p-5 sm:p-8 rounded-2xl bg-[#171310] border border-[#2B2118] flex flex-col justify-between relative overflow-hidden shadow-xl">
           <div className="absolute top-0 right-0 w-32 h-32 bg-[#B4552D]/5 rounded-full blur-3xl pointer-events-none" />
 
           <div>
@@ -171,7 +171,7 @@ const Auth = () => {
               <KeyRound size={20} className="text-[#C99B2F] animate-pulse shrink-0" />
               <span>معاينة فورية (Demo Logins)</span>
             </h2>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed mb-5 text-start">
+            <p className="text-xs sm:text-sm text-[#D9B98A] leading-relaxed mb-5 text-start">
               اضغط على أي حساب تجريبي أدناه لتسجيل الدخول الفوري والاطلاع المباشر على لوحات التحكم والوظائف المدمجة.
             </p>
 
@@ -186,7 +186,7 @@ const Auth = () => {
                   <span className="text-sm font-bold text-white group-hover:text-[#C99B2F] transition-colors break-words">
                     {account.name}
                   </span>
-                  <span className="text-xs text-slate-300 font-mono truncate mt-1 w-full" dir="ltr">
+                  <span className="text-xs text-[#D9B98A] font-mono truncate mt-1 w-full" dir="ltr">
                     {account.email}
                   </span>
                   <span className="text-xs text-[#C99B2F] uppercase tracking-wider font-bold mt-2.5 flex items-center justify-between w-full">
@@ -198,7 +198,7 @@ const Auth = () => {
             </div>
           </div>
 
-          <div className="p-3.5 mt-6 rounded-xl bg-[#B4552D]/10 border border-[#B4552D]/20 text-xs text-slate-300 font-mono text-left" dir="ltr">
+          <div className="p-3.5 mt-6 rounded-xl bg-[#B4552D]/10 border border-[#B4552D]/20 text-xs text-[#D9B98A] font-mono text-left" dir="ltr">
             [SYS] Local storage synced. Authentication token: DEMO_PERSISTENT_KEY.
           </div>
         </div>

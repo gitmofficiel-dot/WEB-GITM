@@ -38,7 +38,7 @@ export default function LocationMap({ lat, lng, title, locationName }) {
     : "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png";
 
   return (
-    <div className="w-full h-full min-h-[300px] rounded-2xl overflow-hidden relative border border-slate-200 dark:border-slate-800 shadow-xl z-0">
+    <div className="w-full h-full min-h-[300px] rounded-2xl overflow-hidden relative border border-[#EADFC6] dark:border-[#2B2118] shadow-xl z-0">
       <MapContainer 
         center={position} 
         zoom={13} 
@@ -51,9 +51,9 @@ export default function LocationMap({ lat, lng, title, locationName }) {
         />
         <Marker position={position}>
           <Popup>
-            <div className={`font-sans font-bold text-slate-800 ${lang === 'ar' ? 'rtl' : 'ltr'}`}>
+            <div className={`font-sans font-bold text-[#2B2118] ${lang === 'ar' ? 'rtl' : 'ltr'}`}>
               <h3 className="text-sm">{title || 'GITM Event'}</h3>
-              <p className="text-xs text-slate-500 font-medium">{locationName || 'Casablanca, Morocco'}</p>
+              <p className="text-xs text-[#6B5D4F] font-medium">{locationName || 'Casablanca, Morocco'}</p>
             </div>
           </Popup>
         </Marker>

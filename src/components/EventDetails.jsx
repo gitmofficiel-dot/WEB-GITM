@@ -40,12 +40,12 @@ export default function EventDetails() {
   if (!eventsLoaded) return (
     <div className="min-h-screen pt-24 px-4 max-w-4xl mx-auto" aria-busy="true">
       <div className="animate-pulse space-y-4">
-        <div className="h-8 w-2/3 bg-gray-200 dark:bg-gray-700 rounded" />
-        <div className="h-64 w-full bg-gray-200 dark:bg-gray-700 rounded-2xl" />
-        <div className="h-4 w-full bg-gray-200 dark:bg-gray-700 rounded" />
-        <div className="h-4 w-5/6 bg-gray-200 dark:bg-gray-700 rounded" />
+        <div className="h-8 w-2/3 bg-[#EADFC6] dark:bg-[#3A2F24] rounded" />
+        <div className="h-64 w-full bg-[#EADFC6] dark:bg-[#3A2F24] rounded-2xl" />
+        <div className="h-4 w-full bg-[#EADFC6] dark:bg-[#3A2F24] rounded" />
+        <div className="h-4 w-5/6 bg-[#EADFC6] dark:bg-[#3A2F24] rounded" />
       </div>
-      <p className="mt-4 text-center text-gray-500">{txt(lang, 'Loading event…', 'جارٍ تحميل الحدث…', 'Chargement de l’événement…', '正在加载活动…')}</p>
+      <p className="mt-4 text-center text-[#6B5D4F]">{txt(lang, 'Loading event…', 'جارٍ تحميل الحدث…', 'Chargement de l’événement…', '正在加载活动…')}</p>
     </div>
   );
   if (!ev) {
@@ -54,7 +54,7 @@ export default function EventDetails() {
         dir={lang === 'ar' ? 'rtl' : 'ltr'}
         className="min-h-[60vh] flex flex-col items-center justify-center p-6 pb-24 text-center overflow-x-hidden"
       >
-        <h2 className="text-2xl font-bold text-red-600 dark:text-red-400 mb-4">
+        <h2 className="text-2xl font-bold text-[#B4552D] dark:text-[#C99B2F] mb-4">
           {txt(lang, 'Event not found', 'الفعالية غير موجودة', 'Événement non trouvé', '事件未找到')}
         </h2>
         <button
@@ -111,7 +111,7 @@ export default function EventDetails() {
   return (
     <div
       dir={lang === 'ar' ? 'rtl' : 'ltr'}
-      className="min-h-screen py-6 pb-24 md:pb-12 px-4 sm:px-6 lg:px-8 grid-bg relative overflow-x-hidden text-[#1e3a5f] dark:text-slate-200 transition-colors duration-300"
+      className="min-h-screen py-6 pb-24 md:pb-12 px-4 sm:px-6 lg:px-8 grid-bg relative overflow-x-hidden text-[#1E4D3B] dark:text-[#EADFC6] transition-colors duration-300"
     >
 
       <div className="max-w-5xl mx-auto relative z-10 animate-fade-in-up">
@@ -120,25 +120,25 @@ export default function EventDetails() {
           type="button"
           onClick={() => navigate('/events')}
           aria-label={txt(lang, 'Back to Events', 'العودة للفعاليات', 'Retour', '返回')}
-          className="mb-4 sm:mb-6 min-h-[44px] px-2 -ms-2 inline-flex items-center gap-2 text-slate-700 dark:text-slate-300 hover:text-[#7E3A1E] dark:hover:text-[#C99B2F] font-semibold transition-colors w-fit"
+          className="mb-4 sm:mb-6 min-h-[44px] px-2 -ms-2 inline-flex items-center gap-2 text-[#3A2F24] dark:text-[#D9B98A] hover:text-[#7E3A1E] dark:hover:text-[#C99B2F] font-semibold transition-colors w-fit"
         >
           <ChevronLeft size={20} className={lang === 'ar' ? 'rotate-180' : ''} aria-hidden="true" />
           <span>{txt(lang, 'Back to Events', 'العودة للفعاليات', 'Retour', '返回')}</span>
         </button>
 
-        <div className="bg-[#F6EFE3] dark:bg-slate-900 w-full rounded-3xl shadow-2xl border border-[#C9A86A] dark:border-slate-800 overflow-hidden">
+        <div className="bg-[#F6EFE3] dark:bg-[#171310] w-full rounded-3xl shadow-2xl border border-[#C9A86A] dark:border-[#2B2118] overflow-hidden">
           <div className="relative h-56 sm:h-96 w-full overflow-hidden">
             {viewDetailsEvent.image ? (
     <img src={viewDetailsEvent.image} alt={eventTitle || 'Event Cover'} className="w-full h-full object-cover" />
   ) : (
-    <div className="w-full h-full bg-gradient-to-br from-[#7E3A1E] via-[#9A4524] to-blue-800" aria-hidden="true" />
+    <div className="w-full h-full bg-gradient-to-br from-[#7E3A1E] via-[#9A4524] to-[#1E4D3B]" aria-hidden="true" />
   )}
-            <div className="absolute inset-0 bg-gradient-to-t from-[#F6EFE3] via-[#F6EFE3]/60 dark:from-slate-900 dark:via-slate-900/60 to-transparent" aria-hidden="true" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#F6EFE3] via-[#F6EFE3]/60 dark:from-[#171310] dark:via-[#171310]/60 to-transparent" aria-hidden="true" />
             <div className="absolute bottom-4 sm:bottom-6 inset-x-4 sm:inset-x-6">
               <span className="inline-block px-3 py-1 bg-[#9A4524] text-white rounded-full text-xs font-bold uppercase shadow-lg">
                 {viewDetailsEvent.type || (viewDetailsEvent.scope ? txt(lang, 'Competition', 'مسابقة', 'Compétition', '竞赛') : 'Event')}
               </span>
-              <h1 className="text-2xl sm:text-3xl md:text-5xl font-sans font-bold tracking-tight text-[#0B132B] dark:text-white mt-2.5 sm:mt-3 break-words">
+              <h1 className="text-2xl sm:text-3xl md:text-5xl font-sans font-bold tracking-tight text-[#171310] dark:text-white mt-2.5 sm:mt-3 break-words">
                 {eventTitle}
               </h1>
             </div>
@@ -148,57 +148,57 @@ export default function EventDetails() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
               <div className="md:col-span-2 space-y-6 min-w-0">
                 <div>
-                  <h2 className="text-lg sm:text-xl font-bold mb-3 flex items-center gap-2 text-[#1e3a5f] dark:text-white">
+                  <h2 className="text-lg sm:text-xl font-bold mb-3 flex items-center gap-2 text-[#1E4D3B] dark:text-white">
                     <Megaphone className="text-[#9A4524] dark:text-[#C99B2F] shrink-0" aria-hidden="true" />
                     <span>{txt(lang, 'About The Event', 'حول الفعالية', 'À propos', '关于')}</span>
                   </h2>
-                  <p className="text-slate-700 dark:text-slate-300 leading-relaxed text-base sm:text-lg mb-6 break-words">
+                  <p className="text-[#3A2F24] dark:text-[#D9B98A] leading-relaxed text-base sm:text-lg mb-6 break-words">
                     {lang === 'ar' ? viewDetailsEvent.description_ar : viewDetailsEvent.description_en}
                   </p>
 
                   {isHackathon && (
-                    <div className="bg-[#F6EFE3] dark:bg-slate-800/50 p-4 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-700 space-y-5 sm:space-y-6">
-                      <h3 className="font-bold text-base sm:text-lg text-[#1e3a5f] dark:text-white border-b border-slate-200 dark:border-slate-700 pb-2">
+                    <div className="bg-[#F6EFE3] dark:bg-[#2B2118]/50 p-4 sm:p-6 rounded-2xl border border-[#EADFC6] dark:border-[#3A2F24] space-y-5 sm:space-y-6">
+                      <h3 className="font-bold text-base sm:text-lg text-[#1E4D3B] dark:text-white border-b border-[#EADFC6] dark:border-[#3A2F24] pb-2">
                         {lang === 'ar' ? 'معلومات الهاكاثون الشاملة' : 'Comprehensive Hackathon Details'}
                       </h3>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6">
                         <div>
-                          <p className="text-sm text-slate-700 dark:text-slate-200 font-bold mb-2 flex items-center gap-2">
+                          <p className="text-sm text-[#3A2F24] dark:text-[#EADFC6] font-bold mb-2 flex items-center gap-2">
                             <Award size={16} className="text-[#9A4524] dark:text-[#C99B2F] shrink-0" aria-hidden="true" />
                             <span>{lang === 'ar' ? 'الجوائز الكبرى' : 'Grand Prizes'}</span>
                           </p>
-                          <ul className="list-disc list-inside text-slate-700 dark:text-slate-300 space-y-1 text-sm font-medium">
+                          <ul className="list-disc list-inside text-[#3A2F24] dark:text-[#D9B98A] space-y-1 text-sm font-medium">
                             <li>{lang === 'ar' ? 'المركز الأول: 10,000 دولار' : '1st Place: $10,000'}</li>
                             <li>{lang === 'ar' ? 'المركز الثاني: 5,000 دولار' : '2nd Place: $5,000'}</li>
                             <li>{lang === 'ar' ? 'المركز الثالث: 2,500 دولار' : '3rd Place: $2,500'}</li>
                           </ul>
                         </div>
                         <div>
-                          <p className="text-sm text-slate-700 dark:text-slate-200 font-bold mb-2 flex items-center gap-2">
+                          <p className="text-sm text-[#3A2F24] dark:text-[#EADFC6] font-bold mb-2 flex items-center gap-2">
                             <Target size={16} className="text-[#9A4524] dark:text-[#C99B2F] shrink-0" aria-hidden="true" />
                             <span>{lang === 'ar' ? 'مسارات الهاكاثون' : 'Hackathon Tracks'}</span>
                           </p>
-                          <ul className="list-disc list-inside text-slate-700 dark:text-slate-300 space-y-1 text-sm font-medium">
+                          <ul className="list-disc list-inside text-[#3A2F24] dark:text-[#D9B98A] space-y-1 text-sm font-medium">
                             <li>{lang === 'ar' ? 'الذكاء الاصطناعي' : 'Artificial Intelligence'}</li>
                             <li>{lang === 'ar' ? 'المدن الذكية والاستدامة' : 'Smart Cities & Sustainability'}</li>
                             <li>{lang === 'ar' ? 'التقنيات المالية والتعليمية' : 'FinTech & EdTech'}</li>
                           </ul>
                         </div>
                         <div>
-                          <p className="text-sm text-slate-700 dark:text-slate-200 font-bold mb-2 flex items-center gap-2">
-                            <FileText size={16} className="text-blue-600 dark:text-blue-400 shrink-0" aria-hidden="true" />
+                          <p className="text-sm text-[#3A2F24] dark:text-[#EADFC6] font-bold mb-2 flex items-center gap-2">
+                            <FileText size={16} className="text-[#B4552D] dark:text-[#C99B2F] shrink-0" aria-hidden="true" />
                             <span>{lang === 'ar' ? 'شروط التقديم' : 'Submission Rules'}</span>
                           </p>
-                          <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed font-medium">
+                          <p className="text-sm text-[#3A2F24] dark:text-[#D9B98A] leading-relaxed font-medium">
                             {lang === 'ar' ? 'يجب أن يكون المشروع نموذجاً أولياً قابلاً للعمل (MVP). يجب رفع العرض التقديمي (Pitch Deck)، فيديو قصير يشرح الفكرة، وبيانات فريق العمل المكون من 2 إلى 5 أعضاء.' : 'Must be a working MVP. You must submit a Pitch Deck, a short demo video, and the details of your 2-5 member team.'}
                           </p>
                         </div>
                         <div>
-                          <p className="text-sm text-slate-700 dark:text-slate-200 font-bold mb-2 flex items-center gap-2">
+                          <p className="text-sm text-[#3A2F24] dark:text-[#EADFC6] font-bold mb-2 flex items-center gap-2">
                             <Globe size={16} className="text-[#173B2C] dark:text-[#2E6B4F] shrink-0" aria-hidden="true" />
                             <span>{lang === 'ar' ? 'الفائدة المجتمعية (ماذا ستستفيد الأمة؟)' : 'Societal Impact'}</span>
                           </p>
-                          <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed font-medium">
+                          <p className="text-sm text-[#3A2F24] dark:text-[#D9B98A] leading-relaxed font-medium">
                             {lang === 'ar' ? 'سيتم تقييم المشاريع بشكل أساسي على مدى قدرتها على حل مشكلات حقيقية وتقديم قيمة مضافة وفوائد مستدامة للمجتمع وللأمة.' : 'Projects will be judged heavily on their ability to solve real-world problems and provide sustainable value and benefits to society.'}
                           </p>
                         </div>
@@ -208,8 +208,8 @@ export default function EventDetails() {
                 </div>
 
                 {viewDetailsEvent.status === 'completed' && (
-                  <div className="bg-[#EFE6D2] dark:bg-slate-800 p-4 sm:p-6 rounded-2xl border border-[#E4D5B0] dark:border-slate-700">
-                    <h2 className="text-lg font-bold mb-4 flex items-center gap-2 text-[#1e3a5f] dark:text-white">
+                  <div className="bg-[#EFE6D2] dark:bg-[#2B2118] p-4 sm:p-6 rounded-2xl border border-[#E4D5B0] dark:border-[#3A2F24]">
+                    <h2 className="text-lg font-bold mb-4 flex items-center gap-2 text-[#1E4D3B] dark:text-white">
                       <PlayCircle className="text-[#9A4524] dark:text-[#C99B2F] shrink-0" aria-hidden="true" />
                       <span>{txt(lang, 'Event Recap', 'ملخص الفعالية', 'Résumé', '回顾')}</span>
                     </h2>
@@ -221,15 +221,15 @@ export default function EventDetails() {
                 )}
 
                 {/* Media & Resources Section */}
-                <div className="bg-[#F6EFE3]/50 dark:bg-slate-800/30 p-4 sm:p-6 rounded-2xl border border-[#EFE3CB] dark:border-slate-700/50 mt-6">
-                  <h2 className="text-lg sm:text-xl font-bold mb-5 sm:mb-6 flex items-center gap-2 text-[#1e3a5f] dark:text-white">
+                <div className="bg-[#F6EFE3]/50 dark:bg-[#2B2118]/30 p-4 sm:p-6 rounded-2xl border border-[#EFE3CB] dark:border-[#3A2F24]/50 mt-6">
+                  <h2 className="text-lg sm:text-xl font-bold mb-5 sm:mb-6 flex items-center gap-2 text-[#1E4D3B] dark:text-white">
                     <Video className="text-[#9A4524] dark:text-[#C99B2F] shrink-0" aria-hidden="true" />
                     <span>{txt(lang, 'Media & Resources', 'الوسائط والموارد', 'Médias et ressources', '媒体与资源')}</span>
                   </h2>
 
                   {/* Image Gallery */}
                   <div className="mb-7 sm:mb-8">
-                    <h3 className="font-bold text-base sm:text-lg text-[#1e3a5f] dark:text-slate-200 mb-3 sm:mb-4">
+                    <h3 className="font-bold text-base sm:text-lg text-[#1E4D3B] dark:text-[#EADFC6] mb-3 sm:mb-4">
                       {txt(lang, 'Image Gallery', 'معرض الصور', "Galerie d'images", '图片库')}
                     </h3>
 {ev?.image ? (
@@ -245,20 +245,20 @@ export default function EventDetails() {
 
                   {/* Documents List */}
                   <div>
-                    <h3 className="font-bold text-base sm:text-lg text-[#1e3a5f] dark:text-slate-200 mb-3 sm:mb-4">
+                    <h3 className="font-bold text-base sm:text-lg text-[#1E4D3B] dark:text-[#EADFC6] mb-3 sm:mb-4">
                       {txt(lang, 'Presentation Files', 'ملفات التقديم', 'Fichiers de présentation', '演示文件')}
                     </h3>
                     <div className="space-y-3">
-                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 hover:shadow-md transition-shadow">
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 bg-white dark:bg-[#2B2118] rounded-xl border border-[#EADFC6] dark:border-[#3A2F24] hover:shadow-md transition-shadow">
                         <div className="flex items-center gap-3 min-w-0">
-                          <div className="p-2.5 bg-red-100 dark:bg-red-900/20 text-red-600 dark:text-red-400 rounded-lg shrink-0" aria-hidden="true">
+                          <div className="p-2.5 bg-[#F3E6CF] dark:bg-[#1E4D3B]/20 text-[#B4552D] dark:text-[#C99B2F] rounded-lg shrink-0" aria-hidden="true">
                             <FileText size={20} />
                           </div>
                           <div className="min-w-0">
-                            <p className="font-bold text-sm text-[#1e3a5f] dark:text-slate-200 break-words">
+                            <p className="font-bold text-sm text-[#1E4D3B] dark:text-[#EADFC6] break-words">
                               {txt(lang, 'Project Presentation Template', 'قالب تقديم المشروع', 'Modèle de présentation', '项目演示模板')}.pptx
                             </p>
-                            <p className="text-xs text-slate-600 dark:text-slate-400">5.2 MB</p>
+                            <p className="text-xs text-[#4A3F33] dark:text-[#A08B6D]">5.2 MB</p>
                           </div>
                         </div>
                         <button
@@ -270,16 +270,16 @@ export default function EventDetails() {
                         </button>
                       </div>
 
-                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 hover:shadow-md transition-shadow">
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 bg-white dark:bg-[#2B2118] rounded-xl border border-[#EADFC6] dark:border-[#3A2F24] hover:shadow-md transition-shadow">
                         <div className="flex items-center gap-3 min-w-0">
-                          <div className="p-2.5 bg-blue-100 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400 rounded-lg shrink-0" aria-hidden="true">
+                          <div className="p-2.5 bg-[#F3E6CF] dark:bg-[#1E4D3B]/20 text-[#B4552D] dark:text-[#C99B2F] rounded-lg shrink-0" aria-hidden="true">
                             <FileText size={20} />
                           </div>
                           <div className="min-w-0">
-                            <p className="font-bold text-sm text-[#1e3a5f] dark:text-slate-200 break-words">
+                            <p className="font-bold text-sm text-[#1E4D3B] dark:text-[#EADFC6] break-words">
                               {txt(lang, 'Guidelines & Rules', 'القواعد والإرشادات', 'Règlement', '指南与规则')}.pdf
                             </p>
-                            <p className="text-xs text-slate-600 dark:text-slate-400">1.1 MB</p>
+                            <p className="text-xs text-[#4A3F33] dark:text-[#A08B6D]">1.1 MB</p>
                           </div>
                         </div>
                         <button
@@ -296,12 +296,12 @@ export default function EventDetails() {
               </div>
 
               <div className="space-y-6 min-w-0">
-                <div className="bg-[#F6EFE3] dark:bg-slate-800/50 p-5 sm:p-6 rounded-2xl border border-[#E4D5B0] dark:border-slate-700 space-y-4">
+                <div className="bg-[#F6EFE3] dark:bg-[#2B2118]/50 p-5 sm:p-6 rounded-2xl border border-[#E4D5B0] dark:border-[#3A2F24] space-y-4">
                   <div className="flex items-start gap-3">
                     <CalendarIcon className="text-[#9A4524] dark:text-[#C99B2F] mt-1 shrink-0" aria-hidden="true" />
                     <div className="min-w-0">
-                      <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 font-semibold">{txt(lang, 'Start Date', 'تاريخ البدء', 'Début', '开始')}</p>
-                      <p className="font-bold text-sm sm:text-base text-[#1e3a5f] dark:text-white break-words">
+                      <p className="text-xs sm:text-sm text-[#4A3F33] dark:text-[#A08B6D] font-semibold">{txt(lang, 'Start Date', 'تاريخ البدء', 'Début', '开始')}</p>
+                      <p className="font-bold text-sm sm:text-base text-[#1E4D3B] dark:text-white break-words">
                         {new Date(viewDetailsEvent.date).toLocaleDateString()} {viewDetailsEvent.date.includes('T') && `- ${new Date(viewDetailsEvent.date).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`}
                       </p>
                     </div>
@@ -310,29 +310,29 @@ export default function EventDetails() {
                     <div className="flex items-start gap-3">
                       <Clock className="text-[#9A4524] dark:text-[#C99B2F] mt-1 shrink-0" aria-hidden="true" />
                       <div className="min-w-0">
-                        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 font-semibold">{txt(lang, 'End Date', 'تاريخ الانتهاء', 'Fin', '结束')}</p>
-                        <p className="font-bold text-sm sm:text-base text-[#1e3a5f] dark:text-white">{new Date(viewDetailsEvent.endDate).toLocaleDateString()}</p>
+                        <p className="text-xs sm:text-sm text-[#4A3F33] dark:text-[#A08B6D] font-semibold">{txt(lang, 'End Date', 'تاريخ الانتهاء', 'Fin', '结束')}</p>
+                        <p className="font-bold text-sm sm:text-base text-[#1E4D3B] dark:text-white">{new Date(viewDetailsEvent.endDate).toLocaleDateString()}</p>
                       </div>
                     </div>
                   )}
                   <div className="flex flex-col gap-3">
                     <div className="flex items-start gap-3">
-                      <MapPin className="text-indigo-600 dark:text-indigo-400 mt-1 shrink-0" aria-hidden="true" />
+                      <MapPin className="text-[#B4552D] dark:text-[#C99B2F] mt-1 shrink-0" aria-hidden="true" />
                       <div className="min-w-0">
-                        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 font-semibold">{txt(lang, 'Location', 'الموقع', 'Lieu', '位置')}</p>
-                        <p className="font-bold text-sm sm:text-base text-[#1e3a5f] dark:text-white break-words">{viewDetailsEvent.location}</p>
+                        <p className="text-xs sm:text-sm text-[#4A3F33] dark:text-[#A08B6D] font-semibold">{txt(lang, 'Location', 'الموقع', 'Lieu', '位置')}</p>
+                        <p className="font-bold text-sm sm:text-base text-[#1E4D3B] dark:text-white break-words">{viewDetailsEvent.location}</p>
                       </div>
                     </div>
-                    <div className="h-48 mt-2 w-full rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700">
+                    <div className="h-48 mt-2 w-full rounded-xl overflow-hidden border border-[#EADFC6] dark:border-[#3A2F24]">
                       <LocationMap locationName={viewDetailsEvent.location} />
                     </div>
                   </div>
                   {viewDetailsEvent.contactDate && (
-                    <div className="flex items-start gap-3 border-t border-[#E4D5B0] dark:border-slate-700 pt-4 mt-2">
-                      <Mail className="text-purple-600 dark:text-purple-400 mt-1 shrink-0" aria-hidden="true" />
+                    <div className="flex items-start gap-3 border-t border-[#E4D5B0] dark:border-[#3A2F24] pt-4 mt-2">
+                      <Mail className="text-[#B4552D] dark:text-[#C99B2F] mt-1 shrink-0" aria-hidden="true" />
                       <div className="min-w-0">
-                        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 font-semibold">{txt(lang, 'Results Announcement', 'تاريخ إعلان النتائج', 'Annonce', '公告')}</p>
-                        <p className="font-bold text-sm sm:text-base text-purple-700 dark:text-purple-400">{new Date(viewDetailsEvent.contactDate).toLocaleDateString()}</p>
+                        <p className="text-xs sm:text-sm text-[#4A3F33] dark:text-[#A08B6D] font-semibold">{txt(lang, 'Results Announcement', 'تاريخ إعلان النتائج', 'Annonce', '公告')}</p>
+                        <p className="font-bold text-sm sm:text-base text-[#8A3E20] dark:text-[#C99B2F]">{new Date(viewDetailsEvent.contactDate).toLocaleDateString()}</p>
                       </div>
                     </div>
                   )}
@@ -343,9 +343,9 @@ export default function EventDetails() {
 
           {/* Registration Section */}
           {(viewDetailsEvent.status === 'upcoming' || viewDetailsEvent.status === 'open') && (
-            <div className="mx-4 sm:mx-8 mb-6 sm:mb-8 mt-4 md:mt-8 bg-white dark:bg-slate-800 rounded-2xl p-5 sm:p-8 border border-[#E4D5B0] dark:border-slate-700 shadow-lg" id="registration-section">
-              <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 mb-6 border-b border-slate-100 dark:border-slate-700 pb-4">
-                <h2 className="text-xl sm:text-2xl font-bold flex items-center gap-2 text-[#1e3a5f] dark:text-white">
+            <div className="mx-4 sm:mx-8 mb-6 sm:mb-8 mt-4 md:mt-8 bg-white dark:bg-[#2B2118] rounded-2xl p-5 sm:p-8 border border-[#E4D5B0] dark:border-[#3A2F24] shadow-lg" id="registration-section">
+              <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 mb-6 border-b border-[#F6EFE3] dark:border-[#3A2F24] pb-4">
+                <h2 className="text-xl sm:text-2xl font-bold flex items-center gap-2 text-[#1E4D3B] dark:text-white">
                   <Ticket className="text-[#9A4524] dark:text-[#C99B2F] shrink-0" aria-hidden="true" />
                   <span>{txt(lang, 'Event Registration', 'التسجيل في الفعالية', 'Inscription', '注册活动')}</span>
                 </h2>
@@ -361,7 +361,7 @@ export default function EventDetails() {
                   {/* Hackathon Wizard Indicator */}
                   {isHackathon && (
                     <div className="flex justify-between items-center mb-8 relative isolate" aria-label={lang === 'ar' ? `الخطوة ${step} من 4` : `Step ${step} of 4`}>
-                      <div className="absolute inset-x-0 top-1/2 h-1 bg-slate-200 dark:bg-slate-700 -z-10 -translate-y-1/2"></div>
+                      <div className="absolute inset-x-0 top-1/2 h-1 bg-[#EADFC6] dark:bg-[#3A2F24] -z-10 -translate-y-1/2"></div>
                       <div
                         className="absolute start-0 top-1/2 h-1 bg-[#B4552D] -z-10 -translate-y-1/2 transition-all duration-500"
                         style={{ width: `${((step - 1) / 3) * 100}%` }}
@@ -370,7 +370,7 @@ export default function EventDetails() {
                       {[1, 2, 3, 4].map(num => (
                         <div
                           key={num}
-                          className={`w-10 h-10 rounded-full flex items-center justify-center font-bold border-4 transition-all duration-300 ${step >= num ? 'bg-[#9A4524] border-[#E4D5B0] text-white shadow-lg shadow-[#B4552D]/40' : 'bg-[#EFE6D2] border-slate-200 text-slate-600 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-400'}`}
+                          className={`w-10 h-10 rounded-full flex items-center justify-center font-bold border-4 transition-all duration-300 ${step >= num ? 'bg-[#9A4524] border-[#E4D5B0] text-white shadow-lg shadow-[#B4552D]/40' : 'bg-[#EFE6D2] border-[#EADFC6] text-[#4A3F33] dark:bg-[#2B2118] dark:border-[#3A2F24] dark:text-[#A08B6D]'}`}
                         >
                           {step > num ? <CheckCircle size={16} aria-hidden="true" /> : num}
                         </div>
@@ -389,7 +389,7 @@ export default function EventDetails() {
                           </p>
                         </div>
                       ) : (
-                        <div className="bg-blue-50 dark:bg-blue-900/20 text-blue-800 dark:text-blue-300 p-4 rounded-xl flex items-start gap-3 border border-blue-200 dark:border-blue-800/50">
+                        <div className="bg-[#F6EFE3] dark:bg-[#1E4D3B]/20 text-[#1E4D3B] dark:text-[#D9B98A] p-4 rounded-xl flex items-start gap-3 border border-[#EADFC6] dark:border-[#1E4D3B]/50">
                           <AlertTriangle className="shrink-0 mt-0.5" size={20} aria-hidden="true" />
                           <p className="text-sm font-bold">
                             {lang === 'ar' ? 'أنت تسجل كضيف. يمكنك التسجيل في المنصة لاحقاً.' : 'You are registering as a guest.'}
@@ -399,7 +399,7 @@ export default function EventDetails() {
 
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
                         <div>
-                          <label htmlFor="event-reg-name" className="text-sm font-bold text-slate-700 dark:text-slate-300 mb-2 block">
+                          <label htmlFor="event-reg-name" className="text-sm font-bold text-[#3A2F24] dark:text-[#D9B98A] mb-2 block">
                             {lang === 'ar' ? 'الاسم الكامل' : 'Full Name'}
                           </label>
                           <input
@@ -410,11 +410,11 @@ export default function EventDetails() {
                             value={name}
                             onChange={e => setName(e.target.value)}
                             disabled={isMember}
-                            className="w-full min-h-[48px] p-3.5 sm:p-4 text-base rounded-xl border border-slate-300 dark:border-slate-700 bg-[#F6EFE3] dark:bg-slate-900 text-[#1e3a5f] dark:text-white outline-none focus:border-[#B4552D] focus:ring-2 focus:ring-[#B4552D]/20 disabled:opacity-60"
+                            className="w-full min-h-[48px] p-3.5 sm:p-4 text-base rounded-xl border border-[#D9B98A] dark:border-[#3A2F24] bg-[#F6EFE3] dark:bg-[#171310] text-[#1E4D3B] dark:text-white outline-none focus:border-[#B4552D] focus:ring-2 focus:ring-[#B4552D]/20 disabled:opacity-60"
                           />
                         </div>
                         <div>
-                          <label htmlFor="event-reg-email" className="text-sm font-bold text-slate-700 dark:text-slate-300 mb-2 block">
+                          <label htmlFor="event-reg-email" className="text-sm font-bold text-[#3A2F24] dark:text-[#D9B98A] mb-2 block">
                             {lang === 'ar' ? 'البريد الإلكتروني' : 'Email Address'}
                           </label>
                           <input
@@ -425,14 +425,14 @@ export default function EventDetails() {
                             value={email}
                             onChange={e => setEmail(e.target.value)}
                             disabled={isMember}
-                            className="w-full min-h-[48px] p-3.5 sm:p-4 text-base rounded-xl border border-slate-300 dark:border-slate-700 bg-[#F6EFE3] dark:bg-slate-900 text-[#1e3a5f] dark:text-white outline-none focus:border-[#B4552D] focus:ring-2 focus:ring-[#B4552D]/20 disabled:opacity-60"
+                            className="w-full min-h-[48px] p-3.5 sm:p-4 text-base rounded-xl border border-[#D9B98A] dark:border-[#3A2F24] bg-[#F6EFE3] dark:bg-[#171310] text-[#1E4D3B] dark:text-white outline-none focus:border-[#B4552D] focus:ring-2 focus:ring-[#B4552D]/20 disabled:opacity-60"
                           />
                         </div>
                       </div>
 
                       {isHackathon && (
                         <div>
-                          <label htmlFor="event-reg-team" className="text-sm font-bold text-slate-700 dark:text-slate-300 mb-2 flex items-center gap-2">
+                          <label htmlFor="event-reg-team" className="text-sm font-bold text-[#3A2F24] dark:text-[#D9B98A] mb-2 flex items-center gap-2">
                             <Users size={18} className="shrink-0" aria-hidden="true" />
                             <span>{lang === 'ar' ? 'أعضاء الفريق والاختصاصات التقنية' : 'Team Members & Technical Roles'}</span>
                           </label>
@@ -442,7 +442,7 @@ export default function EventDetails() {
                             onChange={e => setTeamMembers(e.target.value)}
                             required
                             placeholder={lang === 'ar' ? 'مثال: أحمد (مهندس برمجيات)، سارة (مصممة واجهات UI/UX)' : 'e.g. Ahmed (Software Engineer), Sara (UI/UX Designer)'}
-                            className="w-full p-3.5 sm:p-4 text-base rounded-xl border border-slate-300 dark:border-slate-700 bg-[#F6EFE3] dark:bg-slate-900 text-[#1e3a5f] dark:text-white outline-none focus:border-[#B4552D] focus:ring-2 focus:ring-[#B4552D]/20 min-h-[100px]"
+                            className="w-full p-3.5 sm:p-4 text-base rounded-xl border border-[#D9B98A] dark:border-[#3A2F24] bg-[#F6EFE3] dark:bg-[#171310] text-[#1E4D3B] dark:text-white outline-none focus:border-[#B4552D] focus:ring-2 focus:ring-[#B4552D]/20 min-h-[100px]"
                           />
                         </div>
                       )}
@@ -453,7 +453,7 @@ export default function EventDetails() {
                   {(isHackathon && step === 2) && (
                     <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} className="space-y-5 sm:space-y-6">
                       <div>
-                        <label htmlFor="event-reg-pitch" className="text-sm font-bold text-slate-700 dark:text-slate-300 mb-2 flex items-center gap-2">
+                        <label htmlFor="event-reg-pitch" className="text-sm font-bold text-[#3A2F24] dark:text-[#D9B98A] mb-2 flex items-center gap-2">
                           <FileText size={18} className="shrink-0" aria-hidden="true" />
                           <span>{lang === 'ar' ? 'الملخص التنفيذي وفكرة المشروع' : 'Executive Summary & Project Pitch'}</span>
                         </label>
@@ -462,13 +462,13 @@ export default function EventDetails() {
                           value={projectExplanation}
                           onChange={e => setProjectExplanation(e.target.value)}
                           required
-                          className="w-full p-3.5 sm:p-4 text-base rounded-xl border border-slate-300 dark:border-slate-700 bg-[#F6EFE3] dark:bg-slate-900 text-[#1e3a5f] dark:text-white outline-none focus:border-[#B4552D] focus:ring-2 focus:ring-[#B4552D]/20 min-h-[120px]"
+                          className="w-full p-3.5 sm:p-4 text-base rounded-xl border border-[#D9B98A] dark:border-[#3A2F24] bg-[#F6EFE3] dark:bg-[#171310] text-[#1E4D3B] dark:text-white outline-none focus:border-[#B4552D] focus:ring-2 focus:ring-[#B4552D]/20 min-h-[120px]"
                         />
                       </div>
 
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
                         <div>
-                          <label htmlFor="event-reg-personal-benefit" className="text-sm font-bold text-slate-700 dark:text-slate-300 mb-2 flex items-center gap-2">
+                          <label htmlFor="event-reg-personal-benefit" className="text-sm font-bold text-[#3A2F24] dark:text-[#D9B98A] mb-2 flex items-center gap-2">
                             <Lightbulb size={18} className="shrink-0" aria-hidden="true" />
                             <span>{lang === 'ar' ? 'الأهداف المرجوة والأثر الشخصي' : 'Expected Impact & Learning Goals'}</span>
                           </label>
@@ -477,11 +477,11 @@ export default function EventDetails() {
                             value={personalBenefit}
                             onChange={e => setPersonalBenefit(e.target.value)}
                             required
-                            className="w-full p-3.5 sm:p-4 text-base rounded-xl border border-slate-300 dark:border-slate-700 bg-[#F6EFE3] dark:bg-slate-900 text-[#1e3a5f] dark:text-white outline-none focus:border-[#B4552D] focus:ring-2 focus:ring-[#B4552D]/20 min-h-[100px]"
+                            className="w-full p-3.5 sm:p-4 text-base rounded-xl border border-[#D9B98A] dark:border-[#3A2F24] bg-[#F6EFE3] dark:bg-[#171310] text-[#1E4D3B] dark:text-white outline-none focus:border-[#B4552D] focus:ring-2 focus:ring-[#B4552D]/20 min-h-[100px]"
                           />
                         </div>
                         <div>
-                          <label htmlFor="event-reg-national-benefit" className="text-sm font-bold text-slate-700 dark:text-slate-300 mb-2 flex items-center gap-2">
+                          <label htmlFor="event-reg-national-benefit" className="text-sm font-bold text-[#3A2F24] dark:text-[#D9B98A] mb-2 flex items-center gap-2">
                             <Globe size={18} className="shrink-0" aria-hidden="true" />
                             <span>{lang === 'ar' ? 'الأثر المجتمعي وقابلية التوسع (Scalability)' : 'Social Impact & Scalability'}</span>
                           </label>
@@ -490,7 +490,7 @@ export default function EventDetails() {
                             value={nationalBenefit}
                             onChange={e => setNationalBenefit(e.target.value)}
                             required
-                            className="w-full p-3.5 sm:p-4 text-base rounded-xl border border-slate-300 dark:border-slate-700 bg-[#F6EFE3] dark:bg-slate-900 text-[#1e3a5f] dark:text-white outline-none focus:border-[#B4552D] focus:ring-2 focus:ring-[#B4552D]/20 min-h-[100px]"
+                            className="w-full p-3.5 sm:p-4 text-base rounded-xl border border-[#D9B98A] dark:border-[#3A2F24] bg-[#F6EFE3] dark:bg-[#171310] text-[#1E4D3B] dark:text-white outline-none focus:border-[#B4552D] focus:ring-2 focus:ring-[#B4552D]/20 min-h-[100px]"
                           />
                         </div>
                       </div>
@@ -501,11 +501,11 @@ export default function EventDetails() {
                   {(isHackathon && step === 3) && (
                     <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} className="space-y-6">
                       <div>
-                        <span className="text-sm font-bold text-slate-700 dark:text-slate-300 mb-2 flex items-center gap-2">
+                        <span className="text-sm font-bold text-[#3A2F24] dark:text-[#D9B98A] mb-2 flex items-center gap-2">
                           <Upload size={18} className="shrink-0" aria-hidden="true" />
                           <span>{lang === 'ar' ? 'العرض التقديمي (Pitch Deck) أو المخطط التقني أو صور المخطط' : 'Pitch Deck, Technical Architecture, or Wireframes'}</span>
                         </span>
-                        <div className="w-full p-6 sm:p-8 rounded-xl border-2 border-dashed border-slate-300 dark:border-slate-600 hover:border-[#B4552D] dark:hover:border-[#B4552D] transition-colors bg-[#F6EFE3] dark:bg-slate-900 flex flex-col items-center justify-center cursor-pointer group">
+                        <div className="w-full p-6 sm:p-8 rounded-xl border-2 border-dashed border-[#D9B98A] dark:border-[#4A3F33] hover:border-[#B4552D] dark:hover:border-[#B4552D] transition-colors bg-[#F6EFE3] dark:bg-[#171310] flex flex-col items-center justify-center cursor-pointer group">
                           <input
                             type="file"
                             onChange={e => setProjectFile(e.target.files[0])}
@@ -515,12 +515,12 @@ export default function EventDetails() {
                             accept=".pdf,.pptx,.zip,.rar,.jpg,.jpeg,.png"
                           />
                           <label htmlFor="project-upload" className="cursor-pointer flex flex-col items-center text-center min-h-[44px] justify-center">
-                            <Upload className="w-11 h-11 sm:w-12 sm:h-12 text-slate-500 dark:text-slate-400 mb-3 group-hover:text-[#9A4524] transition-colors" aria-hidden="true" />
-                            <span className="text-base sm:text-lg text-slate-700 dark:text-slate-300 font-bold mb-2 break-all">
+                            <Upload className="w-11 h-11 sm:w-12 sm:h-12 text-[#6B5D4F] dark:text-[#A08B6D] mb-3 group-hover:text-[#9A4524] transition-colors" aria-hidden="true" />
+                            <span className="text-base sm:text-lg text-[#3A2F24] dark:text-[#D9B98A] font-bold mb-2 break-all">
                               {projectFile ? projectFile.name : (lang === 'ar' ? 'انقر لرفع الملفات (PDF, PPTX, صور، ZIP)' : 'Click to upload files (PDF, PPTX, Images, ZIP)')}
                             </span>
                             {!projectFile && (
-                              <span className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 px-2">
+                              <span className="text-xs sm:text-sm text-[#4A3F33] dark:text-[#A08B6D] px-2">
                                 {lang === 'ar' ? 'يمكنك رفع الصور مباشرة (JPG, PNG) أو المستندات.' : 'You can upload images (JPG, PNG) directly or documents.'}
                               </span>
                             )}
@@ -533,29 +533,29 @@ export default function EventDetails() {
                   {/* HACKATHON STEP 4: REVIEW */}
                   {(isHackathon && step === 4) && (
                     <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} className="space-y-4">
-                      <div className="bg-[#F6EFE3] dark:bg-slate-900 p-5 sm:p-6 rounded-xl border border-slate-200 dark:border-slate-700">
-                        <h3 className="font-bold text-base sm:text-lg mb-4 text-[#1e3a5f] dark:text-white border-b border-slate-200 dark:border-slate-700 pb-2">
+                      <div className="bg-[#F6EFE3] dark:bg-[#171310] p-5 sm:p-6 rounded-xl border border-[#EADFC6] dark:border-[#3A2F24]">
+                        <h3 className="font-bold text-base sm:text-lg mb-4 text-[#1E4D3B] dark:text-white border-b border-[#EADFC6] dark:border-[#3A2F24] pb-2">
                           {lang === 'ar' ? 'مراجعة بيانات التسجيل' : 'Review Registration Data'}
                         </h3>
-                        <ul className="space-y-3 text-sm text-slate-700 dark:text-slate-300 break-words">
-                          <li><strong className="text-slate-900 dark:text-slate-100">{lang === 'ar' ? 'الاسم:' : 'Name:'}</strong> {name}</li>
-                          <li><strong className="text-slate-900 dark:text-slate-100">{lang === 'ar' ? 'البريد:' : 'Email:'}</strong> {email}</li>
-                          <li><strong className="text-slate-900 dark:text-slate-100">{lang === 'ar' ? 'أعضاء الفريق:' : 'Team Members:'}</strong> {teamMembers}</li>
-                          <li><strong className="text-slate-900 dark:text-slate-100">{lang === 'ar' ? 'الفكرة:' : 'Pitch:'}</strong> {projectExplanation?.substring(0, 50)}...</li>
-                          <li><strong className="text-slate-900 dark:text-slate-100">{lang === 'ar' ? 'الملف المرفق:' : 'Attached File:'}</strong> {projectFile ? projectFile.name : '-'}</li>
+                        <ul className="space-y-3 text-sm text-[#3A2F24] dark:text-[#D9B98A] break-words">
+                          <li><strong className="text-[#171310] dark:text-[#F6EFE3]">{lang === 'ar' ? 'الاسم:' : 'Name:'}</strong> {name}</li>
+                          <li><strong className="text-[#171310] dark:text-[#F6EFE3]">{lang === 'ar' ? 'البريد:' : 'Email:'}</strong> {email}</li>
+                          <li><strong className="text-[#171310] dark:text-[#F6EFE3]">{lang === 'ar' ? 'أعضاء الفريق:' : 'Team Members:'}</strong> {teamMembers}</li>
+                          <li><strong className="text-[#171310] dark:text-[#F6EFE3]">{lang === 'ar' ? 'الفكرة:' : 'Pitch:'}</strong> {projectExplanation?.substring(0, 50)}...</li>
+                          <li><strong className="text-[#171310] dark:text-[#F6EFE3]">{lang === 'ar' ? 'الملف المرفق:' : 'Attached File:'}</strong> {projectFile ? projectFile.name : '-'}</li>
                         </ul>
                       </div>
                     </motion.div>
                   )}
 
                   {/* Form Controls */}
-                  <div className={`flex flex-col-reverse sm:flex-row gap-3 ${isHackathon && step > 1 ? 'sm:justify-between' : 'sm:justify-end'} pt-4 mt-6 border-t border-slate-100 dark:border-slate-700`}>
+                  <div className={`flex flex-col-reverse sm:flex-row gap-3 ${isHackathon && step > 1 ? 'sm:justify-between' : 'sm:justify-end'} pt-4 mt-6 border-t border-[#F6EFE3] dark:border-[#3A2F24]`}>
                     {isHackathon && step > 1 && (
                       <button
                         type="button"
                         onClick={prevStep}
                         disabled={isSubmitting}
-                        className="w-full sm:w-auto min-h-[48px] px-6 py-3 bg-[#EFE6D2] text-slate-700 dark:bg-slate-700 dark:text-slate-200 font-bold rounded-xl hover:bg-slate-200 dark:hover:bg-slate-600 transition-colors"
+                        className="w-full sm:w-auto min-h-[48px] px-6 py-3 bg-[#EFE6D2] text-[#3A2F24] dark:bg-[#3A2F24] dark:text-[#EADFC6] font-bold rounded-xl hover:bg-[#EADFC6] dark:hover:bg-[#4A3F33] transition-colors"
                       >
                         {lang === 'ar' ? 'السابق' : 'Previous'}
                       </button>
@@ -585,31 +585,31 @@ export default function EventDetails() {
                     <CheckCircle size={44} />
                   </div>
                   <div>
-                    <h3 className="text-2xl sm:text-3xl font-bold text-slate-800 dark:text-white mb-3">
+                    <h3 className="text-2xl sm:text-3xl font-bold text-[#2B2118] dark:text-white mb-3">
                       {lang === 'ar' ? 'تم تأكيد تسجيلك بنجاح!' : 'Registration Confirmed!'}
                     </h3>
-                    <p className="text-slate-600 dark:text-slate-300 text-base sm:text-lg">
+                    <p className="text-[#4A3F33] dark:text-[#D9B98A] text-base sm:text-lg">
                       {lang === 'ar' ? 'تم إرسال نسخة من التذكرة وتفاصيل الفعالية إلى بريدك الإلكتروني.' : 'A copy of the ticket has been sent to your email.'}
                     </p>
                   </div>
 
-                  <div className="bg-gradient-to-b from-slate-50 to-slate-100 dark:from-slate-800 dark:to-slate-900 p-6 sm:p-8 rounded-2xl border border-slate-200 dark:border-slate-700 relative overflow-hidden max-w-sm mx-auto shadow-inner">
-                    <div className="absolute -start-4 top-1/2 -translate-y-1/2 w-8 h-8 bg-white dark:bg-slate-800 rounded-full" aria-hidden="true"></div>
-                    <div className="absolute -end-4 top-1/2 -translate-y-1/2 w-8 h-8 bg-white dark:bg-slate-800 rounded-full" aria-hidden="true"></div>
+                  <div className="bg-gradient-to-b from-[#FFFDF7] to-[#F6EFE3] dark:from-[#2B2118] dark:to-[#171310] p-6 sm:p-8 rounded-2xl border border-[#EADFC6] dark:border-[#3A2F24] relative overflow-hidden max-w-sm mx-auto shadow-inner">
+                    <div className="absolute -start-4 top-1/2 -translate-y-1/2 w-8 h-8 bg-white dark:bg-[#2B2118] rounded-full" aria-hidden="true"></div>
+                    <div className="absolute -end-4 top-1/2 -translate-y-1/2 w-8 h-8 bg-white dark:bg-[#2B2118] rounded-full" aria-hidden="true"></div>
 
                     <div className="flex justify-center mb-5 sm:mb-6">
-                      <QRCodeSVG value={ticketId} size={180} level="H" includeMargin={true} className="rounded-xl border border-slate-200 shadow-sm max-w-full h-auto" />
+                      <QRCodeSVG value={ticketId} size={180} level="H" includeMargin={true} className="rounded-xl border border-[#EADFC6] shadow-sm max-w-full h-auto" />
                     </div>
 
-                    <p dir="ltr" className="font-mono font-bold text-xl sm:text-2xl text-slate-800 dark:text-slate-200 tracking-widest break-all">{ticketId}</p>
-                    <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-2 uppercase font-bold">Ticket ID</p>
+                    <p dir="ltr" className="font-mono font-bold text-xl sm:text-2xl text-[#2B2118] dark:text-[#EADFC6] tracking-widest break-all">{ticketId}</p>
+                    <p className="text-xs sm:text-sm text-[#4A3F33] dark:text-[#A08B6D] mt-2 uppercase font-bold">Ticket ID</p>
                   </div>
 
                   <div className="flex justify-center pt-4 sm:pt-6">
                     <button
                       type="button"
                       onClick={handleAddToCalendar}
-                      className="w-full sm:w-auto min-h-[48px] px-8 py-3 bg-blue-50 text-blue-700 dark:bg-blue-900/20 dark:text-blue-300 font-bold rounded-xl flex items-center justify-center gap-2 hover:bg-blue-100 dark:hover:bg-blue-900/40 transition-colors text-base"
+                      className="w-full sm:w-auto min-h-[48px] px-8 py-3 bg-[#F6EFE3] text-[#8A3E20] dark:bg-[#1E4D3B]/20 dark:text-[#D9B98A] font-bold rounded-xl flex items-center justify-center gap-2 hover:bg-[#F3E6CF] dark:hover:bg-[#1E4D3B]/40 transition-colors text-base"
                     >
                       <Calendar size={20} aria-hidden="true" />
                       <span>{lang === 'ar' ? 'أضف للتقويم' : 'Add to Calendar'}</span>

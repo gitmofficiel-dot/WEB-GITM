@@ -9,9 +9,9 @@ export default function TermsOfService() {
       <h1 className="text-3xl md:text-5xl font-bold mb-8 text-[#C99B2F]">
         {lang === 'ar' ? 'شروط الاستخدام' : 'Terms of Service'}
       </h1>
-    <p className="text-sm text-gray-500 dark:text-gray-400 mb-6">{lang === 'ar' ? 'آخر تحديث: 4 ديسمبر 2026' : 'Last updated: 4 December 2026'}</p>
+    <p className="text-sm text-[#6B5D4F] dark:text-[#A08B6D] mb-6">{lang === 'ar' ? 'آخر تحديث: 4 ديسمبر 2026' : 'Last updated: 4 December 2026'}</p>
       
-      <div className="space-y-6 text-slate-300 leading-relaxed">
+      <div className="space-y-6 text-[#D9B98A] leading-relaxed">
         <section>
           <h2 className="text-xl font-bold text-white mb-3">
             {lang === 'ar' ? '1. القبول' : '1. Acceptance'}

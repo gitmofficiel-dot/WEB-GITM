@@ -35,19 +35,19 @@ export default function CloudinaryUploader({ onUploadSuccess, buttonText, resour
             theme: 'minimal',
             styles: {
               palette: {
-                window: '#0B132B',
+                window: '#171310',
                 sourceBg: '#1C2541',
-                windowBorder: '#00E5FF',
-                tabIcon: '#00E5FF',
+                windowBorder: '#C99B2F',
+                tabIcon: '#C99B2F',
                 inactiveTabIcon: '#697B9C',
-                menuIcons: '#00FF87',
-                link: '#00E5FF',
-                action: '#00E5FF',
-                inProgress: '#00FF87',
-                complete: '#00FF87',
-                error: '#FF4D4D',
+                menuIcons: '#C99B2F',
+                link: '#C99B2F',
+                action: '#C99B2F',
+                inProgress: '#C99B2F',
+                complete: '#C99B2F',
+                error: '#B4552D',
                 textDark: '#FFFFFF',
-                textLight: '#0B132B'
+                textLight: '#171310'
               }
             }
           },

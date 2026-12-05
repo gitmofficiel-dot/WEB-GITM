@@ -80,27 +80,27 @@ const AxisEditor = ({ axis, moduleId, lessonId, axisIndex, onUpdateAxis, onRemov
   };
 
   return (
-    <div className="p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl relative flex flex-col gap-4 shadow-sm mb-3">
+    <div className="p-4 bg-white dark:bg-[#171310] border border-[#EADFC6] dark:border-[#3A2F24] rounded-xl relative flex flex-col gap-4 shadow-sm mb-3">
       {/* Header */}
-      <div className="flex justify-between items-center border-b border-slate-100 dark:border-slate-800 pb-2">
-        <span className="font-bold text-[#1e3a5f] dark:text-white flex items-center gap-2">
+      <div className="flex justify-between items-center border-b border-[#F6EFE3] dark:border-[#2B2118] pb-2">
+        <span className="font-bold text-[#1E4D3B] dark:text-white flex items-center gap-2">
           <Activity size={16} className="text-[#B4552D]"/> 
           {lang === 'ar' ? `المحور ${axisIndex + 1}` : `Axis ${axisIndex + 1}`}
         </span>
-        <button onClick={() => onRemoveAxis(moduleId, lessonId, axis.id)} className="text-red-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 p-1.5 rounded-lg transition-colors">
+        <button onClick={() => onRemoveAxis(moduleId, lessonId, axis.id)} className="text-[#C99B2F] hover:text-[#B4552D] hover:bg-[#F6EFE3] dark:hover:bg-[#1E4D3B]/20 p-1.5 rounded-lg transition-colors">
           <Trash2 size={16}/>
         </button>
       </div>
 
       {/* Tabs */}
       <div className="flex gap-2">
-        <button onClick={() => setActiveTab('content')} className={`px-4 py-2 rounded-lg text-sm font-bold transition-all ${activeTab === 'content' ? 'bg-[#F6EFE3] text-[#9A4524] dark:bg-[#2B2118]/30 dark:text-[#C99B2F]' : 'text-slate-500 hover:bg-[#F6EFE3] dark:hover:bg-slate-800'}`}>
+        <button onClick={() => setActiveTab('content')} className={`px-4 py-2 rounded-lg text-sm font-bold transition-all ${activeTab === 'content' ? 'bg-[#F6EFE3] text-[#9A4524] dark:bg-[#2B2118]/30 dark:text-[#C99B2F]' : 'text-[#6B5D4F] hover:bg-[#F6EFE3] dark:hover:bg-[#2B2118]'}`}>
           {lang === 'ar' ? 'المحتوى الأساسي' : 'Basic Content'}
         </button>
-        <button onClick={() => setActiveTab('media')} className={`px-4 py-2 rounded-lg text-sm font-bold transition-all ${activeTab === 'media' ? 'bg-[#F6EFE3] text-[#9A4524] dark:bg-[#2B2118]/30 dark:text-[#C99B2F]' : 'text-slate-500 hover:bg-[#F6EFE3] dark:hover:bg-slate-800'}`}>
+        <button onClick={() => setActiveTab('media')} className={`px-4 py-2 rounded-lg text-sm font-bold transition-all ${activeTab === 'media' ? 'bg-[#F6EFE3] text-[#9A4524] dark:bg-[#2B2118]/30 dark:text-[#C99B2F]' : 'text-[#6B5D4F] hover:bg-[#F6EFE3] dark:hover:bg-[#2B2118]'}`}>
           {lang === 'ar' ? 'الوسائط والمرفقات' : 'Media & Files'}
         </button>
-        <button onClick={() => setActiveTab('quiz')} className={`px-4 py-2 rounded-lg text-sm font-bold transition-all ${activeTab === 'quiz' ? 'bg-[#F6EFE3] text-[#9A4524] dark:bg-[#2B2118]/30 dark:text-[#C99B2F]' : 'text-slate-500 hover:bg-[#F6EFE3] dark:hover:bg-slate-800'}`}>
+        <button onClick={() => setActiveTab('quiz')} className={`px-4 py-2 rounded-lg text-sm font-bold transition-all ${activeTab === 'quiz' ? 'bg-[#F6EFE3] text-[#9A4524] dark:bg-[#2B2118]/30 dark:text-[#C99B2F]' : 'text-[#6B5D4F] hover:bg-[#F6EFE3] dark:hover:bg-[#2B2118]'}`}>
           {lang === 'ar' ? 'الاختبار (Quiz)' : 'Quiz'}
         </button>
       </div>
@@ -110,18 +110,18 @@ const AxisEditor = ({ axis, moduleId, lessonId, axisIndex, onUpdateAxis, onRemov
         <div className="space-y-4 animate-fade-in">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="text-xs font-bold text-slate-500 block mb-1">{lang === 'ar' ? 'العنوان الرئيسي' : 'Main Title'}</label>
-              <input type="text" value={axis.title || ''} onChange={(e) => handleUpdate('title', e.target.value)} placeholder={lang === 'ar' ? 'مثال: مقدمة في الذكاء الاصطناعي' : 'e.g. Introduction to AI'} className="w-full p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-[#F6EFE3] dark:bg-slate-800 text-sm outline-none focus:border-[#B4552D]" />
+              <label className="text-xs font-bold text-[#6B5D4F] block mb-1">{lang === 'ar' ? 'العنوان الرئيسي' : 'Main Title'}</label>
+              <input type="text" value={axis.title || ''} onChange={(e) => handleUpdate('title', e.target.value)} placeholder={lang === 'ar' ? 'مثال: مقدمة في الذكاء الاصطناعي' : 'e.g. Introduction to AI'} className="w-full p-2 rounded-lg border border-[#EADFC6] dark:border-[#3A2F24] bg-[#F6EFE3] dark:bg-[#2B2118] text-sm outline-none focus:border-[#B4552D]" />
             </div>
             <div>
-              <label className="text-xs font-bold text-slate-500 block mb-1">{lang === 'ar' ? 'العنوان الفرعي' : 'Subtitle'}</label>
-              <input type="text" value={axis.subtitle || ''} onChange={(e) => handleUpdate('subtitle', e.target.value)} placeholder={lang === 'ar' ? 'مثال: نظرة عامة وتاريخ' : 'e.g. Overview & History'} className="w-full p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-[#F6EFE3] dark:bg-slate-800 text-sm outline-none focus:border-[#B4552D]" />
+              <label className="text-xs font-bold text-[#6B5D4F] block mb-1">{lang === 'ar' ? 'العنوان الفرعي' : 'Subtitle'}</label>
+              <input type="text" value={axis.subtitle || ''} onChange={(e) => handleUpdate('subtitle', e.target.value)} placeholder={lang === 'ar' ? 'مثال: نظرة عامة وتاريخ' : 'e.g. Overview & History'} className="w-full p-2 rounded-lg border border-[#EADFC6] dark:border-[#3A2F24] bg-[#F6EFE3] dark:bg-[#2B2118] text-sm outline-none focus:border-[#B4552D]" />
             </div>
           </div>
           <div>
-            <label className="text-xs font-bold text-slate-500 block mb-1">{lang === 'ar' ? 'الشرح النصي (الفقرات)' : 'Text Explanation'}</label>
-            <div className="rounded-lg overflow-hidden border border-slate-200 dark:border-slate-700">
-              <ReactQuill theme="snow" value={axis.content || ''} onChange={(val) => handleUpdate('content', val)} className="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 h-40 pb-10" placeholder={lang === 'ar' ? 'اكتب تفاصيل الدرس هنا...' : 'Write lesson details here...'}/>
+            <label className="text-xs font-bold text-[#6B5D4F] block mb-1">{lang === 'ar' ? 'الشرح النصي (الفقرات)' : 'Text Explanation'}</label>
+            <div className="rounded-lg overflow-hidden border border-[#EADFC6] dark:border-[#3A2F24]">
+              <ReactQuill theme="snow" value={axis.content || ''} onChange={(val) => handleUpdate('content', val)} className="bg-white dark:bg-[#171310] text-[#2B2118] dark:text-[#EADFC6] h-40 pb-10" placeholder={lang === 'ar' ? 'اكتب تفاصيل الدرس هنا...' : 'Write lesson details here...'}/>
             </div>
           </div>
         </div>
@@ -131,24 +131,24 @@ const AxisEditor = ({ axis, moduleId, lessonId, axisIndex, onUpdateAxis, onRemov
       {activeTab === 'media' && (
         <div className="space-y-4 animate-fade-in">
           <div>
-            <label className="text-xs font-bold text-slate-500 block mb-1">{lang === 'ar' ? 'رابط الفيديو (YouTube / Facebook)' : 'Video URL'}</label>
+            <label className="text-xs font-bold text-[#6B5D4F] block mb-1">{lang === 'ar' ? 'رابط الفيديو (YouTube / Facebook)' : 'Video URL'}</label>
             <div className="flex gap-2">
-              <div className="bg-[#EFE6D2] dark:bg-slate-800 p-2 rounded-lg text-slate-500 flex items-center justify-center shrink-0"><Video size={18}/></div>
-              <input type="text" value={axis.videoUrl || ''} onChange={(e) => handleUpdate('videoUrl', e.target.value)} placeholder="https://..." className="flex-1 p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-[#F6EFE3] dark:bg-slate-800 text-sm outline-none focus:border-[#B4552D]" dir="ltr" />
+              <div className="bg-[#EFE6D2] dark:bg-[#2B2118] p-2 rounded-lg text-[#6B5D4F] flex items-center justify-center shrink-0"><Video size={18}/></div>
+              <input type="text" value={axis.videoUrl || ''} onChange={(e) => handleUpdate('videoUrl', e.target.value)} placeholder="https://..." className="flex-1 p-2 rounded-lg border border-[#EADFC6] dark:border-[#3A2F24] bg-[#F6EFE3] dark:bg-[#2B2118] text-sm outline-none focus:border-[#B4552D]" dir="ltr" />
             </div>
           </div>
 
-          <div className="border-t border-slate-100 dark:border-slate-800 pt-4">
-            <label className="text-xs font-bold text-slate-500 block mb-2">{lang === 'ar' ? 'مرفقات المحور (صور، ملفات)' : 'Axis Attachments'}</label>
+          <div className="border-t border-[#F6EFE3] dark:border-[#2B2118] pt-4">
+            <label className="text-xs font-bold text-[#6B5D4F] block mb-2">{lang === 'ar' ? 'مرفقات المحور (صور، ملفات)' : 'Axis Attachments'}</label>
             <div className="space-y-2 mb-3">
               {(axis.attachments || []).map((file) => (
-                <div key={file.id} className="flex justify-between items-center bg-[#F6EFE3] dark:bg-slate-800 p-2 rounded-lg border border-slate-200 dark:border-slate-700">
-                  <span className="text-xs font-medium flex items-center gap-2"><FileText size={14} className="text-blue-500"/> {file.name} <span className="text-slate-400">({file.size})</span></span>
-                  <button onClick={() => removeAttachment(file.id)} className="text-slate-400 hover:text-red-500"><X size={14}/></button>
+                <div key={file.id} className="flex justify-between items-center bg-[#F6EFE3] dark:bg-[#2B2118] p-2 rounded-lg border border-[#EADFC6] dark:border-[#3A2F24]">
+                  <span className="text-xs font-medium flex items-center gap-2"><FileText size={14} className="text-[#B4552D]"/> {file.name} <span className="text-[#A08B6D]">({file.size})</span></span>
+                  <button onClick={() => removeAttachment(file.id)} className="text-[#A08B6D] hover:text-[#B4552D]"><X size={14}/></button>
                 </div>
               ))}
             </div>
-            <label className="w-full py-2 border border-dashed border-slate-300 dark:border-slate-600 rounded-lg text-slate-500 text-xs font-bold hover:bg-[#EFE6D2] dark:hover:bg-slate-800 transition-colors flex items-center justify-center gap-2 cursor-pointer">
+            <label className="w-full py-2 border border-dashed border-[#D9B98A] dark:border-[#4A3F33] rounded-lg text-[#6B5D4F] text-xs font-bold hover:bg-[#EFE6D2] dark:hover:bg-[#2B2118] transition-colors flex items-center justify-center gap-2 cursor-pointer">
               <Plus size={14} /> {lang === 'ar' ? 'رفع ملفات أو صور' : 'Upload Files or Images'}
               <input type="file" multiple onChange={handleFileUpload} className="hidden" />
             </label>
@@ -160,32 +160,32 @@ const AxisEditor = ({ axis, moduleId, lessonId, axisIndex, onUpdateAxis, onRemov
       {activeTab === 'quiz' && (
         <div className="space-y-4 animate-fade-in">
           <label className="flex items-center gap-3 p-3 bg-[#F6EFE3] dark:bg-[#2B2118]/10 border border-[#EAD9A8] dark:border-[#2B2118]/30 rounded-xl cursor-pointer">
-            <input type="checkbox" checked={axis.hasQuiz || false} onChange={(e) => handleUpdate('hasQuiz', e.target.checked)} className="w-4 h-4 text-[#B4552D] rounded border-gray-300 focus:ring-[#B4552D]" />
+            <input type="checkbox" checked={axis.hasQuiz || false} onChange={(e) => handleUpdate('hasQuiz', e.target.checked)} className="w-4 h-4 text-[#B4552D] rounded border-[#D9B98A] focus:ring-[#B4552D]" />
             <span className="text-sm font-bold text-[#5A2E18] dark:text-[#C99B2F]">{lang === 'ar' ? 'تضمين اختبار في هذا المحور؟' : 'Include a quiz in this axis?'}</span>
           </label>
 
           {axis.hasQuiz && (
             <div className="space-y-6 mt-4">
               {(axis.quiz || []).map((q, qIndex) => (
-                <div key={q.id} className="p-4 bg-[#F6EFE3] dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 relative">
+                <div key={q.id} className="p-4 bg-[#F6EFE3] dark:bg-[#2B2118] rounded-xl border border-[#EADFC6] dark:border-[#3A2F24] relative">
                   <div className="flex justify-between items-start mb-3">
-                    <span className="text-xs font-bold text-slate-500 uppercase tracking-widest">Question {qIndex + 1}</span>
-                    <button onClick={() => removeQuizQuestion(q.id)} className="text-red-400 hover:text-red-500"><X size={16}/></button>
+                    <span className="text-xs font-bold text-[#6B5D4F] uppercase tracking-widest">Question {qIndex + 1}</span>
+                    <button onClick={() => removeQuizQuestion(q.id)} className="text-[#C99B2F] hover:text-[#B4552D]"><X size={16}/></button>
                   </div>
-                  <input type="text" value={q.question} onChange={(e) => updateQuizQuestion(q.id, 'question', e.target.value)} placeholder={lang === 'ar' ? 'نص السؤال...' : 'Question text...'} className="w-full p-2 mb-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm outline-none focus:border-[#B4552D] font-bold" />
+                  <input type="text" value={q.question} onChange={(e) => updateQuizQuestion(q.id, 'question', e.target.value)} placeholder={lang === 'ar' ? 'نص السؤال...' : 'Question text...'} className="w-full p-2 mb-3 rounded-lg border border-[#EADFC6] dark:border-[#3A2F24] bg-white dark:bg-[#171310] text-sm outline-none focus:border-[#B4552D] font-bold" />
                   
                   <div className="space-y-2">
-                    <span className="text-xs font-bold text-slate-500 block">{lang === 'ar' ? 'الخيارات (حدد الإجابة الصحيحة)' : 'Options (Select correct answer)'}</span>
+                    <span className="text-xs font-bold text-[#6B5D4F] block">{lang === 'ar' ? 'الخيارات (حدد الإجابة الصحيحة)' : 'Options (Select correct answer)'}</span>
                     {q.options.map((opt, optIndex) => (
                       <div key={optIndex} className="flex gap-2 items-center">
                         <input type="radio" name={`correct-${q.id}`} checked={q.correctIndex === optIndex} onChange={() => updateQuizQuestion(q.id, 'correctIndex', optIndex)} className="w-4 h-4 text-[#B4552D]" />
-                        <input type="text" value={opt} onChange={(e) => updateQuizOption(q.id, optIndex, e.target.value)} placeholder={`Option ${optIndex + 1}`} className={`flex-1 p-2 rounded-lg border text-sm outline-none ${q.correctIndex === optIndex ? 'border-[#B4552D] bg-[#F6EFE3] dark:bg-[#2B2118]/20' : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900'}`} />
+                        <input type="text" value={opt} onChange={(e) => updateQuizOption(q.id, optIndex, e.target.value)} placeholder={`Option ${optIndex + 1}`} className={`flex-1 p-2 rounded-lg border text-sm outline-none ${q.correctIndex === optIndex ? 'border-[#B4552D] bg-[#F6EFE3] dark:bg-[#2B2118]/20' : 'border-[#EADFC6] dark:border-[#3A2F24] bg-white dark:bg-[#171310]'}`} />
                       </div>
                     ))}
                   </div>
                 </div>
               ))}
-              <button onClick={addQuizQuestion} className="w-full py-2 bg-[#EFE6D2] hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 font-bold rounded-lg transition-colors flex justify-center items-center gap-2 text-sm">
+              <button onClick={addQuizQuestion} className="w-full py-2 bg-[#EFE6D2] hover:bg-[#EADFC6] dark:bg-[#2B2118] dark:hover:bg-[#3A2F24] text-[#4A3F33] dark:text-[#D9B98A] font-bold rounded-lg transition-colors flex justify-center items-center gap-2 text-sm">
                 <Plus size={16}/> {lang === 'ar' ? 'إضافة سؤال' : 'Add Question'}
               </button>
             </div>
@@ -212,9 +212,9 @@ const SortableModule = ({ module, onRemove, onAddLesson, onUpdateModule, onRemov
   };
 
   return (
-    <div ref={setNodeRef} style={style} className="bg-[#F6EFE3] dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-2xl mb-4 overflow-hidden">
-      <div className="bg-[#EFE6D2] dark:bg-slate-800 p-4 flex items-center gap-4">
-        <div {...attributes} {...listeners} className="cursor-grab text-slate-600 dark:text-slate-400 hover:text-slate-600">
+    <div ref={setNodeRef} style={style} className="bg-[#F6EFE3] dark:bg-[#2B2118]/50 border border-[#EADFC6] dark:border-[#3A2F24] rounded-2xl mb-4 overflow-hidden">
+      <div className="bg-[#EFE6D2] dark:bg-[#2B2118] p-4 flex items-center gap-4">
+        <div {...attributes} {...listeners} className="cursor-grab text-[#4A3F33] dark:text-[#A08B6D] hover:text-[#4A3F33]">
           <GripVertical size={20} />
         </div>
         <input 
@@ -222,29 +222,29 @@ const SortableModule = ({ module, onRemove, onAddLesson, onUpdateModule, onRemov
           value={module.title} 
           onChange={(e) => onUpdateModule(module.id, 'title', e.target.value)}
           placeholder="Module Title (e.g. Unit 1: Introduction)" 
-          className="flex-1 bg-transparent border-none outline-none font-bold text-[#1e3a5f] dark:text-white text-lg"
+          className="flex-1 bg-transparent border-none outline-none font-bold text-[#1E4D3B] dark:text-white text-lg"
         />
-        <button onClick={() => onRemove(module.id)} className="text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 p-2 rounded-lg transition-colors"><Trash2 size={18}/></button>
+        <button onClick={() => onRemove(module.id)} className="text-[#B4552D] hover:bg-[#F6EFE3] dark:hover:bg-[#1E4D3B]/20 p-2 rounded-lg transition-colors"><Trash2 size={18}/></button>
       </div>
       
       <div className="p-4 space-y-3">
         {module.lessons.map((lesson, index) => (
-          <div key={lesson.id} className="flex flex-col gap-3 p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl relative group">
+          <div key={lesson.id} className="flex flex-col gap-3 p-4 bg-white dark:bg-[#171310] border border-[#EADFC6] dark:border-[#3A2F24] rounded-xl relative group">
              <div className="flex justify-between items-center mb-2">
-                <span className="text-xs font-bold text-slate-600 dark:text-slate-400 uppercase tracking-widest">Lesson {index + 1}</span>
-                <button onClick={() => onRemoveLesson(module.id, lesson.id)} className="text-slate-600 dark:text-slate-400 hover:text-red-500"><X size={16}/></button>
+                <span className="text-xs font-bold text-[#4A3F33] dark:text-[#A08B6D] uppercase tracking-widest">Lesson {index + 1}</span>
+                <button onClick={() => onRemoveLesson(module.id, lesson.id)} className="text-[#4A3F33] dark:text-[#A08B6D] hover:text-[#B4552D]"><X size={16}/></button>
              </div>
              <input 
                 type="text" 
                 value={lesson.title} 
                 onChange={(e) => onUpdateLesson(module.id, lesson.id, 'title', e.target.value)}
                 placeholder="Lesson Title" 
-                className="w-full p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-[#F6EFE3] dark:bg-slate-800 text-sm outline-none focus:border-[#B4552D] mb-2"
+                className="w-full p-2 rounded-lg border border-[#EADFC6] dark:border-[#3A2F24] bg-[#F6EFE3] dark:bg-[#2B2118] text-sm outline-none focus:border-[#B4552D] mb-2"
              />
 
              {/* Axes Builder */}
-             <div className="space-y-3 bg-[#F6EFE3] dark:bg-slate-800/50 p-3 rounded-xl border border-slate-200 dark:border-slate-700/50">
-               <h4 className="text-xs font-bold text-slate-500 uppercase">Lesson Axes (المحاور)</h4>
+             <div className="space-y-3 bg-[#F6EFE3] dark:bg-[#2B2118]/50 p-3 rounded-xl border border-[#EADFC6] dark:border-[#3A2F24]/50">
+               <h4 className="text-xs font-bold text-[#6B5D4F] uppercase">Lesson Axes (المحاور)</h4>
                {(lesson.axes || []).map((axis, axisIndex) => (
                  <AxisEditor 
                    key={axis.id} 
@@ -258,7 +258,7 @@ const SortableModule = ({ module, onRemove, onAddLesson, onUpdateModule, onRemov
                ))}
                <button 
                  onClick={() => onAddAxis(module.id, lesson.id)}
-                 className="w-full py-2 border border-dashed border-slate-300 dark:border-slate-600 rounded-lg text-slate-500 text-sm font-bold hover:bg-[#EFE6D2] dark:hover:bg-slate-800 transition-colors flex items-center justify-center gap-2"
+                 className="w-full py-2 border border-dashed border-[#D9B98A] dark:border-[#4A3F33] rounded-lg text-[#6B5D4F] text-sm font-bold hover:bg-[#EFE6D2] dark:hover:bg-[#2B2118] transition-colors flex items-center justify-center gap-2"
                >
                  <Plus size={14} /> Add Axis (إضافة محور)
                </button>
@@ -268,7 +268,7 @@ const SortableModule = ({ module, onRemove, onAddLesson, onUpdateModule, onRemov
         
         <button 
           onClick={() => onAddLesson(module.id)}
-          className="w-full py-3 border-2 border-dashed border-slate-300 dark:border-slate-600 rounded-xl text-slate-500 font-bold hover:bg-[#EFE6D2] dark:hover:bg-[#F6EFE3] dark:bg-slate-800 hover:border-[#B4552D] hover:text-[#B4552D] transition-all flex items-center justify-center gap-2"
+          className="w-full py-3 border-2 border-dashed border-[#D9B98A] dark:border-[#4A3F33] rounded-xl text-[#6B5D4F] font-bold hover:bg-[#EFE6D2] dark:hover:bg-[#F6EFE3] dark:bg-[#2B2118] hover:border-[#B4552D] hover:text-[#B4552D] transition-all flex items-center justify-center gap-2"
         >
           <Plus size={18} /> Add Lesson
         </button>
@@ -592,33 +592,33 @@ export default function SmartCourseBuilder({ initialData, onCancel, onSave, stan
   };
 
   if (isLoading) {
-    return <div className="min-h-screen flex items-center justify-center bg-[#F6EFE3] dark:bg-slate-900"><Activity className="animate-spin text-[#B4552D]" size={32}/></div>;
+    return <div className="min-h-screen flex items-center justify-center bg-[#F6EFE3] dark:bg-[#171310]"><Activity className="animate-spin text-[#B4552D]" size={32}/></div>;
   }
 
   return (
-    <div className="w-full bg-[#F6EFE3] dark:bg-slate-900 min-h-screen pb-12">
+    <div className="w-full bg-[#F6EFE3] dark:bg-[#171310] min-h-screen pb-12">
       
       {/* Draft Modal */}
       {showDraftModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center px-4 bg-slate-900/50 backdrop-blur-sm">
-          <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-2xl max-w-sm w-full">
+        <div className="fixed inset-0 z-50 flex items-center justify-center px-4 bg-[#171310]/50 backdrop-blur-sm">
+          <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="bg-white dark:bg-[#2B2118] rounded-2xl p-6 shadow-2xl max-w-sm w-full">
             <div className="w-12 h-12 bg-[#F3E6C8] dark:bg-[#2B2118]/30 text-[#B4552D] rounded-full flex items-center justify-center mx-auto mb-4">
               <AlertCircle size={24} />
             </div>
-            <h3 className="text-xl font-bold text-center text-slate-800 dark:text-white mb-2">
+            <h3 className="text-xl font-bold text-center text-[#2B2118] dark:text-white mb-2">
               {lang === 'ar' ? 'حفظ كمسودة؟' : 'Save as Draft?'}
             </h3>
-            <p className="text-center text-slate-500 dark:text-slate-400 mb-6 text-sm">
+            <p className="text-center text-[#6B5D4F] dark:text-[#A08B6D] mb-6 text-sm">
               {lang === 'ar' ? 'لديك تغييرات غير محفوظة. هل تريد حفظها كمسودة قبل المغادرة؟' : 'You have unsaved changes. Do you want to save as draft before leaving?'}
             </p>
             <div className="flex flex-col gap-2">
               <button onClick={() => handleConfirmDraft(true)} className="w-full py-2.5 bg-[#9A4524] hover:bg-[#7E3A1E] text-white rounded-xl font-bold transition-colors">
                 {lang === 'ar' ? 'حفظ كمسودة' : 'Save as Draft'}
               </button>
-              <button onClick={() => handleConfirmDraft(false)} className="w-full py-2.5 bg-[#EFE6D2] dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-white rounded-xl font-bold transition-colors">
+              <button onClick={() => handleConfirmDraft(false)} className="w-full py-2.5 bg-[#EFE6D2] dark:bg-[#3A2F24] hover:bg-[#EADFC6] dark:hover:bg-[#4A3F33] text-[#3A2F24] dark:text-white rounded-xl font-bold transition-colors">
                 {lang === 'ar' ? 'الخروج بدون حفظ' : 'Discard & Leave'}
               </button>
-              <button onClick={() => setShowDraftModal(false)} className="w-full py-2.5 text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 font-bold transition-colors">
+              <button onClick={() => setShowDraftModal(false)} className="w-full py-2.5 text-[#6B5D4F] hover:text-[#3A2F24] dark:hover:text-[#D9B98A] font-bold transition-colors">
                 {lang === 'ar' ? 'إلغاء' : 'Cancel'}
               </button>
             </div>
@@ -627,19 +627,19 @@ export default function SmartCourseBuilder({ initialData, onCancel, onSave, stan
       )}
 
       {/* Topbar */}
-      <div className="bg-white dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 sticky top-0 z-40 px-6 py-4 flex justify-between items-center shadow-sm">
+      <div className="bg-white dark:bg-[#2B2118] border-b border-[#EADFC6] dark:border-[#3A2F24] sticky top-0 z-40 px-6 py-4 flex justify-between items-center shadow-sm">
         <div className="flex items-center gap-4">
           {(standalone || onCancel) && (
-            <button onClick={handleCancelClick} className="p-2 bg-[#EFE6D2] hover:bg-slate-200 dark:bg-slate-700 rounded-xl transition-colors">
-               <ArrowLeft size={20} className="text-slate-700 dark:text-slate-300"/>
+            <button onClick={handleCancelClick} className="p-2 bg-[#EFE6D2] hover:bg-[#EADFC6] dark:bg-[#3A2F24] rounded-xl transition-colors">
+               <ArrowLeft size={20} className="text-[#3A2F24] dark:text-[#D9B98A]"/>
             </button>
           )}
           <div>
-            <h2 className="text-xl font-bold flex items-center gap-2 text-[#1e3a5f] dark:text-white">
+            <h2 className="text-xl font-bold flex items-center gap-2 text-[#1E4D3B] dark:text-white">
               <BookOpen className="text-[#B4552D]" size={24}/> 
               {lang === 'ar' ? 'منشئ المسارات الذكي' : 'Smart Course Builder'}
             </h2>
-            <p className="text-xs text-slate-500">{lang === 'ar' ? 'سحب وإفلات، بناء هيكلي، وتكامل يوتيوب' : 'Drag & drop, structural building, YouTube integration'}</p>
+            <p className="text-xs text-[#6B5D4F]">{lang === 'ar' ? 'سحب وإفلات، بناء هيكلي، وتكامل يوتيوب' : 'Drag & drop, structural building, YouTube integration'}</p>
           </div>
         </div>
         
@@ -655,16 +655,16 @@ export default function SmartCourseBuilder({ initialData, onCancel, onSave, stan
       <div className="max-w-5xl mx-auto mt-8 px-4 grid grid-cols-1 gap-6">
         
         {/* Course Meta */}
-        <div className="glass-card rounded-2xl p-6 shadow-sm border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800">
+        <div className="glass-card rounded-2xl p-6 shadow-sm border border-[#EADFC6] dark:border-[#3A2F24] bg-white dark:bg-[#2B2118]">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="md:col-span-3">
-              <label className="text-sm font-bold text-slate-500 mb-1 block">{lang === 'ar' ? 'عنوان الدورة' : 'Course Title'}</label>
-              <input type="text" value={title} onChange={e=>setTitle(e.target.value)} className="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F6EFE3] dark:bg-slate-900 outline-none focus:border-[#B4552D] text-lg font-bold" dir="auto" />
+              <label className="text-sm font-bold text-[#6B5D4F] mb-1 block">{lang === 'ar' ? 'عنوان الدورة' : 'Course Title'}</label>
+              <input type="text" value={title} onChange={e=>setTitle(e.target.value)} className="w-full p-3 rounded-xl border border-[#EADFC6] dark:border-[#3A2F24] bg-[#F6EFE3] dark:bg-[#171310] outline-none focus:border-[#B4552D] text-lg font-bold" dir="auto" />
             </div>
             
             <div>
-              <label className="text-sm font-bold text-slate-500 mb-1 block">{lang === 'ar' ? 'المسار الأكاديمي' : 'Academic Track'}</label>
-              <select value={track} onChange={e=>setTrack(e.target.value)} className="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F6EFE3] dark:bg-slate-900 outline-none focus:border-[#B4552D]">
+              <label className="text-sm font-bold text-[#6B5D4F] mb-1 block">{lang === 'ar' ? 'المسار الأكاديمي' : 'Academic Track'}</label>
+              <select value={track} onChange={e=>setTrack(e.target.value)} className="w-full p-3 rounded-xl border border-[#EADFC6] dark:border-[#3A2F24] bg-[#F6EFE3] dark:bg-[#171310] outline-none focus:border-[#B4552D]">
                 <option value="Edge AI">Edge AI & Computer Vision</option>
                 <option value="Robotics">Robotics & ROS2</option>
                 <option value="IoT Cloud">IoT & Cloud Architectures</option>
@@ -672,8 +672,8 @@ export default function SmartCourseBuilder({ initialData, onCancel, onSave, stan
             </div>
 
             <div>
-              <label className="text-sm font-bold text-slate-500 mb-1 block">{lang === 'ar' ? 'المستوى' : 'Level'}</label>
-              <select value={level} onChange={e=>setLevel(e.target.value)} className="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F6EFE3] dark:bg-slate-900 outline-none focus:border-[#B4552D]">
+              <label className="text-sm font-bold text-[#6B5D4F] mb-1 block">{lang === 'ar' ? 'المستوى' : 'Level'}</label>
+              <select value={level} onChange={e=>setLevel(e.target.value)} className="w-full p-3 rounded-xl border border-[#EADFC6] dark:border-[#3A2F24] bg-[#F6EFE3] dark:bg-[#171310] outline-none focus:border-[#B4552D]">
                 <option value="Beginner">Beginner (مبتدئ)</option>
                 <option value="Intermediate">Intermediate (متوسط)</option>
                 <option value="Advanced">Advanced (متقدم)</option>
@@ -681,43 +681,43 @@ export default function SmartCourseBuilder({ initialData, onCancel, onSave, stan
             </div>
             
             <div className="md:col-span-3">
-              <label className="text-sm font-bold text-slate-500 mb-1 block">{lang === 'ar' ? 'نظرة عامة على الدورة' : 'Course Overview'}</label>
-              <div className="rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700">
-                <ReactQuill theme="snow" value={description} onChange={setDescription} className="h-32 bg-[#F6EFE3] dark:bg-slate-900 text-slate-800 dark:text-slate-200" />
+              <label className="text-sm font-bold text-[#6B5D4F] mb-1 block">{lang === 'ar' ? 'نظرة عامة على الدورة' : 'Course Overview'}</label>
+              <div className="rounded-xl overflow-hidden border border-[#EADFC6] dark:border-[#3A2F24]">
+                <ReactQuill theme="snow" value={description} onChange={setDescription} className="h-32 bg-[#F6EFE3] dark:bg-[#171310] text-[#2B2118] dark:text-[#EADFC6]" />
               </div>
             </div>
           </div>
         </div>
 
         {/* Course Media */}
-        <div className="glass-card rounded-2xl p-6 shadow-sm border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800">
-           <h3 className="text-lg font-bold text-[#1e3a5f] dark:text-white mb-4">{lang === 'ar' ? 'الوسائط المتعددة والمرفقات' : 'Rich Media & Attachments'}</h3>
+        <div className="glass-card rounded-2xl p-6 shadow-sm border border-[#EADFC6] dark:border-[#3A2F24] bg-white dark:bg-[#2B2118]">
+           <h3 className="text-lg font-bold text-[#1E4D3B] dark:text-white mb-4">{lang === 'ar' ? 'الوسائط المتعددة والمرفقات' : 'Rich Media & Attachments'}</h3>
            
            <div className="space-y-4">
               <div>
-                 <label className="text-sm font-bold text-slate-500 mb-1 block">Cover Image URL</label>
-                 <input type="text" value={coverImage} onChange={e=>setCoverImage(e.target.value)} className="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F6EFE3] dark:bg-slate-900 outline-none focus:border-[#B4552D] text-sm" placeholder="https://..." dir="ltr" />
+                 <label className="text-sm font-bold text-[#6B5D4F] mb-1 block">Cover Image URL</label>
+                 <input type="text" value={coverImage} onChange={e=>setCoverImage(e.target.value)} className="w-full p-3 rounded-xl border border-[#EADFC6] dark:border-[#3A2F24] bg-[#F6EFE3] dark:bg-[#171310] outline-none focus:border-[#B4552D] text-sm" placeholder="https://..." dir="ltr" />
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                   <label className="text-sm font-bold text-slate-500 mb-1 block">{lang === 'ar' ? 'تضمين فيديو فيسبوك (رابط)' : 'Facebook Promo Video URL'}</label>
-                   <input type="text" value={fbVideo} onChange={e=>setFbVideo(e.target.value)} className="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F6EFE3] dark:bg-slate-900 outline-none focus:border-[#B4552D] text-sm" placeholder="https://facebook.com/..." dir="ltr" />
+                   <label className="text-sm font-bold text-[#6B5D4F] mb-1 block">{lang === 'ar' ? 'تضمين فيديو فيسبوك (رابط)' : 'Facebook Promo Video URL'}</label>
+                   <input type="text" value={fbVideo} onChange={e=>setFbVideo(e.target.value)} className="w-full p-3 rounded-xl border border-[#EADFC6] dark:border-[#3A2F24] bg-[#F6EFE3] dark:bg-[#171310] outline-none focus:border-[#B4552D] text-sm" placeholder="https://facebook.com/..." dir="ltr" />
                 </div>
                 <div>
-                   <label className="text-sm font-bold text-slate-500 mb-1 block">{lang === 'ar' ? 'تضمين فيديو يوتيوب (رابط)' : 'YouTube Promo Video URL'}</label>
-                   <input type="text" value={ytVideo} onChange={e=>setYtVideo(e.target.value)} className="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F6EFE3] dark:bg-slate-900 outline-none focus:border-[#B4552D] text-sm" placeholder="https://youtube.com/watch?v=..." dir="ltr" />
+                   <label className="text-sm font-bold text-[#6B5D4F] mb-1 block">{lang === 'ar' ? 'تضمين فيديو يوتيوب (رابط)' : 'YouTube Promo Video URL'}</label>
+                   <input type="text" value={ytVideo} onChange={e=>setYtVideo(e.target.value)} className="w-full p-3 rounded-xl border border-[#EADFC6] dark:border-[#3A2F24] bg-[#F6EFE3] dark:bg-[#171310] outline-none focus:border-[#B4552D] text-sm" placeholder="https://youtube.com/watch?v=..." dir="ltr" />
                 </div>
               </div>
               
-              <div className="pt-2 border-t border-slate-100 dark:border-slate-700 space-y-3 mt-4">
-                 <label className="text-sm font-bold text-slate-500 mb-1 block">{lang === 'ar' ? 'ملفات الدورة (PDF, ZIP)' : 'Course Files (PDF, ZIP)'}</label>
+              <div className="pt-2 border-t border-[#F6EFE3] dark:border-[#3A2F24] space-y-3 mt-4">
+                 <label className="text-sm font-bold text-[#6B5D4F] mb-1 block">{lang === 'ar' ? 'ملفات الدورة (PDF, ZIP)' : 'Course Files (PDF, ZIP)'}</label>
                  {attachments.map((file, i) => (
-                   <div key={i} className="flex items-center justify-between p-2.5 bg-[#F6EFE3] dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700">
+                   <div key={i} className="flex items-center justify-between p-2.5 bg-[#F6EFE3] dark:bg-[#171310] rounded-xl border border-[#EADFC6] dark:border-[#3A2F24]">
                      <div className="flex items-center gap-2 overflow-hidden">
-                       <span className="text-xs font-bold text-slate-700 dark:text-slate-300 truncate">{file.name}</span>
+                       <span className="text-xs font-bold text-[#3A2F24] dark:text-[#D9B98A] truncate">{file.name}</span>
                      </div>
-                     <button onClick={() => setAttachments(attachments.filter((_, idx) => idx !== i))} className="text-slate-600 dark:text-slate-400 hover:text-red-500 shrink-0 p-1">
+                     <button onClick={() => setAttachments(attachments.filter((_, idx) => idx !== i))} className="text-[#4A3F33] dark:text-[#A08B6D] hover:text-[#B4552D] shrink-0 p-1">
                        <X size={14}/>
                      </button>
                    </div>
@@ -726,7 +726,7 @@ export default function SmartCourseBuilder({ initialData, onCancel, onSave, stan
                  <input type="file" multiple ref={fileInputRef} onChange={handleFileUpload} className="hidden" />
                  <button 
                    onClick={() => fileInputRef.current.click()}
-                   className="w-full py-3 border-2 border-dashed border-slate-300 dark:border-slate-600 rounded-xl hover:border-[#B4552D] hover:bg-[#F6EFE3] dark:hover:bg-[#2B2118]/20 transition-colors text-slate-500 font-bold text-sm flex items-center justify-center gap-2"
+                   className="w-full py-3 border-2 border-dashed border-[#D9B98A] dark:border-[#4A3F33] rounded-xl hover:border-[#B4552D] hover:bg-[#F6EFE3] dark:hover:bg-[#2B2118]/20 transition-colors text-[#6B5D4F] font-bold text-sm flex items-center justify-center gap-2"
                  >
                    <Plus size={16}/> {lang === 'ar' ? 'رفع ملفات / صور متعددة' : 'Upload Files / Multiple Images'}
                  </button>
@@ -735,16 +735,16 @@ export default function SmartCourseBuilder({ initialData, onCancel, onSave, stan
         </div>
 
          {/* Course Intro */}
-         <div className="glass-card rounded-2xl p-6 shadow-sm border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 mt-6">
-           <h3 className="text-lg font-bold text-[#1e3a5f] dark:text-white mb-4">{lang === 'ar' ? 'مقدمة التدريب (لا تحتسب كدرس)' : 'Course Introduction (Not counted as a lesson)'}</h3>
+         <div className="glass-card rounded-2xl p-6 shadow-sm border border-[#EADFC6] dark:border-[#3A2F24] bg-white dark:bg-[#2B2118] mt-6">
+           <h3 className="text-lg font-bold text-[#1E4D3B] dark:text-white mb-4">{lang === 'ar' ? 'مقدمة التدريب (لا تحتسب كدرس)' : 'Course Introduction (Not counted as a lesson)'}</h3>
            <div className="space-y-4">
              <div>
-               <label className="text-sm font-bold text-slate-500 mb-1 block">{lang === 'ar' ? 'فيديو المقدمة (رابط يوتيوب أو فيسبوك)' : 'Intro Video URL'}</label>
-               <input type="text" value={courseIntroVideo} onChange={e=>setCourseIntroVideo(e.target.value)} className="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F6EFE3] dark:bg-slate-900 outline-none focus:border-[#B4552D] text-sm" placeholder="https://..." dir="ltr" />
+               <label className="text-sm font-bold text-[#6B5D4F] mb-1 block">{lang === 'ar' ? 'فيديو المقدمة (رابط يوتيوب أو فيسبوك)' : 'Intro Video URL'}</label>
+               <input type="text" value={courseIntroVideo} onChange={e=>setCourseIntroVideo(e.target.value)} className="w-full p-3 rounded-xl border border-[#EADFC6] dark:border-[#3A2F24] bg-[#F6EFE3] dark:bg-[#171310] outline-none focus:border-[#B4552D] text-sm" placeholder="https://..." dir="ltr" />
              </div>
              <div>
-               <label className="text-sm font-bold text-slate-500 mb-1 block">{lang === 'ar' ? 'نص المقدمة' : 'Intro Text'}</label>
-               <textarea value={courseIntroText} onChange={e=>setCourseIntroText(e.target.value)} className="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F6EFE3] dark:bg-slate-900 outline-none focus:border-[#B4552D] text-sm h-24 resize-none" placeholder={lang === 'ar' ? 'ماذا سيتعلم الطالب في هذا التدريب؟...' : 'What will the student learn?...'} />
+               <label className="text-sm font-bold text-[#6B5D4F] mb-1 block">{lang === 'ar' ? 'نص المقدمة' : 'Intro Text'}</label>
+               <textarea value={courseIntroText} onChange={e=>setCourseIntroText(e.target.value)} className="w-full p-3 rounded-xl border border-[#EADFC6] dark:border-[#3A2F24] bg-[#F6EFE3] dark:bg-[#171310] outline-none focus:border-[#B4552D] text-sm h-24 resize-none" placeholder={lang === 'ar' ? 'ماذا سيتعلم الطالب في هذا التدريب؟...' : 'What will the student learn?...'} />
              </div>
            </div>
          </div>
@@ -752,7 +752,7 @@ export default function SmartCourseBuilder({ initialData, onCancel, onSave, stan
         {/* Modules Builder (Drag & Drop) */}
         <div className="mt-6">
           <div className="flex items-center justify-between mb-4">
-            <h3 className="text-xl font-bold text-[#1e3a5f] dark:text-white flex items-center gap-2">
+            <h3 className="text-xl font-bold text-[#1E4D3B] dark:text-white flex items-center gap-2">
               <BookOpen size={20} className="text-[#B4552D]"/> {lang === 'ar' ? 'هيكلة المنهج (Curriculum Builder)' : 'Curriculum Builder'}
             </h3>
             <div className="text-xs font-bold text-[#9A4524] bg-[#F3E6C8] dark:bg-[#2B2118]/30 dark:text-[#C99B2F] px-3 py-1 rounded-full border border-[#EAD9A8] dark:border-[#5A2E18]">

@@ -65,31 +65,31 @@ export default function MembersDashboard() {
   return (
     <div className="space-y-6">
       <div className="flex justify-between items-center">
-        <h3 className="text-2xl font-bold text-[#1e3a5f] dark:text-white flex items-center gap-2">
-          <Users className="text-blue-500" /> {lang === 'ar' ? 'إدارة الأعضاء' : 'Members Management'}
+        <h3 className="text-2xl font-bold text-[#1E4D3B] dark:text-white flex items-center gap-2">
+          <Users className="text-[#B4552D]" /> {lang === 'ar' ? 'إدارة الأعضاء' : 'Members Management'}
         </h3>
         {actionStatus === 'success' && <span className="text-[#1E4D3B] font-bold flex items-center gap-2"><CheckCircle size={16}/> {lang === 'ar' ? 'تم التحديث بنجاح' : 'Updated successfully'}</span>}
       </div>
 
       <div className="glass-card rounded-2xl p-6">
         {loading ? (
-          <div className="flex justify-center p-8"><Loader2 className="animate-spin text-blue-500" size={32}/></div>
+          <div className="flex justify-center p-8"><Loader2 className="animate-spin text-[#B4552D]" size={32}/></div>
         ) : (
           <div className="space-y-3">
             {users.map((user, i) => (
               <motion.div key={user.id} custom={i} variants={cardVariants} initial="hidden" animate="visible"
-                className="flex flex-col md:flex-row justify-between items-start md:items-center p-4 border border-slate-200 dark:border-slate-700 rounded-xl bg-white dark:bg-slate-900/50 hover:shadow-md transition-shadow gap-3"
+                className="flex flex-col md:flex-row justify-between items-start md:items-center p-4 border border-[#EADFC6] dark:border-[#3A2F24] rounded-xl bg-white dark:bg-[#171310]/50 hover:shadow-md transition-shadow gap-3"
               >
                 <div className="flex-1 flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-lg bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center text-blue-500 shrink-0 overflow-hidden">
+                  <div className="w-12 h-12 rounded-lg bg-[#F3E6CF] dark:bg-[#1E4D3B]/30 flex items-center justify-center text-[#B4552D] shrink-0 overflow-hidden">
                     {user.imageUrl ? <img src={user.imageUrl} alt="" className="w-full h-full object-cover" /> : <Users size={24} />}
                   </div>
                   <div>
-                    <h4 className="font-bold text-[#1e3a5f] dark:text-white">{user.nameLatin || user.name || user.email}</h4>
+                    <h4 className="font-bold text-[#1E4D3B] dark:text-white">{user.nameLatin || user.name || user.email}</h4>
                     <div className="flex flex-wrap gap-3 mt-1">
-                      <span className="text-xs text-slate-500 flex items-center gap-1"><Mail size={12}/> {user.email}</span>
-                      <span className="text-xs text-slate-500 flex items-center gap-1"><Shield size={12}/> {user.role || 'student'}</span>
-                      {user.membershipId && <span className="text-xs text-slate-500 flex items-center gap-1"><Award size={12}/> ID: {user.membershipId}</span>}
+                      <span className="text-xs text-[#6B5D4F] flex items-center gap-1"><Mail size={12}/> {user.email}</span>
+                      <span className="text-xs text-[#6B5D4F] flex items-center gap-1"><Shield size={12}/> {user.role || 'student'}</span>
+                      {user.membershipId && <span className="text-xs text-[#6B5D4F] flex items-center gap-1"><Award size={12}/> ID: {user.membershipId}</span>}
                     </div>
                   </div>
                 </div>
@@ -98,28 +98,28 @@ export default function MembersDashboard() {
                   {editingUser === user.id ? (
                     <div className="flex gap-2 items-center">
                       <select 
-                        className="p-1 rounded-md border border-slate-200 dark:border-slate-700 text-sm bg-white dark:bg-slate-800"
+                        className="p-1 rounded-md border border-[#EADFC6] dark:border-[#3A2F24] text-sm bg-white dark:bg-[#2B2118]"
                         defaultValue={user.role || 'student'}
                         onChange={(e) => handleUpdateRole(user.id, e.target.value)}
                       >
                         {roles.map(r => <option key={r} value={r}>{r}</option>)}
                       </select>
-                      <button onClick={() => setEditingUser(null)} className="text-slate-500 text-xs underline">{lang === 'ar' ? 'إلغاء' : 'Cancel'}</button>
+                      <button onClick={() => setEditingUser(null)} className="text-[#6B5D4F] text-xs underline">{lang === 'ar' ? 'إلغاء' : 'Cancel'}</button>
                     </div>
                   ) : (
-                    <span className="px-3 py-1 text-[10px] rounded-full uppercase font-bold bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400">
+                    <span className="px-3 py-1 text-[10px] rounded-full uppercase font-bold bg-[#F3E6CF] text-[#8A3E20] dark:bg-[#1E4D3B]/30 dark:text-[#C99B2F]">
                       {user.role || 'student'}
                     </span>
                   )}
-                  <div className="flex gap-1 border-l border-slate-200 dark:border-slate-700 pl-3">
-                    <button onClick={() => setEditingUser(user.id)} className="text-blue-500 hover:bg-blue-50 dark:hover:bg-blue-900/20 p-2 rounded-lg transition-colors"><Edit size={15}/></button>
-                    <button onClick={() => handleDeleteUser(user.id)} className="text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 p-2 rounded-lg transition-colors"><Trash2 size={15}/></button>
+                  <div className="flex gap-1 border-l border-[#EADFC6] dark:border-[#3A2F24] pl-3">
+                    <button onClick={() => setEditingUser(user.id)} className="text-[#B4552D] hover:bg-[#F6EFE3] dark:hover:bg-[#1E4D3B]/20 p-2 rounded-lg transition-colors"><Edit size={15}/></button>
+                    <button onClick={() => handleDeleteUser(user.id)} className="text-[#B4552D] hover:bg-[#F6EFE3] dark:hover:bg-[#1E4D3B]/20 p-2 rounded-lg transition-colors"><Trash2 size={15}/></button>
                   </div>
                 </div>
               </motion.div>
             ))}
             {users.length === 0 && (
-              <p className="text-center text-slate-500 font-bold py-8">{lang === 'ar' ? 'لا يوجد أعضاء' : 'No members found'}</p>
+              <p className="text-center text-[#6B5D4F] font-bold py-8">{lang === 'ar' ? 'لا يوجد أعضاء' : 'No members found'}</p>
             )}
           </div>
         )}

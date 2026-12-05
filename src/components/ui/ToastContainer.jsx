@@ -26,7 +26,7 @@ export default function ToastContainer() {
   const getIcon = (type) => {
     switch (type) {
       case 'success': return <CheckCircle className="text-[#1E4D3B] shrink-0" />;
-      case 'error': return <AlertCircle className="text-red-500 shrink-0" />;
+      case 'error': return <AlertCircle className="text-[#B4552D] shrink-0" />;
       case 'warning': return <AlertTriangle className="text-[#B4552D] shrink-0" />;
       case 'info':
       default: return <Info className="text-[#B4552D] shrink-0" />;
@@ -36,7 +36,7 @@ export default function ToastContainer() {
   const getBgClass = (type) => {
     switch (type) {
       case 'success': return 'border-[#1E4D3B]/20 bg-[#F6EFE3]/90 dark:bg-[#0E241B]/40 text-[#2B2118] dark:text-[#EDE3C8]';
-      case 'error': return 'border-red-500/20 bg-red-50/90 dark:bg-red-950/40 text-red-900 dark:text-red-100';
+      case 'error': return 'border-[#B4552D]/20 bg-[#F6EFE3]/90 dark:bg-[#2B2118]/40 text-[#1E4D3B] dark:text-[#F3E6CF]';
       case 'warning': return 'border-[#B4552D]/20 bg-[#F6EFE3]/90 dark:bg-[#1E1710]/40 text-[#2B2118] dark:text-[#F3E6C8]';
       case 'info':
       default: return 'border-[#B4552D]/20 bg-[#F6EFE3]/90 dark:bg-[#1E1710]/40 text-[#2B2118] dark:text-[#EFE3CB]';
@@ -60,7 +60,7 @@ export default function ToastContainer() {
             </div>
             <button 
               onClick={() => removeToast(t.id)}
-              className="text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white transition-colors p-1"
+              className="text-[#6B5D4F] hover:text-[#2B2118] dark:text-[#A08B6D] dark:hover:text-white transition-colors p-1"
             >
               <X size={16} />
             </button>

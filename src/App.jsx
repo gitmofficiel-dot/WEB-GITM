@@ -153,7 +153,7 @@ const AppContent = () => {
   }
 
   return (
-    <div className="min-h-screen bg-[#F6EFE3] dark:bg-[#0B132B] text-[#0B132B] dark:text-white transition-colors duration-300 font-sans relative overflow-x-hidden flex flex-col">
+    <div className="min-h-screen bg-[#F6EFE3] dark:bg-[#171310] text-[#171310] dark:text-white transition-colors duration-300 font-sans relative overflow-x-hidden flex flex-col">
       {/* Main App Layout */}
       <div className="relative z-10 flex flex-col min-h-screen">
         <SEO />

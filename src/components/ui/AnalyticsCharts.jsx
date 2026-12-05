@@ -25,7 +25,7 @@ export const SimpleBarChart = ({ data, height = 200, color = 'from-[#B4552D] to-
               ></div>
               
               {/* Label */}
-              <span className="absolute -bottom-6 text-xs text-gray-400 rotate-[-45deg] origin-top-left md:rotate-0 md:origin-center truncate w-full text-center">
+              <span className="absolute -bottom-6 text-xs text-[#A08B6D] rotate-[-45deg] origin-top-left md:rotate-0 md:origin-center truncate w-full text-center">
                 {item.label}
               </span>
             </div>

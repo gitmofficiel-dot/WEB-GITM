@@ -197,7 +197,7 @@ const Navbar = () => {
             <button
               type="button"
               aria-label={lang === 'ar' ? 'فتح القائمة' : 'Open menu'}
-              className="md:hidden flex items-center justify-center min-w-[44px] min-h-[44px] rounded-xl text-gitm-textLight dark:text-gitm-textDark hover:bg-[#EFE6D2] dark:hover:bg-gray-800 active:scale-95 transition-colors"
+              className="md:hidden flex items-center justify-center min-w-[44px] min-h-[44px] rounded-xl text-gitm-textLight dark:text-gitm-textDark hover:bg-[#EFE6D2] dark:hover:bg-[#2B2118] active:scale-95 transition-colors"
               onClick={() => setMobileOpen(true)}
             >
               <Menu size={22} />
@@ -229,7 +229,7 @@ const Navbar = () => {
                   className={`relative px-2 lg:px-4 py-2 rounded-lg text-sm font-semibold transition-colors ${
                     isActive
                       ? 'text-gitm-clay dark:text-gitm-gold bg-gitm-claySoft/60 dark:bg-gitm-gold/10'
-                      : 'text-gitm-textLight dark:text-gitm-textDark hover:text-gitm-clay dark:hover:text-gitm-gold hover:bg-[#EFE6D2]/50 dark:hover:bg-gray-800/50'
+                      : 'text-gitm-textLight dark:text-gitm-textDark hover:text-gitm-clay dark:hover:text-gitm-gold hover:bg-[#EFE6D2]/50 dark:hover:bg-[#2B2118]/50'
                   }`}
                 >
                   {t(item.tKey)}
@@ -244,7 +244,7 @@ const Navbar = () => {
                 className={`flex items-center gap-1 px-2 lg:px-3 py-2 rounded-lg text-sm font-semibold transition-colors ${
                   toolsDropdown
                     ? 'text-gitm-clay dark:text-gitm-gold bg-gitm-claySoft/60 dark:bg-gitm-gold/10'
-                    : 'text-gitm-textLight dark:text-gitm-textDark hover:text-gitm-clay dark:hover:text-gitm-gold hover:bg-[#EFE6D2]/50 dark:hover:bg-gray-800/50'
+                    : 'text-gitm-textLight dark:text-gitm-textDark hover:text-gitm-clay dark:hover:text-gitm-gold hover:bg-[#EFE6D2]/50 dark:hover:bg-[#2B2118]/50'
                 }`}
               >
                 <span>{t('nav.innovationHub')}</span>
@@ -259,16 +259,16 @@ const Navbar = () => {
                       initial={{ opacity: 0, y: 10 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: 10 }}
-                      className="absolute top-full mt-2 right-0 rtl:right-auto rtl:left-0 w-72 bg-white/95 dark:bg-[#0d1527]/95 backdrop-blur-xl border border-gray-200 dark:border-gitm-gold/40 rounded-2xl shadow-2xl z-50 p-2 grid grid-cols-1 gap-1"
+                      className="absolute top-full mt-2 right-0 rtl:right-auto rtl:left-0 w-72 bg-white/95 dark:bg-[#0d1527]/95 backdrop-blur-xl border border-[#EADFC6] dark:border-gitm-gold/40 rounded-2xl shadow-2xl z-50 p-2 grid grid-cols-1 gap-1"
                     >
-                      <div className="px-3 py-2 text-xs font-bold text-gray-500 dark:text-gitm-gold/80 uppercase tracking-wider border-b border-gray-100 dark:border-gray-800">
+                      <div className="px-3 py-2 text-xs font-bold text-[#6B5D4F] dark:text-gitm-gold/80 uppercase tracking-wider border-b border-[#F6EFE3] dark:border-[#2B2118]">
                         {t('nav.innovationHubDesc')}
                       </div>
                       {toolItems.map(tool => (
                         <button
                           key={tool.id}
                           onClick={() => { navigate(tool.path); setToolsDropdown(false); }}
-                          className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-gitm-goldSoft hover:text-gitm-clay dark:hover:text-gitm-gold transition-all text-left rtl:text-right"
+                          className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-[#3A2F24] dark:text-[#EADFC6] hover:bg-gitm-goldSoft hover:text-gitm-clay dark:hover:text-gitm-gold transition-all text-left rtl:text-right"
                         >
                           <span className="text-base">{tool.icon}</span>
                           <span>{t(tool.tKey)}</span>
@@ -299,7 +299,7 @@ const Navbar = () => {
                       placeholder={t('nav.searchFull')}
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
-                      className="w-full p-2 text-sm bg-[#EFE6D2] dark:bg-gray-800 border-none outline-none rounded-lg text-gitm-textLight dark:text-gitm-textDark focus:ring-2 focus:ring-gitm-clay"
+                      className="w-full p-2 text-sm bg-[#EFE6D2] dark:bg-[#2B2118] border-none outline-none rounded-lg text-gitm-textLight dark:text-gitm-textDark focus:ring-2 focus:ring-gitm-clay"
                       autoFocus
                     />
                   </motion.div>
@@ -309,7 +309,7 @@ const Navbar = () => {
                 type="button"
                 aria-label={t('nav.search') || 'Search'}
                 onClick={() => { setSearchOpen(!searchOpen); setSearchQuery(''); }}
-                className="p-2.5 rounded-lg text-gitm-mutedLight dark:text-gitm-mutedDark hover:bg-[#EFE6D2] dark:hover:bg-gray-800 transition-colors"
+                className="p-2.5 rounded-lg text-gitm-mutedLight dark:text-gitm-mutedDark hover:bg-[#EFE6D2] dark:hover:bg-[#2B2118] transition-colors"
               >
                 {searchOpen ? <X size={18} /> : <Search size={18} />}
               </button>
@@ -320,16 +320,16 @@ const Navbar = () => {
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: 10 }}
-                    className="absolute top-full mt-2 right-0 rtl:right-auto rtl:left-0 w-72 max-h-80 overflow-y-auto bg-white dark:bg-gitm-cardDark border border-gray-200 dark:border-gitm-borderDark rounded-xl shadow-xl z-50 py-2"
+                    className="absolute top-full mt-2 right-0 rtl:right-auto rtl:left-0 w-72 max-h-80 overflow-y-auto bg-white dark:bg-gitm-cardDark border border-[#EADFC6] dark:border-gitm-borderDark rounded-xl shadow-xl z-50 py-2"
                   >
                     {searchResults.length > 0 ? (
                       searchResults.map(res => (
                         <button
                           key={res.id}
                           onClick={() => { navigate(searchResultPath(res)); setSearchOpen(false); setSearchQuery(''); }}
-                          className="w-full text-left rtl:text-right px-4 py-3 hover:bg-[#F6EFE3] dark:hover:bg-gray-800 flex flex-col border-b border-gray-100 dark:border-gray-800 last:border-0"
+                          className="w-full text-left rtl:text-right px-4 py-3 hover:bg-[#F6EFE3] dark:hover:bg-[#2B2118] flex flex-col border-b border-[#F6EFE3] dark:border-[#2B2118] last:border-0"
                         >
-                          <span className="font-bold text-sm text-gitm-textLight dark:text-gitm-textDark">{res.name}{res.type === 'event' && (<span className="ml-2 rounded-full bg-blue-100 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">Event</span>)}{res.type === 'project' && (<span className="ml-2 rounded-full bg-[#EDE3C8] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[#122E22] dark:bg-[#2B2118]/40 dark:text-[#7A9B7E]">Project</span>)}</span>
+                          <span className="font-bold text-sm text-gitm-textLight dark:text-gitm-textDark">{res.name}{res.type === 'event' && (<span className="ml-2 rounded-full bg-[#F3E6CF] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[#8A3E20] dark:bg-[#1E4D3B]/40 dark:text-[#D9B98A]">Event</span>)}{res.type === 'project' && (<span className="ml-2 rounded-full bg-[#EDE3C8] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[#122E22] dark:bg-[#2B2118]/40 dark:text-[#7A9B7E]">Project</span>)}</span>
                           <span className="text-xs text-gitm-mutedLight dark:text-gitm-mutedDark">{searchResultLabel(res)}</span>
                         </button>
                       ))
@@ -348,7 +348,7 @@ const Navbar = () => {
               type="button"
               aria-label={t('nav.darkMode') || 'Toggle theme'}
               onClick={toggleTheme}
-              className="flex items-center justify-center min-w-[44px] min-h-[44px] md:min-w-0 md:min-h-0 md:p-2.5 rounded-xl md:rounded-lg text-slate-700 dark:text-slate-200 hover:bg-[#EFE6D2] dark:hover:bg-gray-800 active:scale-95 transition-colors"
+              className="flex items-center justify-center min-w-[44px] min-h-[44px] md:min-w-0 md:min-h-0 md:p-2.5 rounded-xl md:rounded-lg text-[#3A2F24] dark:text-[#EADFC6] hover:bg-[#EFE6D2] dark:hover:bg-[#2B2118] active:scale-95 transition-colors"
             >
               {theme === 'dark' ? <Sun size={19} /> : <Moon size={19} />}
             </button>
@@ -359,11 +359,11 @@ const Navbar = () => {
                   type="button"
                   aria-label={t('nav.notifications') || 'Notifications'}
                   onClick={() => { setNotificationsOpen(!notificationsOpen); setProfileDropdown(false); setLangDropdown(false); }}
-                  className="flex items-center justify-center min-w-[44px] min-h-[44px] md:min-w-0 md:min-h-0 md:p-2.5 rounded-xl md:rounded-lg text-slate-700 dark:text-slate-200 hover:bg-[#EFE6D2] dark:hover:bg-gray-800 transition-colors relative"
+                  className="flex items-center justify-center min-w-[44px] min-h-[44px] md:min-w-0 md:min-h-0 md:p-2.5 rounded-xl md:rounded-lg text-[#3A2F24] dark:text-[#EADFC6] hover:bg-[#EFE6D2] dark:hover:bg-[#2B2118] transition-colors relative"
                 >
                   <Bell size={19} />
                   {unreadCount > 0 && (
-                    <span className="absolute top-2.5 right-2.5 md:top-2 md:right-2 w-2 h-2 bg-red-500 rounded-full animate-pulse" />
+                    <span className="absolute top-2.5 right-2.5 md:top-2 md:right-2 w-2 h-2 bg-[#B4552D] rounded-full animate-pulse" />
                   )}
                 </button>
                 <AnimatePresence>
@@ -374,9 +374,9 @@ const Navbar = () => {
                         initial={{ opacity: 0, y: 10 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: 10 }}
-                        className="absolute top-full mt-2 right-0 rtl:right-auto rtl:left-0 w-[calc(100vw-2rem)] max-w-80 bg-white dark:bg-gitm-cardDark border border-gray-200 dark:border-gitm-borderDark rounded-xl shadow-xl z-50 overflow-hidden"
+                        className="absolute top-full mt-2 right-0 rtl:right-auto rtl:left-0 w-[calc(100vw-2rem)] max-w-80 bg-white dark:bg-gitm-cardDark border border-[#EADFC6] dark:border-gitm-borderDark rounded-xl shadow-xl z-50 overflow-hidden"
                       >
-                        <div className="px-4 py-3 border-b border-gray-100 dark:border-gray-800 flex justify-between items-center">
+                        <div className="px-4 py-3 border-b border-[#F6EFE3] dark:border-[#2B2118] flex justify-between items-center">
                           <h4 className="font-bold text-sm text-gitm-textLight dark:text-gitm-textDark">{t('nav.notifications')}</h4>
                           <div className="flex gap-2 items-center">
                             {unreadCount > 0 && (
@@ -389,7 +389,7 @@ const Navbar = () => {
                         </div>
                         <div className="max-h-72 overflow-y-auto">
                           {notifications.length === 0 ? (
-                            <div className="p-4 text-center text-gray-500 text-sm">
+                            <div className="p-4 text-center text-[#6B5D4F] text-sm">
                               {t('nav.noNotifications')}
                             </div>
                           ) : (
@@ -397,11 +397,11 @@ const Navbar = () => {
                               <div
                                 key={n.id}
                                 onClick={() => { markAsRead(n.id); if (n.link) { navigate(n.link); setNotificationsOpen(false); } }}
-                                className={`p-4 border-b border-gray-50 dark:border-gray-800/50 hover:bg-[#F6EFE3] dark:hover:bg-gray-800/50 cursor-pointer ${!n.read ? 'bg-blue-50/30 dark:bg-blue-900/10' : ''}`}
+                                className={`p-4 border-b border-[#FFFDF7] dark:border-[#2B2118]/50 hover:bg-[#F6EFE3] dark:hover:bg-[#2B2118]/50 cursor-pointer ${!n.read ? 'bg-[#F6EFE3]/30 dark:bg-[#1E4D3B]/10' : ''}`}
                               >
                                 <h5 className="font-bold text-sm text-gitm-textLight dark:text-gitm-textDark mb-1">{n.title}</h5>
                                 <p className="text-xs text-gitm-mutedLight dark:text-gitm-mutedDark mb-1">{n.message}</p>
-                                <span className="text-xs text-gray-500 dark:text-gray-400">
+                                <span className="text-xs text-[#6B5D4F] dark:text-[#A08B6D]">
                                   {n.createdAt && typeof n.createdAt.toDate === 'function'
                                     ? new Intl.DateTimeFormat(lang === 'ar' ? 'ar-MA' : 'en-US', { dateStyle: 'medium', timeStyle: 'short' }).format(n.createdAt.toDate())
                                     : 'Recently'}
@@ -422,7 +422,7 @@ const Navbar = () => {
               <button
                 type="button"
                 onClick={() => { setLangDropdown(!langDropdown); setProfileDropdown(false); }}
-                className="flex items-center gap-1 p-2.5 rounded-lg text-sm font-semibold text-gitm-mutedLight dark:text-gitm-mutedDark hover:bg-[#EFE6D2] dark:hover:bg-gray-800 transition-colors"
+                className="flex items-center gap-1 p-2.5 rounded-lg text-sm font-semibold text-gitm-mutedLight dark:text-gitm-mutedDark hover:bg-[#EFE6D2] dark:hover:bg-[#2B2118] transition-colors"
               >
                 <Globe size={18} />
                 <span className="uppercase ml-1">{lang}</span>
@@ -437,13 +437,13 @@ const Navbar = () => {
                       initial={{ opacity: 0, y: 10 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: 10 }}
-                      className="absolute top-full mt-2 right-0 rtl:right-auto rtl:left-0 w-40 bg-white dark:bg-gitm-cardDark border border-gray-200 dark:border-gitm-borderDark rounded-xl shadow-xl z-50 overflow-hidden py-1"
+                      className="absolute top-full mt-2 right-0 rtl:right-auto rtl:left-0 w-40 bg-white dark:bg-gitm-cardDark border border-[#EADFC6] dark:border-gitm-borderDark rounded-xl shadow-xl z-50 overflow-hidden py-1"
                     >
                       {Object.entries(languages).filter(([code]) => code !== 'tzm').map(([code, langInfo]) => (
                         <button
                           key={code}
                           onClick={() => { changeLanguage(code); setLangDropdown(false); }}
-                          className={`w-full text-left rtl:text-right px-4 py-2.5 text-sm font-medium hover:bg-[#F6EFE3] dark:hover:bg-gray-800 flex items-center gap-2 ${lang === code ? 'text-gitm-clay font-bold' : 'text-gray-800 dark:text-gray-100'}`}
+                          className={`w-full text-left rtl:text-right px-4 py-2.5 text-sm font-medium hover:bg-[#F6EFE3] dark:hover:bg-[#2B2118] flex items-center gap-2 ${lang === code ? 'text-gitm-clay font-bold' : 'text-[#2B2118] dark:text-[#F6EFE3]'}`}
                         >
                           <span>{langInfo.flag}</span>
                           <span>{langInfo.name}</span>
@@ -461,11 +461,11 @@ const Navbar = () => {
                 <button
                   type="button"
                   onClick={() => { setProfileDropdown(!profileDropdown); setLangDropdown(false); }}
-                  className="flex items-center justify-center gap-2 min-w-[44px] min-h-[44px] md:min-w-0 md:min-h-0 px-1.5 md:pl-3 md:pr-1 md:py-1.5 rounded-full border border-gray-200 dark:border-gitm-borderDark hover:bg-[#F6EFE3] dark:hover:bg-gray-800 transition-colors"
+                  className="flex items-center justify-center gap-2 min-w-[44px] min-h-[44px] md:min-w-0 md:min-h-0 px-1.5 md:pl-3 md:pr-1 md:py-1.5 rounded-full border border-[#EADFC6] dark:border-gitm-borderDark hover:bg-[#F6EFE3] dark:hover:bg-[#2B2118] transition-colors"
                 >
                   <span className="text-sm font-semibold hidden md:block">{user.name}</span>
                   {user.photoURL ? (
-                    <img src={user.photoURL} alt={user.name} className="w-8 h-8 rounded-full object-cover border border-gray-200" />
+                    <img src={user.photoURL} alt={user.name} className="w-8 h-8 rounded-full object-cover border border-[#EADFC6]" />
                   ) : (
                     <div className="w-8 h-8 rounded-full bg-gitm-clay text-white flex items-center justify-center text-xs font-bold">
                       {user.name?.[0]?.toUpperCase() || 'U'}
@@ -480,9 +480,9 @@ const Navbar = () => {
                         initial={{ opacity: 0, y: 10 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: 10 }}
-                        className="absolute top-full mt-2 right-0 rtl:left-0 rtl:right-auto w-56 bg-white dark:bg-gitm-cardDark border border-gray-200 dark:border-gitm-borderDark rounded-xl shadow-xl z-50 overflow-hidden py-2"
+                        className="absolute top-full mt-2 right-0 rtl:left-0 rtl:right-auto w-56 bg-white dark:bg-gitm-cardDark border border-[#EADFC6] dark:border-gitm-borderDark rounded-xl shadow-xl z-50 overflow-hidden py-2"
                       >
-                        <div className="px-4 py-2 border-b border-gray-100 dark:border-gitm-borderDark mb-2 flex items-center gap-3">
+                        <div className="px-4 py-2 border-b border-[#F6EFE3] dark:border-gitm-borderDark mb-2 flex items-center gap-3">
                           {user.photoURL ? (
                             <img src={user.photoURL} alt={user.name} className="w-10 h-10 rounded-full object-cover" />
                           ) : (
@@ -497,13 +497,13 @@ const Navbar = () => {
                         </div>
                         <button
                           onClick={() => { navigate('/dashboard'); setProfileDropdown(false); }}
-                          className="w-full min-h-[44px] md:min-h-0 text-left rtl:text-right flex items-center gap-3 px-4 py-2 text-sm font-medium hover:bg-[#F6EFE3] dark:hover:bg-gray-800"
+                          className="w-full min-h-[44px] md:min-h-0 text-left rtl:text-right flex items-center gap-3 px-4 py-2 text-sm font-medium hover:bg-[#F6EFE3] dark:hover:bg-[#2B2118]"
                         >
                           <LayoutDashboard size={16} className="text-gitm-clay" /> {t('nav.dashboard')}
                         </button>
                         <button
                           onClick={async () => { await logout(); navigate('/'); setProfileDropdown(false); }}
-                          className="w-full min-h-[44px] md:min-h-0 text-left rtl:text-right flex items-center gap-3 px-4 py-2 text-sm font-medium text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 mt-1"
+                          className="w-full min-h-[44px] md:min-h-0 text-left rtl:text-right flex items-center gap-3 px-4 py-2 text-sm font-medium text-[#B4552D] hover:bg-[#F6EFE3] dark:hover:bg-[#1E4D3B]/20 mt-1"
                         >
                           <LogOut size={16} /> {t('nav.logout')}
                         </button>
@@ -516,7 +516,7 @@ const Navbar = () => {
               <button
                 type="button"
                 onClick={() => navigate('/login')}
-                className="bg-gitm-clay hover:bg-blue-700 text-white min-h-[44px] md:min-h-0 px-4 md:px-5 py-2 rounded-xl md:rounded-full text-xs sm:text-sm font-bold whitespace-nowrap active:scale-95 transition-colors"
+                className="bg-gitm-clay hover:bg-[#8A3E20] text-white min-h-[44px] md:min-h-0 px-4 md:px-5 py-2 rounded-xl md:rounded-full text-xs sm:text-sm font-bold whitespace-nowrap active:scale-95 transition-colors"
               >
                 {t('nav.login')}
               </button>
@@ -547,7 +547,7 @@ const Navbar = () => {
               transition={{ type: 'spring', bounce: 0, duration: 0.35 }}
               className="relative z-10 w-[85vw] max-w-[320px] h-full bg-white dark:bg-gitm-dark text-gitm-textLight dark:text-gitm-textDark shadow-2xl flex flex-col overflow-hidden"
             >
-              <div className="px-4 h-16 shrink-0 flex justify-between items-center border-b border-gray-200 dark:border-gitm-borderDark">
+              <div className="px-4 h-16 shrink-0 flex justify-between items-center border-b border-[#EADFC6] dark:border-gitm-borderDark">
                 <div className="flex items-center gap-2.5">
                   <span className="inline-flex items-center justify-center bg-white rounded-xl p-1 shadow-sm">
                     <img
@@ -562,7 +562,7 @@ const Navbar = () => {
                   type="button"
                   aria-label={lang === 'ar' ? 'إغلاق القائمة' : 'Close menu'}
                   onClick={() => setMobileOpen(false)}
-                  className="flex items-center justify-center min-w-[44px] min-h-[44px] bg-[#EFE6D2] dark:bg-gray-800 text-slate-700 dark:text-slate-200 rounded-xl active:scale-95 transition-transform"
+                  className="flex items-center justify-center min-w-[44px] min-h-[44px] bg-[#EFE6D2] dark:bg-[#2B2118] text-[#3A2F24] dark:text-[#EADFC6] rounded-xl active:scale-95 transition-transform"
                 >
                   <X size={20} />
                 </button>
@@ -571,32 +571,32 @@ const Navbar = () => {
               <div className="p-4 pb-28 flex flex-col gap-2.5 overflow-y-auto flex-1 scroll-container">
                 {/* Search Bar in Mobile Drawer */}
                 <div className="relative mb-1">
-                  <Search size={18} className="absolute left-3 rtl:right-3 rtl:left-auto top-1/2 -translate-y-1/2 text-slate-500 dark:text-slate-400" />
+                  <Search size={18} className="absolute left-3 rtl:right-3 rtl:left-auto top-1/2 -translate-y-1/2 text-[#6B5D4F] dark:text-[#A08B6D]" />
                   <input
                     type="text"
                     placeholder={t('nav.search')}
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full min-h-[48px] py-2.5 pl-10 pr-3 rtl:pr-10 rtl:pl-3 text-base bg-[#EFE6D2] dark:bg-gitm-cardDark border border-gray-200 dark:border-gitm-borderDark rounded-xl text-gitm-textLight dark:text-gitm-textDark focus:ring-2 focus:ring-gitm-clay outline-none"
+                    className="w-full min-h-[48px] py-2.5 pl-10 pr-3 rtl:pr-10 rtl:pl-3 text-base bg-[#EFE6D2] dark:bg-gitm-cardDark border border-[#EADFC6] dark:border-gitm-borderDark rounded-xl text-gitm-textLight dark:text-gitm-textDark focus:ring-2 focus:ring-gitm-clay outline-none"
                   />
                 </div>
 
                 {/* Mobile Search Results */}
                 {searchQuery.trim() && (
-                  <div className="mb-2 rounded-xl border border-gray-200 dark:border-gitm-borderDark bg-white dark:bg-gitm-cardDark overflow-hidden">
+                  <div className="mb-2 rounded-xl border border-[#EADFC6] dark:border-gitm-borderDark bg-white dark:bg-gitm-cardDark overflow-hidden">
                     {searchResults.length > 0 ? (
                       searchResults.slice(0, 5).map(res => (
                         <button
                           key={res.id}
                           onClick={() => { navigate(searchResultPath(res)); setMobileOpen(false); setSearchQuery(''); }}
-                          className="w-full min-h-[44px] text-left rtl:text-right px-3.5 py-2.5 hover:bg-[#F6EFE3] dark:hover:bg-gray-800 flex flex-col border-b border-gray-100 dark:border-gray-800 last:border-0"
+                          className="w-full min-h-[44px] text-left rtl:text-right px-3.5 py-2.5 hover:bg-[#F6EFE3] dark:hover:bg-[#2B2118] flex flex-col border-b border-[#F6EFE3] dark:border-[#2B2118] last:border-0"
                         >
-                          <span className="font-bold text-sm text-gitm-textLight dark:text-gitm-textDark">{res.name}{res.type === 'event' && (<span className="ml-2 rounded-full bg-blue-100 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">Event</span>)}{res.type === 'project' && (<span className="ml-2 rounded-full bg-[#EDE3C8] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[#122E22] dark:bg-[#2B2118]/40 dark:text-[#7A9B7E]">Project</span>)}</span>
-                          <span className="text-xs text-slate-600 dark:text-slate-300">{searchResultLabel(res)}</span>
+                          <span className="font-bold text-sm text-gitm-textLight dark:text-gitm-textDark">{res.name}{res.type === 'event' && (<span className="ml-2 rounded-full bg-[#F3E6CF] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[#8A3E20] dark:bg-[#1E4D3B]/40 dark:text-[#D9B98A]">Event</span>)}{res.type === 'project' && (<span className="ml-2 rounded-full bg-[#EDE3C8] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[#122E22] dark:bg-[#2B2118]/40 dark:text-[#7A9B7E]">Project</span>)}</span>
+                          <span className="text-xs text-[#4A3F33] dark:text-[#D9B98A]">{searchResultLabel(res)}</span>
                         </button>
                       ))
                     ) : (
-                      <div className="px-3.5 py-3 text-xs text-center text-slate-600 dark:text-slate-300">
+                      <div className="px-3.5 py-3 text-xs text-center text-[#4A3F33] dark:text-[#D9B98A]">
                         {t('nav.noResults')}
                       </div>
                     )}
@@ -612,7 +612,7 @@ const Navbar = () => {
                       className={`min-h-[44px] text-base font-bold text-left rtl:text-right px-4 py-3 rounded-xl transition-colors active:scale-[0.98] ${
                         isActive
                           ? 'bg-gitm-clay/10 dark:bg-gitm-clay/20 text-gitm-clay dark:text-gitm-gold border border-gitm-clay/25'
-                          : 'bg-[#F6EFE3] dark:bg-gitm-cardDark text-slate-800 dark:text-slate-100 hover:bg-[#EFE6D2] dark:hover:bg-gray-800'
+                          : 'bg-[#F6EFE3] dark:bg-gitm-cardDark text-[#2B2118] dark:text-[#F6EFE3] hover:bg-[#EFE6D2] dark:hover:bg-[#2B2118]'
                       }`}
                     >
                       {t(item.tKey)}
@@ -621,8 +621,8 @@ const Navbar = () => {
                 })}
 
                 {/* Innovation Tools in Mobile Drawer */}
-                <div className="mt-2 pt-3 border-t border-gray-200 dark:border-gitm-borderDark">
-                  <h4 className="text-xs font-bold text-slate-600 dark:text-gitm-gold uppercase tracking-wider mb-2 px-1">
+                <div className="mt-2 pt-3 border-t border-[#EADFC6] dark:border-gitm-borderDark">
+                  <h4 className="text-xs font-bold text-[#4A3F33] dark:text-gitm-gold uppercase tracking-wider mb-2 px-1">
                     {t('nav.innovationHub')}
                   </h4>
                   <div className="grid grid-cols-1 gap-2">
@@ -630,7 +630,7 @@ const Navbar = () => {
                       <button
                         key={tool.id}
                         onClick={() => { navigate(tool.path); setMobileOpen(false); }}
-                        className="min-h-[44px] flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-[#F6EFE3] dark:bg-gitm-cardDark hover:bg-gitm-goldSoft text-sm font-medium text-slate-800 dark:text-slate-100 transition-colors text-left rtl:text-right"
+                        className="min-h-[44px] flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-[#F6EFE3] dark:bg-gitm-cardDark hover:bg-gitm-goldSoft text-sm font-medium text-[#2B2118] dark:text-[#F6EFE3] transition-colors text-left rtl:text-right"
                       >
                         <span>{tool.icon}</span>
                         <span className="truncate">{t(tool.tKey)}</span>
@@ -640,22 +640,22 @@ const Navbar = () => {
                 </div>
 
                 {/* Theme Toggle in Mobile Drawer */}
-                <div className="mt-2 pt-3 border-t border-gray-200 dark:border-gitm-borderDark">
+                <div className="mt-2 pt-3 border-t border-[#EADFC6] dark:border-gitm-borderDark">
                   <button
                     type="button"
                     onClick={toggleTheme}
-                    className="w-full min-h-[48px] flex items-center justify-between px-4 py-3 rounded-xl bg-[#F6EFE3] dark:bg-gitm-cardDark text-slate-800 dark:text-slate-100"
+                    className="w-full min-h-[48px] flex items-center justify-between px-4 py-3 rounded-xl bg-[#F6EFE3] dark:bg-gitm-cardDark text-[#2B2118] dark:text-[#F6EFE3]"
                   >
                     <span className="font-bold text-sm">{t('nav.darkMode')}</span>
-                    <div className={`w-12 h-7 rounded-full relative transition-colors ${theme === 'dark' ? 'bg-gitm-clay' : 'bg-gray-300'}`}>
+                    <div className={`w-12 h-7 rounded-full relative transition-colors ${theme === 'dark' ? 'bg-gitm-clay' : 'bg-[#D9B98A]'}`}>
                       <div className={`absolute top-0.5 w-6 h-6 rounded-full bg-white shadow transition-transform ${theme === 'dark' ? 'translate-x-5 rtl:-translate-x-5' : 'translate-x-0.5 rtl:-translate-x-0.5'}`} />
                     </div>
                   </button>
                 </div>
 
                 {/* Language Selection */}
-                <div className="mt-2 pt-3 border-t border-gray-200 dark:border-gitm-borderDark">
-                  <h4 className="text-xs font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-2.5 px-1">
+                <div className="mt-2 pt-3 border-t border-[#EADFC6] dark:border-gitm-borderDark">
+                  <h4 className="text-xs font-bold text-[#4A3F33] dark:text-[#D9B98A] uppercase tracking-wider mb-2.5 px-1">
                     {t('nav.chooseLanguage')}
                   </h4>
                   <div className="grid grid-cols-3 gap-2">
@@ -667,7 +667,7 @@ const Navbar = () => {
                         className={`min-h-[44px] px-2 py-2.5 text-center rounded-xl text-xs font-bold transition-colors active:scale-95 ${
                           lang === code
                             ? 'bg-gitm-clay text-white shadow-md'
-                            : 'bg-[#EFE6D2] dark:bg-gray-800 text-slate-800 dark:text-slate-100'
+                            : 'bg-[#EFE6D2] dark:bg-[#2B2118] text-[#2B2118] dark:text-[#F6EFE3]'
                         }`}
                       >
                         {langInfo.name}
@@ -677,7 +677,7 @@ const Navbar = () => {
                 </div>
 
                 {/* Account CTA at bottom of Drawer */}
-                <div className="mt-3 pt-3 border-t border-gray-200 dark:border-gitm-borderDark">
+                <div className="mt-3 pt-3 border-t border-[#EADFC6] dark:border-gitm-borderDark">
                   {user ? (
                     <div className="flex flex-col gap-2">
                       <button
@@ -691,7 +691,7 @@ const Navbar = () => {
                       <button
                         type="button"
                         onClick={async () => { await logout(); navigate('/'); setMobileOpen(false); }}
-                        className="w-full min-h-[44px] flex items-center justify-center gap-2 rounded-xl bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 font-bold text-sm"
+                        className="w-full min-h-[44px] flex items-center justify-center gap-2 rounded-xl bg-[#F6EFE3] dark:bg-[#1E4D3B]/20 text-[#B4552D] dark:text-[#C99B2F] font-bold text-sm"
                       >
                         <LogOut size={16} />
                         <span>{t('nav.logout')}</span>
@@ -701,7 +701,7 @@ const Navbar = () => {
                     <button
                       type="button"
                       onClick={() => { navigate('/login'); setMobileOpen(false); }}
-                      className="w-full min-h-[48px] flex items-center justify-center rounded-xl bg-gitm-clay hover:bg-blue-700 text-white font-bold text-sm"
+                      className="w-full min-h-[48px] flex items-center justify-center rounded-xl bg-gitm-clay hover:bg-[#8A3E20] text-white font-bold text-sm"
                     >
                       {t('nav.login')}
                     </button>
@@ -716,13 +716,13 @@ const Navbar = () => {
       {/* App-like Bottom Navigation for Mobile (64px height, >=11px labels, >=44px touch targets) */}
       <nav
         aria-label={lang === 'ar' ? 'التنقل السفلي' : 'Bottom navigation'}
-        className="md:hidden fixed bottom-0 left-0 right-0 z-50 min-h-[64px] bg-white/95 dark:bg-[#0a0a0a]/95 backdrop-blur-xl border-t border-gray-200/80 dark:border-gitm-borderDark mobile-bottom-nav px-2 pt-1.5 pb-2 flex justify-between items-center shadow-[0_-4px_30px_rgba(0,0,0,0.12)]"
+        className="md:hidden fixed bottom-0 left-0 right-0 z-50 min-h-[64px] bg-white/95 dark:bg-[#0a0a0a]/95 backdrop-blur-xl border-t border-[#EADFC6]/80 dark:border-gitm-borderDark mobile-bottom-nav px-2 pt-1.5 pb-2 flex justify-between items-center shadow-[0_-4px_30px_rgba(0,0,0,0.12)]"
       >
         <button
           type="button"
           onClick={() => navigate('/')}
           className={`flex flex-col items-center justify-center gap-0.5 w-[20%] min-h-[44px] py-1 rounded-xl transition-colors active:scale-95 ${
-            currentPath === '/' ? 'text-gitm-clay dark:text-gitm-gold' : 'text-slate-600 dark:text-slate-400'
+            currentPath === '/' ? 'text-gitm-clay dark:text-gitm-gold' : 'text-[#4A3F33] dark:text-[#A08B6D]'
           }`}
         >
           <Home size={20} strokeWidth={currentPath === '/' ? 2.5 : 1.75} />
@@ -734,7 +734,7 @@ const Navbar = () => {
           type="button"
           onClick={() => navigate('/projects-hub')}
           className={`flex flex-col items-center justify-center gap-0.5 w-[20%] min-h-[44px] py-1 rounded-xl transition-colors active:scale-95 ${
-            currentPath.startsWith('/project') ? 'text-gitm-clay dark:text-gitm-gold' : 'text-slate-600 dark:text-slate-400'
+            currentPath.startsWith('/project') ? 'text-gitm-clay dark:text-gitm-gold' : 'text-[#4A3F33] dark:text-[#A08B6D]'
           }`}
         >
           <Compass size={20} strokeWidth={currentPath.startsWith('/project') ? 2.5 : 1.75} />
@@ -746,7 +746,7 @@ const Navbar = () => {
           type="button"
           onClick={() => navigate('/academy')}
           className={`flex flex-col items-center justify-center gap-0.5 w-[20%] min-h-[44px] py-1 rounded-xl transition-colors active:scale-95 ${
-            currentPath.startsWith('/academy') ? 'text-gitm-clay dark:text-gitm-gold' : 'text-slate-600 dark:text-slate-400'
+            currentPath.startsWith('/academy') ? 'text-gitm-clay dark:text-gitm-gold' : 'text-[#4A3F33] dark:text-[#A08B6D]'
           }`}
         >
           <BookOpen size={20} strokeWidth={currentPath.startsWith('/academy') ? 2.5 : 1.75} />
@@ -758,7 +758,7 @@ const Navbar = () => {
           type="button"
           onClick={() => navigate('/events')}
           className={`flex flex-col items-center justify-center gap-0.5 w-[20%] min-h-[44px] py-1 rounded-xl transition-colors active:scale-95 ${
-            currentPath.startsWith('/events') ? 'text-gitm-clay dark:text-gitm-gold' : 'text-slate-600 dark:text-slate-400'
+            currentPath.startsWith('/events') ? 'text-gitm-clay dark:text-gitm-gold' : 'text-[#4A3F33] dark:text-[#A08B6D]'
           }`}
         >
           <Calendar size={20} strokeWidth={currentPath.startsWith('/events') ? 2.5 : 1.75} />
@@ -769,7 +769,7 @@ const Navbar = () => {
         <button
           type="button"
           onClick={() => setMobileOpen(true)}
-          className="flex flex-col items-center justify-center gap-0.5 w-[20%] min-h-[44px] py-1 rounded-xl text-slate-600 dark:text-slate-400 active:scale-95 transition-transform"
+          className="flex flex-col items-center justify-center gap-0.5 w-[20%] min-h-[44px] py-1 rounded-xl text-[#4A3F33] dark:text-[#A08B6D] active:scale-95 transition-transform"
         >
           <Menu size={20} strokeWidth={1.75} />
           <span className="text-[11px] font-bold leading-tight whitespace-nowrap">{t('nav.more')}</span>

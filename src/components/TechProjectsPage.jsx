@@ -78,7 +78,7 @@ export default function TechProjectsPage() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.2 }}
-            className="text-slate-600 dark:text-slate-400 max-w-2xl mx-auto text-lg"
+            className="text-[#4A3F33] dark:text-[#A08B6D] max-w-2xl mx-auto text-lg"
           >
             {lang === 'ar' ? 'استكشف الأفكار المفتوحة المصدر والمبادرات التقنية التي يطورها أعضاء مجتمعنا.' : 
              lang === 'fr' ? 'Explorez les idées open-source et les initiatives technologiques développées par les membres de notre communauté.' : 
@@ -100,18 +100,18 @@ export default function TechProjectsPage() {
             animate={{ opacity: 1, scale: 1 }}
             className="glass-card max-w-2xl mx-auto p-12 text-center rounded-2xl border border-gitm-clay/30 flex flex-col items-center"
           >
-            <Code className="w-16 h-16 text-slate-500 mx-auto mb-6 opacity-50" />
+            <Code className="w-16 h-16 text-[#6B5D4F] mx-auto mb-6 opacity-50" />
             <h3 className="text-2xl font-sans font-bold tracking-tight text-white mb-4">
               {lang === 'ar' ? 'المشاريع قيد الإعداد' : lang === 'fr' ? 'Projets en cours de préparation' : 'Projects Under Construction'}
             </h3>
-            <p className="text-slate-400 mb-8 max-w-md text-center">
+            <p className="text-[#A08B6D] mb-8 max-w-md text-center">
               {lang === 'ar' ? 'نعمل حالياً على إضافة مشاريعنا التقنية إلى هذه المنصة. تواصل معنا لمعرفة المزيد أو للمساهمة.' 
                 : lang === 'fr' ? 'Nous ajoutons actuellement nos projets tech à cette plateforme. Contactez-nous pour en savoir plus ou pour contribuer.' 
                 : 'We are currently adding our tech projects to this platform. Contact us to learn more or contribute.'}
             </p>
             <button 
               onClick={() => navigate('/contact')}
-              className="bg-gitm-clay hover:bg-[#C99B2F] text-[#0B132B] font-bold py-3 px-8 rounded-full transition-colors flex items-center gap-2"
+              className="bg-gitm-clay hover:bg-[#C99B2F] text-[#171310] font-bold py-3 px-8 rounded-full transition-colors flex items-center gap-2"
             >
               {lang === 'ar' ? 'تواصل معنا' : 'Contact Us'}
             </button>
@@ -128,7 +128,7 @@ export default function TechProjectsPage() {
                   transition={{ duration: 0.3, delay: index * 0.05 }}
                   key={proj.id}
                   onClick={() => navigate(`/project-details/${proj.id}`, { state: { from: `${location.pathname}${location.search}` } })}
-                  className="group relative aspect-square rounded-3xl overflow-hidden cursor-pointer bg-gradient-to-br from-gitm-clayDeep/40 via-slate-800 to-slate-900 shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-300"
+                  className="group relative aspect-square rounded-3xl overflow-hidden cursor-pointer bg-gradient-to-br from-gitm-clayDeep/40 via-[#2B2118] to-[#171310] shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-300"
                 >
                   {(proj.image || proj.coverImage || proj.imageUrl) && <img
                     src={proj.image || proj.coverImage || proj.imageUrl} 

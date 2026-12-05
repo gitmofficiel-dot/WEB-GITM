@@ -42,7 +42,7 @@ export default function SupervisorDashboard() {
               status: Math.random() > 0.5 ? 'online' : 'offline',
               lastActive: new Date().toISOString().split('T')[0],
               avatar: (data.name || data.firstName || 'U').charAt(0).toUpperCase(),
-              color: 'from-indigo-500 to-purple-500'
+              color: 'from-[#B4552D] to-[#B4552D]'
             });
           }
         });
@@ -70,7 +70,7 @@ export default function SupervisorDashboard() {
             lead: data.creatorName || 'Unknown',
             tasks: totalTasks,
             completedTasks: completedTasks,
-            color: 'from-blue-500 to-[#B4552D]'
+            color: 'from-[#B4552D] to-[#B4552D]'
           });
         });
         setProgressReports(projectsList);
@@ -114,19 +114,19 @@ export default function SupervisorDashboard() {
   const statusConfig = {
     'on-track': { label: lang === 'ar' ? 'على المسار' : 'On Track', color: 'bg-[#EDE3C8] text-[#122E22] dark:bg-[#2B2118]/30 dark:text-[#2E6B4F]' },
     'at-risk': { label: lang === 'ar' ? 'في خطر' : 'At Risk', color: 'bg-[#F3E6C8] text-[#7E3A1E] dark:bg-[#2B2118]/30 dark:text-[#C99B2F]' },
-    'delayed': { label: lang === 'ar' ? 'متأخر' : 'Delayed', color: 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400' },
+    'delayed': { label: lang === 'ar' ? 'متأخر' : 'Delayed', color: 'bg-[#F3E6CF] text-[#8A3E20] dark:bg-[#1E4D3B]/30 dark:text-[#C99B2F]' },
   };
 
   const notifColors = {
     success: 'border-[#D8C9A3] dark:border-[#2B2118]/40 bg-[#F6EFE3]/50 dark:bg-[#2B2118]/10',
     warning: 'border-[#EAD9A8] dark:border-[#2B2118]/40 bg-[#F6EFE3]/50 dark:bg-[#2B2118]/10',
-    info: 'border-blue-200 dark:border-blue-900/40 bg-blue-50/50 dark:bg-blue-900/10',
+    info: 'border-[#EADFC6] dark:border-[#1E4D3B]/40 bg-[#F6EFE3]/50 dark:bg-[#1E4D3B]/10',
   };
 
   const notifIconColors = {
     success: 'text-[#1E4D3B]',
     warning: 'text-[#B4552D]',
-    info: 'text-blue-500',
+    info: 'text-[#B4552D]',
   };
 
   const tabs = [
@@ -147,14 +147,14 @@ export default function SupervisorDashboard() {
 
       {/* Mobile Header + Scrollable Top Tabs */}
       <div className="md:hidden space-y-3 w-full min-w-0">
-        <div className="flex items-center justify-between bg-white/95 dark:bg-slate-900/95 backdrop-blur-md p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div className="flex items-center justify-between bg-white/95 dark:bg-[#171310]/95 backdrop-blur-md p-4 rounded-2xl border border-[#EADFC6] dark:border-[#2B2118] shadow-sm">
           <div className="min-w-0">
-            <h2 className="text-lg font-sans font-bold tracking-tight text-[#1e3a5f] dark:text-white truncate">
+            <h2 className="text-lg font-sans font-bold tracking-tight text-[#1E4D3B] dark:text-white truncate">
               {lang === 'ar' ? 'بوابة المشرف' : 'Supervisor Portal'}
             </h2>
-            <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5 truncate">{supervisorName}</p>
+            <p className="text-xs text-[#4A3F33] dark:text-[#D9B98A] mt-0.5 truncate">{supervisorName}</p>
           </div>
-          <div className="w-10 h-10 shrink-0 rounded-full bg-gradient-to-tr from-indigo-600 to-purple-500 flex items-center justify-center text-white font-bold shadow-md">
+          <div className="w-10 h-10 shrink-0 rounded-full bg-gradient-to-tr from-[#B4552D] to-[#B4552D] flex items-center justify-center text-white font-bold shadow-md">
             {supervisorName?.charAt(0) || 'S'}
           </div>
         </div>
@@ -173,14 +173,14 @@ export default function SupervisorDashboard() {
                 onClick={() => setActiveTab(tab.id)}
                 className={`min-h-[44px] flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold border whitespace-nowrap transition-all ${
                   isActive
-                    ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-800'
+                    ? 'bg-[#B4552D] text-white border-[#B4552D] shadow-sm'
+                    : 'bg-white dark:bg-[#171310] text-[#3A2F24] dark:text-[#EADFC6] border-[#EADFC6] dark:border-[#2B2118]'
                 }`}
               >
                 <Icon size={16} className="shrink-0" />
                 <span className="truncate max-w-[130px]">{tab.label}</span>
                 {tab.id === 'approvals' && approvalRequests.length > 0 && (
-                  <span className={`text-xs font-bold px-1.5 py-0.5 rounded-full ${isActive ? 'bg-white/25 text-white' : 'bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300'}`}>
+                  <span className={`text-xs font-bold px-1.5 py-0.5 rounded-full ${isActive ? 'bg-white/25 text-white' : 'bg-[#F3E6CF] text-[#8A3E20] dark:bg-[#1E4D3B]/40 dark:text-[#D9B98A]'}`}>
                     {approvalRequests.length}
                   </span>
                 )}
@@ -192,10 +192,10 @@ export default function SupervisorDashboard() {
 
       {/* Desktop Sidebar */}
       <div className="hidden md:block w-full md:w-64 shrink-0 min-w-0">
-        <div className="glass-card rounded-3xl p-4 sticky top-24 border border-indigo-200 dark:border-indigo-900/30 shadow-xl">
+        <div className="glass-card rounded-3xl p-4 sticky top-24 border border-[#EADFC6] dark:border-[#1E4D3B]/30 shadow-xl">
           <div className="mb-6 px-2">
-            <h2 className="text-xl font-sans font-bold tracking-tight text-[#1e3a5f] dark:text-white">{lang === 'ar' ? 'بوابة المشرف' : 'Supervisor Portal'}</h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 truncate">{supervisorName}</p>
+            <h2 className="text-xl font-sans font-bold tracking-tight text-[#1E4D3B] dark:text-white">{lang === 'ar' ? 'بوابة المشرف' : 'Supervisor Portal'}</h2>
+            <p className="text-xs text-[#6B5D4F] dark:text-[#A08B6D] mt-1 truncate">{supervisorName}</p>
           </div>
           <nav className="space-y-2">
             {tabs.map(tab => {
@@ -207,8 +207,8 @@ export default function SupervisorDashboard() {
                   onClick={() => setActiveTab(tab.id)}
                   className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all font-semibold text-sm ${
                     activeTab === tab.id
-                      ? 'bg-indigo-600 text-white shadow-sm'
-                      : 'text-slate-600 dark:text-slate-400 hover:bg-[#EFE6D2] dark:hover:bg-slate-800'
+                      ? 'bg-[#B4552D] text-white shadow-sm'
+                      : 'text-[#4A3F33] dark:text-[#A08B6D] hover:bg-[#EFE6D2] dark:hover:bg-[#2B2118]'
                   }`}
                 >
                   <Icon size={18} className="shrink-0" />
@@ -232,22 +232,22 @@ export default function SupervisorDashboard() {
             {activeTab === 'team' && (
               <div className="space-y-5 md:space-y-6">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <h3 className="text-xl md:text-2xl font-bold text-[#1e3a5f] dark:text-white flex items-center gap-2">
-                    <Users className="text-indigo-500 shrink-0" />
+                  <h3 className="text-xl md:text-2xl font-bold text-[#1E4D3B] dark:text-white flex items-center gap-2">
+                    <Users className="text-[#B4552D] shrink-0" />
                     <span>{lang === 'ar' ? 'نظرة عامة على الفريق' : 'Team Overview'}</span>
                   </h3>
                   <div className="flex flex-wrap gap-2">
                     <span className="px-3 py-1.5 bg-[#EDE3C8] dark:bg-[#2B2118]/30 text-[#122E22] dark:text-[#7A9B7E] rounded-full text-xs font-bold flex items-center gap-1.5">
                       <CircleDot size={11} /> {teamMembers.filter(m => m.status === 'online').length} {lang === 'ar' ? 'متصل' : 'Online'}
                     </span>
-                    <span className="px-3 py-1.5 bg-[#EFE6D2] dark:bg-slate-800 text-slate-700 dark:text-slate-200 rounded-full text-xs font-bold">
+                    <span className="px-3 py-1.5 bg-[#EFE6D2] dark:bg-[#2B2118] text-[#3A2F24] dark:text-[#EADFC6] rounded-full text-xs font-bold">
                       {teamMembers.length} {lang === 'ar' ? 'أعضاء' : 'Members'}
                     </span>
                   </div>
                 </div>
 
                 {teamMembers.length === 0 ? (
-                  <div className="glass-card rounded-2xl p-8 text-center border border-slate-200 dark:border-slate-800 text-sm text-slate-600 dark:text-slate-300">
+                  <div className="glass-card rounded-2xl p-8 text-center border border-[#EADFC6] dark:border-[#2B2118] text-sm text-[#4A3F33] dark:text-[#D9B98A]">
                     {lang === 'ar' ? 'لا يوجد أعضاء مسجلون في الفريق حالياً.' : 'No team members found right now.'}
                   </div>
                 ) : (
@@ -259,30 +259,30 @@ export default function SupervisorDashboard() {
                         variants={cardVariants}
                         initial="hidden"
                         animate="visible"
-                        className="glass-card rounded-2xl p-4 sm:p-5 border border-slate-200/70 dark:border-slate-800 hover:shadow-md transition-shadow overflow-hidden"
+                        className="glass-card rounded-2xl p-4 sm:p-5 border border-[#EADFC6]/70 dark:border-[#2B2118] hover:shadow-md transition-shadow overflow-hidden"
                       >
                         <div className="flex items-center gap-3.5">
                           <div className="relative shrink-0">
                             <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${member.color} flex items-center justify-center text-white font-bold text-sm shadow-md`}>
                               {member.avatar}
                             </div>
-                            <div className={`absolute -bottom-1 -right-1 w-4 h-4 rounded-full border-2 border-white dark:border-slate-900 ${
-                              member.status === 'online' ? 'bg-[#1E4D3B]' : 'bg-slate-400'
+                            <div className={`absolute -bottom-1 -right-1 w-4 h-4 rounded-full border-2 border-white dark:border-[#171310] ${
+                              member.status === 'online' ? 'bg-[#1E4D3B]' : 'bg-[#A08B6D]'
                             }`} />
                           </div>
                           <div className="flex-1 min-w-0">
-                            <h4 className="font-bold text-sm sm:text-base text-[#1e3a5f] dark:text-white truncate">{lang === 'ar' ? member.nameAr : member.name}</h4>
-                            <p className="text-xs text-slate-600 dark:text-slate-300 capitalize truncate">{lang === 'ar' ? member.roleAr : member.role}</p>
+                            <h4 className="font-bold text-sm sm:text-base text-[#1E4D3B] dark:text-white truncate">{lang === 'ar' ? member.nameAr : member.name}</h4>
+                            <p className="text-xs text-[#4A3F33] dark:text-[#D9B98A] capitalize truncate">{lang === 'ar' ? member.roleAr : member.role}</p>
                           </div>
                           <div className="text-end shrink-0">
                             <span className={`px-2.5 py-1 rounded-full text-xs font-bold inline-block ${
                               member.status === 'online'
                                 ? 'bg-[#EDE3C8] text-[#122E22] dark:bg-[#2B2118]/30 dark:text-[#2E6B4F]'
-                                : 'bg-[#EFE6D2] text-slate-600 dark:bg-slate-800 dark:text-slate-300'
+                                : 'bg-[#EFE6D2] text-[#4A3F33] dark:bg-[#2B2118] dark:text-[#D9B98A]'
                             }`}>
                               {member.status === 'online' ? (lang === 'ar' ? 'متصل' : 'Online') : (lang === 'ar' ? 'غير متصل' : 'Offline')}
                             </span>
-                            <p className="text-xs text-slate-600 dark:text-slate-400 mt-1 flex items-center gap-1 justify-end">
+                            <p className="text-xs text-[#4A3F33] dark:text-[#A08B6D] mt-1 flex items-center gap-1 justify-end">
                               <Clock size={11} /> {member.lastActive}
                             </p>
                           </div>
@@ -297,7 +297,7 @@ export default function SupervisorDashboard() {
             {/* ═══════════════ PROGRESS REPORTS TAB ═══════════════ */}
             {activeTab === 'reports' && (
               <div className="space-y-5 md:space-y-6">
-                <h3 className="text-xl md:text-2xl font-bold text-[#1e3a5f] dark:text-white flex items-center gap-2">
+                <h3 className="text-xl md:text-2xl font-bold text-[#1E4D3B] dark:text-white flex items-center gap-2">
                   <TrendingUp className="text-[#1E4D3B] shrink-0" />
                   <span>{lang === 'ar' ? 'تقارير تقدم المشاريع' : 'Project Progress Reports'}</span>
                 </h3>
@@ -305,10 +305,10 @@ export default function SupervisorDashboard() {
                 {/* Overview Stats */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
                   {[
-                    { label: lang === 'ar' ? 'المشاريع النشطة' : 'Active Projects', value: progressReports.length, icon: Folder, color: 'text-blue-500', bg: 'bg-blue-50 dark:bg-blue-900/20' },
+                    { label: lang === 'ar' ? 'المشاريع النشطة' : 'Active Projects', value: progressReports.length, icon: Folder, color: 'text-[#B4552D]', bg: 'bg-[#F6EFE3] dark:bg-[#1E4D3B]/20' },
                     { label: lang === 'ar' ? 'على المسار' : 'On Track', value: progressReports.filter(p => p.status === 'on-track').length, icon: CheckCircle, color: 'text-[#1E4D3B]', bg: 'bg-[#F6EFE3] dark:bg-[#2B2118]/20' },
                     { label: lang === 'ar' ? 'في خطر' : 'At Risk', value: progressReports.filter(p => p.status === 'at-risk').length, icon: AlertTriangle, color: 'text-[#B4552D]', bg: 'bg-[#F6EFE3] dark:bg-[#2B2118]/20' },
-                    { label: lang === 'ar' ? 'متأخرة' : 'Delayed', value: progressReports.filter(p => p.status === 'delayed').length, icon: Clock, color: 'text-red-500', bg: 'bg-red-50 dark:bg-red-900/20' },
+                    { label: lang === 'ar' ? 'متأخرة' : 'Delayed', value: progressReports.filter(p => p.status === 'delayed').length, icon: Clock, color: 'text-[#B4552D]', bg: 'bg-[#F6EFE3] dark:bg-[#1E4D3B]/20' },
                   ].map((stat, i) => (
                     <motion.div
                       key={i}
@@ -316,18 +316,18 @@ export default function SupervisorDashboard() {
                       variants={cardVariants}
                       initial="hidden"
                       animate="visible"
-                      className={`glass-card rounded-2xl p-4 text-center border border-slate-200/70 dark:border-slate-800 ${stat.bg}`}
+                      className={`glass-card rounded-2xl p-4 text-center border border-[#EADFC6]/70 dark:border-[#2B2118] ${stat.bg}`}
                     >
                       <stat.icon className={`mx-auto mb-2 ${stat.color}`} size={22} />
-                      <p className="text-2xl font-bold text-[#1e3a5f] dark:text-white">{stat.value}</p>
-                      <p className="text-xs text-slate-600 dark:text-slate-300 font-semibold mt-1">{stat.label}</p>
+                      <p className="text-2xl font-bold text-[#1E4D3B] dark:text-white">{stat.value}</p>
+                      <p className="text-xs text-[#4A3F33] dark:text-[#D9B98A] font-semibold mt-1">{stat.label}</p>
                     </motion.div>
                   ))}
                 </div>
 
                 {/* Project Cards */}
                 {progressReports.length === 0 ? (
-                  <div className="glass-card rounded-2xl p-8 text-center border border-slate-200 dark:border-slate-800 text-sm text-slate-600 dark:text-slate-300">
+                  <div className="glass-card rounded-2xl p-8 text-center border border-[#EADFC6] dark:border-[#2B2118] text-sm text-[#4A3F33] dark:text-[#D9B98A]">
                     {lang === 'ar' ? 'لا توجد تقارير مشاريع متاحة حالياً.' : 'No project reports available right now.'}
                   </div>
                 ) : (
@@ -339,14 +339,14 @@ export default function SupervisorDashboard() {
                         variants={cardVariants}
                         initial="hidden"
                         animate="visible"
-                        className="glass-card rounded-2xl p-4 sm:p-6 border border-slate-200/70 dark:border-slate-800 relative overflow-hidden"
+                        className="glass-card rounded-2xl p-4 sm:p-6 border border-[#EADFC6]/70 dark:border-[#2B2118] relative overflow-hidden"
                       >
                         <div className={`absolute top-0 ${lang === 'ar' ? 'right-0' : 'left-0'} w-1.5 h-full bg-gradient-to-b ${project.color}`} />
 
                         <div className="flex flex-col sm:flex-row justify-between items-start gap-2 mb-4">
                           <div className="min-w-0">
-                            <h4 className="font-bold text-base sm:text-lg text-[#1e3a5f] dark:text-white break-words">{lang === 'ar' ? project.projectAr : project.project}</h4>
-                            <p className="text-xs text-slate-600 dark:text-slate-300 mt-1">{lang === 'ar' ? 'المسؤول: ' : 'Lead: '}{project.lead}</p>
+                            <h4 className="font-bold text-base sm:text-lg text-[#1E4D3B] dark:text-white break-words">{lang === 'ar' ? project.projectAr : project.project}</h4>
+                            <p className="text-xs text-[#4A3F33] dark:text-[#D9B98A] mt-1">{lang === 'ar' ? 'المسؤول: ' : 'Lead: '}{project.lead}</p>
                           </div>
                           <span className={`px-3 py-1 rounded-full text-xs font-bold shrink-0 ${statusConfig[project.status].color}`}>
                             {statusConfig[project.status].label}
@@ -354,11 +354,11 @@ export default function SupervisorDashboard() {
                         </div>
 
                         <div className="mb-4">
-                          <div className="flex justify-between text-xs font-bold text-slate-600 dark:text-slate-300 mb-2">
+                          <div className="flex justify-between text-xs font-bold text-[#4A3F33] dark:text-[#D9B98A] mb-2">
                             <span>{lang === 'ar' ? 'التقدم' : 'Progress'}</span>
                             <span>{project.progress}%</span>
                           </div>
-                          <div className="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-3 overflow-hidden">
+                          <div className="w-full bg-[#EADFC6] dark:bg-[#3A2F24] rounded-full h-3 overflow-hidden">
                             <motion.div
                               initial={{ width: 0 }}
                               animate={{ width: `${project.progress}%` }}
@@ -369,15 +369,15 @@ export default function SupervisorDashboard() {
                         </div>
 
                         <div className="grid grid-cols-2 gap-3">
-                          <div className="p-3 bg-[#F6EFE3] dark:bg-slate-800/60 rounded-xl text-center">
-                            <p className="text-xs text-slate-600 dark:text-slate-400 mb-1">{lang === 'ar' ? 'الموعد النهائي' : 'Deadline'}</p>
-                            <p className="text-xs sm:text-sm font-bold text-[#1e3a5f] dark:text-white flex items-center justify-center gap-1">
+                          <div className="p-3 bg-[#F6EFE3] dark:bg-[#2B2118]/60 rounded-xl text-center">
+                            <p className="text-xs text-[#4A3F33] dark:text-[#A08B6D] mb-1">{lang === 'ar' ? 'الموعد النهائي' : 'Deadline'}</p>
+                            <p className="text-xs sm:text-sm font-bold text-[#1E4D3B] dark:text-white flex items-center justify-center gap-1">
                               <Calendar size={12} /> {project.deadline}
                             </p>
                           </div>
-                          <div className="p-3 bg-[#F6EFE3] dark:bg-slate-800/60 rounded-xl text-center">
-                            <p className="text-xs text-slate-600 dark:text-slate-400 mb-1">{lang === 'ar' ? 'المهام' : 'Tasks'}</p>
-                            <p className="text-xs sm:text-sm font-bold text-[#1e3a5f] dark:text-white flex items-center justify-center gap-1">
+                          <div className="p-3 bg-[#F6EFE3] dark:bg-[#2B2118]/60 rounded-xl text-center">
+                            <p className="text-xs text-[#4A3F33] dark:text-[#A08B6D] mb-1">{lang === 'ar' ? 'المهام' : 'Tasks'}</p>
+                            <p className="text-xs sm:text-sm font-bold text-[#1E4D3B] dark:text-white flex items-center justify-center gap-1">
                               <Target size={12} /> {project.completedTasks}/{project.tasks}
                             </p>
                           </div>
@@ -393,11 +393,11 @@ export default function SupervisorDashboard() {
             {activeTab === 'approvals' && (
               <div className="space-y-5 md:space-y-6">
                 <div className="flex flex-wrap justify-between items-center gap-3">
-                  <h3 className="text-xl md:text-2xl font-bold text-[#1e3a5f] dark:text-white flex items-center gap-2">
-                    <ShieldCheck className="text-indigo-500 shrink-0" />
+                  <h3 className="text-xl md:text-2xl font-bold text-[#1E4D3B] dark:text-white flex items-center gap-2">
+                    <ShieldCheck className="text-[#B4552D] shrink-0" />
                     <span>{lang === 'ar' ? 'طلبات الموافقة المعلقة' : 'Pending Approvals'}</span>
                   </h3>
-                  <span className="px-3.5 py-1.5 bg-indigo-100 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300 rounded-full text-xs sm:text-sm font-bold">
+                  <span className="px-3.5 py-1.5 bg-[#F3E6CF] dark:bg-[#1E4D3B]/30 text-[#8A3E20] dark:text-[#D9B98A] rounded-full text-xs sm:text-sm font-bold">
                     {approvalRequests.length} {lang === 'ar' ? 'بانتظار' : 'Pending'}
                   </span>
                 </div>
@@ -405,8 +405,8 @@ export default function SupervisorDashboard() {
                 {approvalRequests.length === 0 ? (
                   <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="glass-card rounded-2xl p-8 sm:p-12 text-center">
                     <CheckCircle className="mx-auto text-[#1E4D3B] mb-3" size={44} />
-                    <h4 className="text-lg sm:text-xl font-bold text-[#1e3a5f] dark:text-white mb-2">{lang === 'ar' ? 'لا توجد طلبات معلقة!' : 'No Pending Requests!'}</h4>
-                    <p className="text-sm text-slate-600 dark:text-slate-300">{lang === 'ar' ? 'تمت معالجة جميع الطلبات.' : 'All approval requests have been processed.'}</p>
+                    <h4 className="text-lg sm:text-xl font-bold text-[#1E4D3B] dark:text-white mb-2">{lang === 'ar' ? 'لا توجد طلبات معلقة!' : 'No Pending Requests!'}</h4>
+                    <p className="text-sm text-[#4A3F33] dark:text-[#D9B98A]">{lang === 'ar' ? 'تمت معالجة جميع الطلبات.' : 'All approval requests have been processed.'}</p>
                   </motion.div>
                 ) : (
                   <div className="space-y-4">
@@ -419,33 +419,33 @@ export default function SupervisorDashboard() {
                           variants={cardVariants}
                           initial="hidden"
                           animate="visible"
-                          className="glass-card rounded-2xl p-4 sm:p-6 border border-slate-200/70 dark:border-slate-800 overflow-hidden"
+                          className="glass-card rounded-2xl p-4 sm:p-6 border border-[#EADFC6]/70 dark:border-[#2B2118] overflow-hidden"
                         >
                           <div className="flex flex-col md:flex-row gap-4">
                             <div className="flex-1 min-w-0">
                               <div className="flex flex-wrap items-center gap-2 mb-3">
                                 <span className={`px-2.5 py-1 rounded-full text-xs uppercase font-bold ${
-                                  req.type === 'member' ? 'bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300'
-                                    : req.type === 'project' ? 'bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-300'
+                                  req.type === 'member' ? 'bg-[#F3E6CF] text-[#8A3E20] dark:bg-[#1E4D3B]/30 dark:text-[#D9B98A]'
+                                    : req.type === 'project' ? 'bg-[#F3E6CF] text-[#8A3E20] dark:bg-[#1E4D3B]/30 dark:text-[#D9B98A]'
                                       : 'bg-[#EDE3C8] text-[#122E22] dark:bg-[#2B2118]/30 dark:text-[#7A9B7E]'
                                 }`}>
                                   {lang === 'ar' ? req.typeAr : req.type}
                                 </span>
                                 <span className={`px-2.5 py-1 rounded-full text-xs uppercase font-bold ${
-                                  req.priority === 'high' ? 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-300'
+                                  req.priority === 'high' ? 'bg-[#F3E6CF] text-[#8A3E20] dark:bg-[#1E4D3B]/30 dark:text-[#D9B98A]'
                                     : req.priority === 'medium' ? 'bg-[#F3E6C8] text-[#7E3A1E] dark:bg-[#2B2118]/30 dark:text-[#D9B45C]'
-                                      : 'bg-[#EFE6D2] text-slate-700 dark:bg-slate-700 dark:text-slate-300'
+                                      : 'bg-[#EFE6D2] text-[#3A2F24] dark:bg-[#3A2F24] dark:text-[#D9B98A]'
                                 }`}>{req.priority}</span>
                               </div>
 
                               <div className="flex items-start gap-3">
-                                <div className="w-10 h-10 shrink-0 bg-[#EFE6D2] dark:bg-slate-800 rounded-xl flex items-center justify-center mt-0.5">
-                                  <ReqIcon size={20} className="text-indigo-500" />
+                                <div className="w-10 h-10 shrink-0 bg-[#EFE6D2] dark:bg-[#2B2118] rounded-xl flex items-center justify-center mt-0.5">
+                                  <ReqIcon size={20} className="text-[#B4552D]" />
                                 </div>
                                 <div className="min-w-0">
-                                  <h4 className="font-bold text-sm sm:text-base text-[#1e3a5f] dark:text-white break-words">{lang === 'ar' ? req.titleAr : req.title}</h4>
-                                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">{lang === 'ar' ? req.descriptionAr : req.description}</p>
-                                  <p className="text-xs text-slate-600 dark:text-slate-400 mt-2 flex items-center gap-1"><Clock size={12} /> {req.submittedDate}</p>
+                                  <h4 className="font-bold text-sm sm:text-base text-[#1E4D3B] dark:text-white break-words">{lang === 'ar' ? req.titleAr : req.title}</h4>
+                                  <p className="text-xs sm:text-sm text-[#4A3F33] dark:text-[#D9B98A] mt-1 leading-relaxed">{lang === 'ar' ? req.descriptionAr : req.description}</p>
+                                  <p className="text-xs text-[#4A3F33] dark:text-[#A08B6D] mt-2 flex items-center gap-1"><Clock size={12} /> {req.submittedDate}</p>
                                 </div>
                               </div>
                             </div>
@@ -461,7 +461,7 @@ export default function SupervisorDashboard() {
                               <button
                                 type="button"
                                 onClick={() => handleReject(req.id)}
-                                className="flex-1 md:flex-none min-h-[44px] bg-[#EFE6D2] dark:bg-slate-800 text-red-600 dark:text-red-400 px-5 py-2.5 rounded-xl font-bold text-sm flex items-center justify-center gap-2 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
+                                className="flex-1 md:flex-none min-h-[44px] bg-[#EFE6D2] dark:bg-[#2B2118] text-[#B4552D] dark:text-[#C99B2F] px-5 py-2.5 rounded-xl font-bold text-sm flex items-center justify-center gap-2 hover:bg-[#F6EFE3] dark:hover:bg-[#1E4D3B]/20 transition-colors"
                               >
                                 <XCircle size={16} /> {lang === 'ar' ? 'رفض' : 'Reject'}
                               </button>
@@ -478,7 +478,7 @@ export default function SupervisorDashboard() {
             {/* ═══════════════ NOTIFICATIONS TAB ═══════════════ */}
             {activeTab === 'notifications' && (
               <div className="space-y-5 md:space-y-6">
-                <h3 className="text-xl md:text-2xl font-bold text-[#1e3a5f] dark:text-white flex items-center gap-2">
+                <h3 className="text-xl md:text-2xl font-bold text-[#1E4D3B] dark:text-white flex items-center gap-2">
                   <Bell className="text-[#B4552D] shrink-0" />
                   <span>{lang === 'ar' ? 'الإشعارات والتحديثات' : 'Notifications & Updates'}</span>
                 </h3>
@@ -499,15 +499,15 @@ export default function SupervisorDashboard() {
                           <div className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
                             notif.type === 'success' ? 'bg-[#EDE3C8] dark:bg-[#2B2118]/30'
                               : notif.type === 'warning' ? 'bg-[#F3E6C8] dark:bg-[#2B2118]/30'
-                                : 'bg-blue-100 dark:bg-blue-900/30'
+                                : 'bg-[#F3E6CF] dark:bg-[#1E4D3B]/30'
                           }`}>
                             <NotifIcon size={18} className={notifIconColors[notif.type]} />
                           </div>
                           <div className="flex-1 min-w-0">
-                            <p className="text-sm font-semibold text-[#1e3a5f] dark:text-white leading-relaxed break-words">
+                            <p className="text-sm font-semibold text-[#1E4D3B] dark:text-white leading-relaxed break-words">
                               {lang === 'ar' ? notif.messageAr : notif.message}
                             </p>
-                            <p className="text-xs text-slate-600 dark:text-slate-400 mt-1 flex items-center gap-1">
+                            <p className="text-xs text-[#4A3F33] dark:text-[#A08B6D] mt-1 flex items-center gap-1">
                               <Clock size={11} /> {lang === 'ar' ? notif.timeAr : notif.time}
                             </p>
                           </div>

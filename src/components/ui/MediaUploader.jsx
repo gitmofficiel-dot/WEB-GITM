@@ -64,7 +64,7 @@ const MediaUploader = ({ onUploadSuccess, resourceType = 'auto', multiple = fals
         className={`relative border-2 border-dashed rounded-xl p-8 flex flex-col items-center justify-center transition-all duration-300 ${
           dragActive 
             ? 'border-[#B4552D] bg-[#B4552D]/10' 
-            : 'border-gray-500/30 hover:border-[#B4552D]/50 hover:bg-white/5'
+            : 'border-[#6B5D4F]/30 hover:border-[#B4552D]/50 hover:bg-white/5'
         } ${uploading ? 'opacity-50 pointer-events-none' : ''}`}
         onDragEnter={handleDrag}
         onDragLeave={handleDrag}
@@ -82,8 +82,8 @@ const MediaUploader = ({ onUploadSuccess, resourceType = 'auto', multiple = fals
         {uploading ? (
           <div className="flex flex-col items-center">
             <Loader2 className="w-12 h-12 text-[#B4552D] animate-spin mb-4" />
-            <p className="text-sm text-gray-400">Uploading... {progress}%</p>
-            <div className="w-full max-w-xs h-2 bg-gray-700 rounded-full mt-2 overflow-hidden">
+            <p className="text-sm text-[#A08B6D]">Uploading... {progress}%</p>
+            <div className="w-full max-w-xs h-2 bg-[#3A2F24] rounded-full mt-2 overflow-hidden">
               <div 
                 className="h-full bg-gradient-to-r from-[#B4552D] to-[#1E4D3B] transition-all duration-300"
                 style={{ width: `${progress}%` }}
@@ -92,15 +92,15 @@ const MediaUploader = ({ onUploadSuccess, resourceType = 'auto', multiple = fals
           </div>
         ) : (
           <>
-            <UploadCloud className="w-12 h-12 text-gray-400 mb-4" />
-            <p className="text-lg font-semibold text-gray-200">Drag & Drop files here</p>
-            <p className="text-sm text-gray-500 mt-2">or click to browse</p>
+            <UploadCloud className="w-12 h-12 text-[#A08B6D] mb-4" />
+            <p className="text-lg font-semibold text-[#EADFC6]">Drag & Drop files here</p>
+            <p className="text-sm text-[#6B5D4F] mt-2">or click to browse</p>
           </>
         )}
       </div>
 
       {error && (
-        <p className="text-red-500 text-sm mt-2">{error}</p>
+        <p className="text-[#B4552D] text-sm mt-2">{error}</p>
       )}
 
       {/* Previews */}
@@ -124,7 +124,7 @@ const MediaUploader = ({ onUploadSuccess, resourceType = 'auto', multiple = fals
                     e.preventDefault();
                     removeFile(idx);
                   }}
-                  className="p-1 bg-red-500 rounded-full text-white hover:bg-red-600"
+                  className="p-1 bg-[#B4552D] rounded-full text-white hover:bg-[#B4552D]"
                 >
                   <X className="w-4 h-4" />
                 </button>

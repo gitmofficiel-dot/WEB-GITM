@@ -113,16 +113,16 @@ export default function GlobalSearch() {
             <motion.div 
               initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }}
               onClick={() => setIsOpen(false)}
-              className="fixed inset-0 bg-slate-900/40 dark:bg-black/60 backdrop-blur-sm z-[100]"
+              className="fixed inset-0 bg-[#171310]/40 dark:bg-black/60 backdrop-blur-sm z-[100]"
             />
             <motion.div 
               initial={{ opacity: 0, scale: 0.98, y: -20 }} 
               animate={{ opacity: 1, scale: 1, y: 0 }} 
               exit={{ opacity: 0, scale: 0.98, y: -20 }}
               transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-              className={`fixed top-[15%] left-1/2 -translate-x-1/2 w-[90%] max-w-2xl bg-white/90 dark:bg-[#11111b]/95 backdrop-blur-2xl border border-slate-200 dark:border-slate-700/50 rounded-2xl shadow-2xl z-[101] overflow-hidden ${lang === 'ar' ? 'rtl' : 'ltr'}`}
+              className={`fixed top-[15%] left-1/2 -translate-x-1/2 w-[90%] max-w-2xl bg-white/90 dark:bg-[#11111b]/95 backdrop-blur-2xl border border-[#EADFC6] dark:border-[#3A2F24]/50 rounded-2xl shadow-2xl z-[101] overflow-hidden ${lang === 'ar' ? 'rtl' : 'ltr'}`}
             >
-              <div className="p-4 border-b border-slate-200 dark:border-slate-700/50 flex items-center gap-4 bg-transparent">
+              <div className="p-4 border-b border-[#EADFC6] dark:border-[#3A2F24]/50 flex items-center gap-4 bg-transparent">
                 <Search className="text-[#B4552D]" size={24} />
                 <input 
                   ref={inputRef}
@@ -130,16 +130,16 @@ export default function GlobalSearch() {
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder={lang === 'ar' ? 'ابحث أو اكتب أمراً...' : 'Search or type a command...'}
-                  className="flex-1 bg-transparent border-none outline-none text-xl text-slate-800 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 font-medium"
+                  className="flex-1 bg-transparent border-none outline-none text-xl text-[#2B2118] dark:text-white placeholder:text-[#A08B6D] dark:placeholder:text-[#6B5D4F] font-medium"
                 />
-                <button onClick={() => setIsOpen(false)} className="p-1.5 rounded-lg bg-[#EFE6D2] hover:bg-slate-200 dark:bg-white/5 dark:hover:bg-white/10 text-slate-500 dark:text-slate-400 transition-colors">
+                <button onClick={() => setIsOpen(false)} className="p-1.5 rounded-lg bg-[#EFE6D2] hover:bg-[#EADFC6] dark:bg-white/5 dark:hover:bg-white/10 text-[#6B5D4F] dark:text-[#A08B6D] transition-colors">
                   <X size={20} />
                 </button>
               </div>
 
-              <div className="max-h-[50vh] overflow-y-auto p-2 scrollbar-thin scrollbar-thumb-slate-300 dark:scrollbar-thumb-slate-700">
+              <div className="max-h-[50vh] overflow-y-auto p-2 scrollbar-thin scrollbar-thumb-[#D9B98A] dark:scrollbar-thumb-[#3A2F24]">
                 {results.length === 0 ? (
-                  <div className="p-12 text-center text-slate-500">
+                  <div className="p-12 text-center text-[#6B5D4F]">
                     <Search className="mx-auto mb-4 opacity-20" size={48} />
                     <p className="text-lg font-medium">{lang === 'ar' ? 'لا توجد نتائج مطابقة' : 'No matching results found'}</p>
                     <p className="text-sm mt-2 opacity-70">{lang === 'ar' ? 'حاول استخدام كلمات مفتاحية أخرى' : 'Try using different keywords'}</p>
@@ -161,32 +161,32 @@ export default function GlobalSearch() {
                           <div className={`p-2.5 rounded-xl ${
                             activeIndex === idx 
                               ? 'bg-[#B4552D] text-white shadow-lg shadow-[#B4552D]/30' 
-                              : 'bg-[#EFE6D2] dark:bg-slate-800 text-slate-600 dark:text-slate-400'
+                              : 'bg-[#EFE6D2] dark:bg-[#2B2118] text-[#4A3F33] dark:text-[#A08B6D]'
                           }`}>
                             <result.icon size={20} />
                           </div>
                           <div className="text-left rtl:text-right">
-                            <h4 className={`font-semibold text-lg ${activeIndex === idx ? 'text-[#7E3A1E] dark:text-[#C99B2F]' : 'text-slate-800 dark:text-white'}`}>
+                            <h4 className={`font-semibold text-lg ${activeIndex === idx ? 'text-[#7E3A1E] dark:text-[#C99B2F]' : 'text-[#2B2118] dark:text-white'}`}>
                               {result.title[lang] || result.title.en}
                             </h4>
-                            <p className="text-xs text-slate-500 capitalize tracking-wide font-medium">{result.type === 'page' ? (lang === 'ar' ? 'صفحة' : 'Page') : (lang === 'ar' ? 'إجراء سريع' : 'Quick Action')}</p>
+                            <p className="text-xs text-[#6B5D4F] capitalize tracking-wide font-medium">{result.type === 'page' ? (lang === 'ar' ? 'صفحة' : 'Page') : (lang === 'ar' ? 'إجراء سريع' : 'Quick Action')}</p>
                           </div>
                         </div>
-                        <ArrowRight className={`${activeIndex === idx ? 'text-[#9A4524] dark:text-[#C99B2F]' : 'text-slate-300 dark:text-slate-600'} transition-colors rtl:rotate-180`} size={20} />
+                        <ArrowRight className={`${activeIndex === idx ? 'text-[#9A4524] dark:text-[#C99B2F]' : 'text-[#D9B98A] dark:text-[#4A3F33]'} transition-colors rtl:rotate-180`} size={20} />
                       </button>
                     ))}
                   </div>
                 )}
               </div>
-              <div className="p-3 border-t border-slate-200 dark:border-slate-700/50 bg-[#F6EFE3] dark:bg-black/20 flex justify-between items-center text-xs text-slate-500 font-medium">
+              <div className="p-3 border-t border-[#EADFC6] dark:border-[#3A2F24]/50 bg-[#F6EFE3] dark:bg-black/20 flex justify-between items-center text-xs text-[#6B5D4F] font-medium">
                 <div className="flex items-center gap-3">
                   <div className="flex items-center gap-1">
-                    <span className="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400">↑</span>
-                    <span className="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400">↓</span>
+                    <span className="px-1.5 py-0.5 rounded bg-[#EADFC6] dark:bg-[#2B2118] text-[#4A3F33] dark:text-[#A08B6D]">↑</span>
+                    <span className="px-1.5 py-0.5 rounded bg-[#EADFC6] dark:bg-[#2B2118] text-[#4A3F33] dark:text-[#A08B6D]">↓</span>
                     <span className="ml-1">{lang === 'ar' ? 'للتنقل' : 'to navigate'}</span>
                   </div>
                   <div className="flex items-center gap-1">
-                    <span className="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400">↵</span>
+                    <span className="px-1.5 py-0.5 rounded bg-[#EADFC6] dark:bg-[#2B2118] text-[#4A3F33] dark:text-[#A08B6D]">↵</span>
                     <span className="ml-1">{lang === 'ar' ? 'للاختيار' : 'to select'}</span>
                   </div>
                 </div>

@@ -16,7 +16,7 @@ export default function CollaborationBoard() {
   // Mock multiplayer cursors
   const [cursors, setCursors] = useState([
     { id: 1, name: 'Youssef M.', color: '#B4552D', x: 200, y: 150 },
-    { id: 2, name: 'Amina H.', color: '#8b5cf6', x: 500, y: 300 }
+    { id: 2, name: 'Amina H.', color: '#1E4D3B', x: 500, y: 300 }
   ]);
 
   useEffect(() => {
@@ -58,21 +58,21 @@ export default function CollaborationBoard() {
         <div>
           <h2 className="text-2xl font-bold font-sans font-bold tracking-tight flex items-center gap-3">
             {txt(lang, 'Live Architecture Board', 'لوحة المعمارية المباشرة', 'Tableau interactif', '实时协作板')}
-            <span className="px-2 py-1 bg-red-500/20 text-red-500 text-[10px] uppercase font-bold rounded flex items-center gap-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse"></span> LIVE
+            <span className="px-2 py-1 bg-[#B4552D]/20 text-[#B4552D] text-[10px] uppercase font-bold rounded flex items-center gap-1">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#B4552D] animate-pulse"></span> LIVE
             </span>
           </h2>
-          <p className="text-sm text-slate-500">Project: Edge AI Health Diagnostic</p>
+          <p className="text-sm text-[#6B5D4F]">Project: Edge AI Health Diagnostic</p>
         </div>
         
         <div className="flex items-center gap-4">
           <div className="flex -space-x-2 mr-4">
             {cursors.map((c, i) => (
-              <div key={i} className="w-8 h-8 rounded-full border-2 border-white dark:border-slate-900 flex items-center justify-center text-xs font-bold text-white z-10" style={{ backgroundColor: c.color }}>
+              <div key={i} className="w-8 h-8 rounded-full border-2 border-white dark:border-[#171310] flex items-center justify-center text-xs font-bold text-white z-10" style={{ backgroundColor: c.color }}>
                 {c.name.charAt(0)}
               </div>
             ))}
-            <div className="w-8 h-8 rounded-full border-2 border-[#C99B2F] dark:border-slate-700 bg-[#EFE3CB] dark:bg-slate-800 flex items-center justify-center text-xs font-bold text-slate-500 z-0">
+            <div className="w-8 h-8 rounded-full border-2 border-[#C99B2F] dark:border-[#3A2F24] bg-[#EFE3CB] dark:bg-[#2B2118] flex items-center justify-center text-xs font-bold text-[#6B5D4F] z-0">
               <Plus size={14} />
             </div>
           </div>
@@ -98,7 +98,7 @@ export default function CollaborationBoard() {
             <button
               key={tool.id}
               onClick={() => setActiveTool(tool.id)}
-              className={`p-3 rounded-xl transition-colors ${activeTool === tool.id ? 'bg-[#B4552D] text-white shadow-lg shadow-[#B4552D]/30' : 'text-slate-500 hover:bg-[#EFE3CB] dark:hover:bg-[#F6EFE3] dark:bg-slate-800'}`}
+              className={`p-3 rounded-xl transition-colors ${activeTool === tool.id ? 'bg-[#B4552D] text-white shadow-lg shadow-[#B4552D]/30' : 'text-[#6B5D4F] hover:bg-[#EFE3CB] dark:hover:bg-[#F6EFE3] dark:bg-[#2B2118]'}`}
             >
               <tool.icon size={20} />
             </button>
@@ -109,7 +109,7 @@ export default function CollaborationBoard() {
         <div 
           ref={boardRef}
           onClick={handleBoardClick}
-          className="flex-1 glass-card rounded-2xl bg-grid-slate-200 dark:bg-grid-white/[0.02] bg-[size:20px_20px] relative overflow-hidden cursor-crosshair"
+          className="flex-1 glass-card rounded-2xl bg-grid-[#EADFC6] dark:bg-grid-white/[0.02] bg-[size:20px_20px] relative overflow-hidden cursor-crosshair"
         >
           {/* Render Elements */}
           {elements.map(el => (
@@ -127,7 +127,7 @@ export default function CollaborationBoard() {
                 height: el.height
               }}
             >
-              {el.type === 'text' && <span className="font-bold text-[#1e3a5f] dark:text-white p-2 outline-none" contentEditable>{el.text}</span>}
+              {el.type === 'text' && <span className="font-bold text-[#1E4D3B] dark:text-white p-2 outline-none" contentEditable>{el.text}</span>}
             </motion.div>
           ))}
 
@@ -147,8 +147,8 @@ export default function CollaborationBoard() {
           ))}
 
           {elements.length === 0 && (
-            <div className="absolute inset-0 flex items-center justify-center text-slate-600 dark:text-slate-400 pointer-events-none">
-              <p className="font-medium bg-[#F6EFE3]/80 dark:bg-slate-900/80 px-4 py-2 rounded-lg backdrop-blur-sm">
+            <div className="absolute inset-0 flex items-center justify-center text-[#4A3F33] dark:text-[#A08B6D] pointer-events-none">
+              <p className="font-medium bg-[#F6EFE3]/80 dark:bg-[#171310]/80 px-4 py-2 rounded-lg backdrop-blur-sm">
                 {txt(lang, 'Select a tool to start drawing architecture.', 'اختر أداة لبدء رسم المخطط المعماري.', 'Sélectionnez un outil', '选择一个工具')}
               </p>
             </div>

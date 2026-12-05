@@ -100,7 +100,7 @@ const CommentsSection = ({ targetId, targetType = 'news' }) => {
                 value={newComment}
                 onChange={(e) => setNewComment(e.target.value)}
                 placeholder={t('writeComment', 'Write a comment...')}
-                className="w-full bg-black/20 border border-white/10 rounded-xl p-3 text-white placeholder-gray-500 focus:outline-none focus:border-[#B4552D] focus:ring-1 focus:ring-[#B4552D] resize-none"
+                className="w-full bg-black/20 border border-white/10 rounded-xl p-3 text-white placeholder-[#6B5D4F] focus:outline-none focus:border-[#B4552D] focus:ring-1 focus:ring-[#B4552D] resize-none"
                 rows="3"
                 disabled={isSubmitting}
               />
@@ -114,14 +114,14 @@ const CommentsSection = ({ targetId, targetType = 'news' }) => {
             </div>
           </div>
           {error && (
-            <div className="mt-2 text-red-400 text-sm flex items-center gap-1 ml-14 rtl:ml-0 rtl:mr-14">
+            <div className="mt-2 text-[#C99B2F] text-sm flex items-center gap-1 ml-14 rtl:ml-0 rtl:mr-14">
               <ShieldAlert className="w-4 h-4" /> {error}
             </div>
           )}
         </form>
       ) : (
         <div className="mb-8 p-4 bg-black/20 rounded-xl text-center border border-white/5">
-          <p className="text-gray-400">{t('loginToComment', 'Please log in to join the conversation.')}</p>
+          <p className="text-[#A08B6D]">{t('loginToComment', 'Please log in to join the conversation.')}</p>
         </div>
       )}
 
@@ -129,11 +129,11 @@ const CommentsSection = ({ targetId, targetType = 'news' }) => {
       <div className="space-y-6">
         {comments.map((comment) => (
           <div key={comment.id} className="flex gap-4">
-            <div className="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center overflow-hidden flex-shrink-0">
+            <div className="w-10 h-10 rounded-full bg-[#2B2118] flex items-center justify-center overflow-hidden flex-shrink-0">
               {comment.userPhotoUrl ? (
                 <img src={comment.userPhotoUrl} alt="Avatar" className="w-full h-full object-cover" />
               ) : (
-                <span className="text-gray-400 font-bold uppercase">{comment.userName?.charAt(0) || 'U'}</span>
+                <span className="text-[#A08B6D] font-bold uppercase">{comment.userName?.charAt(0) || 'U'}</span>
               )}
             </div>
             <div className="flex-1">
@@ -142,7 +142,7 @@ const CommentsSection = ({ targetId, targetType = 'news' }) => {
                   <div>
                     <span className="font-bold text-white mr-2">{comment.userName}</span>
                     {comment.userRole === 'president' && (
-                      <span className="text-[10px] bg-red-500/20 text-red-400 px-2 py-0.5 rounded-full border border-red-500/30">Admin</span>
+                      <span className="text-[10px] bg-[#B4552D]/20 text-[#C99B2F] px-2 py-0.5 rounded-full border border-[#B4552D]/30">Admin</span>
                     )}
                     {comment.userRole === 'teacher' && (
                       <span className="text-[10px] bg-[#1E4D3B]/20 text-[#2E6B4F] px-2 py-0.5 rounded-full border border-[#1E4D3B]/30">Instructor</span>
@@ -151,15 +151,15 @@ const CommentsSection = ({ targetId, targetType = 'news' }) => {
                   {(currentUser?.uid === comment.userId || currentUser?.role === 'president') && (
                     <button 
                       onClick={() => handleDelete(comment.id)}
-                      className="text-gray-500 hover:text-red-400 transition-colors"
+                      className="text-[#6B5D4F] hover:text-[#C99B2F] transition-colors"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
                   )}
                 </div>
-                <p className="text-gray-300 whitespace-pre-wrap text-sm leading-relaxed">{comment.text}</p>
+                <p className="text-[#D9B98A] whitespace-pre-wrap text-sm leading-relaxed">{comment.text}</p>
               </div>
-              <div className="mt-1 ml-2 text-xs text-gray-500 flex gap-4 rtl:ml-0 rtl:mr-2">
+              <div className="mt-1 ml-2 text-xs text-[#6B5D4F] flex gap-4 rtl:ml-0 rtl:mr-2">
                 <span>{formatDate(comment.createdAt)}</span>
               </div>
             </div>

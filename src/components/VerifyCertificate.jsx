@@ -60,14 +60,14 @@ export default function VerifyCertificate() {
   return (
     <div
       dir={lang === 'ar' ? 'rtl' : 'ltr'}
-      className="min-h-screen pt-20 md:pt-24 pb-24 md:pb-12 bg-[#F6EFE3] dark:bg-slate-900 flex flex-col items-center justify-center px-4 overflow-x-hidden"
+      className="min-h-screen pt-20 md:pt-24 pb-24 md:pb-12 bg-[#F6EFE3] dark:bg-[#171310] flex flex-col items-center justify-center px-4 overflow-x-hidden"
     >
       <div className="max-w-3xl mx-auto w-full mb-6 md:mb-8">
         <button
           type="button"
           onClick={() => navigate('/')}
           aria-label={lang === 'ar' ? 'العودة للرئيسية' : 'Back to Home'}
-          className="min-h-[44px] px-2 -ms-2 inline-flex items-center gap-2 text-slate-700 dark:text-slate-300 hover:text-[#7E3A1E] dark:hover:text-[#C99B2F] font-semibold text-sm sm:text-base transition-colors"
+          className="min-h-[44px] px-2 -ms-2 inline-flex items-center gap-2 text-[#3A2F24] dark:text-[#D9B98A] hover:text-[#7E3A1E] dark:hover:text-[#C99B2F] font-semibold text-sm sm:text-base transition-colors"
         >
           <ArrowLeft className="w-5 h-5 shrink-0 rtl:rotate-180" aria-hidden="true" />
           <span>{lang === 'ar' ? 'العودة للرئيسية' : 'Back to Home'}</span>
@@ -77,7 +77,7 @@ export default function VerifyCertificate() {
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="max-w-xl w-full bg-[#F6EFE3] dark:bg-slate-800 rounded-3xl shadow-xl border border-[#C9A86A] dark:border-slate-700 p-5 sm:p-8 text-center relative overflow-hidden"
+        className="max-w-xl w-full bg-[#F6EFE3] dark:bg-[#2B2118] rounded-3xl shadow-xl border border-[#C9A86A] dark:border-[#3A2F24] p-5 sm:p-8 text-center relative overflow-hidden"
       >
         <div
           className="absolute top-0 end-0 w-32 h-32 bg-[#B4552D]/10 rounded-full blur-3xl -me-10 -mt-10 pointer-events-none"
@@ -85,10 +85,10 @@ export default function VerifyCertificate() {
         ></div>
 
         <ShieldCheck className="w-14 h-14 sm:w-16 sm:h-16 text-[#9A4524] dark:text-[#C99B2F] mx-auto mb-4" aria-hidden="true" />
-        <h1 className="text-2xl sm:text-3xl font-bold text-[#1e3a5f] dark:text-white mb-2">
+        <h1 className="text-2xl sm:text-3xl font-bold text-[#1E4D3B] dark:text-white mb-2">
           {lang === 'ar' ? 'التحقق من الشهادة' : 'Certificate Verification'}
         </h1>
-        <p className="text-sm sm:text-base text-slate-700 dark:text-slate-300 mb-6 sm:mb-8 leading-relaxed">
+        <p className="text-sm sm:text-base text-[#3A2F24] dark:text-[#D9B98A] mb-6 sm:mb-8 leading-relaxed">
           {lang === 'ar'
             ? 'أدخل الرمز التعريفي للشهادة للتحقق من صحتها عبر قاعدة بياناتنا الرسمية.'
             : 'Enter the certificate ID to verify its authenticity against our official database.'}
@@ -106,7 +106,7 @@ export default function VerifyCertificate() {
               value={certId}
               onChange={(e) => setCertId(e.target.value)}
               placeholder="e.g. GITM-CERT-2026-001"
-              className="w-full min-h-[48px] ps-4 pe-14 py-3 text-base bg-white dark:bg-slate-900 border border-[#C99B2F] dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-[#B4552D] outline-none text-[#1e3a5f] dark:text-white placeholder:text-slate-500 dark:placeholder:text-slate-400 uppercase font-mono tracking-wider"
+              className="w-full min-h-[48px] ps-4 pe-14 py-3 text-base bg-white dark:bg-[#171310] border border-[#C99B2F] dark:border-[#3A2F24] rounded-xl focus:ring-2 focus:ring-[#B4552D] outline-none text-[#1E4D3B] dark:text-white placeholder:text-[#6B5D4F] dark:placeholder:text-[#A08B6D] uppercase font-mono tracking-wider"
             />
             <button
               type="submit"
@@ -120,7 +120,7 @@ export default function VerifyCertificate() {
 
         <div role="status" aria-live="polite">
           {status === 'loading' && (
-            <div className="flex flex-col items-center text-slate-700 dark:text-slate-300 py-4">
+            <div className="flex flex-col items-center text-[#3A2F24] dark:text-[#D9B98A] py-4">
               <div className="w-8 h-8 border-4 border-[#9A4524] border-t-transparent rounded-full animate-spin mb-3" aria-hidden="true"></div>
               <p className="text-sm font-semibold">{lang === 'ar' ? 'جاري التحقق...' : 'Verifying...'}</p>
             </div>
@@ -140,19 +140,19 @@ export default function VerifyCertificate() {
               </div>
               <div className="space-y-3 text-sm">
                 <div className="flex flex-col sm:flex-row sm:justify-between gap-0.5 sm:gap-4">
-                  <span className="text-slate-600 dark:text-slate-300">{lang === 'ar' ? 'اسم الطالب:' : 'Student Name:'}</span>
-                  <strong className="text-[#1e3a5f] dark:text-white break-words">{certData.name}</strong>
+                  <span className="text-[#4A3F33] dark:text-[#D9B98A]">{lang === 'ar' ? 'اسم الطالب:' : 'Student Name:'}</span>
+                  <strong className="text-[#1E4D3B] dark:text-white break-words">{certData.name}</strong>
                 </div>
                 <div className="flex flex-col sm:flex-row sm:justify-between gap-0.5 sm:gap-4">
-                  <span className="text-slate-600 dark:text-slate-300">{lang === 'ar' ? 'المسار التدريبي:' : 'Course Track:'}</span>
-                  <strong className="text-[#1e3a5f] dark:text-white break-words">{certData.course}</strong>
+                  <span className="text-[#4A3F33] dark:text-[#D9B98A]">{lang === 'ar' ? 'المسار التدريبي:' : 'Course Track:'}</span>
+                  <strong className="text-[#1E4D3B] dark:text-white break-words">{certData.course}</strong>
                 </div>
                 <div className="flex flex-col sm:flex-row sm:justify-between gap-0.5 sm:gap-4">
-                  <span className="text-slate-600 dark:text-slate-300">{lang === 'ar' ? 'تاريخ الإصدار:' : 'Issue Date:'}</span>
-                  <strong className="text-[#1e3a5f] dark:text-white">{certData.date}</strong>
+                  <span className="text-[#4A3F33] dark:text-[#D9B98A]">{lang === 'ar' ? 'تاريخ الإصدار:' : 'Issue Date:'}</span>
+                  <strong className="text-[#1E4D3B] dark:text-white">{certData.date}</strong>
                 </div>
                 <div className="flex flex-col sm:flex-row sm:justify-between gap-0.5 sm:gap-4">
-                  <span className="text-slate-600 dark:text-slate-300">{lang === 'ar' ? 'رمز التوثيق:' : 'Verification ID:'}</span>
+                  <span className="text-[#4A3F33] dark:text-[#D9B98A]">{lang === 'ar' ? 'رمز التوثيق:' : 'Verification ID:'}</span>
                   <strong dir="ltr" className="font-mono text-[#7E3A1E] dark:text-[#C99B2F] break-all">{certData.id}</strong>
                 </div>
               </div>
@@ -163,7 +163,7 @@ export default function VerifyCertificate() {
             <motion.div
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              className="bg-red-50 dark:bg-red-900/20 border border-red-300 dark:border-red-800/50 rounded-2xl p-5 sm:p-6 text-center text-red-700 dark:text-red-400"
+              className="bg-[#F6EFE3] dark:bg-[#1E4D3B]/20 border border-[#D9B98A] dark:border-[#1E4D3B]/50 rounded-2xl p-5 sm:p-6 text-center text-[#8A3E20] dark:text-[#C99B2F]"
             >
               <h2 className="font-bold text-base sm:text-lg mb-2">
                 {lang === 'ar' ? 'شهادة غير صالحة' : 'Invalid Certificate'}

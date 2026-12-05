@@ -56,10 +56,10 @@ const LibraryWidget = () => {
   const title = lang === 'ar' ? 'مكتبة البرمجة' : 'Programming Library';
 
   return (
-    <div className="glass-card p-6 rounded-2xl bg-[#F6EFE3]/40 dark:bg-gray-800/40 backdrop-blur-md border border-white/20 dark:border-gray-700/50 shadow-lg hover-lift transition-transform">
+    <div className="glass-card p-6 rounded-2xl bg-[#F6EFE3]/40 dark:bg-[#2B2118]/40 backdrop-blur-md border border-white/20 dark:border-[#3A2F24]/50 shadow-lg hover-lift transition-transform">
       <div className="flex items-center justify-between mb-4">
-        <h3 className="text-xl font-bold font-sans font-bold tracking-tight flex items-center gap-2 text-[#1e3a5f] dark:text-white">
-          <BookOpen className="text-blue-500" /> {title}
+        <h3 className="text-xl font-bold font-sans font-bold tracking-tight flex items-center gap-2 text-[#1E4D3B] dark:text-white">
+          <BookOpen className="text-[#B4552D]" /> {title}
         </h3>
         <div className="flex flex-wrap gap-2 justify-end">
           <select
@@ -68,7 +68,7 @@ const LibraryWidget = () => {
               setSearchLang(e.target.value);
               fetchBooks(searchQuery, e.target.value);
             }}
-            className="px-3 py-1 rounded-lg border border-[#C99B2F] dark:border-slate-600 bg-white dark:bg-slate-800 text-sm outline-none focus:border-blue-500 text-[#1e3a5f] dark:text-white"
+            className="px-3 py-1 rounded-lg border border-[#C99B2F] dark:border-[#4A3F33] bg-white dark:bg-[#2B2118] text-sm outline-none focus:border-[#B4552D] text-[#1E4D3B] dark:text-white"
           >
             <option value="">{lang === 'ar' ? 'كل اللغات' : 'All Langs'}</option>
             <option value="ar">{lang === 'ar' ? 'العربية' : 'Arabic'}</option>
@@ -83,17 +83,17 @@ const LibraryWidget = () => {
             onChange={(e) => setSearchQuery(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && fetchBooks(searchQuery, searchLang)}
             placeholder={lang === 'ar' ? 'ابحث عن كتاب...' : 'Search books...'}
-            className="px-3 py-1 rounded-lg border border-[#C99B2F] dark:border-slate-600 bg-white dark:bg-slate-800 text-sm outline-none focus:border-blue-500 text-[#1e3a5f] dark:text-white w-28 sm:w-48"
+            className="px-3 py-1 rounded-lg border border-[#C99B2F] dark:border-[#4A3F33] bg-white dark:bg-[#2B2118] text-sm outline-none focus:border-[#B4552D] text-[#1E4D3B] dark:text-white w-28 sm:w-48"
           />
         </div>
       </div>
       
       {loading ? (
         <div className="flex items-center justify-center py-10">
-          <Loader className="animate-spin text-blue-500" />
+          <Loader className="animate-spin text-[#B4552D]" />
         </div>
       ) : error ? (
-        <div className="text-red-500 text-center py-10 flex items-center justify-center gap-2">
+        <div className="text-[#B4552D] text-center py-10 flex items-center justify-center gap-2">
           <AlertCircle /> {lang === 'ar' ? 'خطأ في جلب الكتب' : 'Error loading books'}
         </div>
       ) : (
@@ -104,35 +104,35 @@ const LibraryWidget = () => {
             return (
             <div 
               key={book.key} 
-              className="flex items-start gap-3 p-3 rounded-xl bg-[#F6EFE3] dark:bg-slate-900/50 hover:bg-[#EFE3CB] dark:hover:bg-[#F6EFE3]/ dark:bg-slate-800/ transition-colors border border-[#E4D5B0] dark:border-slate-800 group relative"
+              className="flex items-start gap-3 p-3 rounded-xl bg-[#F6EFE3] dark:bg-[#171310]/50 hover:bg-[#EFE3CB] dark:hover:bg-[#F6EFE3]/ dark:bg-[#2B2118]/ transition-colors border border-[#E4D5B0] dark:border-[#2B2118] group relative"
             >
               <button onClick={() => navigate('/library/book', { state: { book } })} className="shrink-0 text-left">
                 {coverUrl ? (
                   <img src={coverUrl} alt={book.title} className="w-12 h-16 object-cover rounded shadow-sm" />
                 ) : (
-                  <div className="w-12 h-16 bg-[#E4D5B0] dark:bg-slate-700 rounded flex items-center justify-center shadow-sm">
-                    <Book size={20} className="text-slate-600 dark:text-slate-400" />
+                  <div className="w-12 h-16 bg-[#E4D5B0] dark:bg-[#3A2F24] rounded flex items-center justify-center shadow-sm">
+                    <Book size={20} className="text-[#4A3F33] dark:text-[#A08B6D]" />
                   </div>
                 )}
               </button>
               <div className="flex-1 min-w-0 pr-6">
                 <button onClick={() => navigate('/library/book', { state: { book } })} className="block text-left">
-                  <h4 className="font-semibold text-sm text-[#1e3a5f] dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors truncate">
+                  <h4 className="font-semibold text-sm text-[#1E4D3B] dark:text-[#EADFC6] group-hover:text-[#B4552D] dark:group-hover:text-[#C99B2F] transition-colors truncate">
                     {book.title}
                   </h4>
                 </button>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 truncate">
+                <p className="text-xs text-[#6B5D4F] dark:text-[#A08B6D] mt-1 truncate">
                   {book.author_name?.[0] || 'Unknown Author'}
                 </p>
                 <div className="mt-2 flex justify-end gap-2">
                   <button 
                     onClick={() => toggleSave('books', book)}
-                    className={`p-1 rounded-full transition-colors ${isSaved ? 'bg-[#F3E6C8] text-[#B4552D]' : 'text-slate-600 dark:text-slate-400 hover:bg-[#E4D5B0] dark:hover:bg-slate-700'}`}
+                    className={`p-1 rounded-full transition-colors ${isSaved ? 'bg-[#F3E6C8] text-[#B4552D]' : 'text-[#4A3F33] dark:text-[#A08B6D] hover:bg-[#E4D5B0] dark:hover:bg-[#3A2F24]'}`}
                     title={isSaved ? 'Unsave' : 'Save'}
                   >
                     <Bookmark size={14} className={isSaved ? 'fill-current' : ''} />
                   </button>
-                  <button onClick={() => navigate('/library/book', { state: { book } })} className="p-1 text-slate-600 dark:text-slate-400 hover:text-blue-500">
+                  <button onClick={() => navigate('/library/book', { state: { book } })} className="p-1 text-[#4A3F33] dark:text-[#A08B6D] hover:text-[#B4552D]">
                     <ExternalLink size={14} />
                   </button>
                 </div>

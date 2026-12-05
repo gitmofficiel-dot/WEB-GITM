@@ -26,13 +26,13 @@ export default function PartnersSlider() {
   const duplicatedPartners = [...partnerList, ...partnerList];
 
   return (
-    <div className="w-full overflow-hidden bg-white dark:bg-gitm-cardDark py-8 md:py-12 relative border-y border-gray-200 dark:border-gitm-borderDark">
+    <div className="w-full overflow-hidden bg-white dark:bg-gitm-cardDark py-8 md:py-12 relative border-y border-[#EADFC6] dark:border-gitm-borderDark">
 
       <div className="text-center mb-6 md:mb-10 px-4">
         <h3 className="text-xl md:text-2xl font-bold text-gitm-textLight dark:text-white mb-2 leading-snug">
           {lang === 'ar' ? 'الشركاء الاستراتيجيون والمؤسسات الداعمة' : 'Strategic Partners & Supporting Institutions'}
         </h3>
-        <p className="text-sm md:text-base text-gitm-mutedLight dark:text-slate-300">
+        <p className="text-sm md:text-base text-gitm-mutedLight dark:text-[#D9B98A]">
           {lang === 'ar' ? 'نعمل جنباً إلى جنب مع كبرى المؤسسات الوطنية والعالمية' : 'Working alongside major national and global institutions'}
         </p>
       </div>
@@ -47,7 +47,7 @@ export default function PartnersSlider() {
           {duplicatedPartners.map((partner, index) => (
             <div
               key={`${partner.id || partner.name}-${index}`}
-              className="flex items-center gap-3 md:gap-4 min-w-[260px] sm:min-w-[320px] max-w-[340px] md:max-w-[400px] p-4 bg-[#F6EFE3] dark:bg-[#1a1a1a] border border-gray-200 dark:border-gitm-borderDark rounded-2xl cursor-pointer hover:border-gitm-red hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
+              className="flex items-center gap-3 md:gap-4 min-w-[260px] sm:min-w-[320px] max-w-[340px] md:max-w-[400px] p-4 bg-[#F6EFE3] dark:bg-[#1a1a1a] border border-[#EADFC6] dark:border-gitm-borderDark rounded-2xl cursor-pointer hover:border-gitm-red hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
             >
               <div className="p-2.5 md:p-3 bg-white dark:bg-black rounded-xl shadow-sm shrink-0">
                 {partner.icon ? (
@@ -62,7 +62,7 @@ export default function PartnersSlider() {
                 </h4>
                 {partner.description && (
                   <p
-                    className="text-xs text-slate-600 dark:text-slate-300 mt-1 line-clamp-2"
+                    className="text-xs text-[#4A3F33] dark:text-[#D9B98A] mt-1 line-clamp-2"
                     title={lang === 'ar' ? (partner.descriptionAr || partner.description) : (partner.descriptionEn || partner.description)}
                   >
                     {lang === 'ar' ? (partner.descriptionAr || partner.description) : (partner.descriptionEn || partner.description)}

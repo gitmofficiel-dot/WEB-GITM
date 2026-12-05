@@ -19,9 +19,9 @@ function SourceImage({ src, title, fallback, kind }) {
   }, [src]);
 
   return (
-    <div className="relative aspect-video w-full overflow-hidden bg-gradient-to-br from-[#B4552D]/15 via-[#B4552D]/15 to-blue-600/20 dark:from-[#1E1710]/60 dark:via-slate-800 dark:to-[#1E1710]/50">
+    <div className="relative aspect-video w-full overflow-hidden bg-gradient-to-br from-[#B4552D]/15 via-[#B4552D]/15 to-[#B4552D]/20 dark:from-[#1E1710]/60 dark:via-[#2B2118] dark:to-[#1E1710]/50">
       {!loaded && !failed && src && (
-        <div className="absolute inset-0 animate-pulse bg-slate-200 dark:bg-slate-800" />
+        <div className="absolute inset-0 animate-pulse bg-[#EADFC6] dark:bg-[#2B2118]" />
       )}
       {src && !failed ? (
         <img
@@ -37,7 +37,7 @@ function SourceImage({ src, title, fallback, kind }) {
         />
       ) : (
         <div className="w-full h-full flex flex-col items-center justify-center gap-1.5 text-[#7E3A1E] dark:text-[#C9A86A]" title={fallback}>
-          <div className="w-12 h-12 rounded-2xl bg-white/85 dark:bg-slate-900/80 flex items-center justify-center shadow-sm border border-[#E4D5B0]/70 dark:border-[#B4552D]/30">
+          <div className="w-12 h-12 rounded-2xl bg-white/85 dark:bg-[#171310]/80 flex items-center justify-center shadow-sm border border-[#E4D5B0]/70 dark:border-[#B4552D]/30">
             <Icon size={26} />
           </div>
         </div>
@@ -96,12 +96,12 @@ export default function AutomaticContent({ kind }) {
 
   return (
     <section
-      className="mb-10 md:mb-14 rounded-2xl md:rounded-3xl border border-[#E4D5B0] dark:border-slate-700 bg-white/80 dark:bg-slate-900/70 p-4 md:p-7"
+      className="mb-10 md:mb-14 rounded-2xl md:rounded-3xl border border-[#E4D5B0] dark:border-[#3A2F24] bg-white/80 dark:bg-[#171310]/70 p-4 md:p-7"
       dir={lang === 'ar' ? 'rtl' : 'ltr'}
       aria-label={heading}
     >
-      <h2 className="text-xl md:text-2xl font-bold text-slate-900 dark:text-white mb-1.5">{heading}</h2>
-      <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mb-4 leading-relaxed">{t.intro}</p>
+      <h2 className="text-xl md:text-2xl font-bold text-[#171310] dark:text-white mb-1.5">{heading}</h2>
+      <p className="text-xs sm:text-sm text-[#4A3F33] dark:text-[#D9B98A] mb-4 leading-relaxed">{t.intro}</p>
 
       {/* Scope Tabs (Equal width on mobile) + Search */}
       <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 items-stretch sm:items-center mb-4 md:mb-5">
@@ -115,7 +115,7 @@ export default function AutomaticContent({ kind }) {
               className={`min-h-[44px] px-4 md:px-5 py-2 rounded-xl text-sm font-bold transition-colors ${
                 scope === value
                   ? 'bg-[#9A4524] text-white shadow-sm'
-                  : 'bg-[#EFE6D2] dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700'
+                  : 'bg-[#EFE6D2] dark:bg-[#2B2118] text-[#3A2F24] dark:text-[#EADFC6] hover:bg-[#EADFC6] dark:hover:bg-[#3A2F24]'
               }`}
             >
               {t[value]}
@@ -128,7 +128,7 @@ export default function AutomaticContent({ kind }) {
           placeholder={t.search}
           value={query}
           onChange={event => { setQuery(event.target.value); setLimit(9); }}
-          className="min-w-0 w-full sm:w-auto sm:flex-1 sm:basis-56 min-h-[48px] sm:min-h-[44px] px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-base sm:text-sm placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-[#B4552D]/40"
+          className="min-w-0 w-full sm:w-auto sm:flex-1 sm:basis-56 min-h-[48px] sm:min-h-[44px] px-4 py-2 rounded-xl border border-[#EADFC6] dark:border-[#4A3F33] bg-white dark:bg-[#2B2118] text-[#171310] dark:text-white text-base sm:text-sm placeholder:text-[#6B5D4F] focus:outline-none focus:ring-2 focus:ring-[#B4552D]/40"
         />
       </div>
 
@@ -144,7 +144,7 @@ export default function AutomaticContent({ kind }) {
               className={`min-h-[44px] px-4 py-2 rounded-full text-xs sm:text-sm font-bold border whitespace-nowrap transition-colors ${
                 topic === value
                   ? 'bg-[#9A4524] text-white border-[#9A4524] shadow-sm'
-                  : 'bg-[#EFE6D2] dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700'
+                  : 'bg-[#EFE6D2] dark:bg-[#2B2118] text-[#3A2F24] dark:text-[#EADFC6] border-[#EADFC6] dark:border-[#3A2F24]'
               }`}
             >
               {value === 'all' ? (lang === 'ar' ? 'الكل' : lang === 'fr' ? 'Tout' : 'All') : (topicLabels[lang] || topicLabels.en)[value]}
@@ -153,9 +153,9 @@ export default function AutomaticContent({ kind }) {
         </div>
       )}
 
-      {kind === 'events' && <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mb-3 leading-relaxed">{t.eventNote}</p>}
+      {kind === 'events' && <p className="text-xs sm:text-sm text-[#4A3F33] dark:text-[#D9B98A] mb-3 leading-relaxed">{t.eventNote}</p>}
       {current && state.updatedAt && (
-        <p className="text-xs text-slate-600 dark:text-slate-400 mb-4">
+        <p className="text-xs text-[#4A3F33] dark:text-[#A08B6D] mb-4">
           {t.updated}: {new Date(state.updatedAt).toLocaleString(lang === 'ar' ? 'ar-MA' : lang === 'fr' ? 'fr-FR' : 'en-GB')}
         </p>
       )}
@@ -176,13 +176,13 @@ export default function AutomaticContent({ kind }) {
       {!current || state.loading ? (
         <div role="status" aria-label={t.loading} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
           {[1, 2, 3].map(n => (
-            <div key={n} className="rounded-2xl overflow-hidden bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 animate-pulse">
-              <div className="aspect-video w-full bg-slate-200 dark:bg-slate-700" />
+            <div key={n} className="rounded-2xl overflow-hidden bg-white dark:bg-[#2B2118] border border-[#EADFC6] dark:border-[#3A2F24] animate-pulse">
+              <div className="aspect-video w-full bg-[#EADFC6] dark:bg-[#3A2F24]" />
               <div className="p-4 space-y-3">
-                <div className="h-5 w-20 bg-slate-200 dark:bg-slate-700 rounded-full" />
-                <div className="h-4 w-1/2 bg-slate-200 dark:bg-slate-700 rounded" />
-                <div className="h-5 w-4/5 bg-slate-200 dark:bg-slate-700 rounded" />
-                <div className="h-4 w-full bg-slate-200 dark:bg-slate-700 rounded" />
+                <div className="h-5 w-20 bg-[#EADFC6] dark:bg-[#3A2F24] rounded-full" />
+                <div className="h-4 w-1/2 bg-[#EADFC6] dark:bg-[#3A2F24] rounded" />
+                <div className="h-5 w-4/5 bg-[#EADFC6] dark:bg-[#3A2F24] rounded" />
+                <div className="h-4 w-full bg-[#EADFC6] dark:bg-[#3A2F24] rounded" />
               </div>
             </div>
           ))}
@@ -190,13 +190,13 @@ export default function AutomaticContent({ kind }) {
       ) : (
         <>
           {!items.length && !state.error && (
-            <p role="status" className="py-8 text-center text-sm text-slate-600 dark:text-slate-300">
+            <p role="status" className="py-8 text-center text-sm text-[#4A3F33] dark:text-[#D9B98A]">
               {t.empty}
             </p>
           )}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
             {items.slice(0, limit).map(item => (
-              <article key={item.id} className="rounded-2xl overflow-hidden bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex flex-col shadow-sm hover:shadow-md transition-shadow">
+              <article key={item.id} className="rounded-2xl overflow-hidden bg-white dark:bg-[#2B2118] border border-[#EADFC6] dark:border-[#3A2F24] flex flex-col shadow-sm hover:shadow-md transition-shadow">
                 <SourceImage key={item.image} src={item.image} title={item.title} fallback={t.image} kind={kind} />
                 <div className="p-4 md:p-5 flex flex-col flex-1 gap-2.5">
                   {/* Topic Badge on its own row */}
@@ -223,22 +223,22 @@ export default function AutomaticContent({ kind }) {
                   </p>
 
                   {/* Single Clean Title */}
-                  <h3 className="text-base md:text-lg font-bold text-slate-900 dark:text-white leading-snug break-words" dir="auto">
+                  <h3 className="text-base md:text-lg font-bold text-[#171310] dark:text-white leading-snug break-words" dir="auto">
                     {item.title}
                   </h3>
 
-                  <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300 line-clamp-3" dir="auto">
+                  <p className="text-sm leading-relaxed text-[#4A3F33] dark:text-[#D9B98A] line-clamp-3" dir="auto">
                     {(lang === 'ar' && item.summaryAr) || item.summary || t.noSummary}
                   </p>
 
                   {item.license && (
-                    <a href={item.licenseUrl} target="_blank" rel="noopener noreferrer" className="text-xs text-slate-600 dark:text-slate-400 underline">
+                    <a href={item.licenseUrl} target="_blank" rel="noopener noreferrer" className="text-xs text-[#4A3F33] dark:text-[#A08B6D] underline">
                       {item.license} · {lang === 'ar' ? 'بيانات منسقة ومختصرة' : 'Formatted and summarized data'}
                     </a>
                   )}
 
                   {item.location && (
-                    <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-medium" dir="auto">
+                    <p className="text-xs sm:text-sm text-[#4A3F33] dark:text-[#D9B98A] font-medium" dir="auto">
                       {item.location}
                     </p>
                   )}

@@ -119,14 +119,14 @@ export default function MemberDashboard() {
 
       {/* Mobile Header + Scrollable Top Tabs */}
       <div className="md:hidden space-y-3 w-full min-w-0">
-        <div className="flex items-center justify-between bg-slate-900/90 backdrop-blur-md p-4 rounded-2xl border border-white/10 shadow-sm">
+        <div className="flex items-center justify-between bg-[#171310]/90 backdrop-blur-md p-4 rounded-2xl border border-white/10 shadow-sm">
           <div className="min-w-0">
             <h2 className="text-lg font-sans font-bold tracking-tight text-white truncate">
               {lang === 'ar' ? 'لوحة العضو' : 'Member Panel'}
             </h2>
-            <p className="text-xs text-slate-300 mt-0.5 truncate">{currentUser?.name}</p>
+            <p className="text-xs text-[#D9B98A] mt-0.5 truncate">{currentUser?.name}</p>
           </div>
-          <div className="w-10 h-10 shrink-0 rounded-full bg-gradient-to-tr from-rose-500 to-pink-500 flex items-center justify-center text-white font-bold shadow-md">
+          <div className="w-10 h-10 shrink-0 rounded-full bg-gradient-to-tr from-[#B4552D] to-[#B4552D] flex items-center justify-center text-white font-bold shadow-md">
             {(currentUser?.name || 'M').charAt(0)}
           </div>
         </div>
@@ -144,8 +144,8 @@ export default function MemberDashboard() {
                 onClick={() => setActiveTab(tab.id)}
                 className={`min-h-[44px] flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold border whitespace-nowrap transition-all ${
                   isActive
-                    ? 'bg-rose-600 text-white border-rose-500 shadow-sm'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-800'
+                    ? 'bg-[#B4552D] text-white border-[#B4552D] shadow-sm'
+                    : 'bg-white dark:bg-[#171310] text-[#3A2F24] dark:text-[#EADFC6] border-[#EADFC6] dark:border-[#2B2118]'
                 }`}
               >
                 <tab.icon size={16} className="shrink-0" />
@@ -165,8 +165,8 @@ export default function MemberDashboard() {
             onClick={() => setActiveTab(tab.id)}
             className={`flex items-center gap-2 px-4 py-2 rounded-xl transition-all duration-300 ${
               activeTab === tab.id
-                ? 'bg-rose-500/20 text-rose-400 border border-rose-500/30'
-                : 'text-gray-400 hover:bg-white/5 hover:text-gray-200'
+                ? 'bg-[#B4552D]/20 text-[#C99B2F] border border-[#B4552D]/30'
+                : 'text-[#A08B6D] hover:bg-white/5 hover:text-[#EADFC6]'
             }`}
           >
             <tab.icon size={18} />
@@ -188,39 +188,39 @@ export default function MemberDashboard() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
-              <div className="glass-card p-5 md:p-6 bg-gradient-to-br from-rose-500/10 to-transparent border-t-2 border-rose-500 overflow-hidden">
-                <Code size={28} className="text-rose-400 mb-3" />
-                <h4 className="text-slate-600 dark:text-slate-300 text-sm">{lang === 'ar' ? 'المشاريع' : 'Projects Contributed'}</h4>
-                <p className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1.5">12</p>
+              <div className="glass-card p-5 md:p-6 bg-gradient-to-br from-[#B4552D]/10 to-transparent border-t-2 border-[#B4552D] overflow-hidden">
+                <Code size={28} className="text-[#C99B2F] mb-3" />
+                <h4 className="text-[#4A3F33] dark:text-[#D9B98A] text-sm">{lang === 'ar' ? 'المشاريع' : 'Projects Contributed'}</h4>
+                <p className="text-2xl sm:text-3xl font-bold text-[#171310] dark:text-white mt-1.5">12</p>
               </div>
               <div className="glass-card p-5 md:p-6 bg-gradient-to-br from-[#1E4D3B]/10 to-transparent border-t-2 border-[#1E4D3B] overflow-hidden">
                 <Zap size={28} className="text-[#2E6B4F] mb-3" />
-                <h4 className="text-slate-600 dark:text-slate-300 text-sm">{lang === 'ar' ? 'النقاط' : 'Activity Points'}</h4>
-                <p className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1.5">1,450</p>
+                <h4 className="text-[#4A3F33] dark:text-[#D9B98A] text-sm">{lang === 'ar' ? 'النقاط' : 'Activity Points'}</h4>
+                <p className="text-2xl sm:text-3xl font-bold text-[#171310] dark:text-white mt-1.5">1,450</p>
               </div>
-              <div className="glass-card p-5 md:p-6 bg-gradient-to-br from-blue-500/10 to-transparent border-t-2 border-blue-500 overflow-hidden">
-                <Heart size={28} className="text-blue-400 mb-3" />
-                <h4 className="text-slate-600 dark:text-slate-300 text-sm">{lang === 'ar' ? 'ساعات الابتكار' : 'Innovation Hours'}</h4>
-                <p className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1.5">48h</p>
+              <div className="glass-card p-5 md:p-6 bg-gradient-to-br from-[#B4552D]/10 to-transparent border-t-2 border-[#B4552D] overflow-hidden">
+                <Heart size={28} className="text-[#C99B2F] mb-3" />
+                <h4 className="text-[#4A3F33] dark:text-[#D9B98A] text-sm">{lang === 'ar' ? 'ساعات الابتكار' : 'Innovation Hours'}</h4>
+                <p className="text-2xl sm:text-3xl font-bold text-[#171310] dark:text-white mt-1.5">48h</p>
               </div>
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-6">
               <div className="glass-card p-5 md:p-6 overflow-hidden">
-                <h3 className="text-lg sm:text-xl font-sans font-bold tracking-tight text-slate-900 dark:text-white mb-4 flex items-center gap-2">
-                  <Calendar className="text-rose-400 shrink-0" />
+                <h3 className="text-lg sm:text-xl font-sans font-bold tracking-tight text-[#171310] dark:text-white mb-4 flex items-center gap-2">
+                  <Calendar className="text-[#C99B2F] shrink-0" />
                   <span>{lang === 'ar' ? 'الأحداث القادمة' : 'Upcoming Events'}</span>
                 </h3>
                 <div className="space-y-3">
                   {upcomingEvents.length === 0 ? (
-                    <p className="text-slate-600 dark:text-slate-400 text-sm">{lang === 'ar' ? 'لا توجد أحداث قادمة قريباً' : 'No upcoming events soon'}</p>
+                    <p className="text-[#4A3F33] dark:text-[#A08B6D] text-sm">{lang === 'ar' ? 'لا توجد أحداث قادمة قريباً' : 'No upcoming events soon'}</p>
                   ) : upcomingEvents.map((evt) => (
-                    <div key={evt.id} className="p-4 rounded-xl bg-[#EFE6D2]/80 dark:bg-white/5 hover:bg-slate-200/70 dark:hover:bg-white/10 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div key={evt.id} className="p-4 rounded-xl bg-[#EFE6D2]/80 dark:bg-white/5 hover:bg-[#EADFC6]/70 dark:hover:bg-white/10 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                       <div className="min-w-0">
-                        <h4 className="text-slate-900 dark:text-white font-semibold text-sm sm:text-base break-words">{lang === 'ar' ? evt.titleAr || evt.title : evt.titleEn || evt.title}</h4>
-                        <p className="text-xs sm:text-sm text-rose-500 dark:text-rose-400 mt-0.5">{evt.startDate}</p>
+                        <h4 className="text-[#171310] dark:text-white font-semibold text-sm sm:text-base break-words">{lang === 'ar' ? evt.titleAr || evt.title : evt.titleEn || evt.title}</h4>
+                        <p className="text-xs sm:text-sm text-[#B4552D] dark:text-[#C99B2F] mt-0.5">{evt.startDate}</p>
                       </div>
-                      <span className="self-start sm:self-auto text-xs px-2.5 py-1 bg-slate-200 dark:bg-white/10 text-slate-700 dark:text-gray-300 rounded-md font-semibold shrink-0">{evt.type}</span>
+                      <span className="self-start sm:self-auto text-xs px-2.5 py-1 bg-[#EADFC6] dark:bg-white/10 text-[#3A2F24] dark:text-[#D9B98A] rounded-md font-semibold shrink-0">{evt.type}</span>
                     </div>
                   ))}
                 </div>
@@ -228,14 +228,14 @@ export default function MemberDashboard() {
 
               <div className="glass-card p-5 md:p-6 flex flex-col items-center justify-center text-center overflow-hidden">
                 <Award size={44} className="text-[#B4552D] dark:text-[#C99B2F] mb-3" />
-                <h3 className="text-lg sm:text-xl font-sans font-bold tracking-tight text-slate-900 dark:text-white mb-2">{lang === 'ar' ? 'احصل على شهاداتك' : 'Claim Your Certificates'}</h3>
-                <p className="text-sm text-slate-600 dark:text-slate-300 mb-5 leading-relaxed">
+                <h3 className="text-lg sm:text-xl font-sans font-bold tracking-tight text-[#171310] dark:text-white mb-2">{lang === 'ar' ? 'احصل على شهاداتك' : 'Claim Your Certificates'}</h3>
+                <p className="text-sm text-[#4A3F33] dark:text-[#D9B98A] mb-5 leading-relaxed">
                   {lang === 'ar' ? 'لديك شهادات جديدة متاحة للتحميل من ورشة العمل الأخيرة.' : 'You have new certificates available for download from the recent workshop.'}
                 </p>
                 <button
                   type="button"
                   onClick={() => setActiveTab('certificates')}
-                  className="w-full sm:w-auto min-h-[44px] px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl transition-colors font-semibold text-sm shadow-sm"
+                  className="w-full sm:w-auto min-h-[44px] px-6 py-2.5 bg-[#B4552D] hover:bg-[#8A3E20] text-white rounded-xl transition-colors font-semibold text-sm shadow-sm"
                 >
                   {lang === 'ar' ? 'عرض الشهادات' : 'View Certificates'}
                 </button>
@@ -246,68 +246,68 @@ export default function MemberDashboard() {
         ) : activeTab === 'projects' ? (
           <motion.div key="projects" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -16 }} className="space-y-5 md:space-y-6">
             <div className="glass-card p-4 sm:p-6 overflow-hidden">
-              <h3 className="text-lg sm:text-xl font-sans font-bold tracking-tight text-slate-900 dark:text-white mb-5 flex items-center gap-2">
+              <h3 className="text-lg sm:text-xl font-sans font-bold tracking-tight text-[#171310] dark:text-white mb-5 flex items-center gap-2">
                 <Code className="text-[#B4552D] shrink-0" />
                 <span>{lang === 'ar' ? 'مشاريعي وفرق العمل' : 'My Projects & Teams'}</span>
               </h3>
 
               {myProjects.length === 0 ? (
-                <div className="bg-[#F6EFE3] dark:bg-slate-900/40 p-6 sm:p-8 rounded-2xl border border-slate-200 dark:border-white/10 text-center">
-                  <p className="text-slate-600 dark:text-slate-300 text-sm">{lang === 'ar' ? 'ليس لديك أي مشاريع حالياً.' : "You don't have any projects yet."}</p>
+                <div className="bg-[#F6EFE3] dark:bg-[#171310]/40 p-6 sm:p-8 rounded-2xl border border-[#EADFC6] dark:border-white/10 text-center">
+                  <p className="text-[#4A3F33] dark:text-[#D9B98A] text-sm">{lang === 'ar' ? 'ليس لديك أي مشاريع حالياً.' : "You don't have any projects yet."}</p>
                 </div>
               ) : myProjects.map(proj => (
-                <div key={proj.id} className="bg-[#F6EFE3] dark:bg-slate-900/40 p-4 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-800 mb-5 last:mb-0">
+                <div key={proj.id} className="bg-[#F6EFE3] dark:bg-[#171310]/40 p-4 sm:p-6 rounded-2xl border border-[#EADFC6] dark:border-[#2B2118] mb-5 last:mb-0">
                   <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 mb-4">
                     <div className="min-w-0">
-                      <h4 className="font-bold text-lg sm:text-xl text-slate-900 dark:text-white break-words">{proj.title}</h4>
+                      <h4 className="font-bold text-lg sm:text-xl text-[#171310] dark:text-white break-words">{proj.title}</h4>
                       <span className="bg-[#1E4D3B]/20 text-[#122E22] dark:text-[#2E6B4F] text-xs font-bold px-2.5 py-1 rounded-full mt-2 inline-block">{proj.category || 'Active Project'}</span>
                     </div>
                     {proj.creatorId === currentUser?.uid && (
-                      <p className="text-xs sm:text-sm text-rose-500 dark:text-rose-400 font-bold flex items-center gap-1 shrink-0">
+                      <p className="text-xs sm:text-sm text-[#B4552D] dark:text-[#C99B2F] font-bold flex items-center gap-1 shrink-0">
                         <Zap size={14} /> {lang === 'ar' ? 'أنت منشئ هذا المشروع' : 'You are the Creator'}
                       </p>
                     )}
                   </div>
 
-                  <div className="flex flex-wrap gap-2 mt-3 mb-5 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                  <div className="flex flex-wrap gap-2 mt-3 mb-5 text-xs sm:text-sm text-[#4A3F33] dark:text-[#D9B98A]">
                     <span className="inline-flex items-center gap-1"><Users size={14} /> {proj.teamMembers ? proj.teamMembers.length : 0} {lang === 'ar' ? 'أعضاء' : 'Members'}</span>
                     {proj.teamMembers && proj.teamMembers.map((m, i) => (
-                      <span key={i} className="bg-slate-200 dark:bg-white/10 px-2.5 py-1 rounded-md text-xs font-medium">{m.name}</span>
+                      <span key={i} className="bg-[#EADFC6] dark:bg-white/10 px-2.5 py-1 rounded-md text-xs font-medium">{m.name}</span>
                     ))}
                   </div>
 
                   {proj.creatorId === currentUser?.uid && (
-                    <div className="border-t border-slate-200 dark:border-white/10 pt-5">
-                      <h5 className="font-bold text-sm text-slate-800 dark:text-slate-200 mb-3 flex items-center gap-2">
-                        <UserPlus size={18} className="text-rose-500 shrink-0" />
+                    <div className="border-t border-[#EADFC6] dark:border-white/10 pt-5">
+                      <h5 className="font-bold text-sm text-[#2B2118] dark:text-[#EADFC6] mb-3 flex items-center gap-2">
+                        <UserPlus size={18} className="text-[#B4552D] shrink-0" />
                         <span>{lang === 'ar' ? 'إضافة عضو للفريق' : 'Add Member to Team'}</span>
                       </h5>
                       <div className="flex flex-col sm:flex-row gap-2.5">
                         <div className="relative flex-1 min-w-0">
-                          <Search className="absolute start-3 top-1/2 -translate-y-1/2 text-slate-500" size={18} />
+                          <Search className="absolute start-3 top-1/2 -translate-y-1/2 text-[#6B5D4F]" size={18} />
                           <input
                             type="text"
                             value={searchMemberQuery}
                             onChange={(e) => setSearchMemberQuery(e.target.value)}
                             placeholder={lang === 'ar' ? 'البريد الإلكتروني أو رقم العضوية...' : 'Email or Membership ID...'}
-                            className="w-full min-h-[48px] bg-white dark:bg-black/30 border border-slate-300 dark:border-white/15 rounded-xl py-2.5 ps-10 pe-4 text-base sm:text-sm text-slate-900 dark:text-white focus:outline-none focus:border-rose-500"
+                            className="w-full min-h-[48px] bg-white dark:bg-black/30 border border-[#D9B98A] dark:border-white/15 rounded-xl py-2.5 ps-10 pe-4 text-base sm:text-sm text-[#171310] dark:text-white focus:outline-none focus:border-[#B4552D]"
                           />
                         </div>
                         <button
                           type="button"
                           onClick={() => handleAddMemberToProject(proj.id)}
                           disabled={addMemberStatus?.id === proj.id && addMemberStatus.status === 'loading'}
-                          className="w-full sm:w-auto min-h-[48px] bg-rose-600 text-white px-6 py-2.5 rounded-xl text-sm font-bold hover:bg-rose-700 transition-colors disabled:opacity-50 shrink-0"
+                          className="w-full sm:w-auto min-h-[48px] bg-[#B4552D] text-white px-6 py-2.5 rounded-xl text-sm font-bold hover:bg-[#8A3E20] transition-colors disabled:opacity-50 shrink-0"
                         >
                           {addMemberStatus?.id === proj.id && addMemberStatus.status === 'loading' ? '...' : (lang === 'ar' ? 'إضافة العضو' : 'Add Member')}
                         </button>
                       </div>
 
                       {addMemberStatus?.id === proj.id && addMemberStatus.status === 'success' && <p className="text-xs text-[#1E4D3B] font-semibold mt-2">{lang === 'ar' ? 'تمت إضافة العضو بنجاح' : 'Member added successfully'}</p>}
-                      {addMemberStatus?.id === proj.id && addMemberStatus.status === 'not_found' && <p className="text-xs text-red-500 font-semibold mt-2">{lang === 'ar' ? 'لم يتم العثور على العضو' : 'Member not found'}</p>}
-                      {addMemberStatus?.id === proj.id && addMemberStatus.status === 'error' && <p className="text-xs text-red-500 font-semibold mt-2">{lang === 'ar' ? 'حدث خطأ' : 'An error occurred'}</p>}
+                      {addMemberStatus?.id === proj.id && addMemberStatus.status === 'not_found' && <p className="text-xs text-[#B4552D] font-semibold mt-2">{lang === 'ar' ? 'لم يتم العثور على العضو' : 'Member not found'}</p>}
+                      {addMemberStatus?.id === proj.id && addMemberStatus.status === 'error' && <p className="text-xs text-[#B4552D] font-semibold mt-2">{lang === 'ar' ? 'حدث خطأ' : 'An error occurred'}</p>}
 
-                      <p className="text-xs text-slate-500 dark:text-slate-400 mt-3">
+                      <p className="text-xs text-[#6B5D4F] dark:text-[#A08B6D] mt-3">
                         {lang === 'ar' ? '* كمنشئ المشروع، يمكنك فقط رؤية هذه الخاصية.' : '* As the project creator, only you can see this feature.'}
                       </p>
                     </div>
@@ -327,28 +327,28 @@ export default function MemberDashboard() {
         ) : activeTab === 'events' ? (
           <motion.div key="events" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -16 }} className="space-y-5">
             <div className="glass-card p-4 sm:p-6 overflow-hidden">
-              <h3 className="text-lg sm:text-xl font-sans font-bold tracking-tight text-slate-900 dark:text-white mb-5 flex items-center gap-2">
-                <Calendar className="text-rose-400 shrink-0" />
+              <h3 className="text-lg sm:text-xl font-sans font-bold tracking-tight text-[#171310] dark:text-white mb-5 flex items-center gap-2">
+                <Calendar className="text-[#C99B2F] shrink-0" />
                 <span>{lang === 'ar' ? 'الأحداث المتاحة' : 'Available Events'}</span>
               </h3>
 
               {upcomingEvents.length === 0 ? (
-                <div className="bg-[#F6EFE3] dark:bg-slate-900/40 p-8 sm:p-10 rounded-2xl border border-slate-200 dark:border-white/10 text-center">
-                  <Calendar size={40} className="mx-auto mb-3 text-slate-400" />
-                  <p className="text-sm text-slate-600 dark:text-slate-300">{lang === 'ar' ? 'لا توجد أحداث قادمة مسجلة حالياً.' : 'No upcoming events registered currently.'}</p>
+                <div className="bg-[#F6EFE3] dark:bg-[#171310]/40 p-8 sm:p-10 rounded-2xl border border-[#EADFC6] dark:border-white/10 text-center">
+                  <Calendar size={40} className="mx-auto mb-3 text-[#A08B6D]" />
+                  <p className="text-sm text-[#4A3F33] dark:text-[#D9B98A]">{lang === 'ar' ? 'لا توجد أحداث قادمة مسجلة حالياً.' : 'No upcoming events registered currently.'}</p>
                 </div>
               ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
                   {upcomingEvents.map(evt => (
-                    <div key={evt.id} className="bg-white dark:bg-slate-900/50 p-5 rounded-2xl border border-slate-200 dark:border-white/10 hover:border-rose-500/50 transition-colors group">
-                      <div className="w-11 h-11 bg-rose-500/15 text-rose-500 dark:text-rose-400 rounded-xl flex items-center justify-center mb-3">
+                    <div key={evt.id} className="bg-white dark:bg-[#171310]/50 p-5 rounded-2xl border border-[#EADFC6] dark:border-white/10 hover:border-[#B4552D]/50 transition-colors group">
+                      <div className="w-11 h-11 bg-[#B4552D]/15 text-[#B4552D] dark:text-[#C99B2F] rounded-xl flex items-center justify-center mb-3">
                         <Calendar size={22} />
                       </div>
-                      <h4 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-1.5 break-words">{lang === 'ar' ? evt.titleAr || evt.title : evt.titleEn || evt.title}</h4>
-                      <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mb-4">{evt.startDate} • {evt.type}</p>
+                      <h4 className="text-base sm:text-lg font-bold text-[#171310] dark:text-white mb-1.5 break-words">{lang === 'ar' ? evt.titleAr || evt.title : evt.titleEn || evt.title}</h4>
+                      <p className="text-xs sm:text-sm text-[#4A3F33] dark:text-[#D9B98A] mb-4">{evt.startDate} • {evt.type}</p>
                       <button
                         type="button"
-                        className="w-full min-h-[44px] py-2.5 bg-[#EFE6D2] dark:bg-white/10 hover:bg-rose-600 hover:text-white text-slate-800 dark:text-slate-200 rounded-xl text-sm font-bold transition-colors"
+                        className="w-full min-h-[44px] py-2.5 bg-[#EFE6D2] dark:bg-white/10 hover:bg-[#B4552D] hover:text-white text-[#2B2118] dark:text-[#EADFC6] rounded-xl text-sm font-bold transition-colors"
                       >
                         {lang === 'ar' ? 'التفاصيل والتسجيل' : 'Details & Registration'}
                       </button>
@@ -361,15 +361,15 @@ export default function MemberDashboard() {
         ) : activeTab === 'certificates' ? (
           <motion.div key="certificates" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -16 }} className="space-y-5">
             <div className="glass-card p-4 sm:p-6 overflow-hidden">
-              <h3 className="text-lg sm:text-xl font-sans font-bold tracking-tight text-slate-900 dark:text-white mb-5 flex items-center gap-2">
+              <h3 className="text-lg sm:text-xl font-sans font-bold tracking-tight text-[#171310] dark:text-white mb-5 flex items-center gap-2">
                 <Award className="text-[#B4552D] shrink-0" />
                 <span>{lang === 'ar' ? 'الشهادات' : 'Certificates'}</span>
               </h3>
 
-              <div className="bg-[#F6EFE3] dark:bg-slate-900/40 p-8 sm:p-10 rounded-2xl border border-slate-200 dark:border-white/10 text-center">
-                <Award size={44} className="mx-auto mb-3 text-slate-400" />
-                <h2 className="text-lg sm:text-xl font-sans font-bold tracking-tight text-slate-900 dark:text-white mb-2">{lang === 'ar' ? 'لا توجد شهادات بعد' : 'No Certificates Yet'}</h2>
-                <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              <div className="bg-[#F6EFE3] dark:bg-[#171310]/40 p-8 sm:p-10 rounded-2xl border border-[#EADFC6] dark:border-white/10 text-center">
+                <Award size={44} className="mx-auto mb-3 text-[#A08B6D]" />
+                <h2 className="text-lg sm:text-xl font-sans font-bold tracking-tight text-[#171310] dark:text-white mb-2">{lang === 'ar' ? 'لا توجد شهادات بعد' : 'No Certificates Yet'}</h2>
+                <p className="text-sm text-[#4A3F33] dark:text-[#D9B98A] leading-relaxed">
                   {lang === 'ar'
                     ? 'سيتم إضافة شهاداتك هنا بمجرد إكمال ورش العمل أو الهاكاثون.'
                     : 'Your certificates will appear here once you complete workshops or hackathons.'}

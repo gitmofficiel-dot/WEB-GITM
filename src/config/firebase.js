@@ -78,7 +78,7 @@ const REDIRECT_MARKER_KEY = 'gitm:redirect-pending';
 
 export function markRedirectReturn() {
   try {
-    window.sessionStorage.setItem(REDIRECT_MARKER_KEY, '1');
+    window.localStorage.setItem(REDIRECT_MARKER_KEY, String(Date.now()));
   } catch {
     // Storage unavailable: the sign-in flow falls back to a pop-up.
   }
@@ -86,17 +86,14 @@ export function markRedirectReturn() {
 
 export function hasPendingRedirectReturn() {
   try {
-    return window.sessionStorage.getItem(REDIRECT_MARKER_KEY) === '1';
-  } catch {
-    return false;
-  }
+    const v = window.localStorage?.getItem(REDIRECT_MARKER_KEY);
+    if (v) { const t = Number(v); if (!Number.isNaN(t) && Date.now() - t > 30 * 60 * 1000) { clearRedirectReturnMarker(); return false; } return true; }
+    return window.sessionStorage?.getItem(REDIRECT_MARKER_KEY) === '1';
+  } catch { return false; }
 }
 
 export function clearRedirectReturnMarker() {
-  try {
-    window.sessionStorage.removeItem(REDIRECT_MARKER_KEY);
-  } catch {
-    // Ignore: the marker is best-effort.
-  }
+  try { window.localStorage?.removeItem(REDIRECT_MARKER_KEY); } catch {}
+  try { window.sessionStorage?.removeItem(REDIRECT_MARKER_KEY); } catch {}
 }
 export const storage = getStorage(app);

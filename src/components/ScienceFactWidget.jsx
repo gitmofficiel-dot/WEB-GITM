@@ -31,21 +31,21 @@ const ScienceFactWidget = () => {
   const title = lang === 'ar' ? 'معلومة رياضية اليوم' : lang === 'fr' ? 'Fait Mathématique du Jour' : 'Math Fact of the Day';
 
   return (
-    <div className="glass-card p-6 rounded-2xl bg-[#F6EFE3]/40 dark:bg-gray-800/40 backdrop-blur-md border border-white/20 dark:border-gray-700/50 shadow-lg relative overflow-hidden group">
+    <div className="glass-card p-6 rounded-2xl bg-[#F6EFE3]/40 dark:bg-[#2B2118]/40 backdrop-blur-md border border-white/20 dark:border-[#3A2F24]/50 shadow-lg relative overflow-hidden group">
       <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
         <Microscope size={120} />
       </div>
       
       <div className="flex items-center justify-between mb-4 relative z-10">
-        <h3 className="text-xl font-bold font-sans font-bold tracking-tight flex items-center gap-2 text-[#1e3a5f] dark:text-white">
+        <h3 className="text-xl font-bold font-sans font-bold tracking-tight flex items-center gap-2 text-[#1E4D3B] dark:text-white">
           <Microscope className="text-[#1E4D3B]" /> {title}
         </h3>
         <button 
           onClick={fetchFact} 
           disabled={loading}
-          className="p-2 bg-[#EFE3CB] dark:bg-slate-800 hover:bg-[#E4D5B0] dark:hover:bg-slate-700 rounded-full transition-colors disabled:opacity-50"
+          className="p-2 bg-[#EFE3CB] dark:bg-[#2B2118] hover:bg-[#E4D5B0] dark:hover:bg-[#3A2F24] rounded-full transition-colors disabled:opacity-50"
         >
-          <RefreshCw size={16} className={`text-slate-600 dark:text-slate-300 ${loading ? 'animate-spin' : ''}`} />
+          <RefreshCw size={16} className={`text-[#4A3F33] dark:text-[#D9B98A] ${loading ? 'animate-spin' : ''}`} />
         </button>
       </div>
 
@@ -53,7 +53,7 @@ const ScienceFactWidget = () => {
         {loading ? (
           <Loader className="animate-spin text-[#1E4D3B]" />
         ) : (
-          <p className="text-lg text-[#2d507b] dark:text-slate-300 italic font-medium text-center leading-relaxed px-4">
+          <p className="text-lg text-[#1E4D3B] dark:text-[#D9B98A] italic font-medium text-center leading-relaxed px-4">
             "{fact}"
           </p>
         )}

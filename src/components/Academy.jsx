@@ -6,7 +6,7 @@ import { BookOpen, PlayCircle, Lock, CheckCircle, ChevronRight, Library, Search,
 import LessonView from './academy/LessonView';
 import QuizEngine from './academy/QuizEngine';
 import { db } from '../config/firebase';
-import { collection, getDocs } from 'firebase/firestore';
+import {collection, getDocs, query, orderBy} from 'firebase/firestore';
 import SearchBar from './ui/SearchBar';
 import Pagination from './ui/Pagination';
 
@@ -20,9 +20,9 @@ const CourseThumbnail = ({ src, alt, icon: Icon = BookOpen, contain = false }) =
   }, [src]);
 
   return (
-    <div className="relative aspect-video w-full overflow-hidden bg-gradient-to-br from-[#B4552D]/15 via-[#B4552D]/15 to-blue-600/20 dark:from-[#1E1710]/60 dark:via-slate-800 dark:to-[#1E1710]/50 flex items-center justify-center">
+    <div className="relative aspect-video w-full overflow-hidden bg-gradient-to-br from-[#B4552D]/15 via-[#B4552D]/15 to-[#1E4D3B]/20 dark:from-[#1E1710]/60 dark:via-[#2B2118] dark:to-[#1E1710]/50 flex items-center justify-center">
       {!loaded && !failed && src && (
-        <div className="absolute inset-0 animate-pulse bg-slate-200 dark:bg-slate-800" />
+        <div className="absolute inset-0 animate-pulse bg-[#EADFC6] dark:bg-[#2B2118]" />
       )}
       {src && !failed ? (
         <img
@@ -35,7 +35,7 @@ const CourseThumbnail = ({ src, alt, icon: Icon = BookOpen, contain = false }) =
           } ${loaded ? 'opacity-100' : 'opacity-0'}`}
         />
       ) : (
-        <div className="w-12 h-12 rounded-2xl bg-white/85 dark:bg-slate-900/80 flex items-center justify-center shadow-sm border border-[#E4D5B0]/70 dark:border-[#B4552D]/30 text-[#7E3A1E] dark:text-[#C9A86A]">
+        <div className="w-12 h-12 rounded-2xl bg-white/85 dark:bg-[#171310]/80 flex items-center justify-center shadow-sm border border-[#E4D5B0]/70 dark:border-[#B4552D]/30 text-[#7E3A1E] dark:text-[#C9A86A]">
           <Icon size={26} />
         </div>
       )}
@@ -72,7 +72,7 @@ export default function Academy() {
   useEffect(() => {
     const fetchCourses = async () => {
       try {
-        const querySnapshot = await getDocs(collection(db, 'courses'));
+        const querySnapshot = await getDocs(query(collection(db, 'courses'), orderBy('createdAt', 'desc')));
         const coursesData = [];
         querySnapshot.forEach((doc) => {
           coursesData.push({ id: doc.id, ...doc.data() });
@@ -274,8 +274,8 @@ export default function Academy() {
     return (
       <div className="w-full min-h-screen bg-[#F6EFE3] dark:bg-[#09090b] pb-16">
         {/* Course Header */}
-        <div className="w-full bg-[#1e3a5f] dark:bg-slate-900 text-white pt-24 pb-10 md:py-16 px-4 md:px-12 relative overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-r from-[#2B2118]/50 to-blue-900/50 z-0" />
+        <div className="w-full bg-[#1E4D3B] dark:bg-[#171310] text-white pt-24 pb-10 md:py-16 px-4 md:px-12 relative overflow-hidden">
+          <div className="absolute inset-0 bg-gradient-to-r from-[#2B2118]/50 to-[#1E4D3B]/50 z-0" />
           <div className="max-w-7xl mx-auto relative z-10 flex flex-col md:flex-row gap-6 md:gap-8 items-start md:items-center">
             <div className="flex-1 min-w-0">
               <div className="flex flex-wrap items-center gap-1.5 text-[#C9A86A] text-xs sm:text-sm font-bold mb-3">
@@ -287,12 +287,12 @@ export default function Academy() {
               <h1 className="text-2xl sm:text-3xl md:text-5xl font-bold mb-3 md:mb-4 leading-tight break-words">
                 {getLocalized(activeCourse, 'title', lang)}
               </h1>
-              <p className="text-sm sm:text-base md:text-lg text-slate-200 mb-5 md:mb-6 max-w-2xl leading-relaxed">
+              <p className="text-sm sm:text-base md:text-lg text-[#EADFC6] mb-5 md:mb-6 max-w-2xl leading-relaxed">
                 {getLocalized(activeCourse, 'description', lang)}
               </p>
 
               {String(activeCourse.duration || '').trim() && (
-                <div className="flex flex-wrap items-center gap-4 md:gap-6 text-xs sm:text-sm text-slate-200 mb-6 md:mb-8">
+                <div className="flex flex-wrap items-center gap-4 md:gap-6 text-xs sm:text-sm text-[#EADFC6] mb-6 md:mb-8">
                   <div className="flex items-center gap-1.5">
                     <Clock size={16} />
                     <span>{String(activeCourse.duration).trim()} {t('من الدراسة', 'to complete', 'pour terminer')}</span>
@@ -306,7 +306,7 @@ export default function Academy() {
                     type="button"
                     disabled
                     aria-disabled="true"
-                    className="w-full sm:w-auto min-h-[48px] px-6 md:px-8 py-3.5 bg-slate-600/80 text-slate-200 font-bold rounded-xl shadow-lg cursor-not-allowed"
+                    className="w-full sm:w-auto min-h-[48px] px-6 md:px-8 py-3.5 bg-[#4A3F33]/80 text-[#EADFC6] font-bold rounded-xl shadow-lg cursor-not-allowed"
                   >
                     {t('الدروس قيد التجهيز', 'Curriculum is being prepared', 'Le programme est en cours de préparation')}
                   </button>
@@ -362,28 +362,28 @@ export default function Academy() {
         {/* Course Curriculum & Player Area */}
         <div className="max-w-7xl mx-auto px-4 py-8 md:py-12">
           {!isCourseStarted ? (
-            <div className="bg-white dark:bg-slate-900 rounded-2xl md:rounded-3xl p-5 md:p-8 shadow-sm border border-slate-200 dark:border-slate-800">
-              <h2 className="text-xl md:text-2xl font-bold mb-5 text-slate-900 dark:text-white border-b border-slate-100 dark:border-slate-700 pb-4 flex items-center gap-2">
+            <div className="bg-white dark:bg-[#171310] rounded-2xl md:rounded-3xl p-5 md:p-8 shadow-sm border border-[#EADFC6] dark:border-[#2B2118]">
+              <h2 className="text-xl md:text-2xl font-bold mb-5 text-[#171310] dark:text-white border-b border-[#F6EFE3] dark:border-[#3A2F24] pb-4 flex items-center gap-2">
                 <Library className="text-[#B4552D] shrink-0" />
                 <span>{t('حول هذه الدورة', 'About this Course', 'À propos de ce cours')}</span>
               </h2>
-              <p className="text-slate-700 dark:text-slate-300 leading-relaxed text-sm sm:text-base md:text-lg">
+              <p className="text-[#3A2F24] dark:text-[#D9B98A] leading-relaxed text-sm sm:text-base md:text-lg">
                 {getLocalized(activeCourse, 'longDescription', lang) || getLocalized(activeCourse, 'description', lang)}
               </p>
             </div>
           ) : !activeCourse.modules || activeCourse.modules.length === 0 ? (
-            <div className="text-center py-16 md:py-24 px-4 bg-white dark:bg-slate-900 rounded-2xl md:rounded-3xl shadow-sm border border-slate-200 dark:border-slate-800">
-              <Video className="w-14 h-14 text-slate-400 dark:text-slate-600 mx-auto mb-4" />
-              <h3 className="text-xl md:text-2xl font-bold text-slate-900 dark:text-white mb-2">
+            <div className="text-center py-16 md:py-24 px-4 bg-white dark:bg-[#171310] rounded-2xl md:rounded-3xl shadow-sm border border-[#EADFC6] dark:border-[#2B2118]">
+              <Video className="w-14 h-14 text-[#A08B6D] dark:text-[#4A3F33] mx-auto mb-4" />
+              <h3 className="text-xl md:text-2xl font-bold text-[#171310] dark:text-white mb-2">
                 {t('الدروس قيد التجهيز', 'Curriculum is being prepared', 'Le programme est en cours de préparation')}
               </h3>
-              <p className="text-sm md:text-base text-slate-600 dark:text-slate-300">
+              <p className="text-sm md:text-base text-[#4A3F33] dark:text-[#D9B98A]">
                 {t('سيتم إضافة محتوى الفيديو قريباً. يرجى العودة لاحقاً.', 'Video content will be uploaded soon. Please check back later.', 'Le contenu vidéo sera bientôt disponible. Revenez plus tard.')}
               </p>
             </div>
           ) : showCourseIntro ? (
-            <div className="max-w-4xl mx-auto bg-white dark:bg-slate-900 rounded-2xl md:rounded-3xl p-5 md:p-8 shadow-2xl border border-slate-200 dark:border-slate-800 text-center">
-              <h2 className="text-2xl md:text-3xl font-bold mb-5 text-slate-900 dark:text-white">
+            <div className="max-w-4xl mx-auto bg-white dark:bg-[#171310] rounded-2xl md:rounded-3xl p-5 md:p-8 shadow-2xl border border-[#EADFC6] dark:border-[#2B2118] text-center">
+              <h2 className="text-2xl md:text-3xl font-bold mb-5 text-[#171310] dark:text-white">
                 {t('مقدمة التدريب', 'Course Introduction', 'Introduction du cours')}
               </h2>
 
@@ -399,7 +399,7 @@ export default function Academy() {
               )}
 
               {activeCourse.courseIntroText && (
-                <div className="prose dark:prose-invert max-w-none text-sm sm:text-base md:text-lg text-slate-700 dark:text-slate-300 leading-relaxed mb-8 text-start px-1 md:px-4">
+                <div className="prose dark:prose-invert max-w-none text-sm sm:text-base md:text-lg text-[#3A2F24] dark:text-[#D9B98A] leading-relaxed mb-8 text-start px-1 md:px-4">
                   {activeCourse.courseIntroText}
                 </div>
               )}
@@ -413,7 +413,7 @@ export default function Academy() {
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 md:gap-8">
+            <div className="gitm-card-grid grid grid-cols-1 lg:grid-cols-3 gap-6 md:gap-8">
               <div className="lg:col-span-2">
                 <LessonView
                   lesson={activeCourse.modules[currentModuleIndex]}
@@ -422,8 +422,8 @@ export default function Academy() {
                 />
               </div>
               <div className="lg:col-span-1">
-                <div className="bg-white dark:bg-slate-900 rounded-2xl md:rounded-3xl p-5 md:p-6 border border-slate-200 dark:border-slate-800 shadow-sm lg:sticky lg:top-24">
-                  <h3 className="text-lg md:text-xl font-bold mb-4 md:mb-6 text-slate-900 dark:text-white">
+                <div className="bg-white dark:bg-[#171310] rounded-2xl md:rounded-3xl p-5 md:p-6 border border-[#EADFC6] dark:border-[#2B2118] shadow-sm lg:sticky lg:top-24">
+                  <h3 className="text-lg md:text-xl font-bold mb-4 md:mb-6 text-[#171310] dark:text-white">
                     {t('محتوى الدورة', 'Course Content', 'Contenu du cours')}
                   </h3>
                   <div className="flex flex-col gap-2.5">
@@ -436,15 +436,15 @@ export default function Academy() {
                           currentModuleIndex === idx
                             ? 'bg-[#F6EFE3] dark:bg-[#B4552D]/10 border-[#B4552D] text-[#7E3A1E] dark:text-[#C99B2F] shadow-sm'
                             : unlockedModules.includes(idx)
-                              ? 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 hover:border-[#C9A86A]'
-                              : 'bg-[#F6EFE3] dark:bg-slate-800/50 border-slate-100 dark:border-slate-800 opacity-60 cursor-not-allowed'
+                              ? 'bg-white dark:bg-[#2B2118] border-[#EADFC6] dark:border-[#3A2F24] hover:border-[#C9A86A]'
+                              : 'bg-[#F6EFE3] dark:bg-[#2B2118]/50 border-[#F6EFE3] dark:border-[#2B2118] opacity-60 cursor-not-allowed'
                         }`}
                       >
                         <div className="flex items-center gap-3">
                           {unlockedModules.includes(idx) ? (
-                            <PlayCircle size={18} className={currentModuleIndex === idx ? 'text-[#B4552D]' : 'text-slate-400'} />
+                            <PlayCircle size={18} className={currentModuleIndex === idx ? 'text-[#B4552D]' : 'text-[#A08B6D]'} />
                           ) : (
-                            <Lock size={18} className="text-slate-400" />
+                            <Lock size={18} className="text-[#A08B6D]" />
                           )}
                           <span className="font-semibold text-sm">
                             {t(`الدرس ${idx + 1}`, `Lesson ${idx + 1}`, `Leçon ${idx + 1}`)}
@@ -466,25 +466,25 @@ export default function Academy() {
   return (
     <div className="w-full bg-[#F6EFE3] dark:bg-[#09090b] min-h-screen pb-16">
       {/* Academy Hero */}
-      <div className="bg-[#1e3a5f] dark:bg-slate-900 text-white pt-24 pb-10 md:py-20 px-4 relative overflow-hidden">
+      <div className="bg-[#1E4D3B] dark:bg-[#171310] text-white pt-24 pb-10 md:py-20 px-4 relative overflow-hidden">
         <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#2B2118]/80 to-blue-900/80" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#2B2118]/80 to-[#1E4D3B]/80" />
         <div className="max-w-7xl mx-auto relative z-10 text-start md:text-center">
           <h1 className="text-2xl sm:text-4xl md:text-6xl font-bold mb-3 md:mb-6 font-sans tracking-tight leading-tight">
             {t('تعلم بلا حدود مع', 'Learn Without Limits with', 'Apprenez sans limites avec')} <span className="text-[#C99B2F]">GITM</span>
           </h1>
-          <p className="text-sm sm:text-base md:text-2xl text-slate-200 max-w-3xl md:mx-auto mb-6 md:mb-10 leading-relaxed">
+          <p className="text-sm sm:text-base md:text-2xl text-[#EADFC6] max-w-3xl md:mx-auto mb-6 md:mb-10 leading-relaxed">
             {t('تصفح دورات أكاديمية GITM والمكتبة الرقمية المتاحة.', 'Browse available GITM Academy courses and digital library resources.', 'Parcourez les cours disponibles de la GITM Academy et la bibliothèque numérique.')}
           </p>
 
           <div className="max-w-2xl md:mx-auto relative flex items-center">
-            <Search className="absolute left-4 rtl:left-auto rtl:right-4 text-slate-500 w-5 h-5 pointer-events-none" />
+            <Search className="absolute left-4 rtl:left-auto rtl:right-4 text-[#6B5D4F] w-5 h-5 pointer-events-none" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => { setSearchQuery(e.target.value); setCurrentPage(1); }}
               placeholder={t('ماذا تريد أن تتعلم اليوم؟', 'What do you want to learn today?', 'Que souhaitez-vous apprendre aujourd’hui ?')}
-              className="w-full min-h-[48px] pl-12 pr-24 rtl:pr-12 rtl:pl-24 md:pl-14 md:pr-32 md:rtl:pr-14 md:rtl:pl-32 py-3.5 md:py-5 rounded-full bg-white text-slate-900 placeholder:text-slate-500 focus:outline-none focus:ring-4 focus:ring-[#B4552D]/30 text-base md:text-lg shadow-2xl"
+              className="w-full min-h-[48px] pl-12 pr-24 rtl:pr-12 rtl:pl-24 md:pl-14 md:pr-32 md:rtl:pr-14 md:rtl:pl-32 py-3.5 md:py-5 rounded-full bg-white text-[#171310] placeholder:text-[#6B5D4F] focus:outline-none focus:ring-4 focus:ring-[#B4552D]/30 text-base md:text-lg shadow-2xl"
             />
             <button
               type="button"
@@ -501,7 +501,7 @@ export default function Academy() {
         {/* Mobile Scrollable Filter Chips (< lg) */}
         <div className="lg:hidden space-y-3">
           <div>
-            <p className="text-xs font-bold text-slate-600 dark:text-slate-300 mb-2">
+            <p className="text-xs font-bold text-[#4A3F33] dark:text-[#D9B98A] mb-2">
               {t('التخصصات', 'Categories', 'Catégories')}
             </p>
             <div className="filter-scroll pb-1">
@@ -513,7 +513,7 @@ export default function Academy() {
                   className={`min-h-[44px] px-4 py-2 rounded-full text-xs font-bold border whitespace-nowrap transition-colors ${
                     selectedCategory === cat
                       ? 'bg-[#9A4524] text-white border-[#9A4524] shadow-sm'
-                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700'
+                      : 'bg-white dark:bg-[#171310] text-[#3A2F24] dark:text-[#EADFC6] border-[#EADFC6] dark:border-[#3A2F24]'
                   }`}
                 >
                   {getCategoryLabel(cat)}
@@ -524,7 +524,7 @@ export default function Academy() {
 
           {activeTab === 'courses' ? (
             <div>
-              <p className="text-xs font-bold text-slate-600 dark:text-slate-300 mb-2">
+              <p className="text-xs font-bold text-[#4A3F33] dark:text-[#D9B98A] mb-2">
                 {t('المستوى', 'Level', 'Niveau')}
               </p>
               <div className="filter-scroll pb-1">
@@ -536,7 +536,7 @@ export default function Academy() {
                     className={`min-h-[44px] px-4 py-2 rounded-full text-xs font-bold border whitespace-nowrap transition-colors ${
                       selectedLevel === lvl
                         ? 'bg-[#9A4524] text-white border-[#9A4524] shadow-sm'
-                        : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700'
+                        : 'bg-white dark:bg-[#171310] text-[#3A2F24] dark:text-[#EADFC6] border-[#EADFC6] dark:border-[#3A2F24]'
                     }`}
                   >
                     {getLevelLabel(lvl)}
@@ -546,7 +546,7 @@ export default function Academy() {
             </div>
           ) : (
             <div>
-              <p className="text-xs font-bold text-slate-600 dark:text-slate-300 mb-2">
+              <p className="text-xs font-bold text-[#4A3F33] dark:text-[#D9B98A] mb-2">
                 {t('لغة الكتاب', 'Book Language', 'Langue du livre')}
               </p>
               <div className="filter-scroll pb-1">
@@ -557,8 +557,8 @@ export default function Academy() {
                     onClick={() => { setSelectedBookLang(bl.value); setCurrentPage(1); }}
                     className={`min-h-[44px] px-4 py-2 rounded-full text-xs font-bold border whitespace-nowrap transition-colors ${
                       selectedBookLang === bl.value
-                        ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
-                        : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700'
+                        ? 'bg-[#B4552D] text-white border-[#B4552D] shadow-sm'
+                        : 'bg-white dark:bg-[#171310] text-[#3A2F24] dark:text-[#EADFC6] border-[#EADFC6] dark:border-[#3A2F24]'
                     }`}
                   >
                     {lang === 'ar' ? bl.labelAr : lang === 'fr' ? bl.labelFr : bl.labelEn}
@@ -571,14 +571,14 @@ export default function Academy() {
 
         {/* Desktop Sidebar Filters (lg+) */}
         <div className="hidden lg:block w-64 shrink-0">
-          <div className="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm sticky top-24">
-            <div className="flex items-center gap-2 mb-6 text-slate-800 dark:text-white">
+          <div className="bg-white dark:bg-[#171310] rounded-3xl p-6 border border-[#EADFC6] dark:border-[#2B2118] shadow-sm sticky top-24">
+            <div className="flex items-center gap-2 mb-6 text-[#2B2118] dark:text-white">
               <Filter size={20} />
               <h3 className="font-bold text-lg">{t('تصفية النتائج', 'Filters', 'Filtres')}</h3>
             </div>
 
             <div className="mb-8">
-              <h4 className="text-sm font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-3">
+              <h4 className="text-sm font-bold text-[#6B5D4F] dark:text-[#A08B6D] uppercase tracking-wider mb-3">
                 {t('التخصصات', 'Categories', 'Catégories')}
               </h4>
               <div className="flex flex-col gap-2">
@@ -589,9 +589,9 @@ export default function Academy() {
                       name="category"
                       checked={selectedCategory === cat}
                       onChange={() => { setSelectedCategory(cat); setCurrentPage(1); }}
-                      className="w-4 h-4 text-[#B4552D] focus:ring-[#B4552D] border-gray-300"
+                      className="w-4 h-4 text-[#B4552D] focus:ring-[#B4552D] border-[#D9B98A]"
                     />
-                    <span className={`text-slate-700 dark:text-slate-300 group-hover:text-[#9A4524] dark:group-hover:text-[#C99B2F] transition-colors ${selectedCategory === cat ? 'font-bold text-[#9A4524] dark:text-[#C99B2F]' : ''}`}>
+                    <span className={`text-[#3A2F24] dark:text-[#D9B98A] group-hover:text-[#9A4524] dark:group-hover:text-[#C99B2F] transition-colors ${selectedCategory === cat ? 'font-bold text-[#9A4524] dark:text-[#C99B2F]' : ''}`}>
                       {getCategoryLabel(cat)}
                     </span>
                   </label>
@@ -601,7 +601,7 @@ export default function Academy() {
 
             {activeTab === 'courses' ? (
               <div>
-                <h4 className="text-sm font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-3">
+                <h4 className="text-sm font-bold text-[#6B5D4F] dark:text-[#A08B6D] uppercase tracking-wider mb-3">
                   {t('المستوى', 'Level', 'Niveau')}
                 </h4>
                 <div className="flex flex-col gap-2">
@@ -612,9 +612,9 @@ export default function Academy() {
                         name="level"
                         checked={selectedLevel === lvl}
                         onChange={() => { setSelectedLevel(lvl); setCurrentPage(1); }}
-                        className="w-4 h-4 text-[#B4552D] focus:ring-[#B4552D] border-gray-300"
+                        className="w-4 h-4 text-[#B4552D] focus:ring-[#B4552D] border-[#D9B98A]"
                       />
-                      <span className={`text-slate-700 dark:text-slate-300 group-hover:text-[#9A4524] dark:group-hover:text-[#C99B2F] transition-colors ${selectedLevel === lvl ? 'font-bold text-[#9A4524] dark:text-[#C99B2F]' : ''}`}>
+                      <span className={`text-[#3A2F24] dark:text-[#D9B98A] group-hover:text-[#9A4524] dark:group-hover:text-[#C99B2F] transition-colors ${selectedLevel === lvl ? 'font-bold text-[#9A4524] dark:text-[#C99B2F]' : ''}`}>
                         {getLevelLabel(lvl)}
                       </span>
                     </label>
@@ -623,7 +623,7 @@ export default function Academy() {
               </div>
             ) : (
               <div>
-                <h4 className="text-sm font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-3">
+                <h4 className="text-sm font-bold text-[#6B5D4F] dark:text-[#A08B6D] uppercase tracking-wider mb-3">
                   {t('لغة الكتاب', 'Book Language', 'Langue du livre')}
                 </h4>
                 <div className="flex flex-col gap-2">
@@ -634,9 +634,9 @@ export default function Academy() {
                         name="bookLang"
                         checked={selectedBookLang === bl.value}
                         onChange={() => { setSelectedBookLang(bl.value); setCurrentPage(1); }}
-                        className="w-4 h-4 text-indigo-500 focus:ring-indigo-500 border-gray-300"
+                        className="w-4 h-4 text-[#B4552D] focus:ring-[#B4552D] border-[#D9B98A]"
                       />
-                      <span className={`text-slate-700 dark:text-slate-300 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors ${selectedBookLang === bl.value ? 'font-bold text-indigo-600 dark:text-indigo-400' : ''}`}>
+                      <span className={`text-[#3A2F24] dark:text-[#D9B98A] group-hover:text-[#B4552D] dark:group-hover:text-[#C99B2F] transition-colors ${selectedBookLang === bl.value ? 'font-bold text-[#B4552D] dark:text-[#C99B2F]' : ''}`}>
                         {lang === 'ar' ? bl.labelAr : lang === 'fr' ? bl.labelFr : bl.labelEn}
                       </span>
                     </label>
@@ -650,26 +650,26 @@ export default function Academy() {
         {/* Main Content Grid */}
         <div className="flex-1 min-w-0">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 md:mb-8">
-            <h2 className="text-xl md:text-2xl font-bold text-slate-900 dark:text-white flex flex-wrap items-baseline gap-2">
+            <h2 className="text-xl md:text-2xl font-bold text-[#171310] dark:text-white flex flex-wrap items-baseline gap-2">
               <span>
                 {activeTab === 'courses'
                   ? t('الدورات المتاحة', 'Available Courses', 'Cours disponibles')
                   : t('الكتب المتاحة', 'Available Books', 'Livres disponibles')}
               </span>
-              <span className="text-slate-600 dark:text-slate-400 text-sm font-normal">
+              <span className="text-[#4A3F33] dark:text-[#A08B6D] text-sm font-normal">
                 ({activeCount} {countLabel})
               </span>
             </h2>
 
             {/* Courses / Library Tabs (equal width on mobile, >=44px touch targets) */}
-            <div className="grid grid-cols-2 sm:flex bg-slate-200/80 dark:bg-slate-800 p-1 rounded-xl w-full sm:w-auto gap-1">
+            <div className="gitm-card-grid grid grid-cols-2 sm:flex bg-[#EADFC6]/80 dark:bg-[#2B2118] p-1 rounded-xl w-full sm:w-auto gap-1">
               <button
                 type="button"
                 onClick={() => setActiveTab('courses')}
                 className={`min-h-[44px] sm:min-h-0 flex items-center justify-center gap-2 px-4 py-2 sm:py-1.5 rounded-lg text-sm font-bold transition-all ${
                   activeTab === 'courses'
-                    ? 'bg-white dark:bg-slate-700 shadow-sm text-[#7E3A1E] dark:text-[#C9A86A]'
-                    : 'text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                    ? 'bg-white dark:bg-[#3A2F24] shadow-sm text-[#7E3A1E] dark:text-[#C9A86A]'
+                    : 'text-[#3A2F24] dark:text-[#D9B98A] hover:text-[#171310] dark:hover:text-white'
                 }`}
               >
                 <PlayCircle size={16} />
@@ -680,8 +680,8 @@ export default function Academy() {
                 onClick={() => setActiveTab('library')}
                 className={`min-h-[44px] sm:min-h-0 flex items-center justify-center gap-2 px-4 py-2 sm:py-1.5 rounded-lg text-sm font-bold transition-all ${
                   activeTab === 'library'
-                    ? 'bg-white dark:bg-slate-700 shadow-sm text-indigo-700 dark:text-indigo-300'
-                    : 'text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                    ? 'bg-white dark:bg-[#3A2F24] shadow-sm text-[#8A3E20] dark:text-[#D9B98A]'
+                    : 'text-[#3A2F24] dark:text-[#D9B98A] hover:text-[#171310] dark:hover:text-white'
                 }`}
               >
                 <BookOpen size={16} />
@@ -692,23 +692,23 @@ export default function Academy() {
 
           {activeTab === 'courses' ? (
             loading ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-8">
+              <div className="gitm-card-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-8">
                 {[1, 2, 3].map((n) => (
-                  <div key={n} className="rounded-2xl md:rounded-3xl overflow-hidden bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm animate-pulse">
-                    <div className="aspect-video w-full bg-slate-200 dark:bg-slate-700" />
+                  <div key={n} className="rounded-2xl md:rounded-3xl overflow-hidden bg-white dark:bg-[#2B2118] border border-[#EADFC6] dark:border-[#3A2F24] shadow-sm animate-pulse">
+                    <div className="aspect-video w-full bg-[#EADFC6] dark:bg-[#3A2F24]" />
                     <div className="p-4 md:p-6 space-y-3">
-                      <div className="h-5 w-20 bg-slate-200 dark:bg-slate-700 rounded-full" />
-                      <div className="h-5 w-4/5 bg-slate-200 dark:bg-slate-700 rounded" />
-                      <div className="h-4 w-1/2 bg-slate-200 dark:bg-slate-700 rounded" />
-                      <div className="h-12 w-full bg-slate-200 dark:bg-slate-700 rounded-xl mt-2" />
+                      <div className="h-5 w-20 bg-[#EADFC6] dark:bg-[#3A2F24] rounded-full" />
+                      <div className="h-5 w-4/5 bg-[#EADFC6] dark:bg-[#3A2F24] rounded" />
+                      <div className="h-4 w-1/2 bg-[#EADFC6] dark:bg-[#3A2F24] rounded" />
+                      <div className="h-12 w-full bg-[#EADFC6] dark:bg-[#3A2F24] rounded-xl mt-2" />
                     </div>
                   </div>
                 ))}
               </div>
             ) : currentCourses.length === 0 ? (
-              <div className="text-center py-14 px-4 bg-white dark:bg-slate-900 rounded-2xl md:rounded-3xl border border-slate-200 dark:border-slate-800">
-                <BookOpen className="w-12 h-12 text-slate-400 mx-auto mb-3" />
-                <p className="text-slate-700 dark:text-slate-300 text-base md:text-lg font-medium">
+              <div className="text-center py-14 px-4 bg-white dark:bg-[#171310] rounded-2xl md:rounded-3xl border border-[#EADFC6] dark:border-[#2B2118]">
+                <BookOpen className="w-12 h-12 text-[#A08B6D] mx-auto mb-3" />
+                <p className="text-[#3A2F24] dark:text-[#D9B98A] text-base md:text-lg font-medium">
                   {t('لا توجد دورات مطابقة للفلتر.', 'No courses match your filters.', 'Aucun cours ne correspond à vos filtres.')}
                 </p>
                 <button
@@ -722,7 +722,7 @@ export default function Academy() {
             ) : (
               <div className="flex flex-col gap-6 items-center">
                 <div className="w-full">
-                  <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-8">
+                  <motion.div layout className="gitm-card-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-8">
                     <AnimatePresence>
                       {currentCourses.map((course) => (
                         <motion.article
@@ -734,7 +734,7 @@ export default function Academy() {
                           transition={{ duration: 0.3 }}
                           key={course.id}
                           onClick={() => startCourse(course)}
-                          className="group flex flex-col w-full rounded-2xl md:rounded-3xl overflow-hidden cursor-pointer bg-white dark:bg-slate-800 shadow-md hover:shadow-2xl hover:shadow-[#B4552D]/15 hover:-translate-y-1 transition-all duration-300 border border-slate-200 dark:border-slate-700 hover:border-[#C9A86A] dark:hover:border-[#B4552D]/50"
+                          className="group flex flex-col w-full rounded-2xl md:rounded-3xl overflow-hidden cursor-pointer bg-white dark:bg-[#2B2118] shadow-md hover:shadow-2xl hover:shadow-[#B4552D]/15 hover:-translate-y-1 transition-all duration-300 border border-[#EADFC6] dark:border-[#3A2F24] hover:border-[#C9A86A] dark:hover:border-[#B4552D]/50"
                         >
                           {/* 16:9 Course Cover with Unified Fallback & Skeleton */}
                           <CourseThumbnail
@@ -752,11 +752,11 @@ export default function Academy() {
                               </div>
                             )}
 
-                            <h3 className="text-base sm:text-lg md:text-xl font-bold text-slate-900 dark:text-white mb-3 leading-snug whitespace-normal break-words group-hover:text-[#9A4524] dark:group-hover:text-[#C99B2F] transition-colors">
+                            <h3 className="text-base sm:text-lg md:text-xl font-bold text-[#171310] dark:text-white mb-3 leading-snug whitespace-normal break-words group-hover:text-[#9A4524] dark:group-hover:text-[#C99B2F] transition-colors">
                               {getLocalized(course, 'title', lang)}
                             </h3>
 
-                            <div className="flex flex-wrap items-center gap-3 text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-auto pt-3 pb-4 border-t border-slate-100 dark:border-slate-700">
+                            <div className="flex flex-wrap items-center gap-3 text-xs sm:text-sm text-[#4A3F33] dark:text-[#D9B98A] mt-auto pt-3 pb-4 border-t border-[#F6EFE3] dark:border-[#3A2F24]">
                               {course.duration && (
                                 <div className="flex items-center gap-1.5 font-medium">
                                   <Clock size={14} className="text-[#9A4524] dark:text-[#C99B2F] shrink-0" />
@@ -801,29 +801,29 @@ export default function Academy() {
             <div className="flex flex-col gap-6 items-center">
               <div className="w-full">
                 {booksLoading ? (
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-8">
+                  <div className="gitm-card-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-8">
                     {[1, 2, 3].map((n) => (
-                      <div key={n} className="rounded-2xl md:rounded-3xl overflow-hidden bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm animate-pulse">
-                        <div className="aspect-video w-full bg-slate-200 dark:bg-slate-700" />
+                      <div key={n} className="rounded-2xl md:rounded-3xl overflow-hidden bg-white dark:bg-[#2B2118] border border-[#EADFC6] dark:border-[#3A2F24] shadow-sm animate-pulse">
+                        <div className="aspect-video w-full bg-[#EADFC6] dark:bg-[#3A2F24]" />
                         <div className="p-4 md:p-6 space-y-3">
-                          <div className="h-5 w-4/5 bg-slate-200 dark:bg-slate-700 rounded" />
-                          <div className="h-4 w-1/2 bg-slate-200 dark:bg-slate-700 rounded" />
+                          <div className="h-5 w-4/5 bg-[#EADFC6] dark:bg-[#3A2F24] rounded" />
+                          <div className="h-4 w-1/2 bg-[#EADFC6] dark:bg-[#3A2F24] rounded" />
                         </div>
                       </div>
                     ))}
                   </div>
                 ) : books.length === 0 ? (
-                  <div className="text-center py-14 px-4 bg-white dark:bg-slate-900 rounded-2xl md:rounded-3xl border border-slate-200 dark:border-slate-800">
-                    <Library className="w-12 h-12 text-slate-400 mx-auto mb-3" />
-                    <h3 className="text-base md:text-lg font-bold text-slate-900 dark:text-white mb-1">
+                  <div className="text-center py-14 px-4 bg-white dark:bg-[#171310] rounded-2xl md:rounded-3xl border border-[#EADFC6] dark:border-[#2B2118]">
+                    <Library className="w-12 h-12 text-[#A08B6D] mx-auto mb-3" />
+                    <h3 className="text-base md:text-lg font-bold text-[#171310] dark:text-white mb-1">
                       {t('المكتبة فارغة حالياً', 'No books found right now', 'Aucun livre trouvé pour le moment')}
                     </h3>
-                    <p className="text-sm text-slate-600 dark:text-slate-300">
+                    <p className="text-sm text-[#4A3F33] dark:text-[#D9B98A]">
                       {t('جرّب تغيير لغة البحث أو الكلمات المفتاحية.', 'Try adjusting the search keywords or language filter.', 'Essayez d’ajuster les mots-clés ou le filtre de langue.')}
                     </p>
                   </div>
                 ) : (
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-8">
+                  <div className="gitm-card-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-8">
                     {books.map((book) => {
                       const info = book.volumeInfo;
                       const thumbnail = info.imageLinks?.thumbnail;
@@ -835,7 +835,7 @@ export default function Academy() {
                             const link = (info.previewLink || info.infoLink || '').replace(/^http:\/\//, 'https://');
                             if (link) window.open(link, '_blank', 'noopener,noreferrer');
                           }}
-                          className="group flex flex-col w-full rounded-2xl md:rounded-3xl overflow-hidden cursor-pointer bg-white dark:bg-slate-800 shadow-md hover:shadow-2xl hover:shadow-indigo-500/15 hover:-translate-y-1 transition-all duration-300 border border-slate-200 dark:border-slate-700 hover:border-indigo-300 dark:hover:border-indigo-500/50"
+                          className="group flex flex-col w-full rounded-2xl md:rounded-3xl overflow-hidden cursor-pointer bg-white dark:bg-[#2B2118] shadow-md hover:shadow-2xl hover:shadow-[#B4552D]/15 hover:-translate-y-1 transition-all duration-300 border border-[#EADFC6] dark:border-[#3A2F24] hover:border-[#D9B98A] dark:hover:border-[#B4552D]/50"
                         >
                           <CourseThumbnail
                             src={thumbnail}
@@ -844,11 +844,11 @@ export default function Academy() {
                             contain
                           />
                           <div className="p-4 md:p-6 flex flex-col flex-grow">
-                            <h3 className="text-base sm:text-lg md:text-xl font-bold text-slate-900 dark:text-white mb-3 leading-snug whitespace-normal break-words group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                            <h3 className="text-base sm:text-lg md:text-xl font-bold text-[#171310] dark:text-white mb-3 leading-snug whitespace-normal break-words group-hover:text-[#B4552D] dark:group-hover:text-[#C99B2F] transition-colors">
                               {info.title}
                             </h3>
                             {info.authors && (
-                              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-auto pt-3 border-t border-slate-100 dark:border-slate-700 line-clamp-1">
+                              <p className="text-xs sm:text-sm text-[#4A3F33] dark:text-[#D9B98A] mt-auto pt-3 border-t border-[#F6EFE3] dark:border-[#3A2F24] line-clamp-1">
                                 {info.authors.join(', ')}
                               </p>
                             )}

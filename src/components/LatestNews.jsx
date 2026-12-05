@@ -68,24 +68,8 @@ const LatestNews = () => {
       <div className="absolute bottom-0 left-0 w-72 h-72 bg-gitm-gold/10 blur-[100px] rounded-full pointer-events-none" />
 
       <div className="container-custom relative z-10 px-0 md:px-4">
-        <div className="flex justify-between items-end mb-5 md:mb-10 gap-3">
-          <div>
-            <h2 className="text-xl sm:text-2xl md:text-4xl font-bold font-sans tracking-tight text-gitm-cardDark dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-r dark:from-[#C99B2F] dark:to-gitm-gold mb-2">
-              {lang === 'ar' ? 'آخر الأخبار' : 'Latest News'}
-            </h2>
-            <div className="w-20 h-1 bg-gradient-to-r from-gitm-clay to-gitm-gold rounded-full" />
-          </div>
-          <button
-            type="button"
-            onClick={() => navigate('/news')}
-            className="hidden sm:flex items-center gap-2 px-5 py-2.5 rounded-xl border border-gitm-clay/40 text-gitm-clay dark:text-[#C99B2F] hover:bg-gitm-clay/10 hover:border-gitm-clay transition-all font-semibold text-sm"
-          >
-            <span>{lang === 'ar' ? 'عرض كل الأخبار' : 'View All News'}</span>
-            <ArrowRight size={18} className={lang === 'ar' ? 'rotate-180' : ''} />
-          </button>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+      {/* Heading is rendered once by Home (SectionHeader, 01) - no second title here. */}
+        <div className="gitm-card-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
           <AnimatePresence>
             {officialNews.map((item, index) => (
               <NewsCard
@@ -98,7 +82,7 @@ const LatestNews = () => {
             ))}
           </AnimatePresence>
           {officialNews.length === 0 && (
-            <div className="col-span-full text-center py-6 px-4 rounded-2xl bg-[#F6EFE3] dark:bg-gitm-cardDark/50 border border-gitm-sandDeep dark:border-gitm-mutedLight/70 text-sm text-slate-600 dark:text-slate-300">
+            <div className="col-span-full text-center py-6 px-4 rounded-2xl bg-[#F6EFE3] dark:bg-gitm-cardDark/50 border border-gitm-sandDeep dark:border-gitm-mutedLight/70 text-sm text-[#4A3F33] dark:text-[#D9B98A]">
               {lang === 'ar' ? 'لا توجد أخبار رسمية حالياً.' : 'No official news available.'}
             </div>
           )}
@@ -107,7 +91,7 @@ const LatestNews = () => {
         <button
           type="button"
           onClick={() => navigate('/news')}
-          className="group w-full min-h-[48px] mt-5 sm:hidden px-6 py-3 rounded-xl border border-gitm-clay/40 text-gitm-clay dark:text-[#00E5FF] hover:bg-[#F6EFE3] dark:hover:bg-[#00E5FF]/10 transition-all font-bold text-sm flex items-center justify-center gap-2"
+          className="group w-full min-h-[48px] mt-5 sm:hidden px-6 py-3 rounded-xl border border-gitm-clay/40 text-gitm-clay dark:text-[#C99B2F] hover:bg-[#F6EFE3] dark:hover:bg-[#C99B2F]/10 transition-all font-bold text-sm flex items-center justify-center gap-2"
         >
           <span>{lang === 'ar' ? 'عرض كل الأخبار' : 'View All News'}</span>
           <ArrowRight size={18} className={lang === 'ar' ? 'rotate-180' : ''} />

@@ -34,9 +34,9 @@ const Showcase = () => {
         glass: 'glass-gold'
       };
       case 'indigo': return {
-        text: 'text-indigo-400',
-        border: 'border-indigo-500/30',
-        bg: 'bg-indigo-500/10',
+        text: 'text-[#C99B2F]',
+        border: 'border-[#B4552D]/30',
+        bg: 'bg-[#B4552D]/10',
         glow: 'shadow-glow-indigo',
         glass: 'glass-indigo'
       };
@@ -170,7 +170,7 @@ const Showcase = () => {
                   onClick={() => setRightPanelTab('arch')}
                   className={`px-3 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-all ${
                     rightPanelTab === 'arch'
-                      ? 'bg-gradient-to-r from-[#00FF87] to-[#1E4D3B] text-black font-black'
+                      ? 'bg-gradient-to-r from-[#C99B2F] to-[#1E4D3B] text-black font-black'
                       : 'text-cyber-muted hover:text-white bg-[#F6EFE3]/5'
                   }`}
                 >
@@ -208,8 +208,8 @@ const Showcase = () => {
                         <p className="text-white/70 text-[11px]">MQTT payload {"->"} broker.gitm.ma</p>
                       </div>
                       <div className="relative">
-                        <div className="absolute -left-[21px] top-1.5 w-2.5 h-2.5 rounded-full bg-indigo-400 rtl:-right-[21px] rtl:left-auto"></div>
-                        <span className="text-[10px] text-indigo-400 font-bold">OPTIMIZATION MODEL</span>
+                        <div className="absolute -left-[21px] top-1.5 w-2.5 h-2.5 rounded-full bg-[#C99B2F] rtl:-right-[21px] rtl:left-auto"></div>
+                        <span className="text-[10px] text-[#C99B2F] font-bold">OPTIMIZATION MODEL</span>
                         <p className="text-white/70 text-[11px]">Wait Time Minimization Algorithm</p>
                       </div>
                     </div>
@@ -223,8 +223,8 @@ const Showcase = () => {
                         <p className="text-white/70 text-[11px]">LiDAR + Depth SLAM Mapping</p>
                       </div>
                       <div className="relative">
-                        <div className="absolute -left-[21px] top-1.5 w-2.5 h-2.5 rounded-full bg-indigo-400 rtl:-right-[21px] rtl:left-auto"></div>
-                        <span className="text-[10px] text-indigo-400 font-bold">SWARM DDS (ROS2)</span>
+                        <div className="absolute -left-[21px] top-1.5 w-2.5 h-2.5 rounded-full bg-[#C99B2F] rtl:-right-[21px] rtl:left-auto"></div>
+                        <span className="text-[10px] text-[#C99B2F] font-bold">SWARM DDS (ROS2)</span>
                         <p className="text-white/70 text-[11px]">Consensus coordinates exchange</p>
                       </div>
                       <div className="relative">
@@ -236,10 +236,10 @@ const Showcase = () => {
                   )}
 
                   {activeCategory === 'platforms' && (
-                    <div className="relative border-l border-indigo-500/30 pl-4 py-2 space-y-4 rtl:border-l-0 rtl:border-r rtl:pr-4 rtl:pl-0">
+                    <div className="relative border-l border-[#B4552D]/30 pl-4 py-2 space-y-4 rtl:border-l-0 rtl:border-r rtl:pr-4 rtl:pl-0">
                       <div className="relative">
-                        <div className="absolute -left-[21px] top-1.5 w-2.5 h-2.5 rounded-full bg-indigo-400 ring-4 ring-indigo-500/20 rtl:-right-[21px] rtl:left-auto"></div>
-                        <span className="text-[10px] text-indigo-400 font-bold">CLIENT DASHBOARD</span>
+                        <div className="absolute -left-[21px] top-1.5 w-2.5 h-2.5 rounded-full bg-[#C99B2F] ring-4 ring-[#B4552D]/20 rtl:-right-[21px] rtl:left-auto"></div>
+                        <span className="text-[10px] text-[#C99B2F] font-bold">CLIENT DASHBOARD</span>
                         <p className="text-white/70 text-[11px]">React Web Socket Listeners</p>
                       </div>
                       <div className="relative">
@@ -270,7 +270,7 @@ const Showcase = () => {
                 </div>
                 <div>
                   <span className="text-white/40">INTEGRATION STATUS: </span>
-                  <span className="text-[#00FF87] font-bold">OPERATIONAL</span>
+                  <span className="text-[#C99B2F] font-bold">OPERATIONAL</span>
                 </div>
               </div>
             </div>
