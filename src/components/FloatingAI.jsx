@@ -102,7 +102,7 @@ export default function FloatingAI() {
               </div>
 
               {/* Chat Body */}
-              <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-[#F6EFE3]/50 dark:bg-[#171310]/50 backdrop-blur-xl">
+              <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-[#F6EFE3]/50 dark:bg-[#B4552D]/50 backdrop-blur-xl">
                 {messages.map(msg => (
                   <motion.div 
                     initial={{ opacity: 0, y: 10 }}
@@ -150,7 +150,7 @@ export default function FloatingAI() {
                     value={input}
                     onChange={(e) => setInput(e.target.value)}
                     placeholder={lang === 'ar' ? 'اكتب رسالتك هنا...' : 'Type your message...'}
-                    className="w-full bg-[#EFE3CB] dark:bg-[#171310] border border-[#C9A86A] dark:border-[#3A2F24] rounded-full py-2.5 pl-4 pr-12 rtl:pr-4 rtl:pl-12 text-sm focus:outline-none focus:border-[#B4552D] text-[#1E4D3B] dark:text-white"
+                    className="w-full bg-[#EFE3CB] dark:bg-[#B4552D] border border-[#C9A86A] dark:border-[#3A2F24] rounded-full py-2.5 pl-4 pr-12 rtl:pr-4 rtl:pl-12 text-sm focus:outline-none focus:border-[#B4552D] text-[#1E4D3B] dark:text-white"
                   />
                   <button 
                     type="submit"

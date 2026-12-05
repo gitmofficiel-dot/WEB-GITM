@@ -46,8 +46,9 @@ export default function About() {
     const fetchAboutData = async () => {
       try {
         const docRef = doc(db, 'settings', 'about');
-        const docSnap = await getDoc(docRef);
-        if (docSnap.exists()) {
+        let docSnap = null;
+      try { docSnap = await getDoc(docRef); } catch { docSnap = null; }
+        if (docSnap && docSnap.exists()) {
           setAboutData(docSnap.data());
         } else {
           setAboutData({
@@ -87,7 +88,7 @@ export default function About() {
         });
 
         setTeamMembers({ official, internal });
-      try { const ps = await getDocs(collection(db, 'projects')); const es = await getDocs(collection(db, 'events')); setRealCounts({ members: official.length + internal.length, projects: ps.size, events: es.size }); } catch (e) { setRealCounts({ members: official.length + internal.length, projects: 0, events: 0 }); }
+      let _p = 0, _e = 0; try { _p = (await getDocs(collection(db, 'projects'))).size; } catch (e) { _p = 0; } try { _e = (await getDocs(collection(db, 'events'))).size; } catch (e) { _e = 0; } setRealCounts({ members: official.length + internal.length, projects: _p, events: _e });
       } catch (error) {
         console.error("Error fetching about data:", error);
       } finally {
@@ -396,7 +397,7 @@ export default function About() {
         </motion.div>
 
         {/* Team Section */}
-        <div className="mt-12 md:mt-28">
+        {(teamMembers.official.length + teamMembers.internal.length > 0) && (<div className="mt-12 md:mt-28">
           <motion.div
             initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}
             className="text-start md:text-center mb-8 md:mb-14"
@@ -410,25 +411,25 @@ export default function About() {
           </motion.div>
 
           {/* Official Team */}
-          <div className="mb-12 md:mb-20">
+          {teamMembers.official.length > 0 && (<div className="mb-12 md:mb-20">
             <h3 className="text-lg md:text-2xl font-bold text-[#171310] dark:text-white mb-5 md:mb-8 border-b border-[#EADFC6] dark:border-[#2B2118] pb-3 md:pb-4">
               {lang === 'ar' ? 'أعضاء الفريق الرسميين' : 'Official Team Members'}
             </h3>
             <div className="gitm-card-grid grid grid-cols-1 min-[420px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
               {teamMembers.official.map((member, i) => renderMemberCard(member, i))}
             </div>
-          </div>
+          </div>)}
 
           {/* Internal Team */}
-          <div>
+          {teamMembers.internal.length > 0 && (<div>
             <h3 className="text-lg md:text-2xl font-bold text-[#171310] dark:text-white mb-5 md:mb-8 border-b border-[#EADFC6] dark:border-[#2B2118] pb-3 md:pb-4">
               {lang === 'ar' ? 'أعضاء الفريق الداخلي' : 'Internal Team'}
             </h3>
             <div className="gitm-card-grid grid grid-cols-1 min-[420px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
               {teamMembers.internal.map((member, i) => renderMemberCard(member, i))}
             </div>
-          </div>
-        </div>
+          </div>)}
+        </div>)}
 
       </div>
     </div>
