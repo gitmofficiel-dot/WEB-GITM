@@ -201,7 +201,7 @@ const AcademySlider = () => {
           <button
             type="button"
             onClick={() => navigate('/academy')}
-            className="w-full sm:w-auto min-h-[48px] group relative inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl sm:rounded-full bg-gradient-to-r from-gitm-clay to-gitm-gold text-white font-bold text-sm shadow-lg shadow-gitm-clay/25 dark:shadow-gitm-gold/25 hover:shadow-xl transition-all duration-300 hover:scale-[1.02] active:scale-[0.98]"
+            className="w-full sm:w-auto min-h-[48px] group relative inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-[3px] bg-[#B4552D] hover:bg-[#9A4524] text-white font-bold text-sm shadow-lg shadow-gitm-clay/25 dark:shadow-gitm-gold/25 hover:shadow-xl transition-all duration-300 hover:scale-[1.02] active:scale-[0.98]"
           >
             <span>{lang === 'ar' ? 'استكشف الأكاديمية' : 'Explore Academy'}</span>
             <ChevronRight size={18} className={`transition-transform ${lang === 'ar' ? 'rotate-180 group-hover:-translate-x-1' : 'group-hover:translate-x-1'}`} />
