@@ -26,7 +26,7 @@ export default {
       ink: '#2B2118',
       inkSoft: '#4A3A28', // Moroccan Red
           green: '#006233', // Moroccan Green
-          blue: '#2563eb', // Tech Blue
+          blue: '#1E4D3B', // Palm Green - warm palette, no blue
           cyan: '#B4552D', // Modern Tech Cyan
           
           /* Dark backgrounds for Dark Mode */
