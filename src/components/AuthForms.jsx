@@ -5,7 +5,7 @@ import { Mail, Lock, User, LogIn, UserPlus, ArrowRight, Github, Link as LinkIcon
 import { motion } from 'framer-motion';
 import { auth, googleProvider, githubProvider } from '../config/firebaseAuth';
 import { onAuthStateChanged, signInWithPopup, signInWithRedirect } from 'firebase/auth';
-import { clearRedirectReturnMarker, getRedirectResultOnce, hasPendingRedirectReturn, isBrowserStorageAvailable, markRedirectReturn } from '../config/firebase';
+import { clearRedirectReturnMarker, getRedirectResultOnce, hasPendingRedirectReturn, markRedirectReturn } from '../config/firebase';
 import { useAuth } from '../context/AuthContext';
 
 const txt = (lang, en, ar, fr, zh) => lang === 'ar' ? ar : lang === 'fr' ? fr : lang === 'zh' ? zh : en;
@@ -79,7 +79,7 @@ export default function AuthForms({ initialMode = 'login' }) {
           if (unsub) unsub();
           if (!cancelled && !auth.currentUser && hasPendingRedirectReturn()) {
             clearRedirectReturnMarker();
-            setError(txt(lang, 'Google sign-in did not complete: the sign-in window may have been closed before finishing. Please try again.', 'تعذّر إكمال تسجيل الدخول عبر Google: ربما أُغلقت نافذة تسجيل الدخول قبل إتمامه. يُرجى المحاولة مرة أخرى.', 'Échec de la connexion Google : la fenêtre de connexion a peut-être été fermée avant la fin. Veuillez réessayer.'));
+            setError(txt(lang, 'Google sign-in did not complete after returning from Google: no sign-in confirmation arrived within 20 seconds. Please tap the Google button again to retry.', 'تعذّر إكمال تسجيل الدخول عبر Google بعد العودة من Google: لم يصل تأكيد الدخول خلال 20 ثانية. يُرجى الضغط على زر Google مرة أخرى لإعادة المحاولة.', 'Échec de la connexion Google après le retour de Google : aucune confirmation reçue en 20 secondes. Veuillez appuyer de nouveau sur le bouton Google pour réessayer.'));
           }
         }, 20000);
       })
@@ -160,24 +160,32 @@ export default function AuthForms({ initialMode = 'login' }) {
   // the app, so the user picks an account and nothing happens.
   // On touch/mobile devices use the full-page redirect flow instead,
   // and fall back to it whenever the pop-up itself fails.
+// Mobile detection: userAgentData.mobile + touch + UA. pointer:coarse alone
+  // fails in Chrome for Android Desktop-site mode, which then took the popup
+  // path; on Android Chrome a popup opens as a separate tab and never returns.
   const isMobileAuth = () => {
     if (typeof window === 'undefined') return false;
-    return (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '');
+    const nav = typeof navigator !== 'undefined' ? navigator : {};
+    const ua = nav.userAgent || '';
+    const uaDataMobile = nav.userAgentData?.mobile === true;
+    const coarsePointer = typeof window.matchMedia === 'function' && window.matchMedia('(pointer: coarse)').matches;
+    const touchPoints = (nav.maxTouchPoints || 0) > 0;
+    const touchEvent = 'ontouchstart' in window;
+    const mobileUA = /Android|iPhone|iPad|iPod|Mobile|IEMobile|BlackBerry|webOS|Opera Mini/i.test(ua);
+    return Boolean(uaDataMobile || coarsePointer || touchPoints || touchEvent || mobileUA);
   };
 
   // Redirect sign-in only works when the auth session can survive the
   // full-page trip to the provider: force local persistence first and
   // remember that a redirect is in flight, so a return with no user
   // can be reported instead of silently looping back to /login.
+// Phones use redirect ONLY: the old storage probe threw before any redirect
+  // when storage was briefly unavailable, and a popup must never be the fallback.
   const signInWithRedirectSafe = async (provider) => {
-  // NOTE: do NOT call setPersistence(auth, browserLocalPersistence) here:
-  // firebase.js already uses the SDK default browserLocalPersistence and
-  // calling it again before signInWithRedirect may reset persistence and
-  // wipe the pending redirect state.
-  if (!isBrowserStorageAvailable()) throw new Error('storage-unavailable');
-  markRedirectReturn();
-  await signInWithRedirect(auth, provider);
-};
+    // NOTE: do NOT call setPersistence(auth, browserLocalPersistence) here: firebase.js already uses the SDK default and calling it again before signInWithRedirect may reset persistence and wipe the pending redirect state.
+    markRedirectReturn();
+    await signInWithRedirect(auth, provider);
+  };
 
   const handleProviderSignIn = async (provider) => {
     setError('');
@@ -186,7 +194,8 @@ export default function AuthForms({ initialMode = 'login' }) {
         await signInWithRedirectSafe(provider);
         return;
       }
-      await signInWithPopup(auth, provider);
+      if (isMobileAuth()) { await signInWithRedirectSafe(provider); return; }
+    await signInWithPopup(auth, provider);
       import('../utils/toast').then(({ toast }) => {
         toast.success(lang === 'ar' ? 'تم تسجيل الدخول بنجاح!' : 'Successfully logged in!');
       });
@@ -265,6 +274,11 @@ export default function AuthForms({ initialMode = 'login' }) {
               <div className="bg-[#B4552D]/10 border border-[#B4552D]/25 text-[#B4552D] dark:text-[#C99B2F] text-xs sm:text-sm font-medium p-3 rounded-xl text-center">
                 {error}
               </div>
+            )}
+            {error && isMobileAuth() && (
+              <button type="button" className="google-btn" style={{ marginTop: '10px', width: '100%' }} onClick={() => { setError(''); handleGoogle(); }} disabled={loading}>
+                {txt(lang, 'Try Google sign-in again', 'إعادة المحاولة عبر Google', 'Réessayer avec Google')}
+              </button>
             )}
 
             {mode === 'register' && (

@@ -47,13 +47,14 @@ function probeStorage(getStore) {
   }
 }
 
+// NOTE: this probe must NEVER gate signInWithRedirect on a phone. Redirect is attempted even when this probe is false; a popup is never an acceptable fallback on mobile.
 export function isBrowserStorageAvailable() {
   if (typeof window === "undefined") {
     return false;
   }
   return (
-    probeStorage(() => window.localStorage) &&
-    probeStorage(() => window.sessionStorage)
+    probeStorage(() => window.localStorage) ||
+    probeStorage(() => window.sessionStorage) // either store is enough; Firebase keeps redirect state in IndexedDB too
   );
 }
 
