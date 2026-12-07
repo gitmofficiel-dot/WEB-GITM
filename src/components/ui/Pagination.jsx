@@ -53,7 +53,7 @@ const Pagination = ({
             onClick={() => onPageChange(pageNum)}
             className={`w-10 h-10 rounded-lg transition-colors ${
               currentPage === pageNum 
-                ? 'bg-gradient-to-r from-[#B4552D] to-[#1E4D3B] text-white font-bold'
+                ? 'bg-gradient-to-r from-[#B4552D] to-[#1E4D3B] text-[#FFF8EC] font-bold'
                 : 'glass-card hover:bg-[#B4552D]/20'
             }`}
           >

@@ -93,10 +93,10 @@ const FloatingCards = () => {
           transition={{ duration: 0.8 }}
           className="text-center px-4"
         >
-          <h2 className="text-4xl md:text-5xl font-extrabold mb-4 text-[#171310] dark:text-white drop-shadow-lg">
+          <h2 className="text-4xl md:text-5xl font-extrabold mb-4 text-[#17110C] dark:text-[#FFF8EC] drop-shadow-lg">
             {language === 'ar' ? 'تأثير يمتد عالمياً' : language === 'fr' ? 'Un Impact Mondial' : language === 'zh' ? '全球影响力' : 'Global Impact'}
           </h2>
-          <p className="text-xl text-[#3A2F24] dark:text-[#D9B98A] max-w-2xl mx-auto drop-shadow-md">
+          <p className="text-xl text-[#3A2F22] dark:text-[#D9B98A] max-w-2xl mx-auto drop-shadow-md">
             {language === 'ar' ? 'نحن نبني الجيل القادم من القادة والمبتكرين في عصر الذكاء الاصطناعي.' : language === 'fr' ? 'Nous formons la prochaine génération de leaders et d\'innovateurs à l\'ère de l\'IA.' : language === 'zh' ? '在人工智能时代，我们正在培养下一代领导者和创新者。' : 'Empowering the next generation of leaders and innovators in the age of AI.'}
           </p>
         </motion.div>
@@ -124,18 +124,18 @@ const FloatingCards = () => {
           >
             <div className={`
               ${card.animationClass}
-              glass-card p-4 rounded-2xl border border-white/20 dark:border-white/10 
-              bg-[#F6EFE3]/40 dark:bg-[#2B2118]/40 backdrop-blur-md shadow-xl hover:shadow-2xl
+              glass-card p-4 rounded-2xl border border-[#FFFDF7]/20 dark:border-[#FFFDF7]/10 
+              bg-[#F6EFE3]/40 dark:bg-[#221B14]/40 backdrop-blur-md shadow-xl hover:shadow-2xl
               flex items-center gap-4 w-64 cursor-pointer hover:bg-[#F6EFE3]/60 dark:hover:bg-[#2B2118]/60 transition-colors
             `}>
-              <div className="p-3 bg-[#F6EFE3] dark:bg-[#171310] rounded-xl shadow-inner">
+              <div className="p-3 bg-[#F6EFE3] dark:bg-[#17110C] rounded-xl shadow-inner">
                 {card.icon}
               </div>
               <div>
                 <p className="text-sm font-medium text-[#4A3F33] dark:text-[#A08B6D]">
                   {card.title}
                 </p>
-                <p className="text-xl font-bold text-[#171310] dark:text-white">
+                <p className="text-xl font-bold text-[#17110C] dark:text-[#FFF8EC]">
                   {card.value}
                 </p>
               </div>

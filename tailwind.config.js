@@ -30,7 +30,7 @@ export default {
           cyan: '#B4552D', // Modern Tech Cyan
           
           /* Dark backgrounds for Dark Mode */
-          dark: '#171310', 
+          dark: '#17110C', 
           cardDark: '#221B14', 
           borderDark: '#3A2F22',
           
@@ -41,8 +41,8 @@ export default {
 
           textDark: '#F6EFE3',
           textLight: '#2B2118',
-          mutedDark: '#C9BBA6',
-          mutedLight: '#6B5D4A'
+          mutedDark: '#CBBFA8',
+          mutedLight: '#6B5B4A'
         }
       },
       fontFamily: {

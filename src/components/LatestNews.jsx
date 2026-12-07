@@ -19,7 +19,7 @@ const NewsCard = ({ item, index, lang, onOpen }) => {
       exit={{ opacity: 0, scale: 0.96 }}
       transition={{ duration: 0.3, delay: index * 0.08 }}
       onClick={onOpen}
-      className="group rounded-2xl md:rounded-3xl overflow-hidden cursor-pointer bg-white dark:bg-gitm-cardDark border border-gitm-sandDeep dark:border-gitm-cardDark shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col"
+      className="group rounded-2xl md:rounded-3xl overflow-hidden cursor-pointer bg-[#FFFDF7] dark:bg-gitm-cardDark border border-gitm-sandDeep dark:border-gitm-cardDark shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col"
     >
       {/* 16:9 Cover Image with Unified Fallback Placeholder */}
       <div className="relative aspect-video w-full overflow-hidden bg-gitm-sandDeep dark:bg-gitm-cardDark">
@@ -43,7 +43,7 @@ const NewsCard = ({ item, index, lang, onOpen }) => {
             <span>{item.date}</span>
           </div>
         )}
-        <h3 className="text-base md:text-lg font-bold text-gitm-cardDark dark:text-white leading-snug line-clamp-2 break-words group-hover:text-gitm-clay dark:group-hover:text-gitm-gold transition-colors">
+        <h3 className="text-base md:text-lg font-bold text-gitm-cardDark dark:text-[#FFF8EC] leading-snug line-clamp-2 break-words group-hover:text-gitm-clay dark:group-hover:text-gitm-gold transition-colors">
           {title}
         </h3>
       </div>

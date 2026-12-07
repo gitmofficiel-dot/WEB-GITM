@@ -25,11 +25,11 @@ const MapWidget = () => {
   const title = lang === 'ar' ? 'مقر الأكاديمية (الدار البيضاء)' : 'Academy Location (Casablanca)';
 
   return (
-    <div className="glass-card p-6 rounded-2xl bg-[#F6EFE3]/40 dark:bg-[#2B2118]/40 backdrop-blur-md border border-white/20 dark:border-[#3A2F24]/50 shadow-lg relative">
-      <h3 className="text-xl font-bold font-sans font-bold tracking-tight mb-4 flex items-center gap-2 text-[#1E4D3B] dark:text-white">
+    <div className="glass-card p-6 rounded-2xl bg-[#F6EFE3]/40 dark:bg-[#221B14]/40 backdrop-blur-md border border-[#FFFDF7]/20 dark:border-[#3A2F22]/50 shadow-lg relative">
+      <h3 className="text-xl font-bold font-sans font-bold tracking-tight mb-4 flex items-center gap-2 text-[#1E4D3B] dark:text-[#FFF8EC]">
         <MapPin className="text-[#B4552D]" /> {title}
       </h3>
-      <div className="h-[300px] w-full rounded-xl overflow-hidden border border-[#C9A86A] dark:border-[#3A2F24] relative z-10">
+      <div className="h-[300px] w-full rounded-xl overflow-hidden border border-[#C9A86A] dark:border-[#3A2F22] relative z-10">
         <MapContainer center={position} zoom={13} scrollWheelZoom={false} style={{ height: '100%', width: '100%' }}>
           <TileLayer
             attribution='&copy; <a href="https://www.tomtom.com/en_gb/routing-and-maps/">TomTom</a>'

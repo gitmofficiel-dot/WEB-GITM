@@ -13,7 +13,7 @@ const StarRating = ({ rating }) => (
         className={star <= Math.floor(rating) ? 'text-[#C99B2F] fill-[#C99B2F]' : 'text-[#A08B6D] dark:text-[#4A3F33]'}
       />
     ))}
-    <span className="text-xs sm:text-sm font-bold text-[#9A4524] dark:text-[#C99B2F] ml-1 rtl:ml-0 rtl:mr-1">{rating}</span>
+    <span className="text-xs sm:text-sm font-bold text-[#8F3E1E] dark:text-[#C99B2F] ml-1 rtl:ml-0 rtl:mr-1">{rating}</span>
   </div>
 );
 
@@ -26,7 +26,7 @@ const CourseCard = ({ course, lang }) => {
 
   return (
     <div className="w-full md:w-[340px] md:max-w-[340px] snap-center min-w-0 flex-shrink-0 group">
-      <div className="glass-card bg-white dark:bg-gitm-cardDark/90 backdrop-blur-sm border border-gitm-sandDeep dark:border-gitm-mutedLight rounded-2xl overflow-hidden shadow-md hover:shadow-2xl hover:shadow-gitm-clay/10 dark:hover:shadow-gitm-gold/10 transition-all duration-300 hover:-translate-y-1 h-full flex flex-col">
+      <div className="glass-card bg-[#FFFDF7] dark:bg-gitm-cardDark/90 backdrop-blur-sm border border-gitm-sandDeep dark:border-gitm-mutedLight rounded-2xl overflow-hidden shadow-md hover:shadow-2xl hover:shadow-gitm-clay/10 dark:hover:shadow-gitm-gold/10 transition-all duration-300 hover:-translate-y-1 h-full flex flex-col">
 
         {/* 16:9 Course Cover with Unified Fallback Placeholder */}
         <div className="relative aspect-video w-full overflow-hidden bg-gitm-sandDeep dark:bg-gitm-cardDark">
@@ -56,14 +56,14 @@ const CourseCard = ({ course, lang }) => {
           </div>
 
           {/* Course Title */}
-          <h3 className="text-base sm:text-lg font-bold text-gitm-cardDark dark:text-white mb-3 leading-snug whitespace-normal break-words group-hover:text-gitm-clay dark:group-hover:text-gitm-gold transition-colors">
+          <h3 className="text-base sm:text-lg font-bold text-gitm-cardDark dark:text-[#FFF8EC] mb-3 leading-snug whitespace-normal break-words group-hover:text-gitm-clay dark:group-hover:text-gitm-gold transition-colors">
             {courseTitle}
           </h3>
 
           {/* Instructor + Rating */}
           <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-2 mb-4">
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className={`w-9 h-9 shrink-0 rounded-full bg-gradient-to-br ${course.avatarGradient} flex items-center justify-center text-white font-bold text-xs shadow ring-2 ring-white dark:ring-gitm-mutedLight`}>
+              <div className={`w-9 h-9 shrink-0 rounded-full bg-gradient-to-br ${course.avatarGradient} flex items-center justify-center text-[#FFF8EC] font-bold text-xs shadow ring-2 ring-[#FFFDF7] dark:ring-gitm-mutedLight`}>
                 {course.initials}
               </div>
               <div className="min-w-0">
@@ -128,7 +128,7 @@ const AcademySlider = () => {
   };
 
   return (
-    <section className="py-4 md:py-16 bg-transparent md:bg-[#F6EFE3]/50 md:dark:bg-[#2B2118]/30 overflow-hidden">
+    <section className="py-4 md:py-16 bg-transparent md:bg-[#F6EFE3]/50 md:dark:bg-[#221B14]/30 overflow-hidden">
       <div className="container mx-auto px-0 md:px-4">
         {/* Header */}
       {/* Slider controls only - the section title is rendered once by Home (SectionHeader, 03). */}
@@ -136,7 +136,7 @@ const AcademySlider = () => {
             <button
               type="button"
               onClick={() => scroll('left')}
-              className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-white dark:bg-gitm-cardDark border border-gitm-sandDeep dark:border-gitm-mutedLight hover:bg-[#F6EFE3] dark:hover:bg-gitm-clayDeep/30 text-gitm-mutedLight dark:text-gitm-sandDeep hover:text-gitm-clay dark:hover:text-gitm-gold transition-all duration-300 shadow-sm hover:shadow-md"
+              className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-[#FFFDF7] dark:bg-gitm-cardDark border border-gitm-sandDeep dark:border-gitm-mutedLight hover:bg-[#F6EFE3] dark:hover:bg-gitm-clayDeep/30 text-gitm-mutedLight dark:text-gitm-sandDeep hover:text-gitm-clay dark:hover:text-gitm-gold transition-all duration-300 shadow-sm hover:shadow-md"
               aria-label="Scroll left"
             >
               <ChevronLeft size={20} />
@@ -144,7 +144,7 @@ const AcademySlider = () => {
             <button
               type="button"
               onClick={() => scroll('right')}
-              className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-white dark:bg-gitm-cardDark border border-gitm-sandDeep dark:border-gitm-mutedLight hover:bg-[#F6EFE3] dark:hover:bg-gitm-clayDeep/30 text-gitm-mutedLight dark:text-gitm-sandDeep hover:text-gitm-clay dark:hover:text-gitm-gold transition-all duration-300 shadow-sm hover:shadow-md"
+              className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-[#FFFDF7] dark:bg-gitm-cardDark border border-gitm-sandDeep dark:border-gitm-mutedLight hover:bg-[#F6EFE3] dark:hover:bg-gitm-clayDeep/30 text-gitm-mutedLight dark:text-gitm-sandDeep hover:text-gitm-clay dark:hover:text-gitm-gold transition-all duration-300 shadow-sm hover:shadow-md"
               aria-label="Scroll right"
             >
               <ChevronRight size={20} />
@@ -188,7 +188,7 @@ const AcademySlider = () => {
           <button
             type="button"
             onClick={() => navigate('/academy')}
-            className="w-full sm:w-auto min-h-[48px] group relative inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-[3px] bg-[#B4552D] hover:bg-[#9A4524] text-white font-bold text-sm shadow-lg shadow-gitm-clay/25 dark:shadow-gitm-gold/25 hover:shadow-xl transition-all duration-300 hover:scale-[1.02] active:scale-[0.98]"
+            className="w-full sm:w-auto min-h-[48px] group relative inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-[3px] bg-[#B4552D] hover:bg-[#8F3E1E] text-[#FFF8EC] font-bold text-sm shadow-lg shadow-gitm-clay/25 dark:shadow-gitm-gold/25 hover:shadow-xl transition-all duration-300 hover:scale-[1.02] active:scale-[0.98]"
           >
             <span>{lang === 'ar' ? 'استكشف الأكاديمية' : 'Explore Academy'}</span>
             <ChevronRight size={18} className={`transition-transform ${lang === 'ar' ? 'rotate-180 group-hover:-translate-x-1' : 'group-hover:translate-x-1'}`} />

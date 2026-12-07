@@ -36,8 +36,8 @@ export function SectionHeader({ icon: Icon, title, subtitle, tone = 'clay', acti
         )}
         <div>
           {eyebrow && (<p className={"mb-2 text-[11px] font-bold uppercase tracking-[0.3em] " + (inverse ? "text-[#E8C87A]" : "text-[#B4552D] dark:text-[#E8C87A]")}>{eyebrow}</p>)}
-          <h2 className={"font-display text-3xl md:text-4xl leading-tight " + (inverse ? "text-white dark:text-white" : "text-gitm-ink dark:text-gitm-textDark")}>{title}{arTitle && arTitle !== title && (<span className="mx-3 font-amiri text-2xl text-[#B4552D] dark:text-[#E8C87A] md:text-3xl">{arTitle}</span>)}</h2>
-          {subtitle && <p className={"mt-2 text-base max-w-2xl leading-relaxed " + (inverse ? "text-white/75" : "text-gitm-mutedLight dark:text-gitm-mutedDark")}>{subtitle}</p>}
+          <h2 className={"font-display text-3xl md:text-4xl leading-tight " + (inverse ? "text-[#FFF8EC] dark:text-[#FFF8EC]" : "text-gitm-ink dark:text-gitm-textDark")}>{title}{arTitle && arTitle !== title && (<span className="mx-3 font-amiri text-2xl text-[#B4552D] dark:text-[#E8C87A] md:text-3xl">{arTitle}</span>)}</h2>
+          {subtitle && <p className={"mt-2 text-base max-w-2xl leading-relaxed " + (inverse ? "text-[#FFF8EC]/75" : "text-gitm-mutedLight dark:text-gitm-mutedDark")}>{subtitle}</p>}
         </div>
       </div>
       {action && actionLabel && (

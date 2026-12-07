@@ -44,7 +44,7 @@ const TechStack = () => {
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <h2 className="text-3xl md:text-4xl font-extrabold text-white font-sans font-bold tracking-tight tracking-wide mb-4 uppercase">
+          <h2 className="text-3xl md:text-4xl font-extrabold text-[#FFF8EC] font-sans font-bold tracking-tight tracking-wide mb-4 uppercase">
             {t('tech.title')}
           </h2>
           <div className="w-20 h-1 bg-gradient-to-r from-[#2E6B4F] to-[#C99B2F] mx-auto mb-4"></div>
@@ -60,7 +60,7 @@ const TechStack = () => {
             return (
               <div 
                 key={cat.id}
-                className={`p-8 rounded-2xl bg-gradient-to-br ${cat.color} border ${cat.borderColor} hover:border-white/10 hover:scale-[1.02] transition-all duration-300 flex flex-col justify-between`}
+                className={`p-8 rounded-2xl bg-gradient-to-br ${cat.color} border ${cat.borderColor} hover:border-[#FFFDF7]/10 hover:scale-[1.02] transition-all duration-300 flex flex-col justify-between`}
               >
                 <div>
                   {/* Category Header */}
@@ -68,7 +68,7 @@ const TechStack = () => {
                     <div className={`p-2.5 rounded-xl bg-[#F6EFE3]/5 ${cat.textColor}`}>
                       <CatIcon size={22} className="animate-float" />
                     </div>
-                    <h3 className="text-md md:text-lg font-bold text-white tracking-wide">
+                    <h3 className="text-md md:text-lg font-bold text-[#FFF8EC] tracking-wide">
                       {cat.title}
                     </h3>
                   </div>
@@ -98,7 +98,7 @@ const TechStack = () => {
               <ShieldAlert size={24} className="animate-pulse" />
             </div>
             <div className="text-center md:text-right rtl:text-right ltr:text-left">
-              <h4 className="text-sm font-bold text-white font-sans font-bold tracking-tight tracking-wider uppercase mb-1.5 flex items-center justify-center md:justify-start space-x-2 rtl:space-x-reverse">
+              <h4 className="text-sm font-bold text-[#FFF8EC] font-sans font-bold tracking-tight tracking-wider uppercase mb-1.5 flex items-center justify-center md:justify-start space-x-2 rtl:space-x-reverse">
                 <span className="text-[#C99B2F]">⛔</span>
                 <span>{t('tech.boundaryTitle')}</span>
               </h4>

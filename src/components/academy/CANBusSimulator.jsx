@@ -71,14 +71,14 @@ export default function CANBusSimulator() {
   };
 
   return (
-    <div className="w-full bg-[#0a0f1a] border border-[#EADFC6]/ dark:border-[#3A2F24]/ rounded-2xl overflow-hidden flex flex-col lg:flex-row h-[700px] font-sans">
+    <div className="w-full bg-[#17110C] border border-[#E7DCC6]/ dark:border-[#3A2F22]/ rounded-2xl overflow-hidden flex flex-col lg:flex-row h-[700px] font-sans">
       
       {/* Left Panel: Nodes & Injector */}
-      <div className="w-full lg:w-80 bg-[#111827] border-r border-[#2B2118] flex flex-col shrink-0">
+      <div className="w-full lg:w-80 bg-[#221B14] border-r border-[#2B2118] flex flex-col shrink-0">
         
         {/* Header */}
         <div className="p-4 border-b border-[#2B2118] bg-[#2B2118]/50">
-           <h2 className="text-white font-bold font-sans font-bold tracking-tight flex items-center gap-2">
+           <h2 className="text-[#FFF8EC] font-bold font-sans font-bold tracking-tight flex items-center gap-2">
              <Activity size={18} className="text-[#C99B2F]" />
              {lang === 'ar' ? 'محاكي CAN Bus' : 'CAN Bus Simulator'}
            </h2>
@@ -94,7 +94,7 @@ export default function CANBusSimulator() {
                  <div className="flex items-center gap-2">
                    <node.icon size={16} className={node.color} />
                    <div>
-                     <span className="text-sm font-bold text-[#EADFC6] block leading-none mb-1">{node.name}</span>
+                     <span className="text-sm font-bold text-[#E7DCC6] block leading-none mb-1">{node.name}</span>
                      <span className="text-[10px] font-mono text-[#4A3F33] dark:text-[#A08B6D]">ID: {node.hexId}</span>
                    </div>
                  </div>
@@ -113,24 +113,24 @@ export default function CANBusSimulator() {
           <div className="space-y-3 flex-1">
             <div>
               <label className="text-[10px] font-bold text-[#4A3F33] dark:text-[#A08B6D] block mb-1">CAN ID (Hex)</label>
-              <input type="text" value={injectData.id} onChange={e=>setInjectData({...injectData, id: e.target.value})} className="w-full bg-[#0a0f1a] border border-[#EADFC6] dark:border-[#3A2F24] rounded-lg p-2 text-xs font-mono text-[#C9A86A] outline-none focus:border-[#B4552D] uppercase" />
+              <input type="text" value={injectData.id} onChange={e=>setInjectData({...injectData, id: e.target.value})} className="w-full bg-[#17110C] border border-[#E7DCC6] dark:border-[#3A2F22] rounded-lg p-2 text-xs font-mono text-[#C9A86A] outline-none focus:border-[#B4552D] uppercase" />
             </div>
             
             <div className="flex gap-2">
               <div className="w-16">
                 <label className="text-[10px] font-bold text-[#4A3F33] dark:text-[#A08B6D] block mb-1">DLC</label>
-                <input type="number" min="0" max="8" value={injectData.dlc} onChange={e=>setInjectData({...injectData, dlc: e.target.value})} className="w-full bg-[#0a0f1a] border border-[#EADFC6] dark:border-[#3A2F24] rounded-lg p-2 text-xs font-mono text-white outline-none focus:border-[#B4552D]" />
+                <input type="number" min="0" max="8" value={injectData.dlc} onChange={e=>setInjectData({...injectData, dlc: e.target.value})} className="w-full bg-[#17110C] border border-[#E7DCC6] dark:border-[#3A2F22] rounded-lg p-2 text-xs font-mono text-[#FFF8EC] outline-none focus:border-[#B4552D]" />
               </div>
               <div className="flex-1">
                 <label className="text-[10px] font-bold text-[#4A3F33] dark:text-[#A08B6D] block mb-1">Data (Hex space separated)</label>
-                <input type="text" value={injectData.data} onChange={e=>setInjectData({...injectData, data: e.target.value})} className="w-full bg-[#0a0f1a] border border-[#EADFC6] dark:border-[#3A2F24] rounded-lg p-2 text-xs font-mono text-[#7A9B7E] outline-none focus:border-[#B4552D] uppercase" />
+                <input type="text" value={injectData.data} onChange={e=>setInjectData({...injectData, data: e.target.value})} className="w-full bg-[#17110C] border border-[#E7DCC6] dark:border-[#3A2F22] rounded-lg p-2 text-xs font-mono text-[#7A9B7E] outline-none focus:border-[#B4552D] uppercase" />
               </div>
             </div>
           </div>
 
           <button 
             onClick={handleInject}
-            className="w-full py-2.5 bg-gradient-to-r from-[#9A4524] to-[#B4552D] hover:from-[#B4552D] hover:to-[#B4552D] text-white rounded-xl font-bold text-sm shadow-sm transition-all active:scale-95 flex items-center justify-center gap-2 mt-4"
+            className="w-full py-2.5 bg-gradient-to-r from-[#8F3E1E] to-[#B4552D] hover:from-[#B4552D] hover:to-[#B4552D] text-[#FFF8EC] rounded-xl font-bold text-sm shadow-sm transition-all active:scale-95 flex items-center justify-center gap-2 mt-4"
           >
             <Plus size={16} /> {lang === 'ar' ? 'إرسال الإطار' : 'Inject Frame'}
           </button>
@@ -138,10 +138,10 @@ export default function CANBusSimulator() {
       </div>
 
       {/* Right Panel: Traffic Monitor */}
-      <div className="flex-1 flex flex-col overflow-hidden bg-[#0a0f1a]">
+      <div className="flex-1 flex flex-col overflow-hidden bg-[#17110C]">
         
         {/* Toolbar */}
-        <div className="h-12 border-b border-[#2B2118] bg-[#111827] flex items-center justify-between px-4">
+        <div className="h-12 border-b border-[#2B2118] bg-[#221B14] flex items-center justify-between px-4">
            <div className="flex items-center gap-4">
              <button 
                onClick={() => setIsCapturing(!isCapturing)}
@@ -149,7 +149,7 @@ export default function CANBusSimulator() {
              >
                {isCapturing ? '■ STOP' : '▶ START'}
              </button>
-             <button onClick={() => setFrames([])} className="text-xs font-bold text-[#4A3F33] dark:text-[#A08B6D] hover:text-white transition-colors">CLEAR</button>
+             <button onClick={() => setFrames([])} className="text-xs font-bold text-[#4A3F33] dark:text-[#A08B6D] hover:text-[#FFF8EC] transition-colors">CLEAR</button>
            </div>
            
            <div className="flex items-center gap-2">
@@ -171,7 +171,7 @@ export default function CANBusSimulator() {
           </div>
           
           {/* Table Body */}
-          <div ref={scrollRef} className="flex-1 overflow-y-auto p-2 space-y-1 scrollbar-thin scrollbar-thumb-[#3A2F24]">
+          <div ref={scrollRef} className="flex-1 overflow-y-auto p-2 space-y-1 scrollbar-thin scrollbar-thumb-[#3A2F22]">
             <AnimatePresence initial={false}>
               {frames.map((frame) => (
                 <motion.div 
@@ -180,13 +180,13 @@ export default function CANBusSimulator() {
                   animate={{ opacity: 1, x: 0 }}
                   className={`grid grid-cols-12 gap-2 p-1.5 rounded text-xs font-mono border-l-2 items-center ${
                     frame.type === 'tx' 
-                      ? 'bg-[#B4552D]/10 border-[#B4552D] text-[#EADFC6]' 
-                      : 'bg-[#F6EFE3]/ dark:bg-[#2B2118]/ border-[#4A3F33] text-[#4A3F33] dark:text-[#D9B98A] hover:bg-[#F6EFE3]/ dark:bg-[#2B2118]/'
+                      ? 'bg-[#B4552D]/10 border-[#B4552D] text-[#E7DCC6]' 
+                      : 'bg-[#F6EFE3]/ dark:bg-[#221B14]/ border-[#4A3F33] text-[#4A3F33] dark:text-[#D9B98A] hover:bg-[#F6EFE3]/ dark:bg-[#221B14]/'
                   }`}
                 >
                    <div className="col-span-2 text-[#6B5D4F]">{frame.timestamp}</div>
                    <div className="col-span-1">
-                     <span className={`px-1 rounded text-[10px] font-bold ${frame.type === 'tx' ? 'bg-[#B4552D]/20 text-[#C99B2F]' : 'bg-[#3A2F24] text-[#4A3F33] dark:text-[#A08B6D]'}`}>
+                     <span className={`px-1 rounded text-[10px] font-bold ${frame.type === 'tx' ? 'bg-[#B4552D]/20 text-[#C99B2F]' : 'bg-[#3A2F22] text-[#4A3F33] dark:text-[#A08B6D]'}`}>
                        {frame.type.toUpperCase()}
                      </span>
                    </div>

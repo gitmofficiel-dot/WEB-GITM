@@ -108,12 +108,12 @@ export default function CodeSimulator({ lang = 'en' }) {
   };
 
   return (
-    <div className="flex flex-col h-[600px] bg-[#1e1e2e] rounded-2xl overflow-hidden border border-[#EADFC6]/ dark:border-[#3A2F24]/ shadow-2xl">
+    <div className="flex flex-col h-[600px] bg-[#17110C] rounded-2xl overflow-hidden border border-[#E7DCC6]/ dark:border-[#3A2F22]/ shadow-2xl">
       {/* Toolbar */}
-      <div className="flex items-center justify-between px-4 py-3 bg-[#181825] border-b border-[#EADFC6] dark:border-[#3A2F24]">
+      <div className="flex items-center justify-between px-4 py-3 bg-[#17110C] border-b border-[#E7DCC6] dark:border-[#3A2F22]">
         <div className="flex items-center gap-3">
           <Code2 className="text-[#C99B2F]" size={20} />
-          <h3 className="font-sans font-bold tracking-tight font-bold text-white text-sm">
+          <h3 className="font-sans font-bold tracking-tight font-bold text-[#FFF8EC] text-sm">
             {lang === 'ar' ? 'محاكي البرمجة (HackerRank Engine)' : 'Code Simulator (HackerRank Engine)'}
           </h3>
         </div>
@@ -121,7 +121,7 @@ export default function CodeSimulator({ lang = 'en' }) {
           <select 
             value={language}
             onChange={(e) => handleLanguageChange(e.target.value)}
-            className="bg-[#313244] text-white text-xs font-mono px-3 py-1.5 rounded-lg border border-[#4A3F33] focus:outline-none focus:border-[#B4552D]"
+            className="bg-[#3A2F22] text-[#FFF8EC] text-xs font-mono px-3 py-1.5 rounded-lg border border-[#4A3F33] focus:outline-none focus:border-[#B4552D]"
           >
             <option value="javascript">JavaScript (Node.js)</option>
             <option value="python">Python 3.10</option>
@@ -130,7 +130,7 @@ export default function CodeSimulator({ lang = 'en' }) {
 
           <button 
             onClick={() => setCode(defaultCode[language])}
-            className="text-[#4A3F33] dark:text-[#A08B6D] hover:text-white transition-colors"
+            className="text-[#4A3F33] dark:text-[#A08B6D] hover:text-[#FFF8EC] transition-colors"
             title={lang === 'ar' ? 'إعادة التعيين' : 'Reset Code'}
           >
             <RotateCcw size={16} />
@@ -142,7 +142,7 @@ export default function CodeSimulator({ lang = 'en' }) {
             className={`flex items-center gap-2 px-4 py-1.5 rounded-lg text-sm font-bold transition-all ${
               isRunning 
                 ? 'bg-[#4A3F33] text-[#4A3F33] dark:text-[#D9B98A] cursor-not-allowed'
-                : 'bg-gradient-to-r from-[#1E4D3B] to-[#B4552D] text-white hover:shadow-lg hover:shadow-[#1E4D3B]/20'
+                : 'bg-gradient-to-r from-[#1E4D3B] to-[#B4552D] text-[#FFF8EC] hover:shadow-lg hover:shadow-[#1E4D3B]/20'
             }`}
           >
             {isRunning ? (
@@ -181,8 +181,8 @@ export default function CodeSimulator({ lang = 'en' }) {
         </div>
 
         {/* Terminal/Output Area */}
-        <div className="w-full h-1/3 md:h-auto md:w-1/3 bg-[#11111b] md:border-l border-t md:border-t-0 border-[#EADFC6]/ dark:border-[#3A2F24]/ flex flex-col">
-          <div className="px-4 py-2 bg-[#181825] border-b border-[#EADFC6]/ dark:border-[#3A2F24]/ flex justify-between items-center">
+        <div className="w-full h-1/3 md:h-auto md:w-1/3 bg-[#120D09] md:border-l border-t md:border-t-0 border-[#E7DCC6]/ dark:border-[#3A2F22]/ flex flex-col">
+          <div className="px-4 py-2 bg-[#17110C] border-b border-[#E7DCC6]/ dark:border-[#3A2F22]/ flex justify-between items-center">
             <span className="text-xs font-bold text-[#4A3F33] dark:text-[#A08B6D] flex items-center gap-2">
               <Terminal size={14} /> {lang === 'ar' ? 'المخرجات (Console)' : 'Output Console'}
             </span>

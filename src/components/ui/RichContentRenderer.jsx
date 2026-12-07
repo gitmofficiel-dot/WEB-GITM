@@ -28,7 +28,7 @@ const RichContentRenderer = ({ content, mediaUrls = [] }) => {
                   key={idx} 
                   src={url} 
                   alt={`Media ${idx + 1}`} 
-                  className="w-full rounded-xl shadow-lg border border-white/10" 
+                  className="w-full rounded-xl shadow-lg border border-[#FFFDF7]/10" 
                 />
               );
             }
@@ -39,7 +39,7 @@ const RichContentRenderer = ({ content, mediaUrls = [] }) => {
                   key={idx} 
                   src={url} 
                   controls 
-                  className="w-full rounded-xl shadow-lg border border-white/10" 
+                  className="w-full rounded-xl shadow-lg border border-[#FFFDF7]/10" 
                 />
               );
             }
@@ -51,7 +51,7 @@ const RichContentRenderer = ({ content, mediaUrls = [] }) => {
                 href={url} 
                 target="_blank" 
                 rel="noopener noreferrer"
-                className="block p-4 bg-white/5 border border-[#B4552D]/30 rounded-lg text-[#C99B2F] hover:bg-[#B4552D]/10 transition-colors"
+                className="block p-4 bg-[#FFFDF7]/5 border border-[#B4552D]/30 rounded-lg text-[#C99B2F] hover:bg-[#B4552D]/10 transition-colors"
               >
                 View Attachment
               </a>

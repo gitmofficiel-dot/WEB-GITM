@@ -13,7 +13,7 @@ export default function PrivacyPolicy() {
       
       <div className="space-y-6 text-[#D9B98A] leading-relaxed">
         <section>
-          <h2 className="text-xl font-bold text-white mb-3">
+          <h2 className="text-xl font-bold text-[#FFF8EC] mb-3">
             {lang === 'ar' ? '1. جمع البيانات' : '1. Data Collection'}
           </h2>
           <p>
@@ -24,7 +24,7 @@ export default function PrivacyPolicy() {
         </section>
 
         <section>
-          <h2 className="text-xl font-bold text-white mb-3">
+          <h2 className="text-xl font-bold text-[#FFF8EC] mb-3">
             {lang === 'ar' ? '2. استخدام البيانات' : '2. Data Usage'}
           </h2>
           <p>
@@ -35,7 +35,7 @@ export default function PrivacyPolicy() {
         </section>
 
         <section>
-          <h2 className="text-xl font-bold text-white mb-3">
+          <h2 className="text-xl font-bold text-[#FFF8EC] mb-3">
             {lang === 'ar' ? '3. أمن البيانات' : '3. Data Security'}
           </h2>
           <p>

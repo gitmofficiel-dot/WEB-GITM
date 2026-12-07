@@ -261,7 +261,7 @@ const ThreeDViewer = ({ type = 'drone' }) => {
   }, [type, lang]);
 
   return (
-    <div className="relative w-full rounded-xl overflow-hidden border border-[#1E4D3B]/20 dark:border-white/5 bg-[#050811] shadow-2xl flex flex-col items-center">
+    <div className="relative w-full rounded-xl overflow-hidden border border-[#1E4D3B]/20 dark:border-[#FFFDF7]/5 bg-[#17110C] shadow-2xl flex flex-col items-center">
       {/* 3D Container Canvas target */}
       <div ref={containerRef} className="w-full h-[300px] cursor-grab active:cursor-grabbing"></div>
 
@@ -274,7 +274,7 @@ const ThreeDViewer = ({ type = 'drone' }) => {
             onMouseEnter={() => setHoveredHotspot(hs)}
             onMouseLeave={() => setHoveredHotspot(null)}
             style={{ left: `${hs.screenPos.x}%`, top: `${hs.screenPos.y}%` }}
-            className="absolute -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full border-2 border-[#C99B2F] bg-black/60 text-white font-mono text-[10px] flex items-center justify-center pointer-events-auto hover:bg-[#C99B2F] hover:text-black transition-all cursor-pointer shadow-glow-cyan"
+            className="absolute -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full border-2 border-[#C99B2F] bg-[#17110C]/60 text-[#FFF8EC] font-mono text-[10px] flex items-center justify-center pointer-events-auto hover:bg-[#C99B2F] hover:text-[#2B2118] transition-all cursor-pointer shadow-glow-cyan"
           >
             {hs.id}
           </button>
@@ -282,7 +282,7 @@ const ThreeDViewer = ({ type = 'drone' }) => {
       </div>
 
       {/* Hotspot details panel */}
-      <div className="w-full p-4 border-t border-[#1E4D3B]/20 dark:border-white/5 bg-[#171310]/80 backdrop-blur text-right rtl:text-right ltr:text-left text-xs min-h-[90px] flex flex-col justify-center">
+      <div className="w-full p-4 border-t border-[#1E4D3B]/20 dark:border-[#FFFDF7]/5 bg-[#17110C]/80 backdrop-blur text-right rtl:text-right ltr:text-left text-xs min-h-[90px] flex flex-col justify-center">
         {clickedHotspot || hoveredHotspot ? (
           <div>
             <h5 className="font-bold text-[#C99B2F] text-sm mb-1">
@@ -302,7 +302,7 @@ const ThreeDViewer = ({ type = 'drone' }) => {
       </div>
 
       {/* Drag helper label */}
-      <span className="absolute top-3 left-3 px-2 py-1 rounded bg-[#171310]/85 border border-[#1E4D3B]/30 text-[9px] font-mono text-[#C99B2F] select-none tracking-wider">
+      <span className="absolute top-3 left-3 px-2 py-1 rounded bg-[#17110C]/85 border border-[#1E4D3B]/30 text-[9px] font-mono text-[#C99B2F] select-none tracking-wider">
         3D_WEBGL: ROTATABLE
       </span>
     </div>

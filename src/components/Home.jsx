@@ -66,7 +66,7 @@ export default function Home() {
         <p className="mb-4 text-center text-[11px] font-bold uppercase tracking-[0.3em] text-[#B4552D] dark:text-[#E8C87A]">{t('partners.eyebrow')}</p>
         <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 border-y border-[#C99B2F]/40 py-5">
           {[t('partners.cat1'), t('partners.cat2'), t('partners.cat3'), t('partners.cat4')].map((c) => (
-            <span key={c} className="flex items-center gap-2 text-sm font-semibold text-[#2B2118] dark:text-white"><ZelligeStar className="h-4 w-4 text-[#C99B2F]" />{c}</span>
+            <span key={c} className="flex items-center gap-2 text-sm font-semibold text-[#2B2118] dark:text-[#FFF8EC]"><ZelligeStar className="h-4 w-4 text-[#C99B2F]" />{c}</span>
           ))}
         </div>
       </div>
@@ -78,7 +78,7 @@ export default function Home() {
         subtitle={t('home.newsSubtitle')}
         eyebrow={'01 — ' + t('home.newsEyebrow')} arTitle={translations.ar.home.newsTitle}
         icon={Newspaper}
-        bgClass="bg-white/10 dark:bg-black/20 backdrop-blur-sm border-b border-white/20 dark:border-white/5"
+        bgClass="bg-[#FFFDF7]/10 dark:bg-[#17110C]/20 backdrop-blur-sm border-b border-[#FFFDF7]/20 dark:border-[#FFFDF7]/5"
         colorTheme="red"
         linkText={t('home.newsBrowseAll')}
         linkUrl="/news"
@@ -94,7 +94,7 @@ export default function Home() {
         subtitle={t('home.eventsSubtitle')}
         eyebrow={'02 — ' + t('home.eventsEyebrow')} arTitle={translations.ar.home.eventsTitle}
         icon={Calendar}
-        bgClass="bg-black/5 dark:bg-black/30 backdrop-blur-md border-b border-white/20 dark:border-white/5"
+        bgClass="bg-[#17110C]/5 dark:bg-[#17110C]/30 backdrop-blur-md border-b border-[#FFFDF7]/20 dark:border-[#FFFDF7]/5"
         colorTheme="blue"
         linkText={t('home.eventsSchedule')}
         linkUrl="/events"
@@ -110,7 +110,7 @@ export default function Home() {
         subtitle={t('home.academySubtitle')}
         eyebrow={'03 — ' + t('home.academyEyebrow')} arTitle={translations.ar.home.academyTitle}
         icon={GraduationCap}
-        bgClass="bg-white/10 dark:bg-black/20 backdrop-blur-sm border-b border-white/20 dark:border-white/5"
+        bgClass="bg-[#FFFDF7]/10 dark:bg-[#17110C]/20 backdrop-blur-sm border-b border-[#FFFDF7]/20 dark:border-[#FFFDF7]/5"
         colorTheme="green"
         linkText={t('home.academyExplore')}
         linkUrl="/academy"
@@ -126,7 +126,7 @@ export default function Home() {
         subtitle={t('home.teamSubtitle')}
         eyebrow={'04 — ' + t('home.teamEyebrow')} arTitle={translations.ar.home.teamTitle}
         icon={Users}
-        bgClass="bg-black/5 dark:bg-black/30 backdrop-blur-md"
+        bgClass="bg-[#17110C]/5 dark:bg-[#17110C]/30 backdrop-blur-md"
         colorTheme="red"
         linkText={t('home.teamAbout')}
         linkUrl="/about-us"
@@ -141,7 +141,7 @@ export default function Home() {
         title={t('home.joinTitle')}
         subtitle={t('home.joinSubtitle')}
         icon={UserPlus}
-        bgClass="bg-white/10 dark:bg-black/20 backdrop-blur-sm border-b border-white/20 dark:border-white/5"
+        bgClass="bg-[#FFFDF7]/10 dark:bg-[#17110C]/20 backdrop-blur-sm border-b border-[#FFFDF7]/20 dark:border-[#FFFDF7]/5"
         colorTheme="blue"
       >
         <div className="glass-card p-5 md:p-12 rounded-2xl md:rounded-3xl shadow-xl flex flex-col md:flex-row items-stretch md:items-center justify-between gap-6 md:gap-12 bg-gitm-clay dark:bg-gitm-clayDeep border-gitm-gold/50">
@@ -182,7 +182,7 @@ export default function Home() {
               <button
                 type="button"
                 onClick={() => navigate('/register')}
-                className="inline-flex items-center justify-center gap-2 rounded-[3px] bg-[#F6EFE3] px-8 py-3.5 text-sm font-bold text-[#B4552D] shadow-lg transition hover:bg-white w-full md:w-auto min-h-[48px] text-base md:text-lg"
+                className="inline-flex items-center justify-center gap-2 rounded-[3px] bg-[#F6EFE3] px-8 py-3.5 text-sm font-bold text-[#B4552D] shadow-lg transition hover:bg-[#FFFDF7] w-full md:w-auto min-h-[48px] text-base md:text-lg"
               >
                 <UserPlus size={20} className="md:w-[22px] md:h-[22px]" />
                 <span>{t('home.joinCta')} ↗</span>

@@ -72,7 +72,7 @@ const WeatherWidget = () => {
   const getWeatherIcon = (code, isOpenWeather = false) => {
     if (isOpenWeather) {
       if (code >= 200 && code < 600) return <CloudRain className="text-[#C99B2F]" size={24} />;
-      if (code >= 600 && code < 700) return <Cloud className="text-[#EADFC6]" size={24} />;
+      if (code >= 600 && code < 700) return <Cloud className="text-[#E7DCC6]" size={24} />;
       if (code >= 801 && code <= 804) return <Cloud className="text-[#A08B6D]" size={24} />;
       return <Sun className="text-[#C99B2F]" size={24} />;
     } else {
@@ -83,19 +83,19 @@ const WeatherWidget = () => {
   };
 
   if (loading) return (
-    <div className="glass-card p-4 rounded-xl flex items-center justify-center h-24 bg-[#F6EFE3]/30 dark:bg-[#2B2118]/30 backdrop-blur-md border border-white/20 dark:border-[#3A2F24]">
+    <div className="glass-card p-4 rounded-xl flex items-center justify-center h-24 bg-[#F6EFE3]/30 dark:bg-[#221B14]/30 backdrop-blur-md border border-[#FFFDF7]/20 dark:border-[#3A2F22]">
       <Loader className="animate-spin text-[#1E4D3B]" />
     </div>
   );
 
   if (error) return (
-    <div className="glass-card p-4 rounded-xl flex items-center justify-center h-24 bg-[#F3E6CF]/30 dark:bg-[#1E4D3B]/30 backdrop-blur-md border border-[#EADFC6] dark:border-[#1E4D3B] text-[#B4552D] dark:text-[#C99B2F]">
+    <div className="glass-card p-4 rounded-xl flex items-center justify-center h-24 bg-[#F3E6CF]/30 dark:bg-[#1E4D3B]/30 backdrop-blur-md border border-[#E7DCC6] dark:border-[#1E4D3B] text-[#B4552D] dark:text-[#C99B2F]">
       <AlertCircle className="mr-2" /> {lang === 'ar' ? 'خطأ في التحميل' : 'Error loading'}
     </div>
   );
 
   return (
-    <div className="glass-card p-4 rounded-xl bg-[#F6EFE3]/40 dark:bg-[#2B2118]/40 backdrop-blur-md border border-white/20 dark:border-[#3A2F24]/50 shadow-lg hover-lift transition-transform">
+    <div className="glass-card p-4 rounded-xl bg-[#F6EFE3]/40 dark:bg-[#221B14]/40 backdrop-blur-md border border-[#FFFDF7]/20 dark:border-[#3A2F22]/50 shadow-lg hover-lift transition-transform">
       <h4 className="text-xs font-semibold text-[#6B5D4F] dark:text-[#A08B6D] mb-2 tracking-wider truncate flex items-center justify-between">
         <span>{lang === 'ar' ? 'الطقس' : 'Weather'}</span>
         <span className="text-[#173B2C] dark:text-[#C99B2F] truncate max-w-[100px]" title={cityName}>{cityName}</span>
@@ -104,7 +104,7 @@ const WeatherWidget = () => {
         <div className="flex items-center gap-3">
           {getWeatherIcon(weather.weathercode, weather.isOpenWeather)}
           <div>
-            <div className="text-2xl font-bold font-sans font-bold tracking-tight text-[#2B2118] dark:text-white">
+            <div className="text-2xl font-bold font-sans font-bold tracking-tight text-[#2B2118] dark:text-[#FFF8EC]">
               {weather.temperature_2m}°C
             </div>
           </div>

@@ -78,8 +78,8 @@ const CommentsSection = ({ targetId, targetType = 'news' }) => {
   };
 
   return (
-    <div className="mt-12 bg-white/5 border border-white/10 rounded-2xl p-6">
-      <h3 className="text-xl font-bold text-white mb-6 flex items-center gap-2">
+    <div className="mt-12 bg-[#FFFDF7]/5 border border-[#FFFDF7]/10 rounded-2xl p-6">
+      <h3 className="text-xl font-bold text-[#FFF8EC] mb-6 flex items-center gap-2">
         <MessageSquare className="w-5 h-5 text-[#B4552D]" />
         {t('comments', 'Comments')} ({comments.length})
       </h3>
@@ -100,14 +100,14 @@ const CommentsSection = ({ targetId, targetType = 'news' }) => {
                 value={newComment}
                 onChange={(e) => setNewComment(e.target.value)}
                 placeholder={t('writeComment', 'Write a comment...')}
-                className="w-full bg-black/20 border border-white/10 rounded-xl p-3 text-white placeholder-[#6B5D4F] focus:outline-none focus:border-[#B4552D] focus:ring-1 focus:ring-[#B4552D] resize-none"
+                className="w-full bg-[#17110C]/20 border border-[#FFFDF7]/10 rounded-xl p-3 text-[#FFF8EC] placeholder-[#6B5D4F] focus:outline-none focus:border-[#B4552D] focus:ring-1 focus:ring-[#B4552D] resize-none"
                 rows="3"
                 disabled={isSubmitting}
               />
               <button
                 type="submit"
                 disabled={!newComment.trim() || isSubmitting}
-                className="absolute bottom-3 right-3 p-2 bg-gradient-to-r from-[#B4552D] to-[#1E4D3B] text-white rounded-lg disabled:opacity-50 hover:scale-105 transition-transform rtl:right-auto rtl:left-3"
+                className="absolute bottom-3 right-3 p-2 bg-gradient-to-r from-[#B4552D] to-[#1E4D3B] text-[#FFF8EC] rounded-lg disabled:opacity-50 hover:scale-105 transition-transform rtl:right-auto rtl:left-3"
               >
                 <Send className="w-4 h-4 rtl:rotate-180" />
               </button>
@@ -120,7 +120,7 @@ const CommentsSection = ({ targetId, targetType = 'news' }) => {
           )}
         </form>
       ) : (
-        <div className="mb-8 p-4 bg-black/20 rounded-xl text-center border border-white/5">
+        <div className="mb-8 p-4 bg-[#17110C]/20 rounded-xl text-center border border-[#FFFDF7]/5">
           <p className="text-[#A08B6D]">{t('loginToComment', 'Please log in to join the conversation.')}</p>
         </div>
       )}
@@ -137,10 +137,10 @@ const CommentsSection = ({ targetId, targetType = 'news' }) => {
               )}
             </div>
             <div className="flex-1">
-              <div className="bg-black/20 border border-white/5 rounded-2xl rounded-tl-none p-4 rtl:rounded-tl-2xl rtl:rounded-tr-none">
+              <div className="bg-[#17110C]/20 border border-[#FFFDF7]/5 rounded-2xl rounded-tl-none p-4 rtl:rounded-tl-2xl rtl:rounded-tr-none">
                 <div className="flex justify-between items-start mb-2">
                   <div>
-                    <span className="font-bold text-white mr-2">{comment.userName}</span>
+                    <span className="font-bold text-[#FFF8EC] mr-2">{comment.userName}</span>
                     {comment.userRole === 'president' && (
                       <span className="text-[10px] bg-[#B4552D]/20 text-[#C99B2F] px-2 py-0.5 rounded-full border border-[#B4552D]/30">Admin</span>
                     )}

@@ -30,7 +30,7 @@ export default function InspirationCard({ lang = 'en' }) {
     <motion.div 
       initial={{ opacity: 0, y: 20 }} 
       animate={{ opacity: 1, y: 0 }}
-      className="relative overflow-hidden bg-gradient-to-br from-[#1E4D3B] to-[#11111b] rounded-2xl p-6 text-white border border-[#EADFC6]/ dark:border-[#3A2F24]/ shadow-xl"
+      className="relative overflow-hidden bg-gradient-to-br from-[#1E4D3B] to-[#120D09] rounded-2xl p-6 text-[#FFF8EC] border border-[#E7DCC6]/ dark:border-[#3A2F22]/ shadow-xl"
     >
       <div className="absolute -top-10 -right-10 w-32 h-32 bg-[#B4552D]/20 rounded-full blur-3xl"></div>
       
@@ -46,7 +46,7 @@ export default function InspirationCard({ lang = 'en' }) {
         <button 
           onClick={fetchFact} 
           disabled={loading}
-          className="p-2 bg-white/5 hover:bg-white/10 rounded-lg transition-colors text-[#4A3F33] dark:text-[#D9B98A] hover:text-white"
+          className="p-2 bg-[#FFFDF7]/5 hover:bg-[#FFFDF7]/10 rounded-lg transition-colors text-[#4A3F33] dark:text-[#D9B98A] hover:text-[#FFF8EC]"
         >
           <motion.div animate={{ rotate: loading ? 360 : 0 }} transition={{ repeat: loading ? Infinity : 0, duration: 1, ease: "linear" }}>
             <RefreshCw size={16} />
@@ -57,8 +57,8 @@ export default function InspirationCard({ lang = 'en' }) {
       <div className="relative z-10 min-h-[60px] flex items-center">
         {loading ? (
           <div className="w-full space-y-2 animate-pulse">
-            <div className="h-4 bg-white/10 rounded w-3/4"></div>
-            <div className="h-4 bg-white/10 rounded w-1/2"></div>
+            <div className="h-4 bg-[#FFFDF7]/10 rounded w-3/4"></div>
+            <div className="h-4 bg-[#FFFDF7]/10 rounded w-1/2"></div>
           </div>
         ) : (
           <p className="text-[#4A3F33] dark:text-[#D9B98A] leading-relaxed italic text-sm md:text-base">

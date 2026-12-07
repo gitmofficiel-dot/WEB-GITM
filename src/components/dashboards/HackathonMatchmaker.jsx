@@ -95,12 +95,12 @@ export default function HackathonMatchmaker() {
   };
 
   return (
-    <div className="w-full bg-[#F6EFE3] dark:bg-[#0a0f1a] min-h-[600px] rounded-3xl border border-[#EADFC6] dark:border-[#2B2118] p-6 md:p-10 font-sans shadow-xl">
+    <div className="w-full bg-[#F6EFE3] dark:bg-[#17110C] min-h-[600px] rounded-3xl border border-[#E7DCC6] dark:border-[#2B2118] p-6 md:p-10 font-sans shadow-xl">
       <div className="text-center max-w-2xl mx-auto mb-10">
          <div className="w-16 h-16 bg-gradient-to-br from-[#B4552D] to-[#B4552D] rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg shadow-[#B4552D]/30">
-           <Users size={32} className="text-white" />
+           <Users size={32} className="text-[#FFF8EC]" />
          </div>
-         <h2 className="text-3xl font-bold font-sans font-bold tracking-tight text-[#1E4D3B] dark:text-white mb-4">
+         <h2 className="text-3xl font-bold font-sans font-bold tracking-tight text-[#1E4D3B] dark:text-[#FFF8EC] mb-4">
            {lang === 'ar' ? 'صانع التوافق للهاكاثون' : 'Hackathon Matchmaker'}
          </h2>
          <p className="text-[#6B5D4F]">
@@ -114,7 +114,7 @@ export default function HackathonMatchmaker() {
         
         {/* Left Column: Skill Selection */}
         <div className="space-y-6">
-           <h3 className="text-lg font-bold text-[#1E4D3B] dark:text-white flex items-center gap-2">
+           <h3 className="text-lg font-bold text-[#1E4D3B] dark:text-[#FFF8EC] flex items-center gap-2">
              <Target size={20} className="text-[#B4552D]"/>
              {lang === 'ar' ? 'المهارات المطلوبة (أقصى حد 4)' : 'Required Skills (Max 4)'}
            </h3>
@@ -130,7 +130,7 @@ export default function HackathonMatchmaker() {
                    className={`p-3 rounded-xl border flex flex-col items-center justify-center gap-2 transition-all ${
                      isSelected 
                        ? 'bg-[#F6EFE3] dark:bg-[#B4552D]/20 border-[#B4552D] text-[#8A3E20] dark:text-[#D9B98A] shadow-md' 
-                       : 'bg-white dark:bg-[#2B2118]/50 border-[#EADFC6] dark:border-[#3A2F24] text-[#4A3F33] dark:text-[#A08B6D] hover:border-[#D9B98A] disabled:opacity-50'
+                       : 'bg-[#FFFDF7] dark:bg-[#221B14]/50 border-[#E7DCC6] dark:border-[#3A2F22] text-[#4A3F33] dark:text-[#A08B6D] hover:border-[#D9B98A] disabled:opacity-50'
                    }`}
                  >
                    <skill.icon size={20} className={isSelected ? 'text-[#B4552D]' : 'text-[#4A3F33] dark:text-[#A08B6D]'} />
@@ -143,7 +143,7 @@ export default function HackathonMatchmaker() {
            <button 
              onClick={findMatches}
              disabled={selectedSkills.length === 0 || isSearching}
-             className="w-full py-4 bg-gradient-to-r from-[#1E4D3B] to-[#2a5288] dark:from-[#B4552D] dark:to-[#B4552D] text-white rounded-xl font-bold flex items-center justify-center gap-2 hover:shadow-lg transition-all disabled:opacity-50 active:scale-95 mt-6 cursor-pointer"
+             className="w-full py-4 bg-gradient-to-r from-[#1E4D3B] to-[#1E4D3B] dark:from-[#B4552D] dark:to-[#B4552D] text-[#FFF8EC] rounded-xl font-bold flex items-center justify-center gap-2 hover:shadow-lg transition-all disabled:opacity-50 active:scale-95 mt-6 cursor-pointer"
            >
              {isSearching ? <Search size={20} className="animate-pulse" /> : <Search size={20} />}
              {isSearching ? (lang === 'ar' ? 'جاري البحث في قاعدة البيانات...' : 'Scanning database...') : (lang === 'ar' ? 'البحث عن زملاء فريق' : 'Find Teammates')}
@@ -151,8 +151,8 @@ export default function HackathonMatchmaker() {
         </div>
 
         {/* Right Column: Results */}
-        <div className="bg-[#EFE6D2] dark:bg-[#171310]/50 rounded-2xl p-6 border border-[#EADFC6] dark:border-[#2B2118] h-[450px] flex flex-col">
-           <h3 className="text-lg font-bold text-[#1E4D3B] dark:text-white mb-6 flex items-center justify-between">
+        <div className="bg-[#EFE6D2] dark:bg-[#17110C]/50 rounded-2xl p-6 border border-[#E7DCC6] dark:border-[#2B2118] h-[450px] flex flex-col">
+           <h3 className="text-lg font-bold text-[#1E4D3B] dark:text-[#FFF8EC] mb-6 flex items-center justify-between">
              <span>{lang === 'ar' ? 'أفضل المرشحين' : 'Top Candidates'}</span>
              {matches.length > 0 && <span className="text-xs bg-[#1E4D3B]/20 text-[#173B2C] dark:text-[#2E6B4F] px-3 py-1 rounded-full">{matches.length} Found</span>}
            </h3>
@@ -178,19 +178,19 @@ export default function HackathonMatchmaker() {
                    initial={{ opacity: 0, x: 20 }}
                    animate={{ opacity: 1, x: 0 }}
                    transition={{ delay: idx * 0.05 }}
-                   className="bg-white dark:bg-[#2B2118] p-4 rounded-xl border border-[#EADFC6] dark:border-[#3A2F24] flex gap-4 items-center group hover:border-[#B4552D] transition-colors"
+                   className="bg-[#FFFDF7] dark:bg-[#221B14] p-4 rounded-xl border border-[#E7DCC6] dark:border-[#3A2F22] flex gap-4 items-center group hover:border-[#B4552D] transition-colors"
                  >
                    <div className="w-12 h-12 bg-[#F3E6CF] dark:bg-[#1E4D3B]/30 text-[#B4552D] dark:text-[#C99B2F] rounded-full flex items-center justify-center font-bold text-lg shrink-0">
                      {user.name.split(' ').map(n=>n[0]).join('').slice(0,2)}
                    </div>
                    
                    <div className="flex-1 min-w-0">
-                     <h4 className="font-bold text-[#1E4D3B] dark:text-white truncate">{user.name}</h4>
+                     <h4 className="font-bold text-[#1E4D3B] dark:text-[#FFF8EC] truncate">{user.name}</h4>
                      <p className="text-xs text-[#6B5D4F] truncate mb-2">{user.role}</p>
                      <div className="flex flex-wrap gap-1">
                        {user.matchedSkills?.map(s => {
                          const skillName = SKILLS.find(x => x.id === s)?.name || s;
-                         return <span key={s} className="text-[10px] bg-[#EDE3C8] text-[#122E22] dark:bg-[#2B2118]/30 dark:text-[#2E6B4F] px-2 py-0.5 rounded-full flex items-center gap-1"><CheckCircle size={10}/> {skillName}</span>
+                         return <span key={s} className="text-[10px] bg-[#EDE3C8] text-[#122E22] dark:bg-[#221B14]/30 dark:text-[#2E6B4F] px-2 py-0.5 rounded-full flex items-center gap-1"><CheckCircle size={10}/> {skillName}</span>
                        })}
                      </div>
                    </div>
@@ -202,7 +202,7 @@ export default function HackathonMatchmaker() {
                      </div>
                      <button 
                        onClick={() => alert(lang === 'ar' ? `تم إرسال دعوة انضمام إلى ${user.name}` : `Invitation sent to ${user.name}`)}
-                       className="p-2 bg-[#EFE6D2] hover:bg-[#F6EFE3] dark:bg-[#3A2F24] dark:hover:bg-[#B4552D]/20 text-[#4A3F33] hover:text-[#B4552D] dark:text-[#D9B98A] dark:hover:text-[#D9B98A] rounded-lg transition-colors cursor-pointer"
+                       className="p-2 bg-[#EFE6D2] hover:bg-[#F6EFE3] dark:bg-[#3A2F22] dark:hover:bg-[#B4552D]/20 text-[#4A3F33] hover:text-[#B4552D] dark:text-[#D9B98A] dark:hover:text-[#D9B98A] rounded-lg transition-colors cursor-pointer"
                        title="Invite"
                      >
                        <UserPlus size={16} />

@@ -13,7 +13,7 @@ export default function TermsOfService() {
       
       <div className="space-y-6 text-[#D9B98A] leading-relaxed">
         <section>
-          <h2 className="text-xl font-bold text-white mb-3">
+          <h2 className="text-xl font-bold text-[#FFF8EC] mb-3">
             {lang === 'ar' ? '1. القبول' : '1. Acceptance'}
           </h2>
           <p>
@@ -24,7 +24,7 @@ export default function TermsOfService() {
         </section>
 
         <section>
-          <h2 className="text-xl font-bold text-white mb-3">
+          <h2 className="text-xl font-bold text-[#FFF8EC] mb-3">
             {lang === 'ar' ? '2. السلوك' : '2. Conduct'}
           </h2>
           <p>
@@ -35,7 +35,7 @@ export default function TermsOfService() {
         </section>
 
         <section>
-          <h2 className="text-xl font-bold text-white mb-3">
+          <h2 className="text-xl font-bold text-[#FFF8EC] mb-3">
             {lang === 'ar' ? '3. الحسابات' : '3. Accounts'}
           </h2>
           <p>

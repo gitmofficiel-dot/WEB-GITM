@@ -21,7 +21,7 @@ function SourceImage({ src, title, fallback, kind }) {
   return (
     <div className="relative aspect-video w-full overflow-hidden bg-gradient-to-br from-[#B4552D]/15 via-[#B4552D]/15 to-[#B4552D]/20 dark:from-[#1E1710]/60 dark:via-[#2B2118] dark:to-[#1E1710]/50">
       {!loaded && !failed && src && (
-        <div className="absolute inset-0 animate-pulse bg-[#EADFC6] dark:bg-[#2B2118]" />
+        <div className="absolute inset-0 animate-pulse bg-[#E7DCC6] dark:bg-[#221B14]" />
       )}
       {src && !failed ? (
         <img
@@ -37,7 +37,7 @@ function SourceImage({ src, title, fallback, kind }) {
         />
       ) : (
         <div className="w-full h-full flex flex-col items-center justify-center gap-1.5 text-[#7E3A1E] dark:text-[#C9A86A]" title={fallback}>
-          <div className="w-12 h-12 rounded-2xl bg-white/85 dark:bg-[#171310]/80 flex items-center justify-center shadow-sm border border-[#E4D5B0]/70 dark:border-[#B4552D]/30">
+          <div className="w-12 h-12 rounded-2xl bg-[#FFFDF7]/85 dark:bg-[#17110C]/80 flex items-center justify-center shadow-sm border border-[#E4D5B0]/70 dark:border-[#B4552D]/30">
             <Icon size={26} />
           </div>
         </div>
@@ -96,11 +96,11 @@ export default function AutomaticContent({ kind }) {
 
   return (
     <section
-      className="mb-10 md:mb-14 rounded-2xl md:rounded-3xl border border-[#E4D5B0] dark:border-[#3A2F24] bg-white/80 dark:bg-[#171310]/70 p-4 md:p-7"
+      className="mb-10 md:mb-14 rounded-2xl md:rounded-3xl border border-[#E4D5B0] dark:border-[#3A2F22] bg-[#FFFDF7]/80 dark:bg-[#17110C]/70 p-4 md:p-7"
       dir={lang === 'ar' ? 'rtl' : 'ltr'}
       aria-label={heading}
     >
-      <h2 className="text-xl md:text-2xl font-bold text-[#171310] dark:text-white mb-1.5">{heading}</h2>
+      <h2 className="text-xl md:text-2xl font-bold text-[#17110C] dark:text-[#FFF8EC] mb-1.5">{heading}</h2>
       <p className="text-xs sm:text-sm text-[#4A3F33] dark:text-[#D9B98A] mb-4 leading-relaxed">{t.intro}</p>
 
       {/* Scope Tabs (Equal width on mobile) + Search */}
@@ -114,8 +114,8 @@ export default function AutomaticContent({ kind }) {
               onClick={() => { setScope(value); setLimit(9); setQuery(''); }}
               className={`min-h-[44px] px-4 md:px-5 py-2 rounded-xl text-sm font-bold transition-colors ${
                 scope === value
-                  ? 'bg-[#9A4524] text-white shadow-sm'
-                  : 'bg-[#EFE6D2] dark:bg-[#2B2118] text-[#3A2F24] dark:text-[#EADFC6] hover:bg-[#EADFC6] dark:hover:bg-[#3A2F24]'
+                  ? 'bg-[#8F3E1E] text-[#FFF8EC] shadow-sm'
+                  : 'bg-[#EFE6D2] dark:bg-[#221B14] text-[#3A2F22] dark:text-[#E7DCC6] hover:bg-[#E7DCC6] dark:hover:bg-[#3A2F22]'
               }`}
             >
               {t[value]}
@@ -128,7 +128,7 @@ export default function AutomaticContent({ kind }) {
           placeholder={t.search}
           value={query}
           onChange={event => { setQuery(event.target.value); setLimit(9); }}
-          className="min-w-0 w-full sm:w-auto sm:flex-1 sm:basis-56 min-h-[48px] sm:min-h-[44px] px-4 py-2 rounded-xl border border-[#EADFC6] dark:border-[#4A3F33] bg-white dark:bg-[#2B2118] text-[#171310] dark:text-white text-base sm:text-sm placeholder:text-[#6B5D4F] focus:outline-none focus:ring-2 focus:ring-[#B4552D]/40"
+          className="min-w-0 w-full sm:w-auto sm:flex-1 sm:basis-56 min-h-[48px] sm:min-h-[44px] px-4 py-2 rounded-xl border border-[#E7DCC6] dark:border-[#4A3F33] bg-[#FFFDF7] dark:bg-[#221B14] text-[#17110C] dark:text-[#FFF8EC] text-base sm:text-sm placeholder:text-[#6B5D4F] focus:outline-none focus:ring-2 focus:ring-[#B4552D]/40"
         />
       </div>
 
@@ -143,8 +143,8 @@ export default function AutomaticContent({ kind }) {
               onClick={() => { setTopic(value); setLimit(9); }}
               className={`min-h-[44px] px-4 py-2 rounded-full text-xs sm:text-sm font-bold border whitespace-nowrap transition-colors ${
                 topic === value
-                  ? 'bg-[#9A4524] text-white border-[#9A4524] shadow-sm'
-                  : 'bg-[#EFE6D2] dark:bg-[#2B2118] text-[#3A2F24] dark:text-[#EADFC6] border-[#EADFC6] dark:border-[#3A2F24]'
+                  ? 'bg-[#8F3E1E] text-[#FFF8EC] border-[#8F3E1E] shadow-sm'
+                  : 'bg-[#EFE6D2] dark:bg-[#221B14] text-[#3A2F22] dark:text-[#E7DCC6] border-[#E7DCC6] dark:border-[#3A2F22]'
               }`}
             >
               {value === 'all' ? (lang === 'ar' ? 'الكل' : lang === 'fr' ? 'Tout' : 'All') : (topicLabels[lang] || topicLabels.en)[value]}
@@ -164,7 +164,7 @@ export default function AutomaticContent({ kind }) {
           <span>{t.error}</span>
           <button
             type="button"
-            className="min-h-[44px] sm:min-h-0 px-3 py-1 rounded-lg bg-[#EAD9A8]/70 dark:bg-[#2B2118]/60 underline font-bold"
+            className="min-h-[44px] sm:min-h-0 px-3 py-1 rounded-lg bg-[#EAD9A8]/70 dark:bg-[#221B14]/60 underline font-bold"
             onClick={() => setAttempt(value => value + 1)}
           >
             {t.retry}
@@ -176,13 +176,13 @@ export default function AutomaticContent({ kind }) {
       {!current || state.loading ? (
         <div role="status" aria-label={t.loading} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
           {[1, 2, 3].map(n => (
-            <div key={n} className="rounded-2xl overflow-hidden bg-white dark:bg-[#2B2118] border border-[#EADFC6] dark:border-[#3A2F24] animate-pulse">
-              <div className="aspect-video w-full bg-[#EADFC6] dark:bg-[#3A2F24]" />
+            <div key={n} className="rounded-2xl overflow-hidden bg-[#FFFDF7] dark:bg-[#221B14] border border-[#E7DCC6] dark:border-[#3A2F22] animate-pulse">
+              <div className="aspect-video w-full bg-[#E7DCC6] dark:bg-[#3A2F22]" />
               <div className="p-4 space-y-3">
-                <div className="h-5 w-20 bg-[#EADFC6] dark:bg-[#3A2F24] rounded-full" />
-                <div className="h-4 w-1/2 bg-[#EADFC6] dark:bg-[#3A2F24] rounded" />
-                <div className="h-5 w-4/5 bg-[#EADFC6] dark:bg-[#3A2F24] rounded" />
-                <div className="h-4 w-full bg-[#EADFC6] dark:bg-[#3A2F24] rounded" />
+                <div className="h-5 w-20 bg-[#E7DCC6] dark:bg-[#3A2F22] rounded-full" />
+                <div className="h-4 w-1/2 bg-[#E7DCC6] dark:bg-[#3A2F22] rounded" />
+                <div className="h-5 w-4/5 bg-[#E7DCC6] dark:bg-[#3A2F22] rounded" />
+                <div className="h-4 w-full bg-[#E7DCC6] dark:bg-[#3A2F22] rounded" />
               </div>
             </div>
           ))}
@@ -196,13 +196,13 @@ export default function AutomaticContent({ kind }) {
           )}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
             {items.slice(0, limit).map(item => (
-              <article key={item.id} className="rounded-2xl overflow-hidden bg-white dark:bg-[#2B2118] border border-[#EADFC6] dark:border-[#3A2F24] flex flex-col shadow-sm hover:shadow-md transition-shadow">
+              <article key={item.id} className="rounded-2xl overflow-hidden bg-[#FFFDF7] dark:bg-[#221B14] border border-[#E7DCC6] dark:border-[#3A2F22] flex flex-col shadow-sm hover:shadow-md transition-shadow">
                 <SourceImage key={item.image} src={item.image} title={item.title} fallback={t.image} kind={kind} />
                 <div className="p-4 md:p-5 flex flex-col flex-1 gap-2.5">
                   {/* Topic Badge on its own row */}
                   {kind === 'news' && item.topic && (
                     <div>
-                      <span className="inline-block rounded-full bg-[#F6EFE3] dark:bg-[#2B2118]/40 text-[#7E3A1E] dark:text-[#C9A86A] px-3 py-1 text-xs font-bold">
+                      <span className="inline-block rounded-full bg-[#F6EFE3] dark:bg-[#221B14]/40 text-[#7E3A1E] dark:text-[#C9A86A] px-3 py-1 text-xs font-bold">
                         {(topicLabels[lang] || topicLabels.en)[item.topic]}
                       </span>
                     </div>
@@ -223,7 +223,7 @@ export default function AutomaticContent({ kind }) {
                   </p>
 
                   {/* Single Clean Title */}
-                  <h3 className="text-base md:text-lg font-bold text-[#171310] dark:text-white leading-snug break-words" dir="auto">
+                  <h3 className="text-base md:text-lg font-bold text-[#17110C] dark:text-[#FFF8EC] leading-snug break-words" dir="auto">
                     {item.title}
                   </h3>
 
@@ -260,7 +260,7 @@ export default function AutomaticContent({ kind }) {
           {items.length > limit && (
             <button
               type="button"
-              className="w-full sm:w-auto min-h-[48px] sm:min-h-[44px] block mx-auto mt-6 px-6 py-2.5 rounded-xl bg-[#9A4524] hover:bg-[#7E3A1E] text-white font-bold text-sm transition-colors"
+              className="w-full sm:w-auto min-h-[48px] sm:min-h-[44px] block mx-auto mt-6 px-6 py-2.5 rounded-xl bg-[#8F3E1E] hover:bg-[#7E3A1E] text-[#FFF8EC] font-bold text-sm transition-colors"
               onClick={() => setLimit(value => value + 9)}
             >
               {t.more}

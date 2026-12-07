@@ -62,7 +62,7 @@ const Archive = () => {
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <h2 className="text-3xl md:text-4xl font-extrabold text-[#171310] dark:text-white font-sans font-bold tracking-tight tracking-wide mb-4 uppercase">
+          <h2 className="text-3xl md:text-4xl font-extrabold text-[#17110C] dark:text-[#FFF8EC] font-sans font-bold tracking-tight tracking-wide mb-4 uppercase">
             {t('archive.title')}
           </h2>
           <div className="w-20 h-1 bg-gradient-to-r from-[#2E6B4F] to-[#C99B2F] mx-auto mb-4"></div>
@@ -79,21 +79,21 @@ const Archive = () => {
             return (
               <div 
                 key={idx}
-                className="group relative rounded-2xl glass border border-[#C9A86A] dark:border-white/5 overflow-hidden flex flex-col justify-between hover:scale-[1.02] hover:border-[#1E4D3B]/30 transition-all duration-500 hover:shadow-lg dark:hover:shadow-glow-emerald"
+                className="group relative rounded-2xl glass border border-[#C9A86A] dark:border-[#FFFDF7]/5 overflow-hidden flex flex-col justify-between hover:scale-[1.02] hover:border-[#1E4D3B]/30 transition-all duration-500 hover:shadow-lg dark:hover:shadow-glow-emerald"
               >
                 {/* Visual Backdrop (Abstract Technology Illustration instead of empty image) */}
-                <div className={`h-48 bg-gradient-to-br ${item.color} relative flex items-center justify-center border-b border-[#C9A86A] dark:border-white/5`}>
+                <div className={`h-48 bg-gradient-to-br ${item.color} relative flex items-center justify-center border-b border-[#C9A86A] dark:border-[#FFFDF7]/5`}>
                   
                   {/* Technology Overlay Grid */}
-                  <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-white/10 dark:from-white/2 to-transparent opacity-40"></div>
+                  <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[#FFFDF7]/10 dark:from-[#FFFDF7]/2 to-transparent opacity-40"></div>
                   
                   {/* Central Icon Illustration */}
-                  <div className="p-4 rounded-full bg-white/ dark:bg-[#171310]/ dark:bg-black/60 border border-white/10 group-hover:scale-110 transition-transform duration-500">
+                  <div className="p-4 rounded-full bg-[#FFFDF7]/ dark:bg-[#17110C]/ dark:bg-[#17110C]/60 border border-[#FFFDF7]/10 group-hover:scale-110 transition-transform duration-500">
                     <ItemIcon className="w-10 h-10 text-[#2E6B4F] group-hover:animate-float" />
                   </div>
 
                   {/* Top-Right Badge */}
-                  <span className="absolute top-3 right-3 px-2 py-0.5 rounded bg-black/60 border border-white/10 text-[9px] font-bold text-[#2E6B4F] uppercase tracking-widest font-sans font-bold tracking-tight">
+                  <span className="absolute top-3 right-3 px-2 py-0.5 rounded bg-[#17110C]/60 border border-[#FFFDF7]/10 text-[9px] font-bold text-[#2E6B4F] uppercase tracking-widest font-sans font-bold tracking-tight">
                     {item.badge}
                   </span>
 
@@ -105,14 +105,14 @@ const Archive = () => {
 
                 {/* Text Content */}
                 <div className="p-6 text-right rtl:text-right ltr:text-left">
-                  <h3 className="text-base md:text-lg font-bold text-[#1E4D3B] dark:text-white mb-2 group-hover:text-[#173B2C] dark:group-hover:text-[#2E6B4F] transition-colors">
+                  <h3 className="text-base md:text-lg font-bold text-[#1E4D3B] dark:text-[#FFF8EC] mb-2 group-hover:text-[#173B2C] dark:group-hover:text-[#2E6B4F] transition-colors">
                     {item.title}
                   </h3>
                   <p className="text-xs md:text-sm text-[#4A3F33] dark:text-cyber-muted leading-relaxed mb-4">
                     {item.desc}
                   </p>
 
-                  <div className="flex justify-end pt-2 border-t border-[#E4D5B0] dark:border-white/5">
+                  <div className="flex justify-end pt-2 border-t border-[#E4D5B0] dark:border-[#FFFDF7]/5">
                     <button className="text-[10px] font-bold uppercase tracking-wider text-[#6B5D4F] dark:text-cyber-muted hover:text-[#173B2C] dark:hover:text-[#2E6B4F] transition-colors flex items-center space-x-1 rtl:space-x-reverse">
                       <Eye size={12} />
                       <span>{lang === 'ar' ? 'عرض السجل الفني' : 'View Technical Record'}</span>

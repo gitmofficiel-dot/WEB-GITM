@@ -81,7 +81,7 @@ const QuizEngine = ({ questions = [], onComplete, onFail, lang = 'en' }) => {
           ) : (
             <AlertTriangle className="w-20 h-20 text-[#B4552D] mb-4" />
           )}
-          <h2 className="text-3xl font-bold dark:text-white text-[#171310]">
+          <h2 className="text-3xl font-bold dark:text-[#FFF8EC] text-[#17110C]">
             {passed ? t.passed : t.failed}
           </h2>
           <p className="text-xl dark:text-[#D9B98A] text-[#4A3F33]">
@@ -90,7 +90,7 @@ const QuizEngine = ({ questions = [], onComplete, onFail, lang = 'en' }) => {
           {!passed && (
             <button 
               onClick={handleRetry}
-              className="mt-6 flex items-center px-6 py-3 bg-[#173B2C] text-white rounded-lg hover:bg-[#122E22] transition-colors btn-primary"
+              className="mt-6 flex items-center px-6 py-3 bg-[#173B2C] text-[#FFF8EC] rounded-lg hover:bg-[#122E22] transition-colors btn-primary"
             >
               <RefreshCw className={`w-5 h-5 ${isRtl ? 'ml-2' : 'mr-2'}`} />
               {t.retry}
@@ -111,7 +111,7 @@ const QuizEngine = ({ questions = [], onComplete, onFail, lang = 'en' }) => {
           <span>{t.question} {currentQuestionIndex + 1} {t.of} {questions.length}</span>
           <span>{Math.round(progress)}%</span>
         </div>
-        <div className="w-full h-2 bg-[#EADFC6] dark:bg-[#3A2F24] rounded-full overflow-hidden quiz-progress">
+        <div className="w-full h-2 bg-[#E7DCC6] dark:bg-[#3A2F22] rounded-full overflow-hidden quiz-progress">
           <motion.div 
             className="h-full bg-[#1E4D3B] quiz-progress-bar"
             initial={{ width: 0 }}
@@ -128,9 +128,9 @@ const QuizEngine = ({ questions = [], onComplete, onFail, lang = 'en' }) => {
           animate={{ opacity: 1, x: 0 }}
           exit={{ opacity: 0, x: isRtl ? 20 : -20 }}
           transition={{ duration: 0.2 }}
-          className="glass-card p-6 md:p-8 rounded-2xl dark:bg-[#2B2118]/50 bg-white/50 backdrop-blur-md shadow-xl border border-[#EADFC6]/50 dark:border-[#3A2F24]/50"
+          className="glass-card p-6 md:p-8 rounded-2xl dark:bg-[#221B14]/50 bg-[#FFFDF7]/50 backdrop-blur-md shadow-xl border border-[#E7DCC6]/50 dark:border-[#3A2F22]/50"
         >
-          <h3 className="text-xl md:text-2xl font-semibold dark:text-white text-[#171310] mb-6">
+          <h3 className="text-xl md:text-2xl font-semibold dark:text-[#FFF8EC] text-[#17110C] mb-6">
             {currentQuestion?.question}
           </h3>
 
@@ -143,7 +143,7 @@ const QuizEngine = ({ questions = [], onComplete, onFail, lang = 'en' }) => {
                   className={`flex items-center p-4 rounded-xl cursor-pointer transition-all duration-200 border
                     ${isSelected 
                       ? 'border-[#1E4D3B] bg-[#F6EFE3] dark:bg-[#1E4D3B]/10 dark:border-[#1E4D3B]/50' 
-                      : 'border-[#EADFC6] dark:border-[#3A2F24] hover:border-[#7A9B7E] dark:hover:border-[#1E4D3B]/30 hover:bg-[#F6EFE3] dark:hover:bg-[#2B2118]/50'
+                      : 'border-[#E7DCC6] dark:border-[#3A2F22] hover:border-[#7A9B7E] dark:hover:border-[#1E4D3B]/30 hover:bg-[#F6EFE3] dark:hover:bg-[#2B2118]/50'
                     }`}
                 >
                   <input
@@ -159,20 +159,20 @@ const QuizEngine = ({ questions = [], onComplete, onFail, lang = 'en' }) => {
                   >
                     {isSelected && <motion.div layoutId="radio" className="w-3 h-3 rounded-full bg-[#1E4D3B]" />}
                   </div>
-                  <span className="text-lg dark:text-[#EADFC6] text-[#3A2F24]">{option}</span>
+                  <span className="text-lg dark:text-[#E7DCC6] text-[#3A2F22]">{option}</span>
                 </label>
               );
             })}
           </div>
 
-          <div className="flex justify-between mt-8 pt-6 border-t border-[#EADFC6] dark:border-[#3A2F24]">
+          <div className="flex justify-between mt-8 pt-6 border-t border-[#E7DCC6] dark:border-[#3A2F22]">
             <button
               onClick={handlePrev}
               disabled={currentQuestionIndex === 0}
               className={`flex items-center px-4 py-2 rounded-lg font-medium transition-colors
                 ${currentQuestionIndex === 0 
                   ? 'text-[#A08B6D] dark:text-[#4A3F33] cursor-not-allowed' 
-                  : 'text-[#3A2F24] dark:text-[#D9B98A] hover:bg-[#EFE6D2] dark:hover:bg-[#2B2118]'}`}
+                  : 'text-[#3A2F22] dark:text-[#D9B98A] hover:bg-[#EFE6D2] dark:hover:bg-[#2B2118]'}`}
             >
               {isRtl ? <ChevronRight className="w-5 h-5 ml-1" /> : <ChevronLeft className="w-5 h-5 mr-1" />}
               {t.prev}
@@ -183,8 +183,8 @@ const QuizEngine = ({ questions = [], onComplete, onFail, lang = 'en' }) => {
               disabled={selectedAnswers[currentQuestionIndex] === undefined}
               className={`flex items-center px-6 py-2 rounded-lg font-medium transition-all
                 ${selectedAnswers[currentQuestionIndex] === undefined
-                  ? 'bg-[#D9B98A] dark:bg-[#3A2F24] text-[#6B5D4F] dark:text-[#A08B6D] cursor-not-allowed'
-                  : 'bg-[#173B2C] hover:bg-[#122E22] text-white shadow-lg shadow-[#1E4D3B]/30'}`}
+                  ? 'bg-[#D9B98A] dark:bg-[#3A2F22] text-[#6B5D4F] dark:text-[#A08B6D] cursor-not-allowed'
+                  : 'bg-[#173B2C] hover:bg-[#122E22] text-[#FFF8EC] shadow-lg shadow-[#1E4D3B]/30'}`}
             >
               {currentQuestionIndex === questions.length - 1 ? t.submit : t.next}
               {isRtl ? <ChevronLeft className="w-5 h-5 mr-1" /> : <ChevronRight className="w-5 h-5 ml-1" />}

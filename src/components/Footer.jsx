@@ -44,14 +44,14 @@ export default function Footer() {
           {/* Brand & About */}
           <div className="space-y-4 md:space-y-6">
             <div className="flex items-center gap-3">
-              <span className="inline-flex items-center justify-center bg-white rounded-xl p-1.5 shadow-sm shrink-0">
+              <span className="inline-flex items-center justify-center bg-[#FFFDF7] rounded-xl p-1.5 shadow-sm shrink-0">
                 <img
                   src="/gitm-logo.png"
                   alt="GITM Logo"
                   className="w-9 h-9 md:w-10 md:h-10 object-contain"
                 />
               </span>
-              <h2 className="font-sans font-bold text-2xl text-white tracking-wider">GITM</h2>
+              <h2 className="font-sans font-bold text-2xl text-[#FFF8EC] tracking-wider">GITM</h2>
             </div>
             <p className="text-[#D9B98A] leading-relaxed text-sm">
               {lang === 'ar'
@@ -65,7 +65,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="YouTube"
-                className="w-11 h-11 md:w-10 md:h-10 rounded-full bg-[#2B2118] flex items-center justify-center text-[#EADFC6] hover:bg-[#B4552D] hover:text-white transition-all shadow-lg hover:shadow-[#B4552D]/50 hover:-translate-y-1 active:scale-95"
+                className="w-11 h-11 md:w-10 md:h-10 rounded-full bg-[#2B2118] flex items-center justify-center text-[#E7DCC6] hover:bg-[#B4552D] hover:text-[#FFF8EC] transition-all shadow-lg hover:shadow-[#B4552D]/50 hover:-translate-y-1 active:scale-95"
               >
                 <Youtube size={20} />
               </a>
@@ -74,7 +74,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="X"
-                className="w-11 h-11 md:w-10 md:h-10 rounded-full bg-[#2B2118] flex items-center justify-center text-[#EADFC6] hover:bg-black hover:text-white transition-all shadow-lg hover:shadow-white/20 hover:-translate-y-1 border border-transparent hover:border-[#3A2F24] active:scale-95"
+                className="w-11 h-11 md:w-10 md:h-10 rounded-full bg-[#2B2118] flex items-center justify-center text-[#E7DCC6] hover:bg-[#17110C] hover:text-[#FFF8EC] transition-all shadow-lg hover:shadow-[#FFFDF7]/20 hover:-translate-y-1 border border-transparent hover:border-[#3A2F22] active:scale-95"
               >
                 <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" className="w-5 h-5">
                   <g>
@@ -87,7 +87,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Facebook"
-                className="w-11 h-11 md:w-10 md:h-10 rounded-full bg-[#2B2118] flex items-center justify-center text-[#EADFC6] hover:bg-[#B4552D] hover:text-white transition-all shadow-lg hover:shadow-[#B4552D]/50 hover:-translate-y-1 active:scale-95"
+                className="w-11 h-11 md:w-10 md:h-10 rounded-full bg-[#2B2118] flex items-center justify-center text-[#E7DCC6] hover:bg-[#B4552D] hover:text-[#FFF8EC] transition-all shadow-lg hover:shadow-[#B4552D]/50 hover:-translate-y-1 active:scale-95"
               >
                 <Facebook size={20} />
               </a>
@@ -96,7 +96,7 @@ export default function Footer() {
 
           {/* Quick Links */}
           <div>
-            <h3 className="text-white font-bold text-lg mb-3 md:mb-6 border-b border-[#3A2F24] pb-2 inline-block">
+            <h3 className="text-[#FFF8EC] font-bold text-lg mb-3 md:mb-6 border-b border-[#3A2F22] pb-2 inline-block">
               {lang === 'ar' ? 'روابط سريعة' : lang === 'fr' ? 'Liens rapides' : 'Quick Links'}
             </h3>
             <ul className="grid grid-cols-2 sm:grid-cols-1 gap-x-4 gap-y-0 md:space-y-2.5">
@@ -123,7 +123,7 @@ export default function Footer() {
 
           {/* Contact Info */}
           <div>
-            <h3 className="text-white font-bold text-lg mb-3 md:mb-6 border-b border-[#3A2F24] pb-2 inline-block">
+            <h3 className="text-[#FFF8EC] font-bold text-lg mb-3 md:mb-6 border-b border-[#3A2F22] pb-2 inline-block">
               {lang === 'ar' ? 'تواصل معنا' : lang === 'fr' ? 'Contactez-nous' : 'Contact Us'}
             </h3>
             <ul className="space-y-3.5">
@@ -144,7 +144,7 @@ export default function Footer() {
 
           {/* Newsletter */}
           <div>
-            <h3 className="text-white font-bold text-lg mb-3 md:mb-6 border-b border-[#3A2F24] pb-2 inline-block">
+            <h3 className="text-[#FFF8EC] font-bold text-lg mb-3 md:mb-6 border-b border-[#3A2F22] pb-2 inline-block">
               {lang === 'ar' ? 'النشرة البريدية' : lang === 'fr' ? "Lettre d'information" : 'Newsletter'}
             </h3>
             <p className="text-[#D9B98A] text-sm mb-4">
@@ -156,13 +156,13 @@ export default function Footer() {
                 placeholder={lang === 'ar' ? 'بريدك الإلكتروني' : lang === 'fr' ? 'Votre e-mail' : 'Your email'}
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full min-h-[48px] md:min-h-0 bg-[#2B2118]/80 border border-[#3A2F24] rounded-xl md:rounded-lg py-2.5 px-4 text-white text-base md:text-sm focus:outline-none focus:border-gitm-gold transition-colors placeholder:text-[#A08B6D]"
+                className="w-full min-h-[48px] md:min-h-0 bg-[#2B2118]/80 border border-[#3A2F22] rounded-xl md:rounded-lg py-2.5 px-4 text-[#FFF8EC] text-base md:text-sm focus:outline-none focus:border-gitm-gold transition-colors placeholder:text-[#A08B6D]"
                 required
               />
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full sm:w-auto min-h-[48px] sm:min-h-0 sm:absolute sm:right-1 sm:rtl:right-auto sm:rtl:left-1 sm:top-1 sm:bottom-1 bg-[#B4552D] hover:bg-[#8A3E20] text-white px-4 rounded-xl sm:rounded-md font-bold text-sm sm:text-xs transition-colors disabled:opacity-50"
+                className="w-full sm:w-auto min-h-[48px] sm:min-h-0 sm:absolute sm:right-1 sm:rtl:right-auto sm:rtl:left-1 sm:top-1 sm:bottom-1 bg-[#B4552D] hover:bg-[#8A3E20] text-[#FFF8EC] px-4 rounded-xl sm:rounded-md font-bold text-sm sm:text-xs transition-colors disabled:opacity-50"
               >
                 {isSubmitting ? '...' : (lang === 'ar' ? 'اشترك' : lang === 'fr' ? "S'abonner" : 'Subscribe')}
               </button>
@@ -176,21 +176,21 @@ export default function Footer() {
           {/* Row 1: Brand & Compact Socials */}
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-1.5">
-              <span className="inline-flex items-center justify-center bg-white rounded-md p-0.5 shadow-sm shrink-0">
+              <span className="inline-flex items-center justify-center bg-[#FFFDF7] rounded-md p-0.5 shadow-sm shrink-0">
                 <img src="/gitm-logo.png" alt="GITM Logo" className="w-5 h-5 object-contain" />
               </span>
-              <span className="font-sans font-bold text-sm text-white tracking-wider">GITM</span>
+              <span className="font-sans font-bold text-sm text-[#FFF8EC] tracking-wider">GITM</span>
             </div>
             <div className="flex items-center gap-1.5">
-              <a href="https://www.youtube.com/@GIT-MAROC" target="_blank" rel="noopener noreferrer" aria-label="YouTube" className="w-7 h-7 rounded-full bg-[#2B2118] flex items-center justify-center text-[#EADFC6] hover:text-white">
+              <a href="https://www.youtube.com/@GIT-MAROC" target="_blank" rel="noopener noreferrer" aria-label="YouTube" className="w-7 h-7 rounded-full bg-[#2B2118] flex items-center justify-center text-[#E7DCC6] hover:text-[#FFF8EC]">
                 <Youtube size={14} />
               </a>
-              <a href="https://x.com/GITMAROC" target="_blank" rel="noopener noreferrer" aria-label="X" className="w-7 h-7 rounded-full bg-[#2B2118] flex items-center justify-center text-[#EADFC6] hover:text-white">
+              <a href="https://x.com/GITMAROC" target="_blank" rel="noopener noreferrer" aria-label="X" className="w-7 h-7 rounded-full bg-[#2B2118] flex items-center justify-center text-[#E7DCC6] hover:text-[#FFF8EC]">
                 <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" className="w-3 h-3">
                   <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.008 5.936H5.045z" />
                 </svg>
               </a>
-              <a href="https://www.facebook.com/share/1EMk6JsB4H/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="w-7 h-7 rounded-full bg-[#2B2118] flex items-center justify-center text-[#EADFC6] hover:text-white">
+              <a href="https://www.facebook.com/share/1EMk6JsB4H/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="w-7 h-7 rounded-full bg-[#2B2118] flex items-center justify-center text-[#E7DCC6] hover:text-[#FFF8EC]">
                 <Facebook size={14} />
               </a>
             </div>
@@ -198,13 +198,13 @@ export default function Footer() {
 
           {/* Row 2: Accessible Expandable Controls for Contact & Newsletter */}
           <div className="grid grid-cols-2 gap-2">
-            <div className="rounded-xl border border-[#2B2118] bg-[#171310]/60 overflow-hidden">
+            <div className="rounded-xl border border-[#2B2118] bg-[#17110C]/60 overflow-hidden">
               <button
                 type="button"
                 aria-expanded={expandedSection === 'contact'}
                 aria-controls="mobile-contact-details"
                 onClick={() => setExpandedSection(prev => prev === 'contact' ? null : 'contact')}
-                className="w-full min-h-[34px] px-2.5 py-1 flex items-center justify-between text-xs font-semibold text-[#EADFC6] hover:text-gitm-gold"
+                className="w-full min-h-[34px] px-2.5 py-1 flex items-center justify-between text-xs font-semibold text-[#E7DCC6] hover:text-gitm-gold"
               >
                 <span className="flex items-center gap-1.5 truncate">
                   <MapPin size={13} className="text-gitm-gold shrink-0" />
@@ -214,13 +214,13 @@ export default function Footer() {
               </button>
             </div>
 
-            <div className="rounded-xl border border-[#2B2118] bg-[#171310]/60 overflow-hidden">
+            <div className="rounded-xl border border-[#2B2118] bg-[#17110C]/60 overflow-hidden">
               <button
                 type="button"
                 aria-expanded={expandedSection === 'newsletter'}
                 aria-controls="mobile-newsletter-details"
                 onClick={() => setExpandedSection(prev => prev === 'newsletter' ? null : 'newsletter')}
-                className="w-full min-h-[34px] px-2.5 py-1 flex items-center justify-between text-xs font-semibold text-[#EADFC6] hover:text-gitm-gold"
+                className="w-full min-h-[34px] px-2.5 py-1 flex items-center justify-between text-xs font-semibold text-[#E7DCC6] hover:text-gitm-gold"
               >
                 <span className="flex items-center gap-1.5 truncate">
                   <Mail size={13} className="text-gitm-gold shrink-0" />
@@ -233,7 +233,7 @@ export default function Footer() {
 
           {/* Expanded Content Drawers */}
           {expandedSection === 'contact' && (
-            <div id="mobile-contact-details" className="p-2.5 bg-[#171310]/90 rounded-xl border border-[#2B2118] space-y-1.5 text-xs text-[#D9B98A]">
+            <div id="mobile-contact-details" className="p-2.5 bg-[#17110C]/90 rounded-xl border border-[#2B2118] space-y-1.5 text-xs text-[#D9B98A]">
               <p className="flex items-center gap-2">
                 <MapPin size={13} className="text-gitm-gold shrink-0" />
                 <span>{lang === 'fr' ? "Laboratoire d'innovation GITM, OUED ZEM, Maroc" : lang === 'ar' ? 'مختبر الابتكار GITM، وادي زم، المغرب' : 'GITM Innovation Lab, OUED ZEM, Morocco'}</span>
@@ -250,19 +250,19 @@ export default function Footer() {
           )}
 
           {expandedSection === 'newsletter' && (
-            <form id="mobile-newsletter-details" onSubmit={handleSubscribe} className="p-2.5 bg-[#171310]/90 rounded-xl border border-[#2B2118] space-y-1.5">
+            <form id="mobile-newsletter-details" onSubmit={handleSubscribe} className="p-2.5 bg-[#17110C]/90 rounded-xl border border-[#2B2118] space-y-1.5">
               <input
                 type="email"
                 placeholder={lang === 'ar' ? 'بريدك الإلكتروني' : lang === 'fr' ? 'Votre e-mail' : 'Your email'}
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full min-h-[38px] bg-[#2B2118] border border-[#3A2F24] rounded-lg py-1 px-3 text-white text-xs focus:outline-none focus:border-gitm-gold"
+                className="w-full min-h-[38px] bg-[#2B2118] border border-[#3A2F22] rounded-lg py-1 px-3 text-[#FFF8EC] text-xs focus:outline-none focus:border-gitm-gold"
                 required
               />
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full min-h-[36px] bg-[#B4552D] hover:bg-[#8A3E20] text-white px-3 rounded-lg font-bold text-xs transition-colors disabled:opacity-50"
+                className="w-full min-h-[36px] bg-[#B4552D] hover:bg-[#8A3E20] text-[#FFF8EC] px-3 rounded-lg font-bold text-xs transition-colors disabled:opacity-50"
               >
                 {isSubmitting ? '...' : (lang === 'ar' ? 'اشترك في النشرة' : lang === 'fr' ? "S'abonner" : 'Subscribe')}
               </button>

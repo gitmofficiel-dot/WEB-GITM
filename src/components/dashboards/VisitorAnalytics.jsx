@@ -59,8 +59,8 @@ export default function VisitorAnalytics() {
   const CustomTooltip = ({ active, payload, label }) => {
     if (active && payload && payload.length) {
       return (
-        <div className="bg-[#181825] border border-[#3A2F24] p-3 rounded-xl shadow-xl">
-          <p className="text-white font-bold text-xs sm:text-sm mb-1.5">{label}</p>
+        <div className="bg-[#17110C] border border-[#3A2F22] p-3 rounded-xl shadow-xl">
+          <p className="text-[#FFF8EC] font-bold text-xs sm:text-sm mb-1.5">{label}</p>
           {payload.map((entry, index) => (
             <p key={index} style={{ color: entry.color }} className="text-xs sm:text-sm font-medium">
               {entry.name}: {entry.value}
@@ -76,7 +76,7 @@ export default function VisitorAnalytics() {
     <div className="space-y-5 md:space-y-6 w-full min-w-0">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 md:gap-4">
         <div className="min-w-0">
-          <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-[#1E4D3B] dark:text-white flex items-center gap-2">
+          <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-[#1E4D3B] dark:text-[#FFF8EC] flex items-center gap-2">
             <Activity className="text-[#B4552D] shrink-0" size={22} />
             <span>{lang === 'ar' ? 'ملخص بيانات المنصة' : 'Platform Data Snapshot'}</span>
           </h3>
@@ -101,15 +101,15 @@ export default function VisitorAnalytics() {
             variants={cardVariants}
             initial="hidden"
             animate="visible"
-            className="glass-card p-4 sm:p-5 rounded-2xl border border-[#EADFC6]/70 dark:border-[#2B2118] relative overflow-hidden"
+            className="glass-card p-4 sm:p-5 rounded-2xl border border-[#E7DCC6]/70 dark:border-[#2B2118] relative overflow-hidden"
           >
             <div className="flex justify-between items-start mb-3">
-              <div className={`p-2.5 rounded-xl bg-gradient-to-br ${kpi.color} text-white`}>
+              <div className={`p-2.5 rounded-xl bg-gradient-to-br ${kpi.color} text-[#FFF8EC]`}>
                 <kpi.icon size={20} />
               </div>
             </div>
             <div>
-              <p className="text-2xl sm:text-3xl font-bold text-[#1E4D3B] dark:text-white mb-1">
+              <p className="text-2xl sm:text-3xl font-bold text-[#1E4D3B] dark:text-[#FFF8EC] mb-1">
                 {loading ? '...' : kpi.value}
               </p>
               <p className="text-xs sm:text-sm font-medium text-[#4A3F33] dark:text-[#D9B98A]">{kpi.label}</p>
@@ -125,24 +125,24 @@ export default function VisitorAnalytics() {
           custom={5}
           initial="hidden"
           animate="visible"
-          className="glass-card p-4 sm:p-6 rounded-2xl border border-[#EADFC6]/70 dark:border-[#2B2118] w-full min-w-0"
+          className="glass-card p-4 sm:p-6 rounded-2xl border border-[#E7DCC6]/70 dark:border-[#2B2118] w-full min-w-0"
         >
-          <h4 className="font-bold text-base sm:text-lg text-[#1E4D3B] dark:text-white mb-5 flex items-center gap-2">
+          <h4 className="font-bold text-base sm:text-lg text-[#1E4D3B] dark:text-[#FFF8EC] mb-5 flex items-center gap-2">
             <Activity className="text-[#B4552D] shrink-0" size={18} />
             <span>{lang === 'ar' ? 'تفاعل الفعاليات والمشاركات' : 'Events & Workshops Engagement'}</span>
           </h4>
 
           {loading ? (
-            <div className="h-[240px] sm:h-[300px] w-full rounded-xl bg-[#EFE6D2] dark:bg-[#2B2118] animate-pulse" />
+            <div className="h-[240px] sm:h-[300px] w-full rounded-xl bg-[#EFE6D2] dark:bg-[#221B14] animate-pulse" />
           ) : eventData.length === 0 ? (
-            <div className="h-[180px] w-full flex items-center justify-center rounded-xl bg-[#F6EFE3] dark:bg-[#171310]/50 border border-[#EADFC6]/70 dark:border-[#2B2118] text-sm text-[#4A3F33] dark:text-[#D9B98A] text-center px-4">
+            <div className="h-[180px] w-full flex items-center justify-center rounded-xl bg-[#F6EFE3] dark:bg-[#17110C]/50 border border-[#E7DCC6]/70 dark:border-[#2B2118] text-sm text-[#4A3F33] dark:text-[#D9B98A] text-center px-4">
               {lang === 'ar' ? 'لا توجد بيانات تفاعل للفعاليات حالياً.' : 'No event engagement data available yet.'}
             </div>
           ) : (
             <div className="h-[240px] sm:h-[300px] w-full min-w-0">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={eventData} layout="vertical" margin={{ top: 4, right: 12, left: 4, bottom: 4 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#3A2F24" horizontal={true} vertical={false} opacity={0.2} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#3A2F22" horizontal={true} vertical={false} opacity={0.2} />
                   <XAxis type="number" stroke="#6B5D4F" fontSize={12} tickLine={false} axisLine={false} hide />
                   <YAxis dataKey="name" type="category" stroke="#6B5D4F" fontSize={12} tickLine={false} axisLine={false} width={88} />
                   <Tooltip content={<CustomTooltip />} cursor={{ fill: 'transparent' }} />

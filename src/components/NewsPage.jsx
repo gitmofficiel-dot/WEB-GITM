@@ -21,7 +21,7 @@ const NewsCoverImage = ({ src, alt }) => {
   return (
     <div className="relative aspect-video w-full overflow-hidden bg-[#F3E6CF]">
       {!loaded && !failed && src && (
-        <div className="absolute inset-0 animate-pulse bg-[#EADFC6] dark:bg-[#2B2118]" />
+        <div className="absolute inset-0 animate-pulse bg-[#E7DCC6] dark:bg-[#221B14]" />
       )}
       {src && !failed ? (
         <img
@@ -35,7 +35,7 @@ const NewsCoverImage = ({ src, alt }) => {
         />
       ) : (
         <div className="w-full h-full flex items-center justify-center text-[#7E3A1E] dark:text-[#C9A86A]">
-          <div className="w-12 h-12 rounded-2xl bg-white/85 dark:bg-[#171310]/80 flex items-center justify-center shadow-sm border border-[#E4D5B0]/70 dark:border-[#B4552D]/30">
+          <div className="w-12 h-12 rounded-2xl bg-[#FFFDF7]/85 dark:bg-[#17110C]/80 flex items-center justify-center shadow-sm border border-[#E4D5B0]/70 dark:border-[#B4552D]/30">
             <Newspaper size={26} />
           </div>
         </div>
@@ -106,11 +106,11 @@ export default function NewsPage() {
 
       {/* Header */}
       <div className="text-start md:text-center max-w-3xl mx-auto mb-6 md:mb-14">
-        <h1 className="text-2xl sm:text-3xl md:text-5xl font-black text-[#171310] dark:text-white mb-3 md:mb-4 leading-tight">
+        <h1 className="text-2xl sm:text-3xl md:text-5xl font-black text-[#17110C] dark:text-[#FFF8EC] mb-3 md:mb-4 leading-tight">
           {lang === 'ar' ? 'أحدث الإعلانات والأخبار' : 'Latest Announcements & News'}
         </h1>
         <div className="w-20 md:w-24 h-1.5 bg-gradient-to-r from-[#B4552D] to-[#B4552D] md:mx-auto mb-4 md:mb-6 rounded-full" />
-        <p className="text-[#3A2F24] dark:text-[#D9B98A] text-sm sm:text-base md:text-lg leading-relaxed">
+        <p className="text-[#3A2F22] dark:text-[#D9B98A] text-sm sm:text-base md:text-lg leading-relaxed">
           {lang === 'ar'
             ? 'ابق على اطلاع بآخر أخبار التكنولوجيا والشراكات وإنجازات فريقنا.'
             : 'Stay updated with our latest tech news, partnerships, and achievements.'}
@@ -119,7 +119,7 @@ export default function NewsPage() {
 
       <AutomaticContent kind="news" />
 
-      <h2 className="text-xl md:text-2xl font-bold text-[#171310] dark:text-white mb-4 md:mb-6">
+      <h2 className="text-xl md:text-2xl font-bold text-[#17110C] dark:text-[#FFF8EC] mb-4 md:mb-6">
         {lang === 'ar' ? 'أخبار GITM' : 'GITM News'}
       </h2>
 
@@ -134,20 +134,20 @@ export default function NewsPage() {
       {loading ? (
         <div className="gitm-card-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 md:gap-8">
           {[1, 2, 3].map(n => (
-            <div key={n} className="rounded-2xl md:rounded-3xl overflow-hidden bg-white dark:bg-[#2B2118] border border-[#EADFC6] dark:border-[#3A2F24] shadow-sm animate-pulse">
-              <div className="aspect-video w-full bg-[#EADFC6] dark:bg-[#3A2F24]" />
+            <div key={n} className="rounded-2xl md:rounded-3xl overflow-hidden bg-[#FFFDF7] dark:bg-[#221B14] border border-[#E7DCC6] dark:border-[#3A2F22] shadow-sm animate-pulse">
+              <div className="aspect-video w-full bg-[#E7DCC6] dark:bg-[#3A2F22]" />
               <div className="p-4 md:p-6 space-y-3">
-                <div className="h-4 w-1/3 bg-[#EADFC6] dark:bg-[#3A2F24] rounded" />
-                <div className="h-5 w-4/5 bg-[#EADFC6] dark:bg-[#3A2F24] rounded" />
-                <div className="h-4 w-1/2 bg-[#EADFC6] dark:bg-[#3A2F24] rounded" />
+                <div className="h-4 w-1/3 bg-[#E7DCC6] dark:bg-[#3A2F22] rounded" />
+                <div className="h-5 w-4/5 bg-[#E7DCC6] dark:bg-[#3A2F22] rounded" />
+                <div className="h-4 w-1/2 bg-[#E7DCC6] dark:bg-[#3A2F22] rounded" />
               </div>
             </div>
           ))}
         </div>
       ) : currentNews.length === 0 ? (
-        <div className="text-center py-12 px-4 rounded-2xl bg-[#F6EFE3] dark:bg-[#171310] border border-[#EADFC6] dark:border-[#2B2118]">
+        <div className="text-center py-12 px-4 rounded-2xl bg-[#F6EFE3] dark:bg-[#17110C] border border-[#E7DCC6] dark:border-[#2B2118]">
           <AlertCircle className="w-12 h-12 text-[#A08B6D] mx-auto mb-3 opacity-70" />
-          <h3 className="text-lg md:text-xl font-bold text-[#171310] dark:text-white mb-1">
+          <h3 className="text-lg md:text-xl font-bold text-[#17110C] dark:text-[#FFF8EC] mb-1">
             {lang === 'ar' ? 'لا توجد أخبار مطابقة.' : 'No news found.'}
           </h3>
         </div>
@@ -166,7 +166,7 @@ export default function NewsPage() {
                     transition={{ duration: 0.3 }}
                     key={news.id}
                     onClick={() => navigate(`/news/${news.id}`)}
-                    className="group flex flex-col w-full rounded-2xl md:rounded-3xl overflow-hidden cursor-pointer bg-white dark:bg-[#2B2118] shadow-md hover:shadow-2xl hover:shadow-[#B4552D]/15 hover:-translate-y-1 transition-all duration-300 border border-[#EADFC6] dark:border-[#3A2F24] hover:border-[#C9A86A] dark:hover:border-[#B4552D]/50"
+                    className="group flex flex-col w-full rounded-2xl md:rounded-3xl overflow-hidden cursor-pointer bg-[#FFFDF7] dark:bg-[#221B14] shadow-md hover:shadow-2xl hover:shadow-[#B4552D]/15 hover:-translate-y-1 transition-all duration-300 border border-[#E7DCC6] dark:border-[#3A2F22] hover:border-[#C9A86A] dark:hover:border-[#B4552D]/50"
                   >
                     {/* 16:9 Cover Image with Unified Fallback & Skeleton */}
                     <NewsCoverImage
@@ -182,13 +182,13 @@ export default function NewsPage() {
                           <span>{news.date || 'TBA'}</span>
                         </div>
                         {news.source && (
-                          <span className="font-bold bg-[#EFE6D2] dark:bg-[#3A2F24] text-[#3A2F24] dark:text-[#EADFC6] px-2.5 py-1 rounded-full">
+                          <span className="font-bold bg-[#EFE6D2] dark:bg-[#3A2F22] text-[#3A2F22] dark:text-[#E7DCC6] px-2.5 py-1 rounded-full">
                             {news.source}
                           </span>
                         )}
                       </div>
 
-                      <h3 className="text-base sm:text-lg md:text-xl font-bold text-[#171310] dark:text-white leading-snug line-clamp-2 break-words group-hover:text-[#9A4524] dark:group-hover:text-[#C99B2F] transition-colors">
+                      <h3 className="text-base sm:text-lg md:text-xl font-bold text-[#17110C] dark:text-[#FFF8EC] leading-snug line-clamp-2 break-words group-hover:text-[#8F3E1E] dark:group-hover:text-[#C99B2F] transition-colors">
                         {getLocalized(news, 'title', lang)}
                       </h3>
                     </div>

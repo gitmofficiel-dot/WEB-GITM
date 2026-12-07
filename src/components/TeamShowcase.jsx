@@ -89,8 +89,8 @@ export default function TeamShowcase() {
             onClick={() => setActiveFilter(filter.id)}
             className={`min-h-[44px] px-5 md:px-6 py-2.5 rounded-xl text-sm font-bold transition-all border whitespace-nowrap ${
               activeFilter === filter.id
-                ? 'bg-gitm-red text-white border-gitm-red shadow-lg shadow-gitm-red/20'
-                : 'bg-white dark:bg-gitm-cardDark text-[#3A2F24] dark:text-gitm-sandDeep border-[#EADFC6] dark:border-gitm-borderDark hover:border-gitm-red hover:text-gitm-red'
+                ? 'bg-gitm-red text-[#FFF8EC] border-gitm-red shadow-lg shadow-gitm-red/20'
+                : 'bg-[#FFFDF7] dark:bg-gitm-cardDark text-[#3A2F22] dark:text-gitm-sandDeep border-[#E7DCC6] dark:border-gitm-borderDark hover:border-gitm-red hover:text-gitm-red'
             }`}
           >
             {lang === 'ar' ? filter.labelAr : filter.labelEn}
@@ -102,10 +102,10 @@ export default function TeamShowcase() {
         <div className="grid grid-cols-1 min-[420px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-8">
           {[1, 2, 3, 4].map((n) => (
             <div key={n} className="rounded-2xl overflow-hidden bg-[#EFE6D2] dark:bg-gitm-cardDark animate-pulse">
-              <div className="aspect-[2/1] max-h-36 sm:max-h-none sm:aspect-[4/3] bg-gitm-sandDeep dark:bg-[#3A2F24]" />
+              <div className="aspect-[2/1] max-h-36 sm:max-h-none sm:aspect-[4/3] bg-gitm-sandDeep dark:bg-[#3A2F22]" />
               <div className="p-4 space-y-2">
-                <div className="h-4 bg-gitm-sandDeep dark:bg-[#3A2F24] rounded w-2/3" />
-                <div className="h-3 bg-gitm-sandDeep dark:bg-[#3A2F24] rounded w-1/2" />
+                <div className="h-4 bg-gitm-sandDeep dark:bg-[#3A2F22] rounded w-2/3" />
+                <div className="h-3 bg-gitm-sandDeep dark:bg-[#3A2F22] rounded w-1/2" />
               </div>
             </div>
           ))}
@@ -126,38 +126,38 @@ export default function TeamShowcase() {
               >
                 <div className="relative aspect-[2/1] max-h-36 sm:max-h-none sm:aspect-[4/3] w-full overflow-hidden bg-[#EFE6D2] dark:bg-[#1a1a1a]">
                   <MemberAvatar src={member.image} alt={member.nameEn} />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#17110C]/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
                   <div
                     className="absolute bottom-3 left-0 right-0 flex justify-center gap-3 translate-y-8 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300"
                     onClick={(e) => e.stopPropagation()}
                   >
                     {member.socials?.linkedin && (
-                      <a href={member.socials.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" className="w-11 h-11 md:w-10 md:h-10 rounded-full bg-gitm-red flex items-center justify-center text-white hover:bg-[#8A3E20] transition-colors shadow-lg">
+                      <a href={member.socials.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" className="w-11 h-11 md:w-10 md:h-10 rounded-full bg-gitm-red flex items-center justify-center text-[#FFF8EC] hover:bg-[#8A3E20] transition-colors shadow-lg">
                         <Linkedin size={18} />
                       </a>
                     )}
                     {member.socials?.github && (
-                      <a href={member.socials.github} target="_blank" rel="noreferrer" aria-label="GitHub" className="w-11 h-11 md:w-10 md:h-10 rounded-full bg-black flex items-center justify-center text-white hover:bg-[#2B2118] transition-colors shadow-lg">
+                      <a href={member.socials.github} target="_blank" rel="noreferrer" aria-label="GitHub" className="w-11 h-11 md:w-10 md:h-10 rounded-full bg-[#17110C] flex items-center justify-center text-[#FFF8EC] hover:bg-[#2B2118] transition-colors shadow-lg">
                         <Github size={18} />
                       </a>
                     )}
                     {member.socials?.twitter && (
-                      <a href={member.socials.twitter} target="_blank" rel="noreferrer" aria-label="Twitter" className="w-11 h-11 md:w-10 md:h-10 rounded-full bg-gitm-green flex items-center justify-center text-white hover:bg-[#122E22] transition-colors shadow-lg">
+                      <a href={member.socials.twitter} target="_blank" rel="noreferrer" aria-label="Twitter" className="w-11 h-11 md:w-10 md:h-10 rounded-full bg-gitm-green flex items-center justify-center text-[#FFF8EC] hover:bg-[#122E22] transition-colors shadow-lg">
                         <Twitter size={18} />
                       </a>
                     )}
                   </div>
                 </div>
 
-                <div className="p-4 md:p-8 flex-1 flex flex-col bg-white dark:bg-gitm-cardDark border-t-2 md:border-t-4 border-gitm-red">
-                  <h3 className="break-normal text-base md:text-2xl lg:text-3xl font-bold mb-1 md:mb-2 text-gitm-textLight dark:text-white group-hover:text-gitm-red transition-colors leading-snug">
+                <div className="p-4 md:p-8 flex-1 flex flex-col bg-[#FFFDF7] dark:bg-gitm-cardDark border-t-2 md:border-t-4 border-gitm-red">
+                  <h3 className="break-normal text-base md:text-2xl lg:text-3xl font-bold mb-1 md:mb-2 text-gitm-textLight dark:text-[#FFF8EC] group-hover:text-gitm-red transition-colors leading-snug">
                     {lang === 'ar' ? member.nameAr : member.nameEn}
                   </h3>
                   <p className="text-xs md:text-base lg:text-lg text-gitm-green font-bold mb-2 md:mb-5">
                     {lang === 'ar' ? member.roleAr : member.roleEn}
                   </p>
-                  <p className="text-xs md:text-base text-[#3A2F24] dark:text-[#D9B98A] line-clamp-2 md:line-clamp-3 leading-relaxed border-t border-[#F6EFE3] dark:border-gitm-borderDark pt-2 md:pt-5">
+                  <p className="text-xs md:text-base text-[#3A2F22] dark:text-[#D9B98A] line-clamp-2 md:line-clamp-3 leading-relaxed border-t border-[#F6EFE3] dark:border-gitm-borderDark pt-2 md:pt-5">
                     {lang === 'ar' ? member.bioAr : member.bioEn}
                   </p>
                 </div>

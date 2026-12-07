@@ -48,20 +48,20 @@ const NotificationBell = () => {
     <div className="relative" ref={dropdownRef}>
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="relative p-2 text-[#A08B6D] hover:text-white transition-colors focus:outline-none"
+        className="relative p-2 text-[#A08B6D] hover:text-[#FFF8EC] transition-colors focus:outline-none"
       >
         <Bell className="w-6 h-6" />
         {unreadCount > 0 && (
-          <span className="absolute top-1 right-1 w-4 h-4 bg-[#B4552D] text-white text-[10px] font-bold rounded-full flex items-center justify-center border-2 border-[#171310]">
+          <span className="absolute top-1 right-1 w-4 h-4 bg-[#B4552D] text-[#FFF8EC] text-[10px] font-bold rounded-full flex items-center justify-center border-2 border-[#17110C]">
             {unreadCount > 9 ? '9+' : unreadCount}
           </span>
         )}
       </button>
 
       {isOpen && (
-        <div className={`absolute ${language === 'ar' ? 'left-0' : 'right-0'} mt-2 w-80 sm:w-96 glass-card border border-white/10 shadow-2xl z-50 rounded-xl overflow-hidden`}>
-          <div className="p-4 border-b border-white/10 flex justify-between items-center bg-white/5">
-            <h3 className="font-bold text-white">{t('notifications', 'Notifications')}</h3>
+        <div className={`absolute ${language === 'ar' ? 'left-0' : 'right-0'} mt-2 w-80 sm:w-96 glass-card border border-[#FFFDF7]/10 shadow-2xl z-50 rounded-xl overflow-hidden`}>
+          <div className="p-4 border-b border-[#FFFDF7]/10 flex justify-between items-center bg-[#FFFDF7]/5">
+            <h3 className="font-bold text-[#FFF8EC]">{t('notifications', 'Notifications')}</h3>
             {unreadCount > 0 && (
               <button 
                 onClick={markAllAsRead}
@@ -85,13 +85,13 @@ const NotificationBell = () => {
                   <div 
                     key={notification.id}
                     onClick={() => handleNotificationClick(notification)}
-                    className={`p-4 border-b border-white/5 hover:bg-white/5 transition-colors cursor-pointer flex gap-3 ${
+                    className={`p-4 border-b border-[#FFFDF7]/5 hover:bg-[#FFFDF7]/5 transition-colors cursor-pointer flex gap-3 ${
                       !notification.read ? 'bg-[#2B2118]/20' : ''
                     }`}
                   >
                     <div className={`w-2 h-2 mt-2 rounded-full flex-shrink-0 ${!notification.read ? 'bg-[#B4552D] shadow-sm' : 'bg-transparent'}`} />
                     <div className="flex-1">
-                      <h4 className={`text-sm font-semibold ${!notification.read ? 'text-white' : 'text-[#D9B98A]'}`}>
+                      <h4 className={`text-sm font-semibold ${!notification.read ? 'text-[#FFF8EC]' : 'text-[#D9B98A]'}`}>
                         {notification.title}
                       </h4>
                       <p className="text-xs text-[#A08B6D] mt-1 line-clamp-2">

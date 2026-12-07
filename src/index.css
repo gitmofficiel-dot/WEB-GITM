@@ -338,3 +338,9 @@ body.mobile-drawer-open {
 .gitm-card-grid { align-items: stretch; }
 .gitm-card-grid > * { height: 100%; display: flex; flex-direction: column; }
 .gitm-card-grid > * > * { height: 100%; }
+/* GITM palette: consistent native controls, focus and selection in both modes */
+input[type='radio'], input[type='checkbox'], input[type='range'] { accent-color: #B4552D; }
+.dark input[type='radio'], .dark input[type='checkbox'], .dark input[type='range'] { accent-color: #D97B4A; }
+:focus-visible { outline: 2px solid #C99B2F; outline-offset: 2px; }
+.dark :focus-visible { outline-color: #E3C26A; }
+::selection { background: #B4552D; color: #FFF8EC; }

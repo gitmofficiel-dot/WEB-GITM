@@ -53,7 +53,7 @@ const Showcase = () => {
   const style = getColorClasses(activeColor);
 
   return (
-    <section id="showcase" className="py-24 relative overflow-hidden bg-black/30 border-y border-white/5">
+    <section id="showcase" className="py-24 relative overflow-hidden bg-[#17110C]/30 border-y border-[#FFFDF7]/5">
       {/* Background Glow */}
       <div className="absolute top-1/2 left-0 w-80 h-80 rounded-full bg-[#1E4D3B]/5 blur-3xl animate-pulse-slow"></div>
       <div className="absolute bottom-0 right-0 w-80 h-80 rounded-full bg-[#B4552D]/5 blur-3xl animate-pulse-slow"></div>
@@ -62,7 +62,7 @@ const Showcase = () => {
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <h2 className="text-3xl md:text-4xl font-extrabold text-white font-sans font-bold tracking-tight tracking-wide mb-4 uppercase">
+          <h2 className="text-3xl md:text-4xl font-extrabold text-[#FFF8EC] font-sans font-bold tracking-tight tracking-wide mb-4 uppercase">
             {t('showcase.title')}
           </h2>
           <div className="w-20 h-1 bg-gradient-to-r from-[#2E6B4F] to-[#C99B2F] mx-auto mb-4"></div>
@@ -85,7 +85,7 @@ const Showcase = () => {
                 className={`w-full md:w-auto flex items-center justify-center space-x-3 rtl:space-x-reverse px-6 py-4 rounded-xl border text-sm font-bold transition-all duration-300 ${
                   isActive
                     ? `${catStyle.text} ${catStyle.border} ${catStyle.bg} ${catStyle.glow} scale-105`
-                    : 'text-cyber-muted border-white/5 bg-[#F6EFE3]/5 hover:border-white/10 hover:text-white'
+                    : 'text-cyber-muted border-[#FFFDF7]/5 bg-[#F6EFE3]/5 hover:border-[#FFFDF7]/10 hover:text-[#FFF8EC]'
                 }`}
               >
                 <CatIcon size={18} />
@@ -105,7 +105,7 @@ const Showcase = () => {
                 <div className={`p-2 rounded-lg ${style.bg} ${style.text}`}>
                   <ActiveIcon size={20} />
                 </div>
-                <h3 className="text-xl md:text-2xl font-bold text-white">
+                <h3 className="text-xl md:text-2xl font-bold text-[#FFF8EC]">
                   {currentProject.title}
                 </h3>
               </div>
@@ -121,7 +121,7 @@ const Showcase = () => {
                     <Info size={16} />
                   </div>
                   <div>
-                    <h4 className="text-xs font-bold text-white uppercase tracking-wider mb-1 font-sans font-bold tracking-tight">
+                    <h4 className="text-xs font-bold text-[#FFF8EC] uppercase tracking-wider mb-1 font-sans font-bold tracking-tight">
                       {t('showcase.problem')}
                     </h4>
                     <p className="text-xs md:text-sm text-cyber-muted">
@@ -133,15 +133,15 @@ const Showcase = () => {
             </div>
 
             {/* Tech Badges */}
-            <div className="border-t border-white/5 pt-4 mt-6">
-              <h4 className="text-[10px] font-bold text-white uppercase tracking-wider mb-2.5 font-sans font-bold tracking-tight">
+            <div className="border-t border-[#FFFDF7]/5 pt-4 mt-6">
+              <h4 className="text-[10px] font-bold text-[#FFF8EC] uppercase tracking-wider mb-2.5 font-sans font-bold tracking-tight">
                 {t('showcase.techUsed')}
               </h4>
               <div className="flex flex-wrap gap-2">
                 {currentProject.tech.split(', ').map((techItem) => (
                   <span 
                     key={techItem} 
-                    className={`px-3 py-1 rounded-md text-[10px] md:text-xs font-mono font-bold bg-[#F6EFE3]/5 border border-white/10 ${style.text}`}
+                    className={`px-3 py-1 rounded-md text-[10px] md:text-xs font-mono font-bold bg-[#F6EFE3]/5 border border-[#FFFDF7]/10 ${style.text}`}
                   >
                     {techItem}
                   </span>
@@ -151,17 +151,17 @@ const Showcase = () => {
           </div>
 
           {/* Card Right: Interactive Architecture & 3D Viewer */}
-          <div className={`lg:col-span-5 flex flex-col justify-between p-6 rounded-2xl bg-black/40 border border-white/5 relative overflow-hidden`}>
+          <div className={`lg:col-span-5 flex flex-col justify-between p-6 rounded-2xl bg-[#17110C]/40 border border-[#FFFDF7]/5 relative overflow-hidden`}>
             
             {/* Tab Swapper */}
-            <div className="flex border-b border-white/5 pb-2 mb-4 justify-between items-center">
+            <div className="flex border-b border-[#FFFDF7]/5 pb-2 mb-4 justify-between items-center">
               <div className="flex space-x-2 rtl:space-x-reverse">
                 <button
                   onClick={() => setRightPanelTab('3d')}
                   className={`px-3 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-all ${
                     rightPanelTab === '3d'
-                      ? 'bg-gradient-to-r from-[#C99B2F] to-[#B4552D] text-black font-black'
-                      : 'text-cyber-muted hover:text-white bg-[#F6EFE3]/5'
+                      ? 'bg-gradient-to-r from-[#C99B2F] to-[#B4552D] text-[#2B2118] font-black'
+                      : 'text-cyber-muted hover:text-[#FFF8EC] bg-[#F6EFE3]/5'
                   }`}
                 >
                   {t('lang') === 'ar' || true ? 'لوحة ثلاثية الأبعاد (3D Model)' : '3D Model'}
@@ -170,8 +170,8 @@ const Showcase = () => {
                   onClick={() => setRightPanelTab('arch')}
                   className={`px-3 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-all ${
                     rightPanelTab === 'arch'
-                      ? 'bg-gradient-to-r from-[#C99B2F] to-[#1E4D3B] text-black font-black'
-                      : 'text-cyber-muted hover:text-white bg-[#F6EFE3]/5'
+                      ? 'bg-gradient-to-r from-[#C99B2F] to-[#1E4D3B] text-[#2B2118] font-black'
+                      : 'text-cyber-muted hover:text-[#FFF8EC] bg-[#F6EFE3]/5'
                   }`}
                 >
                   {t('lang') === 'ar' || true ? 'مخطط البنية (Architecture)' : 'Architecture'}
@@ -188,7 +188,7 @@ const Showcase = () => {
               </div>
             ) : (
               <div className="mb-6">
-                <h4 className="text-xs font-bold text-white uppercase tracking-wider mb-4 font-sans font-bold tracking-tight flex items-center space-x-2 rtl:space-x-reverse">
+                <h4 className="text-xs font-bold text-[#FFF8EC] uppercase tracking-wider mb-4 font-sans font-bold tracking-tight flex items-center space-x-2 rtl:space-x-reverse">
                   <Server size={14} className={style.text} />
                   <span>{t('showcase.archDiagram')}</span>
                 </h4>
@@ -200,17 +200,17 @@ const Showcase = () => {
                       <div className="relative">
                         <div className="absolute -left-[21px] top-1.5 w-2.5 h-2.5 rounded-full bg-[#2E6B4F] ring-4 ring-[#1E4D3B]/20 rtl:-right-[21px] rtl:left-auto"></div>
                         <span className="text-[10px] text-[#2E6B4F] font-bold">EDGE CAPTURE</span>
-                        <p className="text-white/70 text-[11px]">Local Video Pipeline (Jetson Nano)</p>
+                        <p className="text-[#FFF8EC]/70 text-[11px]">Local Video Pipeline (Jetson Nano)</p>
                       </div>
                       <div className="relative">
                         <div className="absolute -left-[21px] top-1.5 w-2.5 h-2.5 rounded-full bg-[#C99B2F] rtl:-right-[21px] rtl:left-auto"></div>
                         <span className="text-[10px] text-[#C99B2F] font-bold">TELEMETRY INGESTION</span>
-                        <p className="text-white/70 text-[11px]">MQTT payload {"->"} broker.gitm.ma</p>
+                        <p className="text-[#FFF8EC]/70 text-[11px]">MQTT payload {"->"} broker.gitm.ma</p>
                       </div>
                       <div className="relative">
                         <div className="absolute -left-[21px] top-1.5 w-2.5 h-2.5 rounded-full bg-[#C99B2F] rtl:-right-[21px] rtl:left-auto"></div>
                         <span className="text-[10px] text-[#C99B2F] font-bold">OPTIMIZATION MODEL</span>
-                        <p className="text-white/70 text-[11px]">Wait Time Minimization Algorithm</p>
+                        <p className="text-[#FFF8EC]/70 text-[11px]">Wait Time Minimization Algorithm</p>
                       </div>
                     </div>
                   )}
@@ -220,17 +220,17 @@ const Showcase = () => {
                       <div className="relative">
                         <div className="absolute -left-[21px] top-1.5 w-2.5 h-2.5 rounded-full bg-[#C99B2F] ring-4 ring-[#B4552D]/20 rtl:-right-[21px] rtl:left-auto"></div>
                         <span className="text-[10px] text-[#C99B2F] font-bold">ROBOT NAVIGATION</span>
-                        <p className="text-white/70 text-[11px]">LiDAR + Depth SLAM Mapping</p>
+                        <p className="text-[#FFF8EC]/70 text-[11px]">LiDAR + Depth SLAM Mapping</p>
                       </div>
                       <div className="relative">
                         <div className="absolute -left-[21px] top-1.5 w-2.5 h-2.5 rounded-full bg-[#C99B2F] rtl:-right-[21px] rtl:left-auto"></div>
                         <span className="text-[10px] text-[#C99B2F] font-bold">SWARM DDS (ROS2)</span>
-                        <p className="text-white/70 text-[11px]">Consensus coordinates exchange</p>
+                        <p className="text-[#FFF8EC]/70 text-[11px]">Consensus coordinates exchange</p>
                       </div>
                       <div className="relative">
                         <div className="absolute -left-[21px] top-1.5 w-2.5 h-2.5 rounded-full bg-[#2E6B4F] rtl:-right-[21px] rtl:left-auto"></div>
                         <span className="text-[10px] text-[#2E6B4F] font-bold">TASK EXECUTION</span>
-                        <p className="text-white/70 text-[11px]">Decentralized mission split</p>
+                        <p className="text-[#FFF8EC]/70 text-[11px]">Decentralized mission split</p>
                       </div>
                     </div>
                   )}
@@ -240,17 +240,17 @@ const Showcase = () => {
                       <div className="relative">
                         <div className="absolute -left-[21px] top-1.5 w-2.5 h-2.5 rounded-full bg-[#C99B2F] ring-4 ring-[#B4552D]/20 rtl:-right-[21px] rtl:left-auto"></div>
                         <span className="text-[10px] text-[#C99B2F] font-bold">CLIENT DASHBOARD</span>
-                        <p className="text-white/70 text-[11px]">React Web Socket Listeners</p>
+                        <p className="text-[#FFF8EC]/70 text-[11px]">React Web Socket Listeners</p>
                       </div>
                       <div className="relative">
                         <div className="absolute -left-[21px] top-1.5 w-2.5 h-2.5 rounded-full bg-[#2E6B4F] rtl:-right-[21px] rtl:left-auto"></div>
                         <span className="text-[10px] text-[#2E6B4F] font-bold">INGESTION ENGINE</span>
-                        <p className="text-white/70 text-[11px]">Node.js Cluster {"->"} TimescaleDB</p>
+                        <p className="text-[#FFF8EC]/70 text-[11px]">Node.js Cluster {"->"} TimescaleDB</p>
                       </div>
                       <div className="relative">
                         <div className="absolute -left-[21px] top-1.5 w-2.5 h-2.5 rounded-full bg-[#C99B2F] rtl:-right-[21px] rtl:left-auto"></div>
                         <span className="text-[10px] text-[#C99B2F] font-bold">ANOMALY WARNING</span>
-                        <p className="text-white/70 text-[11px]">AI trigger predicting component failures</p>
+                        <p className="text-[#FFF8EC]/70 text-[11px]">AI trigger predicting component failures</p>
                       </div>
                     </div>
                   )}
@@ -259,17 +259,17 @@ const Showcase = () => {
             )}
 
             {/* System Technical Specifications */}
-            <div className="p-4 rounded-xl bg-black/40 border border-white/5 space-y-2 text-xs">
-              <span className="text-white font-bold block border-b border-white/5 pb-1.5 uppercase tracking-wider font-sans font-bold tracking-tight text-[10px]">
+            <div className="p-4 rounded-xl bg-[#17110C]/40 border border-[#FFFDF7]/5 space-y-2 text-xs">
+              <span className="text-[#FFF8EC] font-bold block border-b border-[#FFFDF7]/5 pb-1.5 uppercase tracking-wider font-sans font-bold tracking-tight text-[10px]">
                 System Topology Specs
               </span>
               <div className="space-y-1.5 text-[10px] text-cyber-muted font-mono">
                 <div>
-                  <span className="text-white/40 block">PIPELINE ARCHITECTURE:</span>
-                  <span className="text-white/80">{currentProject.architecture}</span>
+                  <span className="text-[#FFF8EC]/40 block">PIPELINE ARCHITECTURE:</span>
+                  <span className="text-[#FFF8EC]/80">{currentProject.architecture}</span>
                 </div>
                 <div>
-                  <span className="text-white/40">INTEGRATION STATUS: </span>
+                  <span className="text-[#FFF8EC]/40">INTEGRATION STATUS: </span>
                   <span className="text-[#C99B2F] font-bold">OPERATIONAL</span>
                 </div>
               </div>

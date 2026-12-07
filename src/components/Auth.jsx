@@ -50,11 +50,11 @@ const Auth = () => {
       <div className="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-8 items-stretch">
 
         {/* Core Form Card */}
-        <div className="lg:col-span-6 p-5 sm:p-8 rounded-2xl bg-white/95 dark:bg-[#171310]/90 backdrop-blur-md border border-[#EADFC6] dark:border-[#2B2118] flex flex-col justify-between relative overflow-hidden shadow-xl">
+        <div className="lg:col-span-6 p-5 sm:p-8 rounded-2xl bg-[#FFFDF7]/95 dark:bg-[#17110C]/90 backdrop-blur-md border border-[#E7DCC6] dark:border-[#2B2118] flex flex-col justify-between relative overflow-hidden shadow-xl">
           <div className="absolute -top-24 -left-24 w-48 h-48 rounded-full bg-[#1E4D3B]/5 blur-3xl pointer-events-none" />
 
           <div>
-            <h1 className="text-xl md:text-2xl font-black text-[#1E4D3B] dark:text-white mb-2 font-sans tracking-tight text-start">
+            <h1 className="text-xl md:text-2xl font-black text-[#1E4D3B] dark:text-[#FFF8EC] mb-2 font-sans tracking-tight text-start">
               {mode === 'login' && t('auth.loginTitle')}
               {mode === 'register' && t('auth.registerTitle')}
               {mode === 'forgot' && t('auth.forgotPassword')}
@@ -70,7 +70,7 @@ const Auth = () => {
             <form onSubmit={handleAction} className="space-y-4 text-start">
               {mode === 'register' && (
                 <div className="space-y-1.5">
-                  <label className="block text-xs font-bold text-[#3A2F24] dark:text-[#D9B98A] uppercase tracking-wider">
+                  <label className="block text-xs font-bold text-[#3A2F22] dark:text-[#D9B98A] uppercase tracking-wider">
                     {t('auth.name')}
                   </label>
                   <div className="relative">
@@ -80,14 +80,14 @@ const Auth = () => {
                       required
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      className="w-full min-h-[48px] ps-10 pe-4 py-3 rounded-xl bg-[#F6EFE3] dark:bg-[#2B2118]/80 border border-[#D9B98A] dark:border-[#3A2F24] focus:border-[#173B2C] dark:focus:border-[#2E6B4F] text-[#171310] dark:text-white text-base md:text-sm focus:outline-none focus:ring-2 focus:ring-[#B4552D]/25 transition-all"
+                      className="w-full min-h-[48px] ps-10 pe-4 py-3 rounded-xl bg-[#F6EFE3] dark:bg-[#221B14]/80 border border-[#D9B98A] dark:border-[#3A2F22] focus:border-[#173B2C] dark:focus:border-[#2E6B4F] text-[#17110C] dark:text-[#FFF8EC] text-base md:text-sm focus:outline-none focus:ring-2 focus:ring-[#B4552D]/25 transition-all"
                     />
                   </div>
                 </div>
               )}
 
               <div className="space-y-1.5">
-                <label className="block text-xs font-bold text-[#3A2F24] dark:text-[#D9B98A] uppercase tracking-wider">
+                <label className="block text-xs font-bold text-[#3A2F22] dark:text-[#D9B98A] uppercase tracking-wider">
                   {t('auth.email')}
                 </label>
                 <div className="relative">
@@ -97,14 +97,14 @@ const Auth = () => {
                     required
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full min-h-[48px] ps-10 pe-4 py-3 rounded-xl bg-[#F6EFE3] dark:bg-[#2B2118]/80 border border-[#D9B98A] dark:border-[#3A2F24] focus:border-[#173B2C] dark:focus:border-[#2E6B4F] text-[#171310] dark:text-white text-base md:text-sm focus:outline-none focus:ring-2 focus:ring-[#B4552D]/25 transition-all"
+                    className="w-full min-h-[48px] ps-10 pe-4 py-3 rounded-xl bg-[#F6EFE3] dark:bg-[#221B14]/80 border border-[#D9B98A] dark:border-[#3A2F22] focus:border-[#173B2C] dark:focus:border-[#2E6B4F] text-[#17110C] dark:text-[#FFF8EC] text-base md:text-sm focus:outline-none focus:ring-2 focus:ring-[#B4552D]/25 transition-all"
                   />
                 </div>
               </div>
 
               {mode !== 'forgot' && (
                 <div className="space-y-1.5">
-                  <label className="block text-xs font-bold text-[#3A2F24] dark:text-[#D9B98A] uppercase tracking-wider">
+                  <label className="block text-xs font-bold text-[#3A2F22] dark:text-[#D9B98A] uppercase tracking-wider">
                     {t('auth.password')}
                   </label>
                   <div className="relative">
@@ -114,7 +114,7 @@ const Auth = () => {
                       required
                       value={formData.password}
                       onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-                      className="w-full min-h-[48px] ps-10 pe-4 py-3 rounded-xl bg-[#F6EFE3] dark:bg-[#2B2118]/80 border border-[#D9B98A] dark:border-[#3A2F24] focus:border-[#173B2C] dark:focus:border-[#2E6B4F] text-[#171310] dark:text-white text-base md:text-sm focus:outline-none focus:ring-2 focus:ring-[#B4552D]/25 transition-all"
+                      className="w-full min-h-[48px] ps-10 pe-4 py-3 rounded-xl bg-[#F6EFE3] dark:bg-[#221B14]/80 border border-[#D9B98A] dark:border-[#3A2F22] focus:border-[#173B2C] dark:focus:border-[#2E6B4F] text-[#17110C] dark:text-[#FFF8EC] text-base md:text-sm focus:outline-none focus:ring-2 focus:ring-[#B4552D]/25 transition-all"
                     />
                   </div>
                 </div>
@@ -122,7 +122,7 @@ const Auth = () => {
 
               <button
                 type="submit"
-                className="w-full min-h-[48px] py-3.5 px-4 rounded-xl bg-gradient-to-r from-[#173B2C] to-[#B4552D] dark:from-[#2E6B4F] dark:to-[#C99B2F] text-white dark:text-[#171310] text-sm font-bold tracking-wide transition-all hover:shadow-lg active:scale-[0.98] flex items-center justify-center gap-2"
+                className="w-full min-h-[48px] py-3.5 px-4 rounded-xl bg-gradient-to-r from-[#173B2C] to-[#B4552D] dark:from-[#2E6B4F] dark:to-[#C99B2F] text-[#FFF8EC] dark:text-[#17110C] text-sm font-bold tracking-wide transition-all hover:shadow-lg active:scale-[0.98] flex items-center justify-center gap-2"
               >
                 <span>{mode === 'login' ? t('auth.loginBtn') : mode === 'register' ? t('auth.registerBtn') : t('auth.forgotPassword')}</span>
               </button>
@@ -130,7 +130,7 @@ const Auth = () => {
           </div>
 
           {/* Footer switches (>=44px touch targets) */}
-          <div className="mt-6 pt-4 border-t border-[#EADFC6] dark:border-[#2B2118] text-center text-sm space-y-1">
+          <div className="mt-6 pt-4 border-t border-[#E7DCC6] dark:border-[#2B2118] text-center text-sm space-y-1">
             {mode === 'login' ? (
               <>
                 <button
@@ -144,7 +144,7 @@ const Auth = () => {
                   <button
                     type="button"
                     onClick={() => setMode('forgot')}
-                    className="min-h-[44px] px-3 text-[#4A3F33] dark:text-[#D9B98A] hover:text-[#173B2C] dark:hover:text-white transition-colors inline-flex items-center justify-center"
+                    className="min-h-[44px] px-3 text-[#4A3F33] dark:text-[#D9B98A] hover:text-[#173B2C] dark:hover:text-[#FFF8EC] transition-colors inline-flex items-center justify-center"
                   >
                     {t('auth.forgotPassword')}
                   </button>
@@ -163,11 +163,11 @@ const Auth = () => {
         </div>
 
         {/* Instant Demo Accounts Roster */}
-        <div className="lg:col-span-6 p-5 sm:p-8 rounded-2xl bg-[#171310] border border-[#2B2118] flex flex-col justify-between relative overflow-hidden shadow-xl">
+        <div className="lg:col-span-6 p-5 sm:p-8 rounded-2xl bg-[#17110C] border border-[#2B2118] flex flex-col justify-between relative overflow-hidden shadow-xl">
           <div className="absolute top-0 right-0 w-32 h-32 bg-[#B4552D]/5 rounded-full blur-3xl pointer-events-none" />
 
           <div>
-            <h2 className="text-lg md:text-xl font-bold text-white font-sans tracking-tight mb-2 flex items-center gap-2 text-start">
+            <h2 className="text-lg md:text-xl font-bold text-[#FFF8EC] font-sans tracking-tight mb-2 flex items-center gap-2 text-start">
               <KeyRound size={20} className="text-[#C99B2F] animate-pulse shrink-0" />
               <span>معاينة فورية (Demo Logins)</span>
             </h2>
@@ -181,9 +181,9 @@ const Auth = () => {
                   type="button"
                   key={account.role}
                   onClick={() => loginUser(account.email, account.role, account.name)}
-                  className="min-h-[44px] p-4 rounded-xl bg-white/5 border border-white/10 hover:border-[#B4552D]/40 hover:bg-[#B4552D]/10 transition-all text-start flex flex-col justify-between active:scale-[0.99] group"
+                  className="min-h-[44px] p-4 rounded-xl bg-[#FFFDF7]/5 border border-[#FFFDF7]/10 hover:border-[#B4552D]/40 hover:bg-[#B4552D]/10 transition-all text-start flex flex-col justify-between active:scale-[0.99] group"
                 >
-                  <span className="text-sm font-bold text-white group-hover:text-[#C99B2F] transition-colors break-words">
+                  <span className="text-sm font-bold text-[#FFF8EC] group-hover:text-[#C99B2F] transition-colors break-words">
                     {account.name}
                   </span>
                   <span className="text-xs text-[#D9B98A] font-mono truncate mt-1 w-full" dir="ltr">

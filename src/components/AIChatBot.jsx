@@ -12,7 +12,7 @@ const renderRichText = (text) => {
   const parts = String(text || '').split(/(\*\*[^*\n]+\*\*|`[^`\n]+`|\*[^*\s][^*\n]*\*)/g);
   return parts.map((part, i) => {
     if (/^\*\*[^*]+\*\*$/.test(part)) return <strong key={i}>{part.slice(2, -2)}</strong>;
-    if (/^`[^`]+`$/.test(part)) return <code key={i} className="px-1 rounded bg-[#EFE6D2] dark:bg-[#3A2F24] text-[0.9em]">{part.slice(1, -1)}</code>;
+    if (/^`[^`]+`$/.test(part)) return <code key={i} className="px-1 rounded bg-[#EFE6D2] dark:bg-[#3A2F22] text-[0.9em]">{part.slice(1, -1)}</code>;
     if (/^\*[^*]+\*$/.test(part)) return <em key={i}>{part.slice(1, -1)}</em>;
     return part.replace(/\*\*/g, '');
   });
@@ -312,14 +312,14 @@ const AIChatBot = () => {
         aria-label={lang === 'ar' ? 'مساعد GITM الذكي' : 'GITM AI assistant'}
         aria-expanded={isOpen}
         aria-controls="gitm-ai-panel"
-        className="w-12 h-12 md:h-14 p-0 md:px-4 rounded-full md:rounded-2xl md:w-auto flex items-center justify-center gap-2.5 bg-[#B4552D] dark:bg-[#B4552D] text-white dark:text-white border border-[#B4552D] dark:border-[#B4552D] shadow-lg transition-colors hover:bg-[#8F3E1E] dark:hover:bg-[#8F3E1E] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B4552D] focus-visible:ring-offset-2"
+        className="w-12 h-12 md:h-14 p-0 md:px-4 rounded-full md:rounded-2xl md:w-auto flex items-center justify-center gap-2.5 bg-[#B4552D] dark:bg-[#B4552D] text-[#FFF8EC] dark:text-[#FFF8EC] border border-[#B4552D] dark:border-[#B4552D] shadow-lg transition-colors hover:bg-[#8F3E1E] dark:hover:bg-[#8F3E1E] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B4552D] focus-visible:ring-offset-2"
       >
         {isOpen ? (
-          <X size={20} className="text-white shrink-0" />
+          <X size={20} className="text-[#FFF8EC] shrink-0" />
         ) : (
-          <BrainCircuit size={20} className="text-white shrink-0" strokeWidth={2} />
+          <BrainCircuit size={20} className="text-[#FFF8EC] shrink-0" strokeWidth={2} />
         )}
-        <span className="hidden md:inline text-white text-sm font-semibold tracking-wide" dir="ltr">
+        <span className="hidden md:inline text-[#FFF8EC] text-sm font-semibold tracking-wide" dir="ltr">
           GITM AI
         </span>
       </button>
@@ -331,12 +331,12 @@ const AIChatBot = () => {
           role="dialog"
           aria-label={lang === 'ar' ? 'مساعد GITM' : 'GITM assistant'}
           dir={lang === 'ar' ? 'rtl' : 'ltr'}
-          className="fixed inset-0 sm:absolute sm:inset-auto sm:bottom-20 sm:right-0 sm:rtl:left-0 sm:rtl:right-auto sm:w-96 sm:h-[500px] sm:min-h-[400px] sm:max-h-[calc(100dvh-120px)] w-full h-full sm:rounded-3xl bg-white dark:bg-[#171310] flex flex-col overflow-hidden shadow-2xl border-0 sm:border sm:border-[#EADFC6] sm:dark:border-[#2B2118] z-[70] sm:origin-bottom-right sm:rtl:origin-bottom-left animate-in zoom-in-95 duration-200"
+          className="fixed inset-0 sm:absolute sm:inset-auto sm:bottom-20 sm:right-0 sm:rtl:left-0 sm:rtl:right-auto sm:w-96 sm:h-[500px] sm:min-h-[400px] sm:max-h-[calc(100dvh-120px)] w-full h-full sm:rounded-3xl bg-[#FFFDF7] dark:bg-[#17110C] flex flex-col overflow-hidden shadow-2xl border-0 sm:border sm:border-[#E7DCC6] sm:dark:border-[#2B2118] z-[70] sm:origin-bottom-right sm:rtl:origin-bottom-left animate-in zoom-in-95 duration-200"
         >
           {/* Header */}
-          <div className="px-4 py-3.5 bg-[#B4552D] text-white flex items-center justify-between gap-2">
+          <div className="px-4 py-3.5 bg-[#B4552D] text-[#FFF8EC] flex items-center justify-between gap-2">
             <div className="flex items-center gap-3 min-w-0">
-              <div className="w-10 h-10 shrink-0 rounded-full bg-white/20 flex items-center justify-center border border-white/30 backdrop-blur-sm">
+              <div className="w-10 h-10 shrink-0 rounded-full bg-[#FFFDF7]/20 flex items-center justify-center border border-[#FFFDF7]/30 backdrop-blur-sm">
                 <Sparkles size={20} strokeWidth={1.7} />
               </div>
               <div className="flex flex-col min-w-0">
@@ -344,10 +344,10 @@ const AIChatBot = () => {
                   aria-label={lang === 'ar' ? 'نموذج المساعد' : 'Assistant model'}
                   value={selectedModel}
                   onChange={(e) => setSelectedModel(e.target.value)}
-                  className="bg-transparent text-white font-sans font-bold tracking-tight drop-shadow-md text-sm outline-none appearance-none cursor-pointer truncate"
+                  className="bg-transparent text-[#FFF8EC] font-sans font-bold tracking-tight drop-shadow-md text-sm outline-none appearance-none cursor-pointer truncate"
                 >
                   {gitmModels.map(m => (
-                    <option key={m.id} value={m.id} className="text-[#2B2118] dark:text-[#EADFC6] bg-white dark:bg-[#2B2118]">
+                    <option key={m.id} value={m.id} className="text-[#2B2118] dark:text-[#E7DCC6] bg-[#FFFDF7] dark:bg-[#221B14]">
                       {m.name}
                     </option>
                   ))}
@@ -364,7 +364,7 @@ const AIChatBot = () => {
                 onClick={clearChat}
                 title={lang === 'ar' ? 'مسح المحادثة' : 'Clear Chat'}
                 aria-label={lang === 'ar' ? 'مسح المحادثة' : 'Clear Chat'}
-                className="min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-0 flex items-center justify-center text-[#E4D5B0] hover:text-white rounded-xl transition-colors sm:p-2"
+                className="min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-0 flex items-center justify-center text-[#E4D5B0] hover:text-[#FFF8EC] rounded-xl transition-colors sm:p-2"
               >
                 <Trash2 size={18} />
               </button>
@@ -372,7 +372,7 @@ const AIChatBot = () => {
                 type="button"
                 onClick={() => setIsOpen(false)}
                 aria-label={lang === 'ar' ? 'إغلاق المساعد' : 'Close assistant'}
-                className="min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-0 flex items-center justify-center rounded-xl hover:bg-white/10 sm:p-2 focus-visible:ring-2 focus-visible:ring-white"
+                className="min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-0 flex items-center justify-center rounded-xl hover:bg-[#FFFDF7]/10 sm:p-2 focus-visible:ring-2 focus-visible:ring-[#FFFDF7]"
               >
                 <X size={20} />
               </button>
@@ -380,14 +380,14 @@ const AIChatBot = () => {
           </div>
 
           {/* Messages Area */}
-          <div className="flex-1 p-4 sm:p-5 overflow-y-auto flex flex-col gap-4 scrollbar-none bg-[#F6EFE3] dark:bg-[#171310]">
+          <div className="flex-1 p-4 sm:p-5 overflow-y-auto flex flex-col gap-4 scrollbar-none bg-[#F6EFE3] dark:bg-[#17110C]">
             {messages.filter(msg => msg.text || msg.image).map((msg) => (
               <div key={msg.id} className={`flex gap-3 max-w-[88%] ${msg.sender === 'user' ? 'self-end flex-row-reverse' : 'self-start'}`}>
-                <div className={`w-8 h-8 shrink-0 rounded-full flex items-center justify-center shadow-sm ${msg.sender === 'user' ? 'bg-[#B4552D] text-white' : 'bg-[#B4552D] text-white'}`}>
+                <div className={`w-8 h-8 shrink-0 rounded-full flex items-center justify-center shadow-sm ${msg.sender === 'user' ? 'bg-[#B4552D] text-[#FFF8EC]' : 'bg-[#B4552D] text-[#FFF8EC]'}`}>
                   {msg.sender === 'user' ? <User size={16} /> : <Bot size={16} />}
                 </div>
                 <div className="flex flex-col gap-1 min-w-0">
-                  <div className={`p-3 text-sm leading-relaxed shadow-sm rounded-2xl ${msg.sender === 'user' ? 'bg-[#B4552D] text-white rounded-tr-none' : 'bg-white dark:bg-[#2B2118] text-[#3A2F24] dark:text-[#EADFC6] border border-[#EADFC6] dark:border-[#3A2F24] rounded-tl-none'}`}>
+                  <div className={`p-3 text-sm leading-relaxed shadow-sm rounded-2xl ${msg.sender === 'user' ? 'bg-[#B4552D] text-[#FFF8EC] rounded-tr-none' : 'bg-[#FFFDF7] dark:bg-[#221B14] text-[#3A2F22] dark:text-[#E7DCC6] border border-[#E7DCC6] dark:border-[#3A2F22] rounded-tl-none'}`}>
                     {msg.image && (
                       <div className="mb-2">
                         <img src={msg.image} alt="Upload preview" className="rounded-xl max-w-full h-auto max-h-40 object-cover" />
@@ -405,30 +405,30 @@ const AIChatBot = () => {
             ))}
 
             {showForm && (
-              <form onSubmit={submitComplaint} className="self-stretch bg-white dark:bg-[#2B2118] border border-[#C9A86A] dark:border-[#7E3A1E] rounded-2xl p-3.5 flex flex-col gap-2.5 shadow-sm">
+              <form onSubmit={submitComplaint} className="self-stretch bg-[#FFFDF7] dark:bg-[#221B14] border border-[#C9A86A] dark:border-[#7E3A1E] rounded-2xl p-3.5 flex flex-col gap-2.5 shadow-sm">
                 <div className="flex gap-2">
                   {['complaint', 'contact'].map(tp => (
-                    <button key={tp} type="button" onClick={() => setForm(f => ({ ...f, type: tp }))} className={`flex-1 min-h-[40px] rounded-xl text-xs font-bold ${form.type === tp ? 'bg-[#B4552D] text-white' : 'bg-[#EFE6D2] dark:bg-[#3A2F24] text-[#3A2F24] dark:text-[#EADFC6]'}`}>
+                    <button key={tp} type="button" onClick={() => setForm(f => ({ ...f, type: tp }))} className={`flex-1 min-h-[40px] rounded-xl text-xs font-bold ${form.type === tp ? 'bg-[#B4552D] text-[#FFF8EC]' : 'bg-[#EFE6D2] dark:bg-[#3A2F22] text-[#3A2F22] dark:text-[#E7DCC6]'}`}>
                       {tp === 'complaint' ? (lang === 'ar' ? 'شكوى' : 'Complaint') : (lang === 'ar' ? 'تواصل' : 'Contact')}
                     </button>
                   ))}
                 </div>
-                <input value={form.name} onChange={e => setForm(f => ({ ...f, name: e.target.value }))} maxLength={80} placeholder={lang === 'ar' ? 'الاسم' : 'Name'} className="min-h-[44px] px-3 rounded-xl text-sm bg-[#F6EFE3] dark:bg-[#171310] border border-[#EADFC6] dark:border-[#3A2F24] text-[#2B2118] dark:text-white" />
-                <input type="email" dir="ltr" value={form.email} onChange={e => setForm(f => ({ ...f, email: e.target.value }))} maxLength={120} placeholder="email@example.com" className="min-h-[44px] px-3 rounded-xl text-sm bg-[#F6EFE3] dark:bg-[#171310] border border-[#EADFC6] dark:border-[#3A2F24] text-[#2B2118] dark:text-white" />
-                <textarea value={form.message} onChange={e => setForm(f => ({ ...f, message: e.target.value }))} maxLength={1500} rows={3} placeholder={lang === 'ar' ? 'اكتب رسالتك أو شكواك' : 'Your message'} className="px-3 py-2 rounded-xl text-sm bg-[#F6EFE3] dark:bg-[#171310] border border-[#EADFC6] dark:border-[#3A2F24] text-[#2B2118] dark:text-white resize-none" />
+                <input value={form.name} onChange={e => setForm(f => ({ ...f, name: e.target.value }))} maxLength={80} placeholder={lang === 'ar' ? 'الاسم' : 'Name'} className="min-h-[44px] px-3 rounded-xl text-sm bg-[#F6EFE3] dark:bg-[#17110C] border border-[#E7DCC6] dark:border-[#3A2F22] text-[#2B2118] dark:text-[#FFF8EC]" />
+                <input type="email" dir="ltr" value={form.email} onChange={e => setForm(f => ({ ...f, email: e.target.value }))} maxLength={120} placeholder="email@example.com" className="min-h-[44px] px-3 rounded-xl text-sm bg-[#F6EFE3] dark:bg-[#17110C] border border-[#E7DCC6] dark:border-[#3A2F22] text-[#2B2118] dark:text-[#FFF8EC]" />
+                <textarea value={form.message} onChange={e => setForm(f => ({ ...f, message: e.target.value }))} maxLength={1500} rows={3} placeholder={lang === 'ar' ? 'اكتب رسالتك أو شكواك' : 'Your message'} className="px-3 py-2 rounded-xl text-sm bg-[#F6EFE3] dark:bg-[#17110C] border border-[#E7DCC6] dark:border-[#3A2F22] text-[#2B2118] dark:text-[#FFF8EC] resize-none" />
                 <div className="flex gap-2">
-                  <button type="submit" disabled={sending} className="flex-1 min-h-[44px] rounded-xl bg-[#B4552D] hover:bg-[#9A4524] text-white text-sm font-bold disabled:opacity-60">{sending ? '...' : (lang === 'ar' ? 'إرسال' : 'Send')}</button>
-                  <button type="button" onClick={() => setShowForm(false)} className="min-h-[44px] px-4 rounded-xl bg-[#EFE6D2] dark:bg-[#3A2F24] text-[#3A2F24] dark:text-[#EADFC6] text-sm">{lang === 'ar' ? 'إلغاء' : 'Cancel'}</button>
+                  <button type="submit" disabled={sending} className="flex-1 min-h-[44px] rounded-xl bg-[#B4552D] hover:bg-[#8F3E1E] text-[#FFF8EC] text-sm font-bold disabled:opacity-60">{sending ? '...' : (lang === 'ar' ? 'إرسال' : 'Send')}</button>
+                  <button type="button" onClick={() => setShowForm(false)} className="min-h-[44px] px-4 rounded-xl bg-[#EFE6D2] dark:bg-[#3A2F22] text-[#3A2F22] dark:text-[#E7DCC6] text-sm">{lang === 'ar' ? 'إلغاء' : 'Cancel'}</button>
                 </div>
               </form>
             )}
 
             {isTyping && (
               <div className="flex gap-3 self-start">
-                <div className="w-8 h-8 shrink-0 rounded-full flex items-center justify-center shadow-sm bg-[#B4552D] text-white">
+                <div className="w-8 h-8 shrink-0 rounded-full flex items-center justify-center shadow-sm bg-[#B4552D] text-[#FFF8EC]">
                   <Bot size={16} />
                 </div>
-                <div className="p-4 bg-white dark:bg-[#2B2118] border border-[#EADFC6] dark:border-[#3A2F24] rounded-2xl rounded-tl-none shadow-sm flex items-center gap-2">
+                <div className="p-4 bg-[#FFFDF7] dark:bg-[#221B14] border border-[#E7DCC6] dark:border-[#3A2F22] rounded-2xl rounded-tl-none shadow-sm flex items-center gap-2">
                   <div className="w-2 h-2 bg-[#B4552D] rounded-full animate-bounce" style={{ animationDelay: '0ms' }} />
                   <div className="w-2 h-2 bg-[#B4552D] rounded-full animate-bounce" style={{ animationDelay: '150ms' }} />
                   <div className="w-2 h-2 bg-[#B4552D] rounded-full animate-bounce" style={{ animationDelay: '300ms' }} />
@@ -440,13 +440,13 @@ const AIChatBot = () => {
 
           {/* Suggestions */}
           {messages.length < 3 && !isTyping && (
-            <div className="px-4 py-3 filter-scroll border-t border-[#EADFC6] dark:border-[#2B2118] bg-white dark:bg-[#171310]">
+            <div className="px-4 py-3 filter-scroll border-t border-[#E7DCC6] dark:border-[#2B2118] bg-[#FFFDF7] dark:bg-[#17110C]">
               {suggestions.map(s => (
                 <button
                   key={s.id}
                   type="button"
                   onClick={() => (s.form ? openForm(s.form) : handleSend(s.label))}
-                  className="min-h-[44px] sm:min-h-0 px-3.5 py-2 sm:py-1.5 rounded-full text-xs font-bold bg-[#EFE6D2] hover:bg-[#F6EFE3] dark:bg-[#2B2118] dark:hover:bg-[#2B2118]/30 text-[#3A2F24] dark:text-[#EADFC6] hover:text-[#9A4524] dark:hover:text-[#C99B2F] border border-[#EADFC6] dark:border-[#3A2F24] transition-colors whitespace-nowrap"
+                  className="min-h-[44px] sm:min-h-0 px-3.5 py-2 sm:py-1.5 rounded-full text-xs font-bold bg-[#EFE6D2] hover:bg-[#F6EFE3] dark:bg-[#221B14] dark:hover:bg-[#2B2118]/30 text-[#3A2F22] dark:text-[#E7DCC6] hover:text-[#8F3E1E] dark:hover:text-[#C99B2F] border border-[#E7DCC6] dark:border-[#3A2F22] transition-colors whitespace-nowrap"
                 >
                   {s.label}
                 </button>
@@ -455,7 +455,7 @@ const AIChatBot = () => {
           )}
 
           {/* Input Bar */}
-          <div className="p-3 sm:p-4 bg-white dark:bg-[#171310] border-t border-[#EADFC6] dark:border-[#2B2118]">
+          <div className="p-3 sm:p-4 bg-[#FFFDF7] dark:bg-[#17110C] border-t border-[#E7DCC6] dark:border-[#2B2118]">
             <form
               onSubmit={(e) => { e.preventDefault(); handleSend(); }}
               className="relative flex items-center"
@@ -467,7 +467,7 @@ const AIChatBot = () => {
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 placeholder={lang === 'ar' ? 'اكتب رسالتك هنا...' : 'Type your message...'}
-                className="w-full min-h-[48px] bg-[#EFE6D2] dark:bg-[#2B2118] border-none rounded-2xl py-3 pl-4 pr-36 rtl:pr-4 rtl:pl-36 text-base sm:text-sm text-[#2B2118] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#B4552D]/50 transition-all shadow-inner"
+                className="w-full min-h-[48px] bg-[#EFE6D2] dark:bg-[#221B14] border-none rounded-2xl py-3 pl-4 pr-36 rtl:pr-4 rtl:pl-36 text-base sm:text-sm text-[#2B2118] dark:text-[#FFF8EC] focus:outline-none focus:ring-2 focus:ring-[#B4552D]/50 transition-all shadow-inner"
               />
               <div className="absolute right-1 rtl:left-1 rtl:right-auto flex items-center">
                 <input
@@ -482,7 +482,7 @@ const AIChatBot = () => {
                   disabled={isTyping}
                   aria-label={lang === 'ar' ? 'إرفاق صورة أو نص' : 'Attach image or text'}
                   onClick={() => fileInputRef.current?.click()}
-                  className="min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-0 flex items-center justify-center sm:p-2 rounded-full transition-colors text-[#6B5D4F] dark:text-[#A08B6D] hover:text-[#9A4524] dark:hover:text-[#C99B2F]"
+                  className="min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-0 flex items-center justify-center sm:p-2 rounded-full transition-colors text-[#6B5D4F] dark:text-[#A08B6D] hover:text-[#8F3E1E] dark:hover:text-[#C99B2F]"
                 >
                   <Paperclip size={18} />
                 </button>
@@ -491,7 +491,7 @@ const AIChatBot = () => {
                   disabled={isTyping || isListening}
                   aria-label={lang === 'ar' ? 'الإدخال الصوتي' : 'Voice input'}
                   onClick={startListening}
-                  className={`min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-0 flex items-center justify-center sm:p-2 rounded-full transition-colors ${isListening ? 'bg-[#B4552D] text-white animate-pulse' : 'text-[#6B5D4F] dark:text-[#A08B6D] hover:text-[#9A4524] dark:hover:text-[#C99B2F]'}`}
+                  className={`min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-0 flex items-center justify-center sm:p-2 rounded-full transition-colors ${isListening ? 'bg-[#B4552D] text-[#FFF8EC] animate-pulse' : 'text-[#6B5D4F] dark:text-[#A08B6D] hover:text-[#8F3E1E] dark:hover:text-[#C99B2F]'}`}
                 >
                   {isListening ? <Mic size={18} /> : <MicOff size={18} />}
                 </button>
@@ -499,7 +499,7 @@ const AIChatBot = () => {
                   aria-label={lang === 'ar' ? 'إرسال' : 'Send'}
                   type="submit"
                   disabled={!input.trim() || isTyping}
-                  className="min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-0 flex items-center justify-center sm:p-2 text-[#9A4524] dark:text-[#C99B2F] hover:text-[#7E3A1E] disabled:opacity-50 transition-colors"
+                  className="min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-0 flex items-center justify-center sm:p-2 text-[#8F3E1E] dark:text-[#C99B2F] hover:text-[#7E3A1E] disabled:opacity-50 transition-colors"
                 >
                   <Send size={20} className="rtl:rotate-180" />
                 </button>

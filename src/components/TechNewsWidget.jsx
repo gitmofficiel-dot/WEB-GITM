@@ -53,27 +53,27 @@ const TechNewsWidget = () => {
   const title = lang === 'ar' ? 'أخبار التقنية العالمية' : 'Global Tech News';
 
   if (loading) return (
-    <div className="glass-card p-6 rounded-2xl flex items-center justify-center min-h-[300px] border border-white/20 dark:border-[#3A2F24]/50">
+    <div className="glass-card p-6 rounded-2xl flex items-center justify-center min-h-[300px] border border-[#FFFDF7]/20 dark:border-[#3A2F22]/50">
       <Loader className="animate-spin text-[#B4552D]" />
     </div>
   );
 
   if (error) return (
-    <div className="glass-card p-6 rounded-2xl flex items-center justify-center min-h-[300px] border border-[#EADFC6] dark:border-[#1E4D3B] text-[#B4552D]">
+    <div className="glass-card p-6 rounded-2xl flex items-center justify-center min-h-[300px] border border-[#E7DCC6] dark:border-[#1E4D3B] text-[#B4552D]">
       <AlertCircle className="mr-2" /> {lang === 'ar' ? 'خطأ في جلب الأخبار' : 'Error loading news'}
     </div>
   );
 
   return (
-    <div className="glass-card p-6 rounded-2xl bg-[#F6EFE3]/40 dark:bg-[#2B2118]/40 backdrop-blur-md border border-[#E4D5B0] dark:border-[#3A2F24]/50 shadow-lg hover-lift transition-transform">
+    <div className="glass-card p-6 rounded-2xl bg-[#F6EFE3]/40 dark:bg-[#221B14]/40 backdrop-blur-md border border-[#E4D5B0] dark:border-[#3A2F22]/50 shadow-lg hover-lift transition-transform">
       <div className="flex items-center justify-between mb-4">
-        <h3 className="text-xl font-bold font-sans font-bold tracking-tight flex items-center gap-2 text-[#1E4D3B] dark:text-white">
+        <h3 className="text-xl font-bold font-sans font-bold tracking-tight flex items-center gap-2 text-[#1E4D3B] dark:text-[#FFF8EC]">
           <Newspaper className="text-[#B4552D]" /> {title}
         </h3>
         <select
           value={newsLang}
           onChange={(e) => setNewsLang(e.target.value)}
-          className="px-3 py-1 rounded-lg border border-[#C99B2F] dark:border-[#4A3F33] bg-white dark:bg-[#2B2118] text-sm outline-none focus:border-[#B4552D] text-[#1E4D3B] dark:text-white"
+          className="px-3 py-1 rounded-lg border border-[#C99B2F] dark:border-[#4A3F33] bg-[#FFFDF7] dark:bg-[#221B14] text-sm outline-none focus:border-[#B4552D] text-[#1E4D3B] dark:text-[#FFF8EC]"
         >
           <option value="ar">{lang === 'ar' ? 'العربية' : 'Arabic'}</option>
           <option value="en">{lang === 'ar' ? 'الإنجليزية' : 'English'}</option>
@@ -87,15 +87,15 @@ const TechNewsWidget = () => {
           return (
           <div 
             key={item.id} 
-            className="card-3d glass-card block p-4 rounded-xl bg-[#F6EFE3] dark:bg-[#171310]/50 hover:bg-[#EFE3CB] dark:hover:bg-[#F6EFE3]/ dark:bg-[#2B2118]/ transition-colors border border-[#E4D5B0] dark:border-[#2B2118] group relative flex flex-col justify-between min-h-[150px]"
+            className="card-3d glass-card block p-4 rounded-xl bg-[#F6EFE3] dark:bg-[#17110C]/50 hover:bg-[#EFE3CB] dark:hover:bg-[#F6EFE3]/ dark:bg-[#221B14]/ transition-colors border border-[#E4D5B0] dark:border-[#2B2118] group relative flex flex-col justify-between min-h-[150px]"
           >
             <div>
-              <div className="mb-3 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#EFE3CB] text-[#7E3A1E] dark:bg-[#2B2118]/30 dark:text-[#C99B2F] text-[10px] font-bold w-fit uppercase tracking-wider">
+              <div className="mb-3 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#EFE3CB] text-[#7E3A1E] dark:bg-[#221B14]/30 dark:text-[#C99B2F] text-[10px] font-bold w-fit uppercase tracking-wider">
                 <Globe size={10} /> {item.isApi ? (lang === 'ar' ? 'أخبار عالمية' : 'Global News') : (lang === 'ar' ? 'أخبار محلية' : 'Local News')}
               </div>
               
               <button onClick={() => navigate('/news/global/article', { state: { newsItem: item } })} className="text-left w-full">
-                <h4 className="font-semibold text-sm text-[#1E4D3B] dark:text-[#EADFC6] group-hover:text-[#9A4524] dark:group-hover:text-[#C99B2F] transition-colors line-clamp-3 leading-snug">
+                <h4 className="font-semibold text-sm text-[#1E4D3B] dark:text-[#E7DCC6] group-hover:text-[#8F3E1E] dark:group-hover:text-[#C99B2F] transition-colors line-clamp-3 leading-snug">
                   {item.title}
                 </h4>
               </button>
@@ -107,12 +107,12 @@ const TechNewsWidget = () => {
               <div className="flex items-center gap-2 shrink-0">
                 <button 
                   onClick={() => toggleSave('news', item)}
-                  className={`p-1.5 rounded-full transition-colors ${isSaved ? 'bg-[#F3E6C8] text-[#B4552D]' : 'text-[#4A3F33] dark:text-[#A08B6D] hover:bg-[#E4D5B0] dark:hover:bg-[#3A2F24]'}`}
+                  className={`p-1.5 rounded-full transition-colors ${isSaved ? 'bg-[#F3E6C8] text-[#B4552D]' : 'text-[#4A3F33] dark:text-[#A08B6D] hover:bg-[#E4D5B0] dark:hover:bg-[#3A2F22]'}`}
                   title={isSaved ? 'Unsave' : 'Save'}
                 >
                   <Bookmark size={14} className={isSaved ? 'fill-current' : ''} />
                 </button>
-                <button onClick={() => navigate('/news/global/article', { state: { newsItem: item } })} className="p-1.5 text-[#4A3F33] dark:text-[#A08B6D] hover:text-[#B4552D] bg-[#EFE6D2] dark:bg-[#2B2118] rounded-full">
+                <button onClick={() => navigate('/news/global/article', { state: { newsItem: item } })} className="p-1.5 text-[#4A3F33] dark:text-[#A08B6D] hover:text-[#B4552D] bg-[#EFE6D2] dark:bg-[#221B14] rounded-full">
                   <ExternalLink size={14} />
                 </button>
               </div>

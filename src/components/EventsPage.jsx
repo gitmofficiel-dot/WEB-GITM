@@ -21,7 +21,7 @@ const EventCoverImage = ({ src, alt }) => {
   return (
     <div className="relative aspect-video w-full overflow-hidden bg-gradient-to-br from-[#B4552D]/15 via-[#B4552D]/15 to-[#B4552D]/20 dark:from-[#1E1710]/60 dark:via-[#2B2118] dark:to-[#2B2118]/50">
       {!loaded && !failed && src && (
-        <div className="absolute inset-0 animate-pulse bg-[#EADFC6] dark:bg-[#2B2118]" />
+        <div className="absolute inset-0 animate-pulse bg-[#E7DCC6] dark:bg-[#221B14]" />
       )}
       {src && !failed ? (
         <img
@@ -35,7 +35,7 @@ const EventCoverImage = ({ src, alt }) => {
         />
       ) : (
         <div className="w-full h-full flex items-center justify-center text-[#7E3A1E] dark:text-[#C9A86A]">
-          <div className="w-12 h-12 rounded-2xl bg-white/85 dark:bg-[#171310]/80 flex items-center justify-center shadow-sm border border-[#E4D5B0]/70 dark:border-[#B4552D]/30">
+          <div className="w-12 h-12 rounded-2xl bg-[#FFFDF7]/85 dark:bg-[#17110C]/80 flex items-center justify-center shadow-sm border border-[#E4D5B0]/70 dark:border-[#B4552D]/30">
             <CalendarIcon size={26} />
           </div>
         </div>
@@ -93,19 +93,19 @@ export default function EventsPage() {
     const type = (t || '').toLowerCase();
     switch (type) {
       case 'hackathon':
-        return { text: lang === 'ar' ? 'هاكاثون' : 'Hackathon', color: 'bg-[#B4552D] text-white' };
+        return { text: lang === 'ar' ? 'هاكاثون' : 'Hackathon', color: 'bg-[#B4552D] text-[#FFF8EC]' };
       case 'competition':
-        return { text: lang === 'ar' ? 'مسابقة' : 'Competition', color: 'bg-[#9A4524] text-white' };
+        return { text: lang === 'ar' ? 'مسابقة' : 'Competition', color: 'bg-[#8F3E1E] text-[#FFF8EC]' };
       case 'workshop':
-        return { text: lang === 'ar' ? 'ورشة عمل' : 'Workshop', color: 'bg-[#173B2C] text-white' };
+        return { text: lang === 'ar' ? 'ورشة عمل' : 'Workshop', color: 'bg-[#173B2C] text-[#FFF8EC]' };
       case 'training':
-        return { text: lang === 'ar' ? 'تدريب' : 'Training', color: 'bg-[#B4552D] text-white' };
+        return { text: lang === 'ar' ? 'تدريب' : 'Training', color: 'bg-[#B4552D] text-[#FFF8EC]' };
       case 'meetup':
-        return { text: lang === 'ar' ? 'لقاء' : 'Meetup', color: 'bg-[#B4552D] text-white' };
+        return { text: lang === 'ar' ? 'لقاء' : 'Meetup', color: 'bg-[#B4552D] text-[#FFF8EC]' };
       case 'conference':
-        return { text: lang === 'ar' ? 'مؤتمر' : 'Conference', color: 'bg-[#B4552D] text-white' };
+        return { text: lang === 'ar' ? 'مؤتمر' : 'Conference', color: 'bg-[#B4552D] text-[#FFF8EC]' };
       default:
-        return { text: lang === 'ar' ? 'فعالية' : 'Event', color: 'bg-[#B4552D] text-white' };
+        return { text: lang === 'ar' ? 'فعالية' : 'Event', color: 'bg-[#B4552D] text-[#FFF8EC]' };
     }
   };
 
@@ -125,11 +125,11 @@ export default function EventsPage() {
 
       {/* Header */}
       <div className="text-start md:text-center max-w-3xl mx-auto mb-6 md:mb-14">
-        <h1 className="text-2xl sm:text-3xl md:text-5xl font-black text-[#171310] dark:text-white mb-3 md:mb-4 leading-tight">
+        <h1 className="text-2xl sm:text-3xl md:text-5xl font-black text-[#17110C] dark:text-[#FFF8EC] mb-3 md:mb-4 leading-tight">
           {lang === 'ar' ? 'اكتشف الفعاليات القادمة' : 'Discover Upcoming Events'}
         </h1>
         <div className="w-20 md:w-24 h-1.5 bg-gradient-to-r from-[#B4552D] to-[#B4552D] md:mx-auto mb-4 md:mb-6 rounded-full" />
-        <p className="text-[#3A2F24] dark:text-[#D9B98A] text-sm sm:text-base md:text-lg leading-relaxed">
+        <p className="text-[#3A2F22] dark:text-[#D9B98A] text-sm sm:text-base md:text-lg leading-relaxed">
           {lang === 'ar'
             ? 'انضم إلينا في ورش العمل والهاكاثونات والمؤتمرات التقنية.'
             : 'Join us for workshops, hackathons, and tech conferences.'}
@@ -138,7 +138,7 @@ export default function EventsPage() {
 
       <AutomaticContent kind="events" />
 
-      <h2 className="text-xl md:text-2xl font-bold text-[#171310] dark:text-white mb-4 md:mb-6">
+      <h2 className="text-xl md:text-2xl font-bold text-[#17110C] dark:text-[#FFF8EC] mb-4 md:mb-6">
         {lang === 'ar' ? 'فعاليات GITM' : 'GITM Events'}
       </h2>
 
@@ -154,21 +154,21 @@ export default function EventsPage() {
       {loading ? (
         <div className="gitm-card-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-8">
           {[1, 2, 3].map(n => (
-            <div key={n} className="rounded-2xl md:rounded-3xl overflow-hidden bg-white dark:bg-[#2B2118] border border-[#EADFC6] dark:border-[#3A2F24] shadow-sm animate-pulse">
-              <div className="aspect-video w-full bg-[#EADFC6] dark:bg-[#3A2F24]" />
+            <div key={n} className="rounded-2xl md:rounded-3xl overflow-hidden bg-[#FFFDF7] dark:bg-[#221B14] border border-[#E7DCC6] dark:border-[#3A2F22] shadow-sm animate-pulse">
+              <div className="aspect-video w-full bg-[#E7DCC6] dark:bg-[#3A2F22]" />
               <div className="p-4 md:p-6 space-y-3">
-                <div className="h-5 w-20 bg-[#EADFC6] dark:bg-[#3A2F24] rounded-full" />
-                <div className="h-5 w-4/5 bg-[#EADFC6] dark:bg-[#3A2F24] rounded" />
-                <div className="h-4 w-1/2 bg-[#EADFC6] dark:bg-[#3A2F24] rounded" />
-                <div className="h-12 w-full bg-[#EADFC6] dark:bg-[#3A2F24] rounded-xl" />
+                <div className="h-5 w-20 bg-[#E7DCC6] dark:bg-[#3A2F22] rounded-full" />
+                <div className="h-5 w-4/5 bg-[#E7DCC6] dark:bg-[#3A2F22] rounded" />
+                <div className="h-4 w-1/2 bg-[#E7DCC6] dark:bg-[#3A2F22] rounded" />
+                <div className="h-12 w-full bg-[#E7DCC6] dark:bg-[#3A2F22] rounded-xl" />
               </div>
             </div>
           ))}
         </div>
       ) : currentEvents.length === 0 ? (
-        <div className="text-center py-12 px-4 rounded-2xl bg-[#F6EFE3] dark:bg-[#171310] border border-[#EADFC6] dark:border-[#2B2118]">
+        <div className="text-center py-12 px-4 rounded-2xl bg-[#F6EFE3] dark:bg-[#17110C] border border-[#E7DCC6] dark:border-[#2B2118]">
           <AlertCircle className="w-12 h-12 text-[#A08B6D] mx-auto mb-3 opacity-70" />
-          <h3 className="text-lg md:text-xl font-bold text-[#171310] dark:text-white mb-1">
+          <h3 className="text-lg md:text-xl font-bold text-[#17110C] dark:text-[#FFF8EC] mb-1">
             {lang === 'ar' ? 'لا توجد فعاليات مطابقة.' : 'No events found.'}
           </h3>
         </div>
@@ -189,7 +189,7 @@ export default function EventsPage() {
                       transition={{ duration: 0.3 }}
                       key={evt.id}
                       onClick={() => navigate(`/events/${evt.id}`)}
-                      className="group flex flex-col w-full rounded-2xl md:rounded-3xl overflow-hidden cursor-pointer bg-white dark:bg-[#2B2118] shadow-md hover:shadow-2xl hover:shadow-[#B4552D]/15 hover:-translate-y-1 transition-all duration-300 border border-[#EADFC6] dark:border-[#3A2F24] hover:border-[#C9A86A] dark:hover:border-[#B4552D]/50"
+                      className="group flex flex-col w-full rounded-2xl md:rounded-3xl overflow-hidden cursor-pointer bg-[#FFFDF7] dark:bg-[#221B14] shadow-md hover:shadow-2xl hover:shadow-[#B4552D]/15 hover:-translate-y-1 transition-all duration-300 border border-[#E7DCC6] dark:border-[#3A2F22] hover:border-[#C9A86A] dark:hover:border-[#B4552D]/50"
                     >
                       {/* 16:9 Cover Image with Unified Fallback & Skeleton */}
                       <EventCoverImage
@@ -204,25 +204,25 @@ export default function EventsPage() {
                             {badge.text}
                           </span>
                           {evt.startDate && (
-                            <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#7E3A1E] dark:text-[#C9A86A] bg-[#F6EFE3] dark:bg-[#2B2118]/30 px-2.5 py-1 rounded-full">
+                            <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#7E3A1E] dark:text-[#C9A86A] bg-[#F6EFE3] dark:bg-[#221B14]/30 px-2.5 py-1 rounded-full">
                               <CalendarIcon size={13} className="shrink-0" />
                               <span>{evt.startDate}</span>
                             </span>
                           )}
                         </div>
 
-                        <h3 className="text-base sm:text-lg md:text-xl font-bold text-[#171310] dark:text-white mb-3 leading-snug whitespace-normal break-words group-hover:text-[#9A4524] dark:group-hover:text-[#C99B2F] transition-colors">
+                        <h3 className="text-base sm:text-lg md:text-xl font-bold text-[#17110C] dark:text-[#FFF8EC] mb-3 leading-snug whitespace-normal break-words group-hover:text-[#8F3E1E] dark:group-hover:text-[#C99B2F] transition-colors">
                           {getLocalized(evt, 'title', lang)}
                         </h3>
 
-                        <div className="flex flex-wrap items-center gap-3 text-xs sm:text-sm text-[#4A3F33] dark:text-[#D9B98A] mt-auto pt-3 pb-4 border-t border-[#F6EFE3] dark:border-[#3A2F24]">
+                        <div className="flex flex-wrap items-center gap-3 text-xs sm:text-sm text-[#4A3F33] dark:text-[#D9B98A] mt-auto pt-3 pb-4 border-t border-[#F6EFE3] dark:border-[#3A2F22]">
                           <div className="flex items-center gap-1.5 font-medium">
-                            <CalendarIcon size={15} className="text-[#9A4524] dark:text-[#C99B2F] shrink-0" />
+                            <CalendarIcon size={15} className="text-[#8F3E1E] dark:text-[#C99B2F] shrink-0" />
                             <span>{evt.startDate || 'TBA'}</span>
                           </div>
                           {evt.location && (
                             <div className="flex items-center gap-1.5 font-medium">
-                              <MapPin size={15} className="text-[#9A4524] dark:text-[#C99B2F] shrink-0" />
+                              <MapPin size={15} className="text-[#8F3E1E] dark:text-[#C99B2F] shrink-0" />
                               <span className="break-words">{evt.location}</span>
                             </div>
                           )}
@@ -234,7 +234,7 @@ export default function EventsPage() {
                             e.stopPropagation();
                             navigate(`/events/${evt.id}`);
                           }}
-                          className="w-full min-h-[48px] px-4 py-2.5 rounded-xl bg-[#9A4524] hover:bg-[#7E3A1E] text-white font-bold text-sm flex items-center justify-center gap-2 transition-colors"
+                          className="w-full min-h-[48px] px-4 py-2.5 rounded-xl bg-[#8F3E1E] hover:bg-[#7E3A1E] text-[#FFF8EC] font-bold text-sm flex items-center justify-center gap-2 transition-colors"
                         >
                           <span>{lang === 'ar' ? 'التفاصيل والتسجيل' : 'Details & Register'}</span>
                           <ArrowRight size={16} className={lang === 'ar' ? 'rotate-180' : ''} />

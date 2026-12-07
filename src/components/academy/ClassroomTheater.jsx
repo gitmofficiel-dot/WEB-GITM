@@ -33,9 +33,9 @@ const CurriculumSidebar = ({ course, activeIds, setActiveIds, completedLessons }
   };
 
   return (
-    <div className="w-full lg:w-80 bg-white dark:bg-[#171310] border-l border-[#EADFC6] dark:border-[#2B2118] flex flex-col h-full overflow-hidden">
-      <div className="p-4 border-b border-[#EADFC6] dark:border-[#2B2118] bg-[#F6EFE3] dark:bg-[#171310] sticky top-0 z-10">
-        <h3 className="font-bold text-[#1E4D3B] dark:text-white">{lang === 'ar' ? 'فهرس المسار' : 'Curriculum'}</h3>
+    <div className="w-full lg:w-80 bg-[#FFFDF7] dark:bg-[#17110C] border-l border-[#E7DCC6] dark:border-[#2B2118] flex flex-col h-full overflow-hidden">
+      <div className="p-4 border-b border-[#E7DCC6] dark:border-[#2B2118] bg-[#F6EFE3] dark:bg-[#17110C] sticky top-0 z-10">
+        <h3 className="font-bold text-[#1E4D3B] dark:text-[#FFF8EC]">{lang === 'ar' ? 'فهرس المسار' : 'Curriculum'}</h3>
         
         {/* Progress Bar */}
         <div className="mt-4">
@@ -43,7 +43,7 @@ const CurriculumSidebar = ({ course, activeIds, setActiveIds, completedLessons }
              <span>{completedLessons.length} {lang === 'ar' ? 'مكتمل' : 'Completed'}</span>
              <span>{Math.round((completedLessons.length / Math.max(1, course.modules.reduce((acc, m) => acc + m.lessons.length, 0))) * 100)}%</span>
           </div>
-          <div className="w-full h-1.5 bg-[#EADFC6] dark:bg-[#3A2F24] rounded-full overflow-hidden">
+          <div className="w-full h-1.5 bg-[#E7DCC6] dark:bg-[#3A2F22] rounded-full overflow-hidden">
             <motion.div 
               className="h-full bg-[#B4552D]"
               initial={{ width: 0 }}
@@ -59,11 +59,11 @@ const CurriculumSidebar = ({ course, activeIds, setActiveIds, completedLessons }
           <div key={mod.id} className="mb-2">
             <button 
               onClick={() => toggleModule(mod.id)}
-              className="w-full flex items-center justify-between p-3 bg-[#F6EFE3] dark:bg-[#2B2118]/50 hover:bg-[#EFE6D2] dark:hover:bg-[#F6EFE3] dark:bg-[#2B2118] rounded-xl transition-colors text-left"
+              className="w-full flex items-center justify-between p-3 bg-[#F6EFE3] dark:bg-[#221B14]/50 hover:bg-[#EFE6D2] dark:hover:bg-[#F6EFE3] dark:bg-[#221B14] rounded-xl transition-colors text-left"
             >
               <div className="flex flex-col">
-                 <span className="text-xs font-bold text-[#9A4524] dark:text-[#C99B2F] mb-1">{lang === 'ar' ? 'الوحدة' : 'Module'} {modIdx + 1}</span>
-                 <span className="font-bold text-sm text-[#1E4D3B] dark:text-[#EADFC6]">{mod.title}</span>
+                 <span className="text-xs font-bold text-[#8F3E1E] dark:text-[#C99B2F] mb-1">{lang === 'ar' ? 'الوحدة' : 'Module'} {modIdx + 1}</span>
+                 <span className="font-bold text-sm text-[#1E4D3B] dark:text-[#E7DCC6]">{mod.title}</span>
               </div>
               {expandedModules.includes(mod.id) ? <ChevronDown size={18} className="text-[#4A3F33] dark:text-[#A08B6D]" /> : <ChevronRight size={18} className="text-[#4A3F33] dark:text-[#A08B6D]" />}
             </button>
@@ -87,8 +87,8 @@ const CurriculumSidebar = ({ course, activeIds, setActiveIds, completedLessons }
                           onClick={() => setActiveIds({ moduleId: mod.id, lessonId: lesson.id })}
                           className={`w-full flex items-center gap-3 p-2.5 rounded-lg text-left transition-all ${
                             isActive 
-                              ? 'bg-[#F6EFE3] dark:bg-[#2B2118]/30 text-[#7E3A1E] dark:text-[#C9A86A]' 
-                              : 'hover:bg-[#F6EFE3] dark:hover:bg-[#F6EFE3]/ dark:bg-[#2B2118]/ text-[#4A3F33] dark:text-[#A08B6D]'
+                              ? 'bg-[#F6EFE3] dark:bg-[#221B14]/30 text-[#7E3A1E] dark:text-[#C9A86A]' 
+                              : 'hover:bg-[#F6EFE3] dark:hover:bg-[#F6EFE3]/ dark:bg-[#221B14]/ text-[#4A3F33] dark:text-[#A08B6D]'
                           }`}
                         >
                           {isCompleted ? (
@@ -128,16 +128,16 @@ const ClassroomTabs = ({ lesson, courseDescription }) => {
   ];
 
   return (
-    <div className="w-full bg-white dark:bg-[#171310] border border-[#EADFC6] dark:border-[#2B2118] rounded-2xl overflow-hidden mt-6 shadow-sm">
-      <div className="flex border-b border-[#EADFC6] dark:border-[#2B2118] overflow-x-auto">
+    <div className="w-full bg-[#FFFDF7] dark:bg-[#17110C] border border-[#E7DCC6] dark:border-[#2B2118] rounded-2xl overflow-hidden mt-6 shadow-sm">
+      <div className="flex border-b border-[#E7DCC6] dark:border-[#2B2118] overflow-x-auto">
         {tabs.map(tab => (
           <button
             key={tab.id}
             onClick={() => setActiveTab(tab.id)}
             className={`flex items-center gap-2 px-6 py-4 font-bold text-sm transition-colors border-b-2 whitespace-nowrap ${
               activeTab === tab.id 
-                ? 'border-[#B4552D] text-[#9A4524] dark:text-[#C99B2F] bg-[#F6EFE3]/50 dark:bg-[#2B2118]/10' 
-                : 'border-transparent text-[#6B5D4F] hover:text-[#3A2F24] dark:hover:text-[#4A3F33] dark:text-[#D9B98A]'
+                ? 'border-[#B4552D] text-[#8F3E1E] dark:text-[#C99B2F] bg-[#F6EFE3]/50 dark:bg-[#221B14]/10' 
+                : 'border-transparent text-[#6B5D4F] hover:text-[#3A2F22] dark:hover:text-[#4A3F33] dark:text-[#D9B98A]'
             }`}
           >
             <tab.icon size={16} /> {tab.label}
@@ -156,7 +156,7 @@ const ClassroomTabs = ({ lesson, courseDescription }) => {
           >
             {activeTab === 'overview' && (
               <div className="prose dark:prose-invert max-w-none">
-                <h3 className="text-xl font-bold mb-4 text-[#1E4D3B] dark:text-white">{lesson?.title}</h3>
+                <h3 className="text-xl font-bold mb-4 text-[#1E4D3B] dark:text-[#FFF8EC]">{lesson?.title}</h3>
                 {courseDescription ? (
                    <div dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(courseDescription) }} />
                 ) : (
@@ -166,40 +166,40 @@ const ClassroomTabs = ({ lesson, courseDescription }) => {
             )}
 
             {activeTab === 'ai-tutor' && (
-              <div className="bg-[#F6EFE3] dark:bg-[#2B2118]/50 rounded-2xl border border-[#EADFC6] dark:border-[#3A2F24] h-[400px] flex flex-col overflow-hidden relative">
+              <div className="bg-[#F6EFE3] dark:bg-[#221B14]/50 rounded-2xl border border-[#E7DCC6] dark:border-[#3A2F22] h-[400px] flex flex-col overflow-hidden relative">
                 <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-5 pointer-events-none">
                   <Bot size={200} />
                 </div>
                 <div className="p-4 bg-[#B4552D]/10 border-b border-[#B4552D]/20 flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-[#B4552D] text-white flex items-center justify-center">
+                  <div className="w-10 h-10 rounded-full bg-[#B4552D] text-[#FFF8EC] flex items-center justify-center">
                     <Bot size={20} />
                   </div>
                   <div>
-                    <h4 className="font-bold text-[#1E4D3B] dark:text-white">GITM AI Tutor</h4>
-                    <p className="text-xs text-[#9A4524] dark:text-[#C99B2F] font-medium">{lang === 'ar' ? 'اسألني أي شيء عن هذا الدرس' : 'Ask me anything about this lesson'}</p>
+                    <h4 className="font-bold text-[#1E4D3B] dark:text-[#FFF8EC]">GITM AI Tutor</h4>
+                    <p className="text-xs text-[#8F3E1E] dark:text-[#C99B2F] font-medium">{lang === 'ar' ? 'اسألني أي شيء عن هذا الدرس' : 'Ask me anything about this lesson'}</p>
                   </div>
                 </div>
                 
                 <div className="flex-1 overflow-y-auto p-4 space-y-4">
                   {/* Mock message from AI */}
                   <div className="flex gap-3 max-w-[85%]">
-                    <div className="w-8 h-8 shrink-0 rounded-full bg-[#B4552D] text-white flex items-center justify-center">
+                    <div className="w-8 h-8 shrink-0 rounded-full bg-[#B4552D] text-[#FFF8EC] flex items-center justify-center">
                       <Bot size={16} />
                     </div>
-                    <div className="bg-white dark:bg-[#3A2F24] p-3 rounded-2xl rounded-tl-sm border border-[#EADFC6] dark:border-[#4A3F33] text-sm text-[#3A2F24] dark:text-[#EADFC6] shadow-sm">
+                    <div className="bg-[#FFFDF7] dark:bg-[#3A2F22] p-3 rounded-2xl rounded-tl-sm border border-[#E7DCC6] dark:border-[#4A3F33] text-sm text-[#3A2F22] dark:text-[#E7DCC6] shadow-sm">
                       {lang === 'ar' ? `مرحباً! أنا مساعدك الذكي لدرس "${lesson?.title}". هل لديك أي استفسارات حول المحتوى؟` : `Hello! I am your AI assistant for the lesson "${lesson?.title}". Do you have any questions about the content?`}
                     </div>
                   </div>
                 </div>
 
-                <div className="p-4 bg-white dark:bg-[#2B2118] border-t border-[#EADFC6] dark:border-[#3A2F24]">
+                <div className="p-4 bg-[#FFFDF7] dark:bg-[#221B14] border-t border-[#E7DCC6] dark:border-[#3A2F22]">
                   <div className="relative flex items-center">
                     <input 
                       type="text" 
                       placeholder={lang === 'ar' ? 'اكتب سؤالك هنا...' : 'Type your question here...'} 
-                      className="w-full bg-[#EFE6D2] dark:bg-[#171310] border border-[#EADFC6] dark:border-[#3A2F24] rounded-xl px-4 py-3 pr-12 focus:outline-none focus:ring-2 focus:ring-[#B4552D] text-[#3A2F24] dark:text-[#EADFC6] text-sm"
+                      className="w-full bg-[#EFE6D2] dark:bg-[#17110C] border border-[#E7DCC6] dark:border-[#3A2F22] rounded-xl px-4 py-3 pr-12 focus:outline-none focus:ring-2 focus:ring-[#B4552D] text-[#3A2F22] dark:text-[#E7DCC6] text-sm"
                     />
-                    <button className="absolute right-2 text-white bg-[#B4552D] hover:bg-[#9A4524] p-2 rounded-lg transition-colors">
+                    <button className="absolute right-2 text-[#FFF8EC] bg-[#B4552D] hover:bg-[#8F3E1E] p-2 rounded-lg transition-colors">
                       <Send size={16} className={lang === 'ar' ? 'rotate-180' : ''} />
                     </button>
                   </div>
@@ -210,12 +210,12 @@ const ClassroomTabs = ({ lesson, courseDescription }) => {
             {activeTab === 'downloads' && (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {lesson?.attachmentUrl ? (
-                  <a href={lesson.attachmentUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 p-4 border border-[#EADFC6] dark:border-[#3A2F24] rounded-xl hover:border-[#B4552D] transition-colors group">
+                  <a href={lesson.attachmentUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 p-4 border border-[#E7DCC6] dark:border-[#3A2F22] rounded-xl hover:border-[#B4552D] transition-colors group">
                      <div className="w-12 h-12 bg-[#F6EFE3] dark:bg-[#1E4D3B]/30 rounded-lg flex items-center justify-center text-[#B4552D] group-hover:scale-110 transition-transform">
                        <Code size={24} />
                      </div>
                      <div>
-                       <h4 className="font-bold text-[#1E4D3B] dark:text-white">{lang === 'ar' ? 'ملفات المشروع' : 'Project Files'}</h4>
+                       <h4 className="font-bold text-[#1E4D3B] dark:text-[#FFF8EC]">{lang === 'ar' ? 'ملفات المشروع' : 'Project Files'}</h4>
                        <p className="text-xs text-[#6B5D4F]">ZIP / PDF Archive</p>
                      </div>
                      <Download size={20} className="ml-auto text-[#4A3F33] dark:text-[#D9B98A] group-hover:text-[#B4552D]" />
@@ -227,11 +227,11 @@ const ClassroomTabs = ({ lesson, courseDescription }) => {
             )}
 
             {activeTab === 'visuals' && (
-              <div className="flex flex-col gap-4 border border-[#EADFC6] dark:border-[#3A2F24] rounded-2xl bg-[#F6EFE3] dark:bg-[#2B2118]/60 p-6">
-                <div className="flex justify-between items-center pb-3 border-b border-[#EADFC6] dark:border-[#3A2F24]">
+              <div className="flex flex-col gap-4 border border-[#E7DCC6] dark:border-[#3A2F22] rounded-2xl bg-[#F6EFE3] dark:bg-[#221B14]/60 p-6">
+                <div className="flex justify-between items-center pb-3 border-b border-[#E7DCC6] dark:border-[#3A2F22]">
                   <div className="flex items-center gap-2">
                     <ImageIcon size={20} className="text-[#B4552D]" />
-                    <h4 className="font-bold text-sm text-[#1E4D3B] dark:text-white">
+                    <h4 className="font-bold text-sm text-[#1E4D3B] dark:text-[#FFF8EC]">
                       {lang === 'ar' ? 'المخطط الهندسي والبنية التفاعلية للدرس' : 'Lesson Schematic & Architecture Blueprint'}
                     </h4>
                   </div>
@@ -241,7 +241,7 @@ const ClassroomTabs = ({ lesson, courseDescription }) => {
                 </div>
 
                 {/* Interactive Schematic Board */}
-                <div className="relative aspect-video max-h-72 w-full rounded-xl bg-[#171310] border border-[#B4552D]/30 overflow-hidden flex items-center justify-center p-4">
+                <div className="relative aspect-video max-h-72 w-full rounded-xl bg-[#17110C] border border-[#B4552D]/30 overflow-hidden flex items-center justify-center p-4">
                   <div className="absolute inset-0 bg-grid-white/[0.05] bg-[size:20px_20px]" />
                   
                   {/* Schematic Interactive Elements */}
@@ -361,7 +361,7 @@ export default function ClassroomTheater() {
   if (!course) {
     return (
       <div className="min-h-screen grid-bg flex items-center justify-center flex-col gap-4 text-center px-4">
-        <h2 className="text-3xl font-bold text-white font-sans font-bold tracking-tight">Course Not Found</h2>
+        <h2 className="text-3xl font-bold text-[#FFF8EC] font-sans font-bold tracking-tight">Course Not Found</h2>
         <button onClick={() => navigate('/academy')} className="btn-primary px-6 py-3 rounded-xl flex items-center gap-2">
           <ArrowLeft size={18}/> Back to Academy
         </button>
@@ -381,16 +381,16 @@ export default function ClassroomTheater() {
   const videoId = getYoutubeId(activeLesson?.videoUrl);
 
   return (
-    <div className="min-h-screen bg-[#F6EFE3] dark:bg-[#0a0f1a] flex flex-col" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
+    <div className="min-h-screen bg-[#F6EFE3] dark:bg-[#17110C] flex flex-col" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
       {/* Top Navigation */}
-      <div className="h-16 bg-[#1E4D3B] dark:bg-[#0a0f1a] border-b border-[#EADFC6] dark:border-[#3A2F24] flex items-center px-4 md:px-6 justify-between sticky top-0 z-50">
+      <div className="h-16 bg-[#1E4D3B] dark:bg-[#17110C] border-b border-[#E7DCC6] dark:border-[#3A2F22] flex items-center px-4 md:px-6 justify-between sticky top-0 z-50">
         <div className="flex items-center gap-4">
-          <button onClick={() => navigate('/academy')} className="text-[#4A3F33] dark:text-[#D9B98A] hover:text-white transition-colors p-2 hover:bg-[#F6EFE3] dark:bg-[#2B2118] rounded-lg">
+          <button onClick={() => navigate('/academy')} className="text-[#4A3F33] dark:text-[#D9B98A] hover:text-[#FFF8EC] transition-colors p-2 hover:bg-[#F6EFE3] dark:bg-[#221B14] rounded-lg">
             <ArrowLeft size={20} className={lang === 'ar' ? 'rotate-180' : ''} />
           </button>
-          <div className="hidden sm:block w-px h-6 bg-[#3A2F24]"></div>
+          <div className="hidden sm:block w-px h-6 bg-[#3A2F22]"></div>
           <div>
-            <h1 className="text-white font-bold text-sm md:text-base line-clamp-1">{course.title}</h1>
+            <h1 className="text-[#FFF8EC] font-bold text-sm md:text-base line-clamp-1">{course.title}</h1>
             <span className="text-[#C99B2F] text-xs font-bold bg-[#B4552D]/10 px-2 py-0.5 rounded">{course.track}</span>
           </div>
         </div>
@@ -410,11 +410,11 @@ export default function ClassroomTheater() {
         </div>
 
         {/* Video Player & Tabs */}
-        <div className="flex-1 overflow-y-auto bg-[#EFE6D2] dark:bg-[#171310]">
+        <div className="flex-1 overflow-y-auto bg-[#EFE6D2] dark:bg-[#17110C]">
           <div className="w-full max-w-5xl mx-auto p-4 md:p-6 lg:p-8">
             
             {/* Distraction-Free Video Player */}
-            <div className="w-full aspect-video bg-black rounded-2xl overflow-hidden shadow-2xl relative group">
+            <div className="w-full aspect-video bg-[#17110C] rounded-2xl overflow-hidden shadow-2xl relative group">
               {videoId ? (
                 <iframe 
                   width="100%" 
@@ -436,7 +436,7 @@ export default function ClassroomTheater() {
 
             {/* Below Video Actions */}
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mt-6 gap-4">
-              <h2 className="text-2xl font-bold text-[#1E4D3B] dark:text-white">
+              <h2 className="text-2xl font-bold text-[#1E4D3B] dark:text-[#FFF8EC]">
                 {activeLesson?.title || 'Select a lesson'}
               </h2>
               
@@ -445,8 +445,8 @@ export default function ClassroomTheater() {
                   onClick={() => toggleComplete(activeLesson.id)}
                   className={`px-6 py-2.5 rounded-xl font-bold flex items-center gap-2 transition-all shadow-lg ${
                     completedLessons.includes(activeLesson.id)
-                      ? 'bg-[#1E4D3B] text-white shadow-[#1E4D3B]/30'
-                      : 'bg-white dark:bg-[#2B2118] text-[#4A3F33] dark:text-[#D9B98A] border border-[#EADFC6] dark:border-[#3A2F24] hover:border-[#B4552D]'
+                      ? 'bg-[#1E4D3B] text-[#FFF8EC] shadow-[#1E4D3B]/30'
+                      : 'bg-[#FFFDF7] dark:bg-[#221B14] text-[#4A3F33] dark:text-[#D9B98A] border border-[#E7DCC6] dark:border-[#3A2F22] hover:border-[#B4552D]'
                   }`}
                 >
                   <CheckCircle size={18} />
@@ -458,7 +458,7 @@ export default function ClassroomTheater() {
             </div>
 
             {/* Mobile Sidebar (shown below video on small screens) */}
-            <div className="lg:hidden mt-8 border border-[#EADFC6] dark:border-[#2B2118] rounded-2xl overflow-hidden">
+            <div className="lg:hidden mt-8 border border-[#E7DCC6] dark:border-[#2B2118] rounded-2xl overflow-hidden">
                <CurriculumSidebar 
                   course={course} 
                   activeIds={activeIds} 

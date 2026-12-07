@@ -14,7 +14,7 @@ export const SimpleBarChart = ({ data, height = 200, color = 'from-[#B4552D] to-
           return (
             <div key={idx} className="flex-1 flex flex-col items-center justify-end group h-full relative">
               {/* Tooltip */}
-              <div className="absolute -top-8 bg-black/80 text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity z-10 whitespace-nowrap pointer-events-none">
+              <div className="absolute -top-8 bg-[#17110C]/80 text-[#FFF8EC] text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity z-10 whitespace-nowrap pointer-events-none">
                 {item.label}: {item.value}
               </div>
               
@@ -73,7 +73,7 @@ export const ProgressRing = ({ radius = 40, stroke = 8, progress = 0, color = 't
         />
       </svg>
       <div className="absolute text-center flex flex-col items-center justify-center">
-        <span className="text-xl font-bold text-white">{progress}%</span>
+        <span className="text-xl font-bold text-[#FFF8EC]">{progress}%</span>
       </div>
     </div>
   );

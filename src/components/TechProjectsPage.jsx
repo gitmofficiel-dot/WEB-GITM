@@ -101,7 +101,7 @@ export default function TechProjectsPage() {
             className="glass-card max-w-2xl mx-auto p-12 text-center rounded-2xl border border-gitm-clay/30 flex flex-col items-center"
           >
             <Code className="w-16 h-16 text-[#6B5D4F] mx-auto mb-6 opacity-50" />
-            <h3 className="text-2xl font-sans font-bold tracking-tight text-white mb-4">
+            <h3 className="text-2xl font-sans font-bold tracking-tight text-[#FFF8EC] mb-4">
               {lang === 'ar' ? 'المشاريع قيد الإعداد' : lang === 'fr' ? 'Projets en cours de préparation' : 'Projects Under Construction'}
             </h3>
             <p className="text-[#A08B6D] mb-8 max-w-md text-center">
@@ -111,7 +111,7 @@ export default function TechProjectsPage() {
             </p>
             <button 
               onClick={() => navigate('/contact')}
-              className="bg-gitm-clay hover:bg-[#C99B2F] text-[#171310] font-bold py-3 px-8 rounded-full transition-colors flex items-center gap-2"
+              className="bg-gitm-clay hover:bg-[#C99B2F] text-[#17110C] font-bold py-3 px-8 rounded-full transition-colors flex items-center gap-2"
             >
               {lang === 'ar' ? 'تواصل معنا' : 'Contact Us'}
             </button>
@@ -128,7 +128,7 @@ export default function TechProjectsPage() {
                   transition={{ duration: 0.3, delay: index * 0.05 }}
                   key={proj.id}
                   onClick={() => navigate(`/project-details/${proj.id}`, { state: { from: `${location.pathname}${location.search}` } })}
-                  className="group relative aspect-square rounded-3xl overflow-hidden cursor-pointer bg-gradient-to-br from-gitm-clayDeep/40 via-[#2B2118] to-[#171310] shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-300"
+                  className="group relative aspect-square rounded-3xl overflow-hidden cursor-pointer bg-gradient-to-br from-gitm-clayDeep/40 via-[#2B2118] to-[#17110C] shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-300"
                 >
                   {(proj.image || proj.coverImage || proj.imageUrl) && <img
                     src={proj.image || proj.coverImage || proj.imageUrl} 
@@ -138,16 +138,16 @@ export default function TechProjectsPage() {
                     className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                   />}
                   
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent transition-opacity duration-300 group-hover:via-black/50" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#17110C]/90 via-[#17110C]/40 to-transparent transition-opacity duration-300 group-hover:via-[#17110C]/50" />
                   
                   {proj.category && (
-                    <div className="absolute top-4 right-4 bg-gitm-clay/90 backdrop-blur-md text-white text-xs font-bold px-3 py-1.5 rounded-full">
+                    <div className="absolute top-4 right-4 bg-gitm-clay/90 backdrop-blur-md text-[#FFF8EC] text-xs font-bold px-3 py-1.5 rounded-full">
                       {projectCategory(proj.category,lang)}
                     </div>
                   )}
 
                   <div className="absolute bottom-0 left-0 right-0 p-6 translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
-                    <h3 className="text-xl font-bold text-white mb-2 line-clamp-2">
+                    <h3 className="text-xl font-bold text-[#FFF8EC] mb-2 line-clamp-2">
                       {getLocalizedTitle(proj, lang)}
                     </h3>
                   </div>

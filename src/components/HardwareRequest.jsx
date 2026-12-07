@@ -111,7 +111,7 @@ const HardwareRequest = () => {
           <span className="px-3 py-1 rounded-full text-[10px] font-bold bg-[#C99B2F]/10 text-[#C99B2F] border border-[#C99B2F]/20 uppercase tracking-wider mb-3 inline-block">
             {lang === 'ar' ? 'مخزن العتاد الرقمي' : 'Hardware Request & Inventory'}
           </span>
-          <h2 className="text-3xl md:text-4xl font-extrabold text-[#1E4D3B] dark:text-white font-sans font-bold tracking-tight tracking-wide mb-4 uppercase">
+          <h2 className="text-3xl md:text-4xl font-extrabold text-[#1E4D3B] dark:text-[#FFF8EC] font-sans font-bold tracking-tight tracking-wide mb-4 uppercase">
             {lang === 'ar' ? 'نظام إعارة الأجهزة والمعدات' : 'Hardware Request System'}
           </h2>
           <div className="w-20 h-1 bg-[#C99B2F] mx-auto mb-4"></div>
@@ -127,14 +127,14 @@ const HardwareRequest = () => {
           
           {/* Inventory Catalogue (Left/col-span-8) */}
           <div className="lg:col-span-8 space-y-6">
-            <div className="p-4 rounded-xl glass border border-[#1E4D3B]/20 flex items-center space-x-2 rtl:space-x-reverse bg-[#F6EFE3] dark:bg-black/20">
+            <div className="p-4 rounded-xl glass border border-[#1E4D3B]/20 flex items-center space-x-2 rtl:space-x-reverse bg-[#F6EFE3] dark:bg-[#17110C]/20">
               <Search className="text-[#4A3F33] dark:text-[#A08B6D] dark:text-cyber-muted" size={16} />
               <input
                 type="text"
                 placeholder={lang === 'ar' ? 'ابحث عن جهاز (مثال: STM32, LiDAR)...' : 'Search hardware (e.g. STM32, LiDAR)...'}
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="bg-transparent border-none outline-none text-xs flex-1 text-[#1E4D3B] dark:text-white"
+                className="bg-transparent border-none outline-none text-xs flex-1 text-[#1E4D3B] dark:text-[#FFF8EC]"
               />
             </div>
 
@@ -149,7 +149,7 @@ const HardwareRequest = () => {
                   className={`p-5 rounded-xl border transition-spring cursor-pointer flex flex-col justify-between ${
                     selectedItem?.id === item.id 
                       ? 'border-[#C99B2F] bg-[#C99B2F]/5' 
-                      : 'border-[#1E4D3B]/20 dark:border-white/5 bg-[#F6EFE3] dark:bg-black/20 hover:border-[#1E4D3B]/40'
+                      : 'border-[#1E4D3B]/20 dark:border-[#FFFDF7]/5 bg-[#F6EFE3] dark:bg-[#17110C]/20 hover:border-[#1E4D3B]/40'
                   }`}
                 >
                   <div>
@@ -162,11 +162,11 @@ const HardwareRequest = () => {
                       </span>
                     </div>
 
-                    <h4 className="text-sm font-bold text-[#1E4D3B] dark:text-white mb-2">{item.name}</h4>
+                    <h4 className="text-sm font-bold text-[#1E4D3B] dark:text-[#FFF8EC] mb-2">{item.name}</h4>
                     <p className="text-xs text-[#6B5D4F] dark:text-cyber-muted leading-relaxed line-clamp-2">{item.desc}</p>
                   </div>
 
-                  <div className="flex justify-between items-center mt-4 pt-3 border-t border-[#1E4D3B]/10 dark:border-white/5 text-[10px]">
+                  <div className="flex justify-between items-center mt-4 pt-3 border-t border-[#1E4D3B]/10 dark:border-[#FFFDF7]/5 text-[10px]">
                     <span className="text-[#4A3F33] dark:text-[#A08B6D] dark:text-cyber-muted">
                       {lang === 'ar' ? `المجموع الكلي: ${item.total}` : `Total Stock: ${item.total}`}
                     </span>
@@ -181,8 +181,8 @@ const HardwareRequest = () => {
             </div>
 
             {/* Active Requests Tracker */}
-            <div className="p-6 rounded-2xl glass border border-[#1E4D3B]/20 bg-[#F6EFE3] dark:bg-black/20">
-              <h3 className="text-sm font-bold text-[#1E4D3B] dark:text-white uppercase tracking-wider font-sans font-bold tracking-tight mb-4">
+            <div className="p-6 rounded-2xl glass border border-[#1E4D3B]/20 bg-[#F6EFE3] dark:bg-[#17110C]/20">
+              <h3 className="text-sm font-bold text-[#1E4D3B] dark:text-[#FFF8EC] uppercase tracking-wider font-sans font-bold tracking-tight mb-4">
                 {lang === 'ar' ? 'سجل طلبات الاستعارة النشطة' : 'Active Hardware Loan Log'}
               </h3>
               <div className="overflow-x-auto">
@@ -195,7 +195,7 @@ const HardwareRequest = () => {
                       <th className="pb-2 font-bold">{lang === 'ar' ? 'الحالة' : 'Status'}</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#1E4D3B]/10 dark:divide-white/5">
+                  <tbody className="divide-y divide-[#1E4D3B]/10 dark:divide-[#FFFDF7]/5">
                     {borrowRequests.map(req => (
                       <tr key={req.id} className="text-[#1E4D3B] dark:text-cyber-text">
                         <td className="py-2.5 font-bold">{req.name}</td>
@@ -217,9 +217,9 @@ const HardwareRequest = () => {
           </div>
 
           {/* Borrow Form panel (Right/col-span-4) */}
-          <div className="lg:col-span-4 p-6 rounded-2xl glass border border-[#1E4D3B]/20 bg-[#F6EFE3] dark:bg-black/20 space-y-6">
+          <div className="lg:col-span-4 p-6 rounded-2xl glass border border-[#1E4D3B]/20 bg-[#F6EFE3] dark:bg-[#17110C]/20 space-y-6">
             <div className="flex justify-between items-center">
-              <h3 className="text-sm font-bold text-[#1E4D3B] dark:text-white uppercase tracking-wider font-sans font-bold tracking-tight">
+              <h3 className="text-sm font-bold text-[#1E4D3B] dark:text-[#FFF8EC] uppercase tracking-wider font-sans font-bold tracking-tight">
                 {lang === 'ar' ? 'طلب إعارة عتاد جديد' : 'New Loan Request'}
               </h3>
               <Package size={18} className="text-[#C99B2F]" />
@@ -234,7 +234,7 @@ const HardwareRequest = () => {
                   placeholder={lang === 'ar' ? 'مثال: سارة الفاسي' : 'e.g. Sara Fassi'}
                   value={formData.name}
                   onChange={(e) => setFormData(f => ({ ...f, name: e.target.value }))}
-                  className="w-full p-2.5 rounded-lg border border-[#1E4D3B]/20 dark:border-white/5 bg-[#F6EFE3] dark:bg-black/40 text-[#1E4D3B] dark:text-white outline-none"
+                  className="w-full p-2.5 rounded-lg border border-[#1E4D3B]/20 dark:border-[#FFFDF7]/5 bg-[#F6EFE3] dark:bg-[#17110C]/40 text-[#1E4D3B] dark:text-[#FFF8EC] outline-none"
                 />
               </div>
 
@@ -246,7 +246,7 @@ const HardwareRequest = () => {
                   placeholder="name@gitm.ma"
                   value={formData.email}
                   onChange={(e) => setFormData(f => ({ ...f, email: e.target.value }))}
-                  className="w-full p-2.5 rounded-lg border border-[#1E4D3B]/20 dark:border-white/5 bg-[#F6EFE3] dark:bg-black/40 text-[#1E4D3B] dark:text-white outline-none font-mono"
+                  className="w-full p-2.5 rounded-lg border border-[#1E4D3B]/20 dark:border-[#FFFDF7]/5 bg-[#F6EFE3] dark:bg-[#17110C]/40 text-[#1E4D3B] dark:text-[#FFF8EC] outline-none font-mono"
                 />
               </div>
 
@@ -261,7 +261,7 @@ const HardwareRequest = () => {
                     placeholder="e.g. MCU-F401-01"
                     value={formData.itemCode}
                     onChange={(e) => setFormData(f => ({ ...f, itemCode: e.target.value }))}
-                    className="flex-1 p-2.5 rounded-lg border border-[#1E4D3B]/20 dark:border-white/5 bg-[#F6EFE3] dark:bg-black/40 text-[#1E4D3B] dark:text-white outline-none font-mono"
+                    className="flex-1 p-2.5 rounded-lg border border-[#1E4D3B]/20 dark:border-[#FFFDF7]/5 bg-[#F6EFE3] dark:bg-[#17110C]/40 text-[#1E4D3B] dark:text-[#FFF8EC] outline-none font-mono"
                   />
                   <button
                     type="button"
@@ -279,7 +279,7 @@ const HardwareRequest = () => {
                 <select
                   value={formData.duration}
                   onChange={(e) => setFormData(f => ({ ...f, duration: e.target.value }))}
-                  className="w-full p-2.5 rounded-lg border border-[#1E4D3B]/20 dark:border-white/5 bg-[#F6EFE3] dark:bg-black/40 text-[#1E4D3B] dark:text-white outline-none"
+                  className="w-full p-2.5 rounded-lg border border-[#1E4D3B]/20 dark:border-[#FFFDF7]/5 bg-[#F6EFE3] dark:bg-[#17110C]/40 text-[#1E4D3B] dark:text-[#FFF8EC] outline-none"
                 >
                   <option value="3">{lang === 'ar' ? '3 أيام' : '3 Days'}</option>
                   <option value="7">{lang === 'ar' ? 'أسبوع واحد' : '1 Week'}</option>
@@ -291,7 +291,7 @@ const HardwareRequest = () => {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full py-3 mt-2 rounded-lg bg-gradient-to-r from-[#C99B2F] to-[#1E4D3B] text-black font-black uppercase tracking-wider hover:shadow-glow-emerald transition-all text-center disabled:opacity-50"
+                className="w-full py-3 mt-2 rounded-lg bg-gradient-to-r from-[#C99B2F] to-[#1E4D3B] text-[#2B2118] font-black uppercase tracking-wider hover:shadow-glow-emerald transition-all text-center disabled:opacity-50"
               >
                 {isSubmitting ? '...' : (lang === 'ar' ? 'إرسال طلب الإعارة العتادية' : 'Submit Loan Request')}
               </button>
@@ -304,16 +304,16 @@ const HardwareRequest = () => {
 
       {/* Barcode Scanner Simulator Modal */}
       {scannerOpen && (
-        <div className="fixed inset-0 bg-black/85 flex items-center justify-center z-50 p-6 backdrop-blur-sm">
+        <div className="fixed inset-0 bg-[#17110C]/85 flex items-center justify-center z-50 p-6 backdrop-blur-sm">
           <div className="max-w-md w-full p-6 rounded-2xl glass border border-[#1E4D3B]/30 text-center space-y-6">
             <div className="flex justify-between items-center border-b border-[#1E4D3B]/20 pb-3">
               <span className="text-xs font-mono text-[#C99B2F] font-bold">BARCODE_SCANNER_v1.0</span>
-              <span className="text-white/60 font-mono text-[9px]">CONNECTING_CAMERA...</span>
+              <span className="text-[#FFF8EC]/60 font-mono text-[9px]">CONNECTING_CAMERA...</span>
             </div>
 
             {/* Viewfinder simulation */}
-            <div className="relative aspect-square max-w-[280px] mx-auto border-2 border-dashed border-[#C99B2F] rounded-xl overflow-hidden bg-white dark:bg-[#171310] flex items-center justify-center">
-              <Camera size={48} className="text-white/20 animate-pulse" />
+            <div className="relative aspect-square max-w-[280px] mx-auto border-2 border-dashed border-[#C99B2F] rounded-xl overflow-hidden bg-[#FFFDF7] dark:bg-[#17110C] flex items-center justify-center">
+              <Camera size={48} className="text-[#FFF8EC]/20 animate-pulse" />
               
               {/* Horizontal laser scan line */}
               <div 
@@ -321,7 +321,7 @@ const HardwareRequest = () => {
                 className="absolute left-0 w-full h-1 bg-[#C99B2F] shadow-glow-emerald transition-all duration-150"
               ></div>
 
-              <span className="absolute bottom-2 text-[9px] font-mono text-white/50 tracking-wider">
+              <span className="absolute bottom-2 text-[9px] font-mono text-[#FFF8EC]/50 tracking-wider">
                 AUTO_FOCUS: ACTIVE
               </span>
             </div>

@@ -62,7 +62,7 @@ const DigitalTwin = () => {
           <span className="px-3 py-1 rounded-full text-[10px] font-bold bg-[#C99B2F]/10 text-[#C99B2F] border border-[#C99B2F]/20 uppercase tracking-wider mb-3 inline-block">
             {lang === 'ar' ? 'التوأم الرقمي للمدينة الذكية' : 'Smart City Digital Twin Module'}
           </span>
-          <h2 className="text-3xl md:text-4xl font-extrabold text-[#1E4D3B] dark:text-white font-sans font-bold tracking-tight tracking-wide mb-4 uppercase">
+          <h2 className="text-3xl md:text-4xl font-extrabold text-[#1E4D3B] dark:text-[#FFF8EC] font-sans font-bold tracking-tight tracking-wide mb-4 uppercase">
             {lang === 'ar' ? 'مراقبة تقاطع الدار البيضاء الذكي' : 'Casablanca Smart Intersection Node'}
           </h2>
           <div className="w-20 h-1 bg-[#C99B2F] mx-auto mb-4"></div>
@@ -103,7 +103,7 @@ const DigitalTwin = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           
           {/* Visual Twin Canvas Simulator (Left/col-span-8) */}
-          <div className="lg:col-span-8 p-6 rounded-2xl glass border border-[#1E4D3B]/20 flex flex-col justify-between min-h-[450px] relative bg-black/40 overflow-hidden">
+          <div className="lg:col-span-8 p-6 rounded-2xl glass border border-[#1E4D3B]/20 flex flex-col justify-between min-h-[450px] relative bg-[#17110C]/40 overflow-hidden">
             <div className="absolute top-4 left-4 font-mono text-[9px] text-[#C99B2F] tracking-widest uppercase">
               COORDINATE_GRID: CASA_BD_M1
             </div>
@@ -121,7 +121,7 @@ const DigitalTwin = () => {
                 <line x1="400" y1="0" x2="400" y2="400" stroke="#FFFDF7" strokeWidth="2" strokeDasharray="10,10" />
 
                 {/* Intersection box */}
-                <rect x="350" y="150" width="100" height="100" fill="#3A2F24" />
+                <rect x="350" y="150" width="100" height="100" fill="#3A2F22" />
 
                 {/* North-South Traffic Lights */}
                 <circle cx="330" cy="130" r="10" fill={trafficLights.northSouth === 'GREEN' ? '#C99B2F' : '#B4552D'} className="shadow-glow-emerald" />
@@ -146,11 +146,11 @@ const DigitalTwin = () => {
               </svg>
 
               {/* Graphical Info Overlay */}
-              <div className="absolute top-2 right-2 bg-white/ dark:bg-[#171310]/ border border-[#1E4D3B]/30 p-3 rounded-lg text-[10px] font-mono text-left" style={{ direction: 'ltr' }}>
+              <div className="absolute top-2 right-2 bg-[#FFFDF7]/ dark:bg-[#17110C]/ border border-[#1E4D3B]/30 p-3 rounded-lg text-[10px] font-mono text-left" style={{ direction: 'ltr' }}>
                 <div className="text-[#C99B2F] font-bold mb-1">DETECTION RADAR:</div>
-                <div className="text-white/80">CLASS: SEDAN_COUNT_5</div>
-                <div className="text-white/80">SPEED: 42 KM/H</div>
-                <div className="text-white/80">Consensus: STABLE</div>
+                <div className="text-[#FFF8EC]/80">CLASS: SEDAN_COUNT_5</div>
+                <div className="text-[#FFF8EC]/80">SPEED: 42 KM/H</div>
+                <div className="text-[#FFF8EC]/80">Consensus: STABLE</div>
               </div>
             </div>
 
@@ -165,8 +165,8 @@ const DigitalTwin = () => {
           <div className="lg:col-span-4 flex flex-col justify-between gap-6">
             
             {/* Box 1: KPI Statistics */}
-            <div className="p-6 rounded-2xl glass border border-[#1E4D3B]/20 bg-[#F6EFE3] dark:bg-black/20 space-y-4">
-              <h3 className="text-sm font-bold text-[#1E4D3B] dark:text-white uppercase tracking-wider font-sans font-bold tracking-tight">
+            <div className="p-6 rounded-2xl glass border border-[#1E4D3B]/20 bg-[#F6EFE3] dark:bg-[#17110C]/20 space-y-4">
+              <h3 className="text-sm font-bold text-[#1E4D3B] dark:text-[#FFF8EC] uppercase tracking-wider font-sans font-bold tracking-tight">
                 {lang === 'ar' ? 'البيانات الحية الميدانية' : 'Live Intersection Telemetry'}
               </h3>
 
@@ -176,7 +176,7 @@ const DigitalTwin = () => {
                     {lang === 'ar' ? 'إجمالي المركبات المكتشفة' : 'Vehicles Detected'}
                   </span>
                   <div className="flex items-baseline space-x-2 rtl:space-x-reverse mt-1">
-                    <span className="text-3xl font-black text-[#1E4D3B] dark:text-white font-sans font-bold tracking-tight">{vehicleCount}</span>
+                    <span className="text-3xl font-black text-[#1E4D3B] dark:text-[#FFF8EC] font-sans font-bold tracking-tight">{vehicleCount}</span>
                     <span className="text-xs text-[#4A3F33] dark:text-[#A08B6D] dark:text-cyber-muted">cars/min</span>
                   </div>
                 </div>
@@ -204,15 +204,15 @@ const DigitalTwin = () => {
             </div>
 
             {/* Box 2: SVG Chart */}
-            <div className="p-6 rounded-2xl glass border border-[#1E4D3B]/20 bg-[#F6EFE3] dark:bg-black/20 flex flex-col justify-between">
+            <div className="p-6 rounded-2xl glass border border-[#1E4D3B]/20 bg-[#F6EFE3] dark:bg-[#17110C]/20 flex flex-col justify-between">
               <div>
-                <h3 className="text-sm font-bold text-[#1E4D3B] dark:text-white uppercase tracking-wider font-sans font-bold tracking-tight mb-4 flex items-center gap-2">
+                <h3 className="text-sm font-bold text-[#1E4D3B] dark:text-[#FFF8EC] uppercase tracking-wider font-sans font-bold tracking-tight mb-4 flex items-center gap-2">
                   <BarChart2 size={16} className="text-[#C99B2F]" />
                   <span>{lang === 'ar' ? 'مخطط كفاءة التدفق' : 'Flow Density Index'}</span>
                 </h3>
 
                 {/* SVG Line Graph */}
-                <div className="w-full h-32 bg-black/40 rounded-lg p-2 border border-white/5 relative">
+                <div className="w-full h-32 bg-[#17110C]/40 rounded-lg p-2 border border-[#FFFDF7]/5 relative">
                   <svg className="w-full h-full" viewBox="0 0 200 100" preserveAspectRatio="none">
                     <polyline
                       fill="none"

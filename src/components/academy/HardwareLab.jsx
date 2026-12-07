@@ -50,7 +50,7 @@ const AIReviewer = ({ code, onReviewComplete }) => {
   };
 
   return (
-    <div className="bg-white dark:bg-[#171310] border border-[#EADFC6] dark:border-[#3A2F24] rounded-xl p-4 flex flex-col gap-4">
+    <div className="bg-[#FFFDF7] dark:bg-[#17110C] border border-[#E7DCC6] dark:border-[#3A2F22] rounded-xl p-4 flex flex-col gap-4">
       <div className="flex items-center justify-between">
         <h4 className="font-bold flex items-center gap-2 text-[#C99B2F]">
           <Zap size={18} /> {lang === 'ar' ? 'المراجع الآلي (AI Reviewer)' : 'AI Code Reviewer'}
@@ -68,7 +68,7 @@ const AIReviewer = ({ code, onReviewComplete }) => {
       <AnimatePresence>
         {isAnalyzing && (
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="flex flex-col items-center justify-center py-4">
-             <div className="w-full h-1 bg-[#F6EFE3] dark:bg-[#2B2118] rounded-full overflow-hidden mb-2">
+             <div className="w-full h-1 bg-[#F6EFE3] dark:bg-[#221B14] rounded-full overflow-hidden mb-2">
                 <motion.div 
                   className="h-full bg-[#B4552D]"
                   animate={{ x: ['-100%', '100%'] }}
@@ -81,7 +81,7 @@ const AIReviewer = ({ code, onReviewComplete }) => {
 
         {report && (
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-3">
-             <div className="flex items-center justify-between bg-[#F6EFE3]/ dark:bg-[#2B2118]/ p-2 rounded-lg">
+             <div className="flex items-center justify-between bg-[#F6EFE3]/ dark:bg-[#221B14]/ p-2 rounded-lg">
                 <span className="text-sm text-[#4A3F33] dark:text-[#D9B98A]">{lang === 'ar' ? 'تقييم الجودة:' : 'Quality Score:'}</span>
                 <span className={`font-bold ${report.score >= 90 ? 'text-[#2E6B4F]' : 'text-[#C99B2F]'}`}>{report.score}/100</span>
              </div>
@@ -152,13 +152,13 @@ export default function HardwareLab() {
   };
 
   return (
-    <div className={`w-full bg-[#171310] border border-[#EADFC6] dark:border-[#3A2F24] rounded-2xl overflow-hidden flex flex-col font-sans transition-all duration-300 ${isFullscreen ? 'fixed inset-0 z-[100] rounded-none' : 'h-[800px]'}`}>
+    <div className={`w-full bg-[#17110C] border border-[#E7DCC6] dark:border-[#3A2F22] rounded-2xl overflow-hidden flex flex-col font-sans transition-all duration-300 ${isFullscreen ? 'fixed inset-0 z-[100] rounded-none' : 'h-[800px]'}`}>
       
       {/* Header */}
-      <div className="h-14 bg-white dark:bg-[#171310] border-b border-[#2B2118] flex items-center justify-between px-4 shrink-0">
+      <div className="h-14 bg-[#FFFDF7] dark:bg-[#17110C] border-b border-[#2B2118] flex items-center justify-between px-4 shrink-0">
         <div className="flex items-center gap-3">
           <Cpu className="text-[#C99B2F]" size={20} />
-          <h2 className="text-white font-bold font-sans font-bold tracking-tight">{lang === 'ar' ? 'مختبر العتاد السحابي' : 'Remote Hardware Lab'}</h2>
+          <h2 className="text-[#FFF8EC] font-bold font-sans font-bold tracking-tight">{lang === 'ar' ? 'مختبر العتاد السحابي' : 'Remote Hardware Lab'}</h2>
           <span className="px-2 py-0.5 bg-[#1E4D3B]/20 text-[#2E6B4F] text-xs font-bold rounded flex items-center gap-1">
              <div className="w-1.5 h-1.5 rounded-full bg-[#1E4D3B] animate-pulse"></div> Live
           </span>
@@ -168,12 +168,12 @@ export default function HardwareLab() {
           <select 
             value={language} 
             onChange={handleLanguageChange}
-            className="bg-[#F6EFE3] dark:bg-[#2B2118] border border-[#EADFC6] dark:border-[#3A2F24] text-[#4A3F33] dark:text-[#D9B98A] rounded-lg px-3 py-1.5 text-sm outline-none focus:border-[#B4552D]"
+            className="bg-[#F6EFE3] dark:bg-[#221B14] border border-[#E7DCC6] dark:border-[#3A2F22] text-[#4A3F33] dark:text-[#D9B98A] rounded-lg px-3 py-1.5 text-sm outline-none focus:border-[#B4552D]"
           >
             <option value="cpp">C++ (Arduino/ESP)</option>
             <option value="python">MicroPython</option>
           </select>
-          <button onClick={() => setIsFullscreen(!isFullscreen)} className="text-[#4A3F33] dark:text-[#A08B6D] hover:text-white transition-colors">
+          <button onClick={() => setIsFullscreen(!isFullscreen)} className="text-[#4A3F33] dark:text-[#A08B6D] hover:text-[#FFF8EC] transition-colors">
             {isFullscreen ? <Minimize2 size={18}/> : <Maximize2 size={18}/>}
           </button>
         </div>
@@ -206,17 +206,17 @@ export default function HardwareLab() {
                <button 
                  onClick={handleDeploy}
                  disabled={isDeploying}
-                 className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-[#B4552D] to-[#1E4D3B] text-white rounded-xl font-bold shadow-lg hover:shadow-[#B4552D]/30 hover:scale-105 transition-all disabled:opacity-50 disabled:scale-100"
+                 className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-[#B4552D] to-[#1E4D3B] text-[#FFF8EC] rounded-xl font-bold shadow-lg hover:shadow-[#B4552D]/30 hover:scale-105 transition-all disabled:opacity-50 disabled:scale-100"
                >
-                 {isDeploying ? <RefreshCw size={18} className="animate-spin"/> : <Play size={18} className="fill-white"/>} 
+                 {isDeploying ? <RefreshCw size={18} className="animate-spin"/> : <Play size={18} className="fill-[#FFFDF7]"/>} 
                  {lang === 'ar' ? 'رفع الكود للعتاد' : 'Compile & Deploy'}
                </button>
             </div>
           </div>
 
           {/* Terminal */}
-          <div className="h-48 bg-[#0d1117] border-t border-[#2B2118] flex flex-col shrink-0">
-            <div className="px-3 py-1.5 bg-white dark:bg-[#171310] border-b border-[#2B2118] flex items-center gap-2 text-xs font-bold text-[#4A3F33] dark:text-[#A08B6D]">
+          <div className="h-48 bg-[#17110C] border-t border-[#2B2118] flex flex-col shrink-0">
+            <div className="px-3 py-1.5 bg-[#FFFDF7] dark:bg-[#17110C] border-b border-[#2B2118] flex items-center gap-2 text-xs font-bold text-[#4A3F33] dark:text-[#A08B6D]">
               <Terminal size={14} /> Terminal Output
             </div>
             <div ref={terminalRef} className="flex-1 overflow-y-auto p-3 font-mono text-xs space-y-1">
@@ -235,19 +235,19 @@ export default function HardwareLab() {
         </div>
 
         {/* Right Column: Video Feed & AI Reviewer */}
-        <div className="w-full lg:w-80 shrink-0 bg-white dark:bg-[#171310] flex flex-col p-4 gap-4 overflow-y-auto">
+        <div className="w-full lg:w-80 shrink-0 bg-[#FFFDF7] dark:bg-[#17110C] flex flex-col p-4 gap-4 overflow-y-auto">
           
           {/* Webcam Feed Mockup */}
-          <div className="bg-black rounded-xl overflow-hidden border border-[#EADFC6] dark:border-[#3A2F24] relative aspect-video flex items-center justify-center group">
+          <div className="bg-[#17110C] rounded-xl overflow-hidden border border-[#E7DCC6] dark:border-[#3A2F22] relative aspect-video flex items-center justify-center group">
              <div className="absolute top-2 left-2 flex items-center gap-2 z-10">
-               <span className="px-2 py-0.5 bg-[#B4552D] text-white text-[10px] font-bold rounded flex items-center gap-1">
-                 <div className="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></div> REC
+               <span className="px-2 py-0.5 bg-[#B4552D] text-[#FFF8EC] text-[10px] font-bold rounded flex items-center gap-1">
+                 <div className="w-1.5 h-1.5 rounded-full bg-[#FFFDF7] animate-pulse"></div> REC
                </span>
-               <span className="text-white/50 text-[10px] font-mono drop-shadow-md">CAM_ESP32_LAB</span>
+               <span className="text-[#FFF8EC]/50 text-[10px] font-mono drop-shadow-md">CAM_ESP32_LAB</span>
              </div>
              
              {/* Fake Video Content */}
-             <div className="absolute inset-0 bg-[#F6EFE3] dark:bg-[#2B2118] flex flex-col items-center justify-center">
+             <div className="absolute inset-0 bg-[#F6EFE3] dark:bg-[#221B14] flex flex-col items-center justify-center">
                 <Camera size={32} className="text-[#4A3F33] mb-2"/>
                 <span className="text-xs text-[#6B5D4F] font-sans font-bold tracking-tight text-center px-4">
                   Hardware Stream Active<br/>Waiting for deployment...
@@ -271,13 +271,13 @@ export default function HardwareLab() {
           <div className="mt-auto pt-4 border-t border-[#2B2118]">
             <h4 className="text-xs font-bold text-[#6B5D4F] uppercase mb-2 flex items-center gap-1"><Settings size={12}/> {lang === 'ar' ? 'إعدادات اللوحة' : 'Board Config'}</h4>
             <div className="grid grid-cols-2 gap-2 text-xs">
-              <div className="bg-[#F6EFE3] dark:bg-[#2B2118] p-2 rounded border border-[#EADFC6] dark:border-[#3A2F24]">
+              <div className="bg-[#F6EFE3] dark:bg-[#221B14] p-2 rounded border border-[#E7DCC6] dark:border-[#3A2F22]">
                 <span className="text-[#6B5D4F] block mb-0.5">Board</span>
-                <span className="text-[#EADFC6] font-mono">ESP32 Dev</span>
+                <span className="text-[#E7DCC6] font-mono">ESP32 Dev</span>
               </div>
-              <div className="bg-[#F6EFE3] dark:bg-[#2B2118] p-2 rounded border border-[#EADFC6] dark:border-[#3A2F24]">
+              <div className="bg-[#F6EFE3] dark:bg-[#221B14] p-2 rounded border border-[#E7DCC6] dark:border-[#3A2F22]">
                 <span className="text-[#6B5D4F] block mb-0.5">Port</span>
-                <span className="text-[#EADFC6] font-mono">/dev/ttyUSB0</span>
+                <span className="text-[#E7DCC6] font-mono">/dev/ttyUSB0</span>
               </div>
             </div>
           </div>

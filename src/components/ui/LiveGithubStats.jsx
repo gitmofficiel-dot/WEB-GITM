@@ -53,7 +53,7 @@ export default function LiveGithubStats({ repoUrl }) {
             <Star size={14} className="fill-[#B4552D]" />
             <span>{stats.stars}</span>
           </motion.div>
-          <motion.div initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.1 }} className="flex items-center gap-1 text-[#4A3F33] dark:text-[#A08B6D] bg-[#F6EFE3] dark:bg-[#2B2118] px-2 py-1 rounded-md border border-[#EADFC6] dark:border-[#3A2F24]">
+          <motion.div initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.1 }} className="flex items-center gap-1 text-[#4A3F33] dark:text-[#A08B6D] bg-[#F6EFE3] dark:bg-[#221B14] px-2 py-1 rounded-md border border-[#E7DCC6] dark:border-[#3A2F22]">
             <GitFork size={14} />
             <span>{stats.forks}</span>
           </motion.div>

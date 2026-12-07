@@ -72,7 +72,7 @@ export default function IoTTelemetryDashboard() {
   const CustomTooltip = ({ active, payload, label }) => {
     if (active && payload && payload.length) {
       return (
-        <div className="bg-white dark:bg-[#171310] border border-[#EADFC6] dark:border-[#3A2F24] p-3 rounded-lg shadow-xl text-xs font-mono">
+        <div className="bg-[#FFFDF7] dark:bg-[#17110C] border border-[#E7DCC6] dark:border-[#3A2F22] p-3 rounded-lg shadow-xl text-xs font-mono">
           <p className="text-[#4A3F33] dark:text-[#A08B6D] mb-1">T+{payload[0].payload.time}s</p>
           {payload.map((entry, index) => (
             <p key={index} style={{ color: entry.color }} className="font-bold">
@@ -86,12 +86,12 @@ export default function IoTTelemetryDashboard() {
   };
 
   return (
-    <div className="w-full bg-[#171310] border border-[#EADFC6]/ dark:border-[#3A2F24]/ rounded-2xl overflow-hidden font-sans flex flex-col h-[700px]">
+    <div className="w-full bg-[#17110C] border border-[#E7DCC6]/ dark:border-[#3A2F22]/ rounded-2xl overflow-hidden font-sans flex flex-col h-[700px]">
       
       {/* Header */}
-      <div className="h-16 border-b border-[#2B2118] bg-[#111827] flex items-center justify-between px-6 shrink-0">
+      <div className="h-16 border-b border-[#2B2118] bg-[#221B14] flex items-center justify-between px-6 shrink-0">
         <div>
-          <h2 className="text-white font-bold font-sans font-bold tracking-tight text-lg flex items-center gap-2">
+          <h2 className="text-[#FFF8EC] font-bold font-sans font-bold tracking-tight text-lg flex items-center gap-2">
             <Activity className="text-[#C99B2F]" />
             {lang === 'ar' ? 'لوحة القياسات عن بعد (IoT Telemetry)' : 'IoT Telemetry Dashboard'}
           </h2>
@@ -101,7 +101,7 @@ export default function IoTTelemetryDashboard() {
         <div className="flex items-center gap-4">
            <button 
              onClick={() => setIsSimulating(!isSimulating)}
-             className={`p-2 rounded-lg border transition-colors ${isSimulating ? 'bg-[#1E4D3B]/10 border-[#1E4D3B]/30 text-[#2E6B4F]' : 'bg-[#F6EFE3] dark:bg-[#2B2118] border-[#EADFC6] dark:border-[#3A2F24] text-[#4A3F33] dark:text-[#A08B6D]'}`}
+             className={`p-2 rounded-lg border transition-colors ${isSimulating ? 'bg-[#1E4D3B]/10 border-[#1E4D3B]/30 text-[#2E6B4F]' : 'bg-[#F6EFE3] dark:bg-[#221B14] border-[#E7DCC6] dark:border-[#3A2F22] text-[#4A3F33] dark:text-[#A08B6D]'}`}
            >
              <RefreshCw size={18} className={isSimulating ? 'animate-spin' : ''} />
            </button>
@@ -120,26 +120,26 @@ export default function IoTTelemetryDashboard() {
       <div className="flex-1 p-6 overflow-y-auto">
         {/* KPI Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
-          <div className="bg-white dark:bg-[#171310] border border-[#2B2118] rounded-xl p-4 flex items-center justify-between relative overflow-hidden">
+          <div className="bg-[#FFFDF7] dark:bg-[#17110C] border border-[#2B2118] rounded-xl p-4 flex items-center justify-between relative overflow-hidden">
              <div className="relative z-10">
                <p className="text-sm font-bold text-[#4A3F33] dark:text-[#A08B6D] mb-1 flex items-center gap-2"><Gauge size={16} className="text-[#C99B2F]"/> {lang === 'ar' ? 'السرعة' : 'Speed'}</p>
-               <h3 className="text-3xl font-bold font-mono text-white">{latest.speed} <span className="text-sm text-[#6B5D4F]">km/h</span></h3>
+               <h3 className="text-3xl font-bold font-mono text-[#FFF8EC]">{latest.speed} <span className="text-sm text-[#6B5D4F]">km/h</span></h3>
              </div>
              <Gauge size={64} className="text-[#B4552D]/10 absolute -right-4 -bottom-4" />
           </div>
 
-          <div className={`bg-white dark:bg-[#171310] border rounded-xl p-4 flex items-center justify-between relative overflow-hidden transition-colors ${anomalyActive ? 'border-[#B4552D]/50 bg-[#B4552D]/5' : 'border-[#2B2118]'}`}>
+          <div className={`bg-[#FFFDF7] dark:bg-[#17110C] border rounded-xl p-4 flex items-center justify-between relative overflow-hidden transition-colors ${anomalyActive ? 'border-[#B4552D]/50 bg-[#B4552D]/5' : 'border-[#2B2118]'}`}>
              <div className="relative z-10">
                <p className="text-sm font-bold text-[#4A3F33] dark:text-[#A08B6D] mb-1 flex items-center gap-2"><Thermometer size={16} className={anomalyActive ? 'text-[#C99B2F] animate-pulse' : 'text-[#C99B2F]'}/> {lang === 'ar' ? 'حرارة المحرك' : 'Engine Temp'}</p>
-               <h3 className={`text-3xl font-bold font-mono ${anomalyActive ? 'text-[#C99B2F]' : 'text-white'}`}>{latest.temperature} <span className="text-sm text-[#6B5D4F]">°C</span></h3>
+               <h3 className={`text-3xl font-bold font-mono ${anomalyActive ? 'text-[#C99B2F]' : 'text-[#FFF8EC]'}`}>{latest.temperature} <span className="text-sm text-[#6B5D4F]">°C</span></h3>
              </div>
              <Thermometer size={64} className={`${anomalyActive ? 'text-[#B4552D]/20' : 'text-[#B4552D]/10'} absolute -right-4 -bottom-4`} />
           </div>
 
-          <div className={`bg-white dark:bg-[#171310] border rounded-xl p-4 flex items-center justify-between relative overflow-hidden transition-colors ${anomalyActive ? 'border-[#B4552D]/50 bg-[#B4552D]/5' : 'border-[#2B2118]'}`}>
+          <div className={`bg-[#FFFDF7] dark:bg-[#17110C] border rounded-xl p-4 flex items-center justify-between relative overflow-hidden transition-colors ${anomalyActive ? 'border-[#B4552D]/50 bg-[#B4552D]/5' : 'border-[#2B2118]'}`}>
              <div className="relative z-10">
                <p className="text-sm font-bold text-[#4A3F33] dark:text-[#A08B6D] mb-1 flex items-center gap-2"><Zap size={16} className={anomalyActive ? 'text-[#C99B2F] animate-pulse' : 'text-[#C99B2F]'}/> {lang === 'ar' ? 'جهد البطارية' : 'Battery Volts'}</p>
-               <h3 className={`text-3xl font-bold font-mono ${anomalyActive ? 'text-[#C99B2F]' : 'text-white'}`}>{latest.voltage} <span className="text-sm text-[#6B5D4F]">V</span></h3>
+               <h3 className={`text-3xl font-bold font-mono ${anomalyActive ? 'text-[#C99B2F]' : 'text-[#FFF8EC]'}`}>{latest.voltage} <span className="text-sm text-[#6B5D4F]">V</span></h3>
              </div>
              <Zap size={64} className={`${anomalyActive ? 'text-[#B4552D]/20' : 'text-[#B4552D]/10'} absolute -right-4 -bottom-4`} />
           </div>
@@ -148,7 +148,7 @@ export default function IoTTelemetryDashboard() {
         {/* Charts Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 h-64">
            {/* Speed & Temp Dual Chart */}
-           <div className="bg-white dark:bg-[#171310] border border-[#2B2118] rounded-xl p-4 flex flex-col h-full">
+           <div className="bg-[#FFFDF7] dark:bg-[#17110C] border border-[#2B2118] rounded-xl p-4 flex flex-col h-full">
               <h3 className="text-sm font-bold text-[#4A3F33] dark:text-[#D9B98A] mb-4">{lang === 'ar' ? 'السرعة و الحرارة' : 'Speed & Temperature Profile'}</h3>
               <div className="flex-1 min-h-0">
                 <ResponsiveContainer width="100%" height="100%">
@@ -172,7 +172,7 @@ export default function IoTTelemetryDashboard() {
            </div>
 
            {/* Voltage Chart */}
-           <div className="bg-white dark:bg-[#171310] border border-[#2B2118] rounded-xl p-4 flex flex-col h-full">
+           <div className="bg-[#FFFDF7] dark:bg-[#17110C] border border-[#2B2118] rounded-xl p-4 flex flex-col h-full">
               <h3 className="text-sm font-bold text-[#4A3F33] dark:text-[#D9B98A] mb-4">{lang === 'ar' ? 'استقرار الجهد الكهربائي' : 'Voltage Stability'}</h3>
               <div className="flex-1 min-h-0">
                 <ResponsiveContainer width="100%" height="100%">
