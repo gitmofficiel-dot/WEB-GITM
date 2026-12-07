@@ -446,7 +446,7 @@ const AIChatBot = () => {
                   key={s.id}
                   type="button"
                   onClick={() => (s.form ? openForm(s.form) : handleSend(s.label))}
-                  className="min-h-[44px] sm:min-h-0 px-3.5 py-2 sm:py-1.5 rounded-full text-xs font-bold bg-[#EEF4FB] hover:bg-[#FFFFFF] dark:bg-[#12263F] dark:hover:bg-[#0F2A4A]/30 text-[#23405F] dark:text-[#E2E8F0] hover:text-[#8F3E1E] dark:hover:text-[#9C7A1E] border border-[#E2E8F0] dark:border-[#23405F] transition-colors whitespace-nowrap"
+                  className="min-h-[44px] sm:min-h-0 px-3.5 py-2 sm:py-1.5 rounded-full text-xs font-bold bg-[#EEF4FB] hover:bg-[#FFFFFF] dark:bg-[#12263F] dark:hover:bg-[#0F2A4A]/30 text-[#23405F] dark:text-[#E2E8F0] hover:text-[#0F2A4A] dark:hover:text-[#9C7A1E] border border-[#E2E8F0] dark:border-[#23405F] transition-colors whitespace-nowrap"
                 >
                   {s.label}
                 </button>
@@ -482,7 +482,7 @@ const AIChatBot = () => {
                   disabled={isTyping}
                   aria-label={lang === 'ar' ? 'إرفاق صورة أو نص' : 'Attach image or text'}
                   onClick={() => fileInputRef.current?.click()}
-                  className="min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-0 flex items-center justify-center sm:p-2 rounded-full transition-colors text-[#5B6B82] dark:text-[#7C8DA6] hover:text-[#8F3E1E] dark:hover:text-[#9C7A1E]"
+                  className="min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-0 flex items-center justify-center sm:p-2 rounded-full transition-colors text-[#5B6B82] dark:text-[#7C8DA6] hover:text-[#0F2A4A] dark:hover:text-[#9C7A1E]"
                 >
                   <Paperclip size={18} />
                 </button>
@@ -491,7 +491,7 @@ const AIChatBot = () => {
                   disabled={isTyping || isListening}
                   aria-label={lang === 'ar' ? 'الإدخال الصوتي' : 'Voice input'}
                   onClick={startListening}
-                  className={`min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-0 flex items-center justify-center sm:p-2 rounded-full transition-colors ${isListening ? 'bg-[#B4552D] text-[#FFF8EC] animate-pulse' : 'text-[#5B6B82] dark:text-[#7C8DA6] hover:text-[#8F3E1E] dark:hover:text-[#9C7A1E]'}`}
+                  className={`min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-0 flex items-center justify-center sm:p-2 rounded-full transition-colors ${isListening ? 'bg-[#B4552D] text-[#FFF8EC] animate-pulse' : 'text-[#5B6B82] dark:text-[#7C8DA6] hover:text-[#0F2A4A] dark:hover:text-[#9C7A1E]'}`}
                 >
                   {isListening ? <Mic size={18} /> : <MicOff size={18} />}
                 </button>
@@ -499,7 +499,7 @@ const AIChatBot = () => {
                   aria-label={lang === 'ar' ? 'إرسال' : 'Send'}
                   type="submit"
                   disabled={!input.trim() || isTyping}
-                  className="min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-0 flex items-center justify-center sm:p-2 text-[#8F3E1E] dark:text-[#9C7A1E] hover:text-[#7E3A1E] disabled:opacity-50 transition-colors"
+                  className="min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-0 flex items-center justify-center sm:p-2 text-[#0F2A4A] dark:text-[#9C7A1E] hover:text-[#7E3A1E] disabled:opacity-50 transition-colors"
                 >
                   <Send size={20} className="rtl:rotate-180" />
                 </button>

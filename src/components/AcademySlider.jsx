@@ -13,7 +13,7 @@ const StarRating = ({ rating }) => (
         className={star <= Math.floor(rating) ? 'text-[#9C7A1E] fill-[#C99B2F]' : 'text-[#7C8DA6] dark:text-[#5B6B82]'}
       />
     ))}
-    <span className="text-xs sm:text-sm font-bold text-[#8F3E1E] dark:text-[#9C7A1E] ml-1 rtl:ml-0 rtl:mr-1">{rating}</span>
+    <span className="text-xs sm:text-sm font-bold text-[#0F2A4A] dark:text-[#9C7A1E] ml-1 rtl:ml-0 rtl:mr-1">{rating}</span>
   </div>
 );
 

@@ -725,7 +725,7 @@ export default function ContentManagerDashboard() {
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 md:gap-4">
                       {[
                         { label: lang === 'ar' ? 'منشور' : 'Published', value: articles.filter(a => a.status === 'Published').length, color: 'text-[#0B1B30] dark:text-[#1D6FE0]', bg: 'bg-[#FFFFFF] dark:bg-[#12263F]/20' },
-                        { label: lang === 'ar' ? 'مسودة' : 'Drafts', value: articles.filter(a => a.status === 'Draft').length, color: 'text-[#8F3E1E] dark:text-[#9C7A1E]', bg: 'bg-[#FFFFFF] dark:bg-[#12263F]/20' },
+                        { label: lang === 'ar' ? 'مسودة' : 'Drafts', value: articles.filter(a => a.status === 'Draft').length, color: 'text-[#0F2A4A] dark:text-[#9C7A1E]', bg: 'bg-[#FFFFFF] dark:bg-[#12263F]/20' },
                         { label: lang === 'ar' ? 'أرشيف' : 'Archived', value: articles.filter(a => a.status === 'Archived').length, color: 'text-[#5B6B82] dark:text-[#A9BCD4]', bg: 'bg-[#FFFFFF] dark:bg-[#12263F]/50' },
                       ].map((s, i) => (
                         <motion.div
@@ -1004,7 +1004,7 @@ export default function ContentManagerDashboard() {
                             className="flex flex-col md:flex-row justify-between items-start md:items-center p-4 border border-[#E2E8F0] dark:border-[#23405F] rounded-xl bg-[#FFFFFF] dark:bg-[#0B1B30]/50 hover:shadow-md transition-shadow gap-3 overflow-hidden"
                           >
                             <div className="flex-1 min-w-0 w-full flex items-start sm:items-center gap-3 md:gap-4">
-                              <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-lg bg-[#EEF4FB] dark:bg-[#12263F]/30 flex items-center justify-center text-[#8F3E1E] dark:text-[#9C7A1E] shrink-0">
+                              <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-lg bg-[#EEF4FB] dark:bg-[#12263F]/30 flex items-center justify-center text-[#0F2A4A] dark:text-[#9C7A1E] shrink-0">
                                 <BookOpen size={22} />
                               </div>
                               <div className="min-w-0 flex-1">
@@ -1416,7 +1416,7 @@ export default function ContentManagerDashboard() {
                         </div>
                         <span className="text-xs sm:text-sm font-bold text-[#0B1B30] dark:text-[#1D6FE0] shrink-0">{seoData.titleScore}/100</span>
                       </div>
-                      <span className={`text-xs font-bold shrink-0 ${seoData.pageTitle.length <= 60 ? 'text-[#0B1B30] dark:text-[#1D6FE0]' : 'text-[#8F3E1E] dark:text-[#9C7A1E]'}`}>
+                      <span className={`text-xs font-bold shrink-0 ${seoData.pageTitle.length <= 60 ? 'text-[#0B1B30] dark:text-[#1D6FE0]' : 'text-[#0F2A4A] dark:text-[#9C7A1E]'}`}>
                         {seoData.pageTitle.length}/60 {lang === 'ar' ? 'حرف' : 'chars'}
                       </span>
                     </div>

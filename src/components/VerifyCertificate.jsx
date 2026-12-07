@@ -84,7 +84,7 @@ export default function VerifyCertificate() {
           aria-hidden="true"
         ></div>
 
-        <ShieldCheck className="w-14 h-14 sm:w-16 sm:h-16 text-[#8F3E1E] dark:text-[#9C7A1E] mx-auto mb-4" aria-hidden="true" />
+        <ShieldCheck className="w-14 h-14 sm:w-16 sm:h-16 text-[#0F2A4A] dark:text-[#9C7A1E] mx-auto mb-4" aria-hidden="true" />
         <h1 className="text-2xl sm:text-3xl font-bold text-[#0F2A4A] dark:text-[#FFF8EC] mb-2">
           {lang === 'ar' ? 'التحقق من الشهادة' : 'Certificate Verification'}
         </h1>

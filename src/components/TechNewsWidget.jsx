@@ -95,7 +95,7 @@ const TechNewsWidget = () => {
               </div>
               
               <button onClick={() => navigate('/news/global/article', { state: { newsItem: item } })} className="text-left w-full">
-                <h4 className="font-semibold text-sm text-[#0F2A4A] dark:text-[#E2E8F0] group-hover:text-[#8F3E1E] dark:group-hover:text-[#9C7A1E] transition-colors line-clamp-3 leading-snug">
+                <h4 className="font-semibold text-sm text-[#0F2A4A] dark:text-[#E2E8F0] group-hover:text-[#0F2A4A] dark:group-hover:text-[#9C7A1E] transition-colors line-clamp-3 leading-snug">
                   {item.title}
                 </h4>
               </button>

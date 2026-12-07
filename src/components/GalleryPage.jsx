@@ -110,7 +110,7 @@ export default function GalleryPage() {
             animate={{ opacity: 1, y: 0 }}
             className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-gitm-goldSoft dark:bg-gitm-gold/15 border border-gitm-gold/40 dark:border-gitm-gold/30 mb-4 md:mb-6"
           >
-            <Camera className="w-4 h-4 md:w-5 md:h-5 text-[#8F3E1E] dark:text-[#9C7A1E]" />
+            <Camera className="w-4 h-4 md:w-5 md:h-5 text-[#0F2A4A] dark:text-[#9C7A1E]" />
             <span className="font-sans font-bold text-xs sm:text-sm text-gitm-clay dark:text-gitm-gold tracking-wide">
               {lang === 'ar' ? 'معرض الصور' : lang === 'fr' ? 'Notre Galerie' : 'Our Gallery'}
             </span>
@@ -152,7 +152,7 @@ export default function GalleryPage() {
               className={`min-h-[44px] px-4 md:px-5 py-2 rounded-full text-xs sm:text-sm font-bold border whitespace-nowrap transition-all duration-300 ${
                 filter === f.id
                   ? 'bg-gitm-clay text-[#FFF8EC] border-gitm-clay shadow-sm'
-                  : 'bg-[#FFFFFF] dark:bg-[#0B1B30] text-[#23405F] dark:text-[#E2E8F0] border-[#E2E8F0] dark:border-[#23405F] hover:border-gitm-clay hover:text-[#8F3E1E] dark:hover:text-[#C99B2F]'
+                  : 'bg-[#FFFFFF] dark:bg-[#0B1B30] text-[#23405F] dark:text-[#E2E8F0] border-[#E2E8F0] dark:border-[#23405F] hover:border-gitm-clay hover:text-[#0F2A4A] dark:hover:text-[#C99B2F]'
               }`}
             >
               {f.label[lang] || f.label.en}

@@ -82,7 +82,7 @@ export default function ActivityLog() {
                   <div className="bg-[#FFFFFF] dark:bg-[#12263F]/50 p-4 rounded-xl border border-[#E2E8F0] dark:border-[#23405F]/50 hover:shadow-md transition-all">
                     <p className="font-bold text-[#0F2A4A] dark:text-[#FFF8EC] text-sm">
                       {lang === 'ar' ? `تم إضافة ${act.type} جديد:` : `New ${act.type} added:`} 
-                      <span className="text-[#8F3E1E] dark:text-[#9C7A1E] ml-2 rtl:mr-2 rtl:ml-0">{act.title}</span>
+                      <span className="text-[#0F2A4A] dark:text-[#9C7A1E] ml-2 rtl:mr-2 rtl:ml-0">{act.title}</span>
                     </p>
                     <div className="flex items-center gap-2 mt-2 text-xs text-[#5B6B82] dark:text-[#7C8DA6] font-semibold">
                       <Clock size={12} />

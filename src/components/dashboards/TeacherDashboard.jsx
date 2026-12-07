@@ -597,7 +597,7 @@ export default function TeacherDashboard() {
                             <h4 className="font-bold text-base sm:text-lg text-[#0F2A4A] dark:text-[#FFF8EC] break-words">{lang === 'ar' ? course.nameAr : course.name}</h4>
                             <div className="flex flex-wrap gap-3 mt-1.5">
                               <span className="text-xs sm:text-sm text-[#5B6B82] dark:text-[#A9BCD4] flex items-center gap-1"><Users size={14} /> {course.students} {lang === 'ar' ? 'طالب' : 'Students'}</span>
-                              <span className={`text-xs sm:text-sm flex items-center gap-1 font-semibold ${course.pendingGrades > 0 ? 'text-[#8F3E1E] dark:text-[#9C7A1E]' : 'text-[#0B1B30] dark:text-[#1D6FE0]'}`}>
+                              <span className={`text-xs sm:text-sm flex items-center gap-1 font-semibold ${course.pendingGrades > 0 ? 'text-[#0F2A4A] dark:text-[#9C7A1E]' : 'text-[#0B1B30] dark:text-[#1D6FE0]'}`}>
                                 <ClipboardCheck size={14} /> {course.pendingGrades} {lang === 'ar' ? 'بانتظار التقييم' : 'Pending Grades'}
                               </span>
                             </div>

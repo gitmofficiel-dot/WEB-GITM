@@ -229,7 +229,7 @@ export default function UniversityDashboard() {
                       <p className="text-xs sm:text-sm text-[#5B6B82] dark:text-[#A9BCD4] mt-1">{lang === 'ar' ? 'تقييم المقررات' : 'Course Rating'}</p>
                     </div>
                     <div className="p-4 rounded-xl bg-[#FFFFFF] dark:bg-[#12263F]/20 text-center">
-                      <p className="text-2xl sm:text-3xl font-bold text-[#8F3E1E] dark:text-[#9C7A1E]">87%</p>
+                      <p className="text-2xl sm:text-3xl font-bold text-[#0F2A4A] dark:text-[#9C7A1E]">87%</p>
                       <p className="text-xs sm:text-sm text-[#5B6B82] dark:text-[#A9BCD4] mt-1">{lang === 'ar' ? 'معدل التخرج' : 'Graduation Rate'}</p>
                     </div>
                   </div>

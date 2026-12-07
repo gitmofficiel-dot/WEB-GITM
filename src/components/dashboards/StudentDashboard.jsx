@@ -283,7 +283,7 @@ export default function StudentDashboard() {
                 {/* Quick Stats */}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 md:gap-4">
                   {[
-                    { label: lang === 'ar' ? 'بانتظار التسليم' : 'Pending', value: assignments.filter(a => a.status === 'Pending').length, color: 'text-[#8F3E1E] dark:text-[#9C7A1E]', bg: 'bg-[#FFFFFF] dark:bg-[#12263F]/20' },
+                    { label: lang === 'ar' ? 'بانتظار التسليم' : 'Pending', value: assignments.filter(a => a.status === 'Pending').length, color: 'text-[#0F2A4A] dark:text-[#9C7A1E]', bg: 'bg-[#FFFFFF] dark:bg-[#12263F]/20' },
                     { label: lang === 'ar' ? 'قيد العمل' : 'In Progress', value: assignments.filter(a => a.status === 'In Progress').length, color: 'text-[#1D6FE0] dark:text-[#9C7A1E]', bg: 'bg-[#FFFFFF] dark:bg-[#0F2A4A]/20' },
                     { label: lang === 'ar' ? 'تم التقييم' : 'Graded', value: assignments.filter(a => a.status.includes('Graded')).length, color: 'text-[#0B1B30] dark:text-[#1D6FE0]', bg: 'bg-[#FFFFFF] dark:bg-[#12263F]/20' },
                   ].map((stat, i) => (

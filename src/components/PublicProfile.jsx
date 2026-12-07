@@ -133,7 +133,7 @@ export default function PublicProfile() {
       <motion.div variants={containerVariants} initial="hidden" animate="show" className="max-w-5xl mx-auto space-y-8">
         
         {/* Back Button */}
-        <button onClick={() => navigate(-1)} className="mb-2 flex items-center text-[#5B6B82] hover:text-[#8F3E1E] dark:hover:text-[#9C7A1E] font-medium transition-colors w-fit">
+        <button onClick={() => navigate(-1)} className="mb-2 flex items-center text-[#5B6B82] hover:text-[#0F2A4A] dark:hover:text-[#9C7A1E] font-medium transition-colors w-fit">
           <ChevronLeft size={20} className={lang === 'ar' ? 'rotate-180' : ''} />
           {lang === 'ar' ? 'العودة' : 'Back'}
         </button>
@@ -159,7 +159,7 @@ export default function PublicProfile() {
               <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-4">
                 <div>
                   <h1 className="text-3xl md:text-4xl font-bold text-[#0F2A4A] dark:text-[#FFF8EC] mb-2">{profile.name}</h1>
-                  <h2 className="text-xl text-[#8F3E1E] dark:text-[#9C7A1E] font-semibold mb-4">{profile.title}</h2>
+                  <h2 className="text-xl text-[#0F2A4A] dark:text-[#9C7A1E] font-semibold mb-4">{profile.title}</h2>
                   
                   <div className="flex flex-wrap gap-4 text-sm text-[#5B6B82] dark:text-[#7C8DA6] mb-6">
                     <span className="flex items-center gap-1"><MapPin size={16}/> {profile.location}</span>
@@ -170,7 +170,7 @@ export default function PublicProfile() {
                 <div className="flex flex-wrap gap-2 items-center">
                   {profile.social.github && profile.social.github !== '#' && <a href={profile.social.github} target="_blank" rel="noreferrer" className="w-10 h-10 rounded-xl bg-[#EEF4FB] dark:bg-[#12263F] flex items-center justify-center text-[#5B6B82] dark:text-[#A9BCD4] hover:bg-[#E2E8F0] dark:hover:bg-[#23405F] transition-colors"><Github size={20}/></a>}
                   {profile.social.linkedin && profile.social.linkedin !== '#' && <a href={profile.social.linkedin} target="_blank" rel="noreferrer" className="w-10 h-10 rounded-xl bg-[#FFFFFF] dark:bg-[#0F2A4A]/30 flex items-center justify-center text-[#1D6FE0] dark:text-[#9C7A1E] hover:bg-[#EEF4FB] dark:hover:bg-[#0F2A4A]/50 transition-colors"><Linkedin size={20}/></a>}
-                  {profile.social.twitter && profile.social.twitter !== '#' && <a href={profile.social.twitter} target="_blank" rel="noreferrer" className="w-10 h-10 rounded-xl bg-[#FFFFFF] dark:bg-[#12263F]/30 flex items-center justify-center text-[#8F3E1E] dark:text-[#9C7A1E] hover:bg-[#EEF4FB] dark:hover:bg-[#0F2A4A]/50 transition-colors"><Twitter size={20}/></a>}
+                  {profile.social.twitter && profile.social.twitter !== '#' && <a href={profile.social.twitter} target="_blank" rel="noreferrer" className="w-10 h-10 rounded-xl bg-[#FFFFFF] dark:bg-[#12263F]/30 flex items-center justify-center text-[#0F2A4A] dark:text-[#9C7A1E] hover:bg-[#EEF4FB] dark:hover:bg-[#0F2A4A]/50 transition-colors"><Twitter size={20}/></a>}
                   
                   <button 
                     onClick={handleShare}
@@ -232,7 +232,7 @@ export default function PublicProfile() {
                   <div key={idx} className="relative">
                     <div className="absolute -left-8 rtl:-left-auto rtl:-right-8 top-1 w-4 h-4 rounded-full bg-[#B4552D] border-4 border-[#FFFFFF] dark:border-[#0B1B30]"></div>
                     <h4 className="text-lg font-bold text-[#0F2A4A] dark:text-[#FFF8EC]">{path.title || path.degree}</h4>
-                    <p className="text-sm text-[#8F3E1E] dark:text-[#9C7A1E] font-semibold mb-2">{path.institution || 'University'}</p>
+                    <p className="text-sm text-[#0F2A4A] dark:text-[#9C7A1E] font-semibold mb-2">{path.institution || 'University'}</p>
                     <p className="text-xs font-bold text-[#7C8DA6] bg-[#EEF4FB] dark:bg-[#12263F] w-fit px-2 py-1 rounded-md">{path.year || `${path.startYear} - ${path.endYear || 'Present'}`}</p>
                   </div>
                 )) : (

@@ -239,7 +239,7 @@ export default function PresidentDashboard() {
           <p className="text-[#5B6B82] dark:text-[#A9BCD4] text-xs sm:text-sm font-medium mb-1">{title}</p>
           <h3 className="text-2xl sm:text-3xl font-bold text-[#0F2A4A] dark:text-[#FFF8EC]">{value}</h3>
           {trend && (
-            <p className={`text-xs sm:text-sm mt-2 font-medium ${trend.startsWith('+') ? 'text-[#0B1B30] dark:text-[#1D6FE0]' : 'text-[#8F3E1E] dark:text-[#9C7A1E]'}`}>
+            <p className={`text-xs sm:text-sm mt-2 font-medium ${trend.startsWith('+') ? 'text-[#0B1B30] dark:text-[#1D6FE0]' : 'text-[#0F2A4A] dark:text-[#9C7A1E]'}`}>
               {trend} this month
             </p>
           )}
@@ -640,7 +640,7 @@ export default function PresidentDashboard() {
                     <div className="bg-[#FFFFFF]/80 dark:bg-[#0B1B30]/70 p-4 md:p-6 rounded-2xl border border-[#E2E8F0] dark:border-[#23405F]">
                       <div className="flex justify-between items-start gap-2 mb-3">
                         <h4 className="font-bold text-base md:text-lg text-[#0F2A4A] dark:text-[#FFF8EC]">{lang === 'ar' ? 'تدريب الكفاءات المغربية' : 'Train Moroccan Talents'}</h4>
-                        <span className="text-[#8F3E1E] dark:text-[#9C7A1E] font-bold shrink-0">{Math.min((allUsers.filter(u => u.role === 'student' || u.role === 'member').length / 10000) * 100, 100).toFixed(1)}%</span>
+                        <span className="text-[#0F2A4A] dark:text-[#9C7A1E] font-bold shrink-0">{Math.min((allUsers.filter(u => u.role === 'student' || u.role === 'member').length / 10000) * 100, 100).toFixed(1)}%</span>
                       </div>
                       <p className="text-sm text-[#5B6B82] dark:text-[#A9BCD4] mb-4 leading-relaxed">{lang === 'ar' ? 'الهدف: تدريب 10,000 طالب في مجالات الذكاء الاصطناعي والتكنولوجيا المتقدمة بحلول 2028.' : 'Goal: Train 10,000 students in AI and advanced tech by 2028.'}</p>
                       <div className="w-full bg-[#E2E8F0] dark:bg-[#23405F] rounded-full h-3">
@@ -818,7 +818,7 @@ export default function PresidentDashboard() {
                                   type="button"
                                   aria-label={lang === 'ar' ? 'عرض الملف' : 'View profile'}
                                   onClick={() => navigate(`/profile/${m.id}`)}
-                                  className="min-w-[44px] min-h-[44px] flex items-center justify-center text-[#23405F] dark:text-[#A9BCD4] hover:text-[#8F3E1E] transition-colors bg-[#EEF4FB] dark:bg-[#12263F] rounded-xl"
+                                  className="min-w-[44px] min-h-[44px] flex items-center justify-center text-[#23405F] dark:text-[#A9BCD4] hover:text-[#0F2A4A] transition-colors bg-[#EEF4FB] dark:bg-[#12263F] rounded-xl"
                                 >
                                   <Eye size={17} />
                                 </button>

@@ -198,7 +198,7 @@ export default function PartnerDashboard() {
                     { title: lang === 'ar' ? 'المشاريع المشتركة' : 'Shared Projects', value: partnershipMetrics.sharedProjects, icon: FolderOpen, color: 'bg-[#EAF2FB] dark:bg-[#12263F]/30 text-[#0B1B30]' },
                     { title: lang === 'ar' ? 'الوصول الإجمالي' : 'Total Reach', value: partnershipMetrics.totalReach, icon: Users, color: 'bg-[#EEF4FB] dark:bg-[#0F2A4A]/30 text-[#1D6FE0]' },
                     { title: lang === 'ar' ? 'الفعاليات المشتركة' : 'Co-Hosted Events', value: partnershipMetrics.eventsCoHosted, icon: Calendar, color: 'bg-[#EEF4FB] dark:bg-[#0F2A4A]/30 text-[#1D6FE0]' },
-                    { title: lang === 'ar' ? 'معدل الرضا' : 'Satisfaction', value: partnershipMetrics.satisfactionScore + '/5', icon: Star, color: 'bg-[#EEF4FB] dark:bg-[#12263F]/30 text-[#8F3E1E]' },
+                    { title: lang === 'ar' ? 'معدل الرضا' : 'Satisfaction', value: partnershipMetrics.satisfactionScore + '/5', icon: Star, color: 'bg-[#EEF4FB] dark:bg-[#12263F]/30 text-[#0F2A4A]' },
                   ].map((stat, i) => (
                     <div key={i} className="glass-card rounded-2xl p-5 md:p-6 overflow-hidden border border-[#E2E8F0]/70 dark:border-[#23405F]">
                       <div className="flex justify-between items-start gap-3">

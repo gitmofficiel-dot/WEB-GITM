@@ -295,7 +295,7 @@ export default function UserProfileSettings({ currentUser: propUser }) {
                 <p className="font-mono text-sm font-bold text-[#0F2A4A] dark:text-[#FFF8EC]">{currentUser.membershipId}</p>
               </div>
             ) : (
-              <span className="px-3 py-1 bg-[#FFFFFF] text-[#8F3E1E] text-xs font-bold rounded-lg border border-[#EAD9A8] shrink-0 whitespace-nowrap">
+              <span className="px-3 py-1 bg-[#FFFFFF] text-[#0F2A4A] text-xs font-bold rounded-lg border border-[#EAD9A8] shrink-0 whitespace-nowrap">
                 {lang === 'ar' ? 'طالب - بدون عضوية' : 'Student - No ID'}
               </span>
             )}

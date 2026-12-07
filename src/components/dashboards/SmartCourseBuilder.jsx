@@ -94,13 +94,13 @@ const AxisEditor = ({ axis, moduleId, lessonId, axisIndex, onUpdateAxis, onRemov
 
       {/* Tabs */}
       <div className="flex gap-2">
-        <button onClick={() => setActiveTab('content')} className={`px-4 py-2 rounded-lg text-sm font-bold transition-all ${activeTab === 'content' ? 'bg-[#FFFFFF] text-[#8F3E1E] dark:bg-[#12263F]/30 dark:text-[#9C7A1E]' : 'text-[#5B6B82] hover:bg-[#FFFFFF] dark:hover:bg-[#0F2A4A]'}`}>
+        <button onClick={() => setActiveTab('content')} className={`px-4 py-2 rounded-lg text-sm font-bold transition-all ${activeTab === 'content' ? 'bg-[#FFFFFF] text-[#0F2A4A] dark:bg-[#12263F]/30 dark:text-[#9C7A1E]' : 'text-[#5B6B82] hover:bg-[#FFFFFF] dark:hover:bg-[#0F2A4A]'}`}>
           {lang === 'ar' ? 'المحتوى الأساسي' : 'Basic Content'}
         </button>
-        <button onClick={() => setActiveTab('media')} className={`px-4 py-2 rounded-lg text-sm font-bold transition-all ${activeTab === 'media' ? 'bg-[#FFFFFF] text-[#8F3E1E] dark:bg-[#12263F]/30 dark:text-[#9C7A1E]' : 'text-[#5B6B82] hover:bg-[#FFFFFF] dark:hover:bg-[#0F2A4A]'}`}>
+        <button onClick={() => setActiveTab('media')} className={`px-4 py-2 rounded-lg text-sm font-bold transition-all ${activeTab === 'media' ? 'bg-[#FFFFFF] text-[#0F2A4A] dark:bg-[#12263F]/30 dark:text-[#9C7A1E]' : 'text-[#5B6B82] hover:bg-[#FFFFFF] dark:hover:bg-[#0F2A4A]'}`}>
           {lang === 'ar' ? 'الوسائط والمرفقات' : 'Media & Files'}
         </button>
-        <button onClick={() => setActiveTab('quiz')} className={`px-4 py-2 rounded-lg text-sm font-bold transition-all ${activeTab === 'quiz' ? 'bg-[#FFFFFF] text-[#8F3E1E] dark:bg-[#12263F]/30 dark:text-[#9C7A1E]' : 'text-[#5B6B82] hover:bg-[#FFFFFF] dark:hover:bg-[#0F2A4A]'}`}>
+        <button onClick={() => setActiveTab('quiz')} className={`px-4 py-2 rounded-lg text-sm font-bold transition-all ${activeTab === 'quiz' ? 'bg-[#FFFFFF] text-[#0F2A4A] dark:bg-[#12263F]/30 dark:text-[#9C7A1E]' : 'text-[#5B6B82] hover:bg-[#FFFFFF] dark:hover:bg-[#0F2A4A]'}`}>
           {lang === 'ar' ? 'الاختبار (Quiz)' : 'Quiz'}
         </button>
       </div>
@@ -755,7 +755,7 @@ export default function SmartCourseBuilder({ initialData, onCancel, onSave, stan
             <h3 className="text-xl font-bold text-[#0F2A4A] dark:text-[#FFF8EC] flex items-center gap-2">
               <BookOpen size={20} className="text-[#1D6FE0]"/> {lang === 'ar' ? 'هيكلة المنهج (Curriculum Builder)' : 'Curriculum Builder'}
             </h3>
-            <div className="text-xs font-bold text-[#8F3E1E] bg-[#EEF4FB] dark:bg-[#12263F]/30 dark:text-[#9C7A1E] px-3 py-1 rounded-full border border-[#EAD9A8] dark:border-[#5A2E18]">
+            <div className="text-xs font-bold text-[#0F2A4A] bg-[#EEF4FB] dark:bg-[#12263F]/30 dark:text-[#9C7A1E] px-3 py-1 rounded-full border border-[#EAD9A8] dark:border-[#5A2E18]">
               {lang === 'ar' ? 'الحد الأقصى: 30 درساً، 12 محوراً للدرس' : 'Max limits: 30 lessons, 12 axes per lesson'}
             </div>
           </div>
@@ -781,7 +781,7 @@ export default function SmartCourseBuilder({ initialData, onCancel, onSave, stan
 
           <button 
             onClick={addModule}
-            className="w-full py-4 bg-[#FFFFFF] dark:bg-[#12263F]/20 text-[#8F3E1E] dark:text-[#9C7A1E] font-bold rounded-2xl border-2 border-dashed border-[#D9E6F5] dark:border-[#23405F] hover:bg-[#EEF4FB] transition-colors flex items-center justify-center gap-2 mt-4"
+            className="w-full py-4 bg-[#FFFFFF] dark:bg-[#12263F]/20 text-[#0F2A4A] dark:text-[#9C7A1E] font-bold rounded-2xl border-2 border-dashed border-[#D9E6F5] dark:border-[#23405F] hover:bg-[#EEF4FB] transition-colors flex items-center justify-center gap-2 mt-4"
           >
             <Plus size={20}/> {lang === 'ar' ? 'إضافة وحدة جديدة' : 'Add New Module'}
           </button>

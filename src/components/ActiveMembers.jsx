@@ -43,7 +43,7 @@ const ActiveMembers = () => {
           </div>
           <button 
             onClick={() => navigate('/about-us')}
-            className="group px-6 py-2 rounded-full border border-[#1D6FE0]/30 text-[#8F3E1E] dark:text-[#9C7A1E] hover:bg-[#FFFFFF] dark:hover:bg-[#C99B2F]/10 transition-all font-semibold text-sm flex items-center gap-2"
+            className="group px-6 py-2 rounded-full border border-[#1D6FE0]/30 text-[#0F2A4A] dark:text-[#9C7A1E] hover:bg-[#FFFFFF] dark:hover:bg-[#C99B2F]/10 transition-all font-semibold text-sm flex items-center gap-2"
           >
             {txt(lang, 'View All Members', 'عرض كل الأعضاء', 'Voir tous les membres', '查看所有成员')}
           </button>

@@ -65,7 +65,7 @@ export default function CertificateGenerator({ studentName, courseName, issueDat
           </h3>
 
           <p className="text-[#5B6B82] dark:text-[#7C8DA6] mb-2 italic">has successfully completed the course</p>
-          <h4 className="text-2xl font-bold text-[#8F3E1E] dark:text-[#9C7A1E] mb-10 max-w-lg">
+          <h4 className="text-2xl font-bold text-[#0F2A4A] dark:text-[#9C7A1E] mb-10 max-w-lg">
             {courseName}
           </h4>
 

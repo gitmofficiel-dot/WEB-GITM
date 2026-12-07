@@ -188,7 +188,7 @@ export default function NewsPage() {
                         )}
                       </div>
 
-                      <h3 className="text-base sm:text-lg md:text-xl font-bold text-[#0B1B30] dark:text-[#FFF8EC] leading-snug line-clamp-2 break-words group-hover:text-[#8F3E1E] dark:group-hover:text-[#9C7A1E] transition-colors">
+                      <h3 className="text-base sm:text-lg md:text-xl font-bold text-[#0B1B30] dark:text-[#FFF8EC] leading-snug line-clamp-2 break-words group-hover:text-[#0F2A4A] dark:group-hover:text-[#9C7A1E] transition-colors">
                         {getLocalized(news, 'title', lang)}
                       </h3>
                     </div>

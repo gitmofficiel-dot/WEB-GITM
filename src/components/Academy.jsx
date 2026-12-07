@@ -591,7 +591,7 @@ export default function Academy() {
                       onChange={() => { setSelectedCategory(cat); setCurrentPage(1); }}
                       className="w-4 h-4 text-[#1D6FE0] focus:ring-[#1D6FE0] border-[#A9BCD4]"
                     />
-                    <span className={`text-[#23405F] dark:text-[#A9BCD4] group-hover:text-[#8F3E1E] dark:group-hover:text-[#9C7A1E] transition-colors ${selectedCategory === cat ? 'font-bold text-[#8F3E1E] dark:text-[#9C7A1E]' : ''}`}>
+                    <span className={`text-[#23405F] dark:text-[#A9BCD4] group-hover:text-[#0F2A4A] dark:group-hover:text-[#9C7A1E] transition-colors ${selectedCategory === cat ? 'font-bold text-[#0F2A4A] dark:text-[#9C7A1E]' : ''}`}>
                       {getCategoryLabel(cat)}
                     </span>
                   </label>
@@ -614,7 +614,7 @@ export default function Academy() {
                         onChange={() => { setSelectedLevel(lvl); setCurrentPage(1); }}
                         className="w-4 h-4 text-[#1D6FE0] focus:ring-[#1D6FE0] border-[#A9BCD4]"
                       />
-                      <span className={`text-[#23405F] dark:text-[#A9BCD4] group-hover:text-[#8F3E1E] dark:group-hover:text-[#9C7A1E] transition-colors ${selectedLevel === lvl ? 'font-bold text-[#8F3E1E] dark:text-[#9C7A1E]' : ''}`}>
+                      <span className={`text-[#23405F] dark:text-[#A9BCD4] group-hover:text-[#0F2A4A] dark:group-hover:text-[#9C7A1E] transition-colors ${selectedLevel === lvl ? 'font-bold text-[#0F2A4A] dark:text-[#9C7A1E]' : ''}`}>
                         {getLevelLabel(lvl)}
                       </span>
                     </label>
@@ -752,20 +752,20 @@ export default function Academy() {
                               </div>
                             )}
 
-                            <h3 className="text-base sm:text-lg md:text-xl font-bold text-[#0B1B30] dark:text-[#FFF8EC] mb-3 leading-snug whitespace-normal break-words group-hover:text-[#8F3E1E] dark:group-hover:text-[#9C7A1E] transition-colors">
+                            <h3 className="text-base sm:text-lg md:text-xl font-bold text-[#0B1B30] dark:text-[#FFF8EC] mb-3 leading-snug whitespace-normal break-words group-hover:text-[#0F2A4A] dark:group-hover:text-[#9C7A1E] transition-colors">
                               {getLocalized(course, 'title', lang)}
                             </h3>
 
                             <div className="flex flex-wrap items-center gap-3 text-xs sm:text-sm text-[#5B6B82] dark:text-[#A9BCD4] mt-auto pt-3 pb-4 border-t border-[#E2E8F0] dark:border-[#23405F]">
                               {course.duration && (
                                 <div className="flex items-center gap-1.5 font-medium">
-                                  <Clock size={14} className="text-[#8F3E1E] dark:text-[#9C7A1E] shrink-0" />
+                                  <Clock size={14} className="text-[#0F2A4A] dark:text-[#9C7A1E] shrink-0" />
                                   <span>{course.duration}</span>
                                 </div>
                               )}
                               {course.modules?.length > 0 && (
                                 <div className="flex items-center gap-1.5 font-medium">
-                                  <PlayCircle size={14} className="text-[#8F3E1E] dark:text-[#9C7A1E] shrink-0" />
+                                  <PlayCircle size={14} className="text-[#0F2A4A] dark:text-[#9C7A1E] shrink-0" />
                                   <span>{course.modules.length} {t('دروس', 'lessons', 'leçons')}</span>
                                 </div>
                               )}

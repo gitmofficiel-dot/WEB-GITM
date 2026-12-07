@@ -82,7 +82,7 @@ export default function NewsDetails() {
       >
         <div className="max-w-md w-full glass-card p-6 sm:p-10 rounded-3xl text-center shadow-2xl border border-[#D9E6F5] dark:border-[#23405F] animate-fade-in-up">
           <div className="w-20 h-20 sm:w-24 sm:h-24 bg-[#EEF4FB] dark:bg-[#12263F] rounded-full flex items-center justify-center mx-auto mb-6 sm:mb-8 shadow-inner" aria-hidden="true">
-            <svg className="w-10 h-10 sm:w-12 sm:h-12 text-[#8F3E1E] dark:text-[#9C7A1E]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <svg className="w-10 h-10 sm:w-12 sm:h-12 text-[#0F2A4A] dark:text-[#9C7A1E]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
             </svg>
           </div>
@@ -142,7 +142,7 @@ export default function NewsDetails() {
         <article className="bg-[#FFFFFF] dark:bg-[#0B1B30] w-full rounded-3xl shadow-2xl flex flex-col overflow-hidden border border-[#C99B2F] dark:border-[#23405F]">
           <div className="flex items-center justify-between gap-3 p-4 sm:p-6 border-b border-[#C99B2F] dark:border-[#23405F] bg-[#FFFFFF] dark:bg-[#0B1B30]/50">
             <div className="flex items-center gap-2 min-w-0">
-              <ShieldCheck className="text-[#8F3E1E] dark:text-[#9C7A1E] shrink-0" size={22} aria-hidden="true" />
+              <ShieldCheck className="text-[#0F2A4A] dark:text-[#9C7A1E] shrink-0" size={22} aria-hidden="true" />
               <span className="font-bold text-sm sm:text-base text-[#0F2A4A] dark:text-[#E2E8F0] truncate">
                 {txt(lang, 'Official News', 'خبر رسمي', 'Nouvelles officielles', '官方新闻')}
               </span>

@@ -172,7 +172,7 @@ export default function GlobalSearch() {
                             <p className="text-xs text-[#5B6B82] capitalize tracking-wide font-medium">{result.type === 'page' ? (lang === 'ar' ? 'صفحة' : 'Page') : (lang === 'ar' ? 'إجراء سريع' : 'Quick Action')}</p>
                           </div>
                         </div>
-                        <ArrowRight className={`${activeIndex === idx ? 'text-[#8F3E1E] dark:text-[#9C7A1E]' : 'text-[#A9BCD4] dark:text-[#5B6B82]'} transition-colors rtl:rotate-180`} size={20} />
+                        <ArrowRight className={`${activeIndex === idx ? 'text-[#0F2A4A] dark:text-[#9C7A1E]' : 'text-[#A9BCD4] dark:text-[#5B6B82]'} transition-colors rtl:rotate-180`} size={20} />
                       </button>
                     ))}
                   </div>
@@ -191,7 +191,7 @@ export default function GlobalSearch() {
                   </div>
                 </div>
                 <div className="flex items-center gap-1">
-                  <span className="text-[#8F3E1E] dark:text-[#1D6FE0] font-bold">GITM</span> Spotlight
+                  <span className="text-[#0F2A4A] dark:text-[#1D6FE0] font-bold">GITM</span> Spotlight
                 </div>
               </div>
             </motion.div>

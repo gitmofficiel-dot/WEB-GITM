@@ -45,10 +45,10 @@ export default function LibraryBookDetails() {
              <button onClick={() => navigate('/login')} className="btn-primary py-4 rounded-xl font-bold w-full text-lg shadow-lg hover:shadow-[#1D6FE0]/30 transition-all hover:-translate-y-1">
                {txt(lang, 'Log In', 'تسجيل الدخول', 'Connexion', '登录')}
              </button>
-             <button onClick={() => navigate('/register')} className="bg-[#FFFFFF] dark:bg-[#12263F] text-[#8F3E1E] dark:text-[#9C7A1E] border-2 border-[#D9E6F5] dark:border-[#23405F] py-4 rounded-xl font-bold w-full hover:bg-[#FFFFFF] dark:hover:bg-[#23405F] transition-all text-lg">
+             <button onClick={() => navigate('/register')} className="bg-[#FFFFFF] dark:bg-[#12263F] text-[#0F2A4A] dark:text-[#9C7A1E] border-2 border-[#D9E6F5] dark:border-[#23405F] py-4 rounded-xl font-bold w-full hover:bg-[#FFFFFF] dark:hover:bg-[#23405F] transition-all text-lg">
                {txt(lang, 'Create Free Account', 'إنشاء حساب مجاني', 'Créer un compte', '创建免费帐户')}
              </button>
-             <button onClick={() => navigate(-1)} className="mt-4 text-[#5B6B82] hover:text-[#8F3E1E] dark:hover:text-[#9C7A1E] text-sm font-medium transition-colors">
+             <button onClick={() => navigate(-1)} className="mt-4 text-[#5B6B82] hover:text-[#0F2A4A] dark:hover:text-[#9C7A1E] text-sm font-medium transition-colors">
                {txt(lang, 'Go Back', 'العودة', 'Retour', '返回')}
              </button>
            </div>
@@ -63,7 +63,7 @@ export default function LibraryBookDetails() {
     <div className="min-h-screen py-6 px-4 sm:px-6 lg:px-8 grid-bg relative overflow-hidden text-[#0F2A4A] dark:text-[#E2E8F0] transition-colors duration-300 flex flex-col pt-24">
       <div className="max-w-6xl w-full mx-auto relative z-10 animate-fade-in-up flex flex-col h-auto min-h-[80vh]">
         
-        <button onClick={() => navigate(-1)} className="mb-4 flex items-center gap-2 text-[#5B6B82] hover:text-[#8F3E1E] dark:hover:text-[#9C7A1E] font-medium transition-colors w-fit bg-[#FFFFFF]/50 dark:bg-[#12263F]/50 px-4 py-2 rounded-full backdrop-blur-sm border border-[#EEF4FB] dark:border-[#23405F]">
+        <button onClick={() => navigate(-1)} className="mb-4 flex items-center gap-2 text-[#5B6B82] hover:text-[#0F2A4A] dark:hover:text-[#9C7A1E] font-medium transition-colors w-fit bg-[#FFFFFF]/50 dark:bg-[#12263F]/50 px-4 py-2 rounded-full backdrop-blur-sm border border-[#EEF4FB] dark:border-[#23405F]">
           <ChevronLeft size={20} className={lang === 'ar' ? 'rotate-180' : ''} />
           {txt(lang, 'Back to Library', 'العودة للمكتبة', 'Retour à la bibliothèque', '返回图书馆')}
         </button>

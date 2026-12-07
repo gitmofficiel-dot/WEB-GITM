@@ -62,7 +62,7 @@ const CurriculumSidebar = ({ course, activeIds, setActiveIds, completedLessons }
               className="w-full flex items-center justify-between p-3 bg-[#FFFFFF] dark:bg-[#12263F]/50 hover:bg-[#EEF4FB] dark:hover:bg-[#FFFFFF] dark:bg-[#12263F] rounded-xl transition-colors text-left"
             >
               <div className="flex flex-col">
-                 <span className="text-xs font-bold text-[#8F3E1E] dark:text-[#9C7A1E] mb-1">{lang === 'ar' ? 'الوحدة' : 'Module'} {modIdx + 1}</span>
+                 <span className="text-xs font-bold text-[#0F2A4A] dark:text-[#9C7A1E] mb-1">{lang === 'ar' ? 'الوحدة' : 'Module'} {modIdx + 1}</span>
                  <span className="font-bold text-sm text-[#0F2A4A] dark:text-[#E2E8F0]">{mod.title}</span>
               </div>
               {expandedModules.includes(mod.id) ? <ChevronDown size={18} className="text-[#5B6B82] dark:text-[#7C8DA6]" /> : <ChevronRight size={18} className="text-[#5B6B82] dark:text-[#7C8DA6]" />}
@@ -136,7 +136,7 @@ const ClassroomTabs = ({ lesson, courseDescription }) => {
             onClick={() => setActiveTab(tab.id)}
             className={`flex items-center gap-2 px-6 py-4 font-bold text-sm transition-colors border-b-2 whitespace-nowrap ${
               activeTab === tab.id 
-                ? 'border-[#1D6FE0] text-[#8F3E1E] dark:text-[#9C7A1E] bg-[#FFFFFF]/50 dark:bg-[#12263F]/10' 
+                ? 'border-[#1D6FE0] text-[#0F2A4A] dark:text-[#9C7A1E] bg-[#FFFFFF]/50 dark:bg-[#12263F]/10' 
                 : 'border-transparent text-[#5B6B82] hover:text-[#23405F] dark:hover:text-[#5B6B82] dark:text-[#A9BCD4]'
             }`}
           >
@@ -176,7 +176,7 @@ const ClassroomTabs = ({ lesson, courseDescription }) => {
                   </div>
                   <div>
                     <h4 className="font-bold text-[#0F2A4A] dark:text-[#FFF8EC]">GITM AI Tutor</h4>
-                    <p className="text-xs text-[#8F3E1E] dark:text-[#9C7A1E] font-medium">{lang === 'ar' ? 'اسألني أي شيء عن هذا الدرس' : 'Ask me anything about this lesson'}</p>
+                    <p className="text-xs text-[#0F2A4A] dark:text-[#9C7A1E] font-medium">{lang === 'ar' ? 'اسألني أي شيء عن هذا الدرس' : 'Ask me anything about this lesson'}</p>
                   </div>
                 </div>
                 

@@ -87,7 +87,7 @@ const Contact = () => {
                   </span>
                 </div>
             <div className="flex items-center gap-3.5 sm:gap-4 text-gitm-textLight dark:text-[#FFF8EC] min-w-0">
-              <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#B4552D]/10 flex items-center justify-center text-[#8F3E1E] dark:text-[#9C7A1E] shrink-0" aria-hidden="true">
+              <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#B4552D]/10 flex items-center justify-center text-[#0F2A4A] dark:text-[#9C7A1E] shrink-0" aria-hidden="true">
                 <Phone size={22} />
               </div>
               <a href="tel:+212618941409" dir="ltr" className="font-bold text-sm sm:text-base md:text-lg break-all min-w-0 hover:underline">+212 618941409</a>
