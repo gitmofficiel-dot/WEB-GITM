@@ -9,7 +9,7 @@ const RichContentRenderer = ({ content, mediaUrls = [] }) => {
     <div className="rich-content prose prose-invert max-w-none">
       {content && (
         <div 
-          className="text-[#D9B98A] leading-relaxed"
+          className="text-[#A9BCD4] leading-relaxed"
           dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(content) }} 
         />
       )}
@@ -28,7 +28,7 @@ const RichContentRenderer = ({ content, mediaUrls = [] }) => {
                   key={idx} 
                   src={url} 
                   alt={`Media ${idx + 1}`} 
-                  className="w-full rounded-xl shadow-lg border border-[#FFFDF7]/10" 
+                  className="w-full rounded-xl shadow-lg border border-[#FFFFFF]/10" 
                 />
               );
             }
@@ -39,7 +39,7 @@ const RichContentRenderer = ({ content, mediaUrls = [] }) => {
                   key={idx} 
                   src={url} 
                   controls 
-                  className="w-full rounded-xl shadow-lg border border-[#FFFDF7]/10" 
+                  className="w-full rounded-xl shadow-lg border border-[#FFFFFF]/10" 
                 />
               );
             }
@@ -51,7 +51,7 @@ const RichContentRenderer = ({ content, mediaUrls = [] }) => {
                 href={url} 
                 target="_blank" 
                 rel="noopener noreferrer"
-                className="block p-4 bg-[#FFFDF7]/5 border border-[#B4552D]/30 rounded-lg text-[#C99B2F] hover:bg-[#B4552D]/10 transition-colors"
+                className="block p-4 bg-[#FFFFFF]/5 border border-[#1D6FE0]/30 rounded-lg text-[#9C7A1E] hover:bg-[#B4552D]/10 transition-colors"
               >
                 View Attachment
               </a>

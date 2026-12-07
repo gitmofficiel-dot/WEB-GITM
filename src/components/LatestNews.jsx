@@ -19,7 +19,7 @@ const NewsCard = ({ item, index, lang, onOpen }) => {
       exit={{ opacity: 0, scale: 0.96 }}
       transition={{ duration: 0.3, delay: index * 0.08 }}
       onClick={onOpen}
-      className="group rounded-2xl md:rounded-3xl overflow-hidden cursor-pointer bg-[#FFFDF7] dark:bg-gitm-cardDark border border-gitm-sandDeep dark:border-gitm-cardDark shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col"
+      className="group rounded-2xl md:rounded-3xl overflow-hidden cursor-pointer bg-[#FFFFFF] dark:bg-gitm-cardDark border border-gitm-sandDeep dark:border-gitm-cardDark shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col"
     >
       {/* 16:9 Cover Image with Unified Fallback Placeholder */}
       <div className="relative aspect-video w-full overflow-hidden bg-gitm-sandDeep dark:bg-gitm-cardDark">
@@ -82,7 +82,7 @@ const LatestNews = () => {
             ))}
           </AnimatePresence>
           {officialNews.length === 0 && (
-            <div className="col-span-full text-center py-6 px-4 rounded-2xl bg-[#F6EFE3] dark:bg-gitm-cardDark/50 border border-gitm-sandDeep dark:border-gitm-mutedLight/70 text-sm text-[#4A3F33] dark:text-[#D9B98A]">
+            <div className="col-span-full text-center py-6 px-4 rounded-2xl bg-[#FFFFFF] dark:bg-gitm-cardDark/50 border border-gitm-sandDeep dark:border-gitm-mutedLight/70 text-sm text-[#5B6B82] dark:text-[#A9BCD4]">
               {lang === 'ar' ? 'لا توجد أخبار رسمية حالياً.' : 'No official news available.'}
             </div>
           )}
@@ -91,7 +91,7 @@ const LatestNews = () => {
         <button
           type="button"
           onClick={() => navigate('/news')}
-          className="group w-full min-h-[48px] mt-5 sm:hidden px-6 py-3 rounded-xl border border-gitm-clay/40 text-gitm-clay dark:text-[#C99B2F] hover:bg-[#F6EFE3] dark:hover:bg-[#C99B2F]/10 transition-all font-bold text-sm flex items-center justify-center gap-2"
+          className="group w-full min-h-[48px] mt-5 sm:hidden px-6 py-3 rounded-xl border border-gitm-clay/40 text-gitm-clay dark:text-[#9C7A1E] hover:bg-[#FFFFFF] dark:hover:bg-[#C99B2F]/10 transition-all font-bold text-sm flex items-center justify-center gap-2"
         >
           <span>{lang === 'ar' ? 'عرض كل الأخبار' : 'View All News'}</span>
           <ArrowRight size={18} className={lang === 'ar' ? 'rotate-180' : ''} />

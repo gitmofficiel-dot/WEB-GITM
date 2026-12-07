@@ -25,21 +25,21 @@ export default function ToastContainer() {
 
   const getIcon = (type) => {
     switch (type) {
-      case 'success': return <CheckCircle className="text-[#1E4D3B] shrink-0" />;
-      case 'error': return <AlertCircle className="text-[#B4552D] shrink-0" />;
-      case 'warning': return <AlertTriangle className="text-[#B4552D] shrink-0" />;
+      case 'success': return <CheckCircle className="text-[#0F2A4A] shrink-0" />;
+      case 'error': return <AlertCircle className="text-[#1D6FE0] shrink-0" />;
+      case 'warning': return <AlertTriangle className="text-[#1D6FE0] shrink-0" />;
       case 'info':
-      default: return <Info className="text-[#B4552D] shrink-0" />;
+      default: return <Info className="text-[#1D6FE0] shrink-0" />;
     }
   };
 
   const getBgClass = (type) => {
     switch (type) {
-      case 'success': return 'border-[#1E4D3B]/20 bg-[#F6EFE3]/90 dark:bg-[#0E241B]/40 text-[#2B2118] dark:text-[#EDE3C8]';
-      case 'error': return 'border-[#B4552D]/20 bg-[#F6EFE3]/90 dark:bg-[#221B14]/40 text-[#1E4D3B] dark:text-[#F3E6CF]';
-      case 'warning': return 'border-[#B4552D]/20 bg-[#F6EFE3]/90 dark:bg-[#1E1710]/40 text-[#2B2118] dark:text-[#F3E6C8]';
+      case 'success': return 'border-[#0F2A4A]/20 bg-[#FFFFFF]/90 dark:bg-[#081426]/40 text-[#17233B] dark:text-[#EAF2FB]';
+      case 'error': return 'border-[#1D6FE0]/20 bg-[#FFFFFF]/90 dark:bg-[#12263F]/40 text-[#0F2A4A] dark:text-[#EEF4FB]';
+      case 'warning': return 'border-[#1D6FE0]/20 bg-[#FFFFFF]/90 dark:bg-[#0B1B30]/40 text-[#17233B] dark:text-[#EEF4FB]';
       case 'info':
-      default: return 'border-[#B4552D]/20 bg-[#F6EFE3]/90 dark:bg-[#1E1710]/40 text-[#2B2118] dark:text-[#EFE3CB]';
+      default: return 'border-[#1D6FE0]/20 bg-[#FFFFFF]/90 dark:bg-[#0B1B30]/40 text-[#17233B] dark:text-[#EEF4FB]';
     }
   };
 
@@ -60,7 +60,7 @@ export default function ToastContainer() {
             </div>
             <button 
               onClick={() => removeToast(t.id)}
-              className="text-[#6B5D4F] hover:text-[#2B2118] dark:text-[#A08B6D] dark:hover:text-[#FFF8EC] transition-colors p-1"
+              className="text-[#5B6B82] hover:text-[#17233B] dark:text-[#7C8DA6] dark:hover:text-[#FFF8EC] transition-colors p-1"
             >
               <X size={16} />
             </button>

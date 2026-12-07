@@ -6,7 +6,7 @@ const SmartProjectBuilder = lazy(() => import('../components/dashboards/SmartPro
 
 export default function EditorProjectPage() {
   return (
-    <Suspense fallback={<div className="p-6 text-center text-[#6B5D4F]">Loading...</div>}>
+    <Suspense fallback={<div className="p-6 text-center text-[#5B6B82]">Loading...</div>}>
       <SmartProjectBuilder standalone />
     </Suspense>
   );

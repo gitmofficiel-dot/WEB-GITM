@@ -31,29 +31,29 @@ const ScienceFactWidget = () => {
   const title = lang === 'ar' ? 'معلومة رياضية اليوم' : lang === 'fr' ? 'Fait Mathématique du Jour' : 'Math Fact of the Day';
 
   return (
-    <div className="glass-card p-6 rounded-2xl bg-[#F6EFE3]/40 dark:bg-[#221B14]/40 backdrop-blur-md border border-[#FFFDF7]/20 dark:border-[#3A2F22]/50 shadow-lg relative overflow-hidden group">
+    <div className="glass-card p-6 rounded-2xl bg-[#FFFFFF]/40 dark:bg-[#12263F]/40 backdrop-blur-md border border-[#FFFFFF]/20 dark:border-[#23405F]/50 shadow-lg relative overflow-hidden group">
       <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
         <Microscope size={120} />
       </div>
       
       <div className="flex items-center justify-between mb-4 relative z-10">
-        <h3 className="text-xl font-bold font-sans font-bold tracking-tight flex items-center gap-2 text-[#1E4D3B] dark:text-[#FFF8EC]">
-          <Microscope className="text-[#1E4D3B]" /> {title}
+        <h3 className="text-xl font-bold font-sans font-bold tracking-tight flex items-center gap-2 text-[#0F2A4A] dark:text-[#FFF8EC]">
+          <Microscope className="text-[#0F2A4A]" /> {title}
         </h3>
         <button 
           onClick={fetchFact} 
           disabled={loading}
-          className="p-2 bg-[#EFE3CB] dark:bg-[#221B14] hover:bg-[#E4D5B0] dark:hover:bg-[#3A2F22] rounded-full transition-colors disabled:opacity-50"
+          className="p-2 bg-[#EEF4FB] dark:bg-[#12263F] hover:bg-[#D9E6F5] dark:hover:bg-[#23405F] rounded-full transition-colors disabled:opacity-50"
         >
-          <RefreshCw size={16} className={`text-[#4A3F33] dark:text-[#D9B98A] ${loading ? 'animate-spin' : ''}`} />
+          <RefreshCw size={16} className={`text-[#5B6B82] dark:text-[#A9BCD4] ${loading ? 'animate-spin' : ''}`} />
         </button>
       </div>
 
       <div className="relative z-10 min-h-[100px] flex items-center justify-center">
         {loading ? (
-          <Loader className="animate-spin text-[#1E4D3B]" />
+          <Loader className="animate-spin text-[#0F2A4A]" />
         ) : (
-          <p className="text-lg text-[#1E4D3B] dark:text-[#D9B98A] italic font-medium text-center leading-relaxed px-4">
+          <p className="text-lg text-[#0F2A4A] dark:text-[#A9BCD4] italic font-medium text-center leading-relaxed px-4">
             "{fact}"
           </p>
         )}

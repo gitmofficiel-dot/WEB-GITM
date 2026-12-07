@@ -6,7 +6,7 @@ const SmartArticleEditor = lazy(() => import('../components/dashboards/SmartArti
 
 export default function EditorArticlePage() {
   return (
-    <Suspense fallback={<div className="p-6 text-center text-[#6B5D4F]">Loading...</div>}>
+    <Suspense fallback={<div className="p-6 text-center text-[#5B6B82]">Loading...</div>}>
       <SmartArticleEditor standalone />
     </Suspense>
   );

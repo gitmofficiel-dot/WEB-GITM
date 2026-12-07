@@ -232,14 +232,14 @@ export default function PresidentDashboard() {
   };
 
   const StatCard = ({ title, value, icon: Icon, color, trend }) => (
-    <motion.div whileHover={{ y: -3 }} className="glass-card p-5 md:p-6 rounded-2xl relative overflow-hidden group border border-[#E7DCC6]/70 dark:border-[#2B2118]">
+    <motion.div whileHover={{ y: -3 }} className="glass-card p-5 md:p-6 rounded-2xl relative overflow-hidden group border border-[#E2E8F0]/70 dark:border-[#23405F]">
       <div className={`absolute -right-6 -top-6 w-24 h-24 rounded-full opacity-10 bg-${color}-500 group-hover:scale-150 transition-transform duration-500`} />
       <div className="flex justify-between items-start gap-3 relative z-10">
         <div className="min-w-0">
-          <p className="text-[#4A3F33] dark:text-[#D9B98A] text-xs sm:text-sm font-medium mb-1">{title}</p>
-          <h3 className="text-2xl sm:text-3xl font-bold text-[#1E4D3B] dark:text-[#FFF8EC]">{value}</h3>
+          <p className="text-[#5B6B82] dark:text-[#A9BCD4] text-xs sm:text-sm font-medium mb-1">{title}</p>
+          <h3 className="text-2xl sm:text-3xl font-bold text-[#0F2A4A] dark:text-[#FFF8EC]">{value}</h3>
           {trend && (
-            <p className={`text-xs sm:text-sm mt-2 font-medium ${trend.startsWith('+') ? 'text-[#173B2C] dark:text-[#2E6B4F]' : 'text-[#8F3E1E] dark:text-[#C99B2F]'}`}>
+            <p className={`text-xs sm:text-sm mt-2 font-medium ${trend.startsWith('+') ? 'text-[#0B1B30] dark:text-[#1D6FE0]' : 'text-[#8F3E1E] dark:text-[#9C7A1E]'}`}>
               {trend} this month
             </p>
           )}
@@ -274,8 +274,8 @@ export default function PresidentDashboard() {
 
     const handleChange = (e) => setFormData({ ...formData, [e.target.name]: e.target.value });
 
-    const inputClass = "w-full min-h-[48px] p-3 mb-3 rounded-xl border border-[#D9B98A] dark:border-[#3A2F22] bg-[#FFFDF7] dark:bg-[#17110C] text-[#17110C] dark:text-[#FFF8EC] text-base sm:text-sm";
-    const labelClass = "text-xs sm:text-sm font-bold text-[#3A2F22] dark:text-[#D9B98A] mb-1 block";
+    const inputClass = "w-full min-h-[48px] p-3 mb-3 rounded-xl border border-[#A9BCD4] dark:border-[#23405F] bg-[#FFFFFF] dark:bg-[#0B1B30] text-[#0B1B30] dark:text-[#FFF8EC] text-base sm:text-sm";
+    const labelClass = "text-xs sm:text-sm font-bold text-[#23405F] dark:text-[#A9BCD4] mb-1 block";
 
     const renderFields = () => {
       switch (modalState.type) {
@@ -423,17 +423,17 @@ export default function PresidentDashboard() {
     };
 
     return (
-      <div className="fixed inset-0 z-[999] flex items-center justify-center p-4 bg-[#17110C]/60 backdrop-blur-sm animate-fade-in">
-        <div className="bg-[#FFFDF7] dark:bg-[#221B14] rounded-2xl sm:rounded-3xl p-5 sm:p-6 w-full max-w-lg shadow-2xl border border-[#E7DCC6] dark:border-[#3A2F22] max-h-[90dvh] overflow-y-auto">
+      <div className="fixed inset-0 z-[999] flex items-center justify-center p-4 bg-[#0B1B30]/60 backdrop-blur-sm animate-fade-in">
+        <div className="bg-[#FFFFFF] dark:bg-[#12263F] rounded-2xl sm:rounded-3xl p-5 sm:p-6 w-full max-w-lg shadow-2xl border border-[#E2E8F0] dark:border-[#23405F] max-h-[90dvh] overflow-y-auto">
           <div className="flex justify-between items-center mb-5">
-            <h3 className="text-lg sm:text-xl font-bold text-[#1E4D3B] dark:text-[#FFF8EC]">
+            <h3 className="text-lg sm:text-xl font-bold text-[#0F2A4A] dark:text-[#FFF8EC]">
               {isEdit ? (lang === 'ar' ? 'تعديل' : 'Edit') : (lang === 'ar' ? 'إضافة جديد' : 'Add New')}
             </h3>
             <button
               type="button"
               aria-label={lang === 'ar' ? 'إغلاق' : 'Close'}
               onClick={closeModal}
-              className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-[#4A3F33] dark:text-[#D9B98A] hover:text-[#B4552D] hover:bg-[#EFE6D2] dark:hover:bg-[#3A2F22] transition-colors"
+              className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-[#5B6B82] dark:text-[#A9BCD4] hover:text-[#1D6FE0] hover:bg-[#EEF4FB] dark:hover:bg-[#23405F] transition-colors"
             >
               <X size={20} />
             </button>
@@ -444,7 +444,7 @@ export default function PresidentDashboard() {
           <button
             type="button"
             onClick={() => handleSave(formData)}
-            className="w-full min-h-[48px] bg-gradient-to-r from-[#B4552D] to-[#B4552D] text-[#FFF8EC] font-bold py-3 rounded-xl hover:shadow-lg hover:shadow-[#B4552D]/30 transition-all flex justify-center items-center gap-2"
+            className="w-full min-h-[48px] bg-gradient-to-r from-[#0F2A4A] to-[#1D6FE0] text-[#FFF8EC] font-bold py-3 rounded-xl hover:shadow-lg hover:shadow-[#1D6FE0]/30 transition-all flex justify-center items-center gap-2"
           >
             <Save size={20} /> {lang === 'ar' ? 'حفظ التغييرات' : 'Save Changes'}
           </button>
@@ -457,25 +457,25 @@ export default function PresidentDashboard() {
   const ConfirmDialog = () => {
     if (!confirmDialog.isOpen) return null;
     return (
-      <div className="fixed inset-0 z-[1000] flex items-center justify-center p-4 bg-[#17110C]/60 backdrop-blur-sm animate-fade-in">
-        <div className="bg-[#FFFDF7] dark:bg-[#221B14] rounded-2xl sm:rounded-3xl p-5 sm:p-6 w-full max-w-sm shadow-2xl border border-[#E7DCC6] dark:border-[#3A2F22] text-center">
-          <div className="w-14 h-14 bg-[#F3E6CF] dark:bg-[#1E4D3B]/30 text-[#B4552D] rounded-full flex items-center justify-center mx-auto mb-4">
+      <div className="fixed inset-0 z-[1000] flex items-center justify-center p-4 bg-[#0B1B30]/60 backdrop-blur-sm animate-fade-in">
+        <div className="bg-[#FFFFFF] dark:bg-[#12263F] rounded-2xl sm:rounded-3xl p-5 sm:p-6 w-full max-w-sm shadow-2xl border border-[#E2E8F0] dark:border-[#23405F] text-center">
+          <div className="w-14 h-14 bg-[#EEF4FB] dark:bg-[#0F2A4A]/30 text-[#1D6FE0] rounded-full flex items-center justify-center mx-auto mb-4">
             <AlertTriangle size={28} />
           </div>
-          <h3 className="text-lg sm:text-xl font-bold text-[#1E4D3B] dark:text-[#FFF8EC] mb-2">{confirmDialog.title}</h3>
-          <p className="text-sm text-[#4A3F33] dark:text-[#D9B98A] mb-6 leading-relaxed">{confirmDialog.message}</p>
+          <h3 className="text-lg sm:text-xl font-bold text-[#0F2A4A] dark:text-[#FFF8EC] mb-2">{confirmDialog.title}</h3>
+          <p className="text-sm text-[#5B6B82] dark:text-[#A9BCD4] mb-6 leading-relaxed">{confirmDialog.message}</p>
           <div className="flex gap-3">
             <button
               type="button"
               onClick={() => setConfirmDialog({ isOpen: false, title: '', message: '', onConfirm: null })}
-              className="flex-1 min-h-[44px] py-3 font-bold text-sm text-[#3A2F22] dark:text-[#E7DCC6] bg-[#EFE6D2] dark:bg-[#3A2F22] hover:bg-[#E7DCC6] dark:hover:bg-[#4A3F33] rounded-xl transition-colors"
+              className="flex-1 min-h-[44px] py-3 font-bold text-sm text-[#23405F] dark:text-[#E2E8F0] bg-[#EEF4FB] dark:bg-[#23405F] hover:bg-[#E2E8F0] dark:hover:bg-[#5B6B82] rounded-xl transition-colors"
             >
               {lang === 'ar' ? 'إلغاء' : 'Cancel'}
             </button>
             <button
               type="button"
               onClick={confirmDialog.onConfirm}
-              className="flex-1 min-h-[44px] py-3 font-bold text-sm text-[#FFF8EC] bg-[#B4552D] hover:bg-[#8A3E20] rounded-xl shadow-lg shadow-[#B4552D]/30 transition-all"
+              className="flex-1 min-h-[44px] py-3 font-bold text-sm text-[#FFF8EC] bg-[#B4552D] hover:bg-[#8A3E20] rounded-xl shadow-lg shadow-[#1D6FE0]/30 transition-all"
             >
               {lang === 'ar' ? 'تأكيد' : 'Confirm'}
             </button>
@@ -490,16 +490,16 @@ export default function PresidentDashboard() {
 
       {/* Mobile Header + Scrollable Top Tabs (no collision with global bottom nav) */}
       <div className="md:hidden space-y-3">
-        <div className="flex items-center justify-between bg-[#FFFDF7]/95 dark:bg-[#17110C]/95 backdrop-blur-md p-4 rounded-2xl border border-[#E7DCC6] dark:border-[#2B2118] shadow-sm">
+        <div className="flex items-center justify-between bg-[#FFFFFF]/95 dark:bg-[#0B1B30]/95 backdrop-blur-md p-4 rounded-2xl border border-[#E2E8F0] dark:border-[#23405F] shadow-sm">
           <div className="min-w-0">
-            <h2 className="text-lg font-bold text-[#1E4D3B] dark:text-[#FFF8EC] truncate">
+            <h2 className="text-lg font-bold text-[#0F2A4A] dark:text-[#FFF8EC] truncate">
               {lang === 'ar' ? 'رئاسة المنظمة' : 'Executive Office'}
             </h2>
-            <p className="text-xs text-[#4A3F33] dark:text-[#D9B98A] mt-0.5 truncate">
+            <p className="text-xs text-[#5B6B82] dark:text-[#A9BCD4] mt-0.5 truncate">
               {user?.name || 'GITM President'}
             </p>
           </div>
-          <div className="w-10 h-10 shrink-0 rounded-full bg-[#17110C] dark:bg-[#B4552D] flex items-center justify-center text-[#FFF8EC] font-bold shadow-md">
+          <div className="w-10 h-10 shrink-0 rounded-full bg-[#0B1B30] dark:bg-[#B4552D] flex items-center justify-center text-[#FFF8EC] font-bold shadow-md">
             {(user?.name || 'P').charAt(0)}
           </div>
         </div>
@@ -519,8 +519,8 @@ export default function PresidentDashboard() {
                 onClick={() => setActiveTab(tab.id)}
                 className={`min-h-[44px] flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold border whitespace-nowrap transition-all ${
                   isActive
-                    ? 'bg-[#17110C] dark:bg-[#B4552D] text-[#FFF8EC] border-[#17110C] dark:border-[#B4552D] shadow-sm'
-                    : 'bg-[#FFFDF7] dark:bg-[#17110C] text-[#3A2F22] dark:text-[#E7DCC6] border-[#E7DCC6] dark:border-[#2B2118]'
+                    ? 'bg-[#0B1B30] dark:bg-[#B4552D] text-[#FFF8EC] border-[#0B1B30] dark:border-[#1D6FE0] shadow-sm'
+                    : 'bg-[#FFFFFF] dark:bg-[#0B1B30] text-[#23405F] dark:text-[#E2E8F0] border-[#E2E8F0] dark:border-[#23405F]'
                 }`}
               >
                 <Icon size={16} className="shrink-0" />
@@ -533,10 +533,10 @@ export default function PresidentDashboard() {
 
       {/* Desktop Sidebar Navigation */}
       <div className="hidden md:block w-full md:w-64 shrink-0 min-w-0">
-        <div className="glass-card rounded-3xl p-4 sticky top-24 border border-[#E7DCC6] dark:border-[#2B2118] shadow-lg">
+        <div className="glass-card rounded-3xl p-4 sticky top-24 border border-[#E2E8F0] dark:border-[#23405F] shadow-lg">
           <div className="mb-6 px-2">
-            <h2 className="text-xl font-bold text-[#1E4D3B] dark:text-[#FFF8EC]">{lang === 'ar' ? 'رئاسة المنظمة' : 'Executive Office'}</h2>
-            <p className="text-xs text-[#6B5D4F] dark:text-[#A08B6D] mt-1">{lang === 'ar' ? 'الحوكمة والإشراف العام' : 'Governance & Administration'}</p>
+            <h2 className="text-xl font-bold text-[#0F2A4A] dark:text-[#FFF8EC]">{lang === 'ar' ? 'رئاسة المنظمة' : 'Executive Office'}</h2>
+            <p className="text-xs text-[#5B6B82] dark:text-[#7C8DA6] mt-1">{lang === 'ar' ? 'الحوكمة والإشراف العام' : 'Governance & Administration'}</p>
           </div>
           <nav className="flex flex-col gap-2 w-full">
             {tabs.map(tab => {
@@ -549,8 +549,8 @@ export default function PresidentDashboard() {
                   onClick={() => setActiveTab(tab.id)}
                   className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all font-semibold text-sm ${
                     isActive
-                      ? 'bg-[#17110C] dark:bg-[#B4552D] text-[#FFF8EC] shadow-sm'
-                      : 'text-[#4A3F33] dark:text-[#A08B6D] hover:bg-[#EFE6D2] dark:hover:bg-[#2B2118]'
+                      ? 'bg-[#0B1B30] dark:bg-[#B4552D] text-[#FFF8EC] shadow-sm'
+                      : 'text-[#5B6B82] dark:text-[#7C8DA6] hover:bg-[#EEF4FB] dark:hover:bg-[#0F2A4A]'
                   }`}
                 >
                   <Icon size={18} className="shrink-0" />
@@ -584,34 +584,34 @@ export default function PresidentDashboard() {
                   <StatCard title={lang === 'ar' ? 'المقالات والأخبار' : 'News Articles'} value={news.length.toString()} icon={Newspaper} color="pink" />
                 </div>
 
-                <div className="glass-card rounded-2xl md:rounded-3xl p-4 sm:p-5 md:p-8 border border-[#B4552D]/30 shadow-sm bg-gradient-to-br from-[#FFFDF7] to-[#F6EFE3] dark:from-[#17110C] dark:to-[#2B2118]/20 relative overflow-hidden">
+                <div className="glass-card rounded-2xl md:rounded-3xl p-4 sm:p-5 md:p-8 border border-[#1D6FE0]/30 shadow-sm bg-gradient-to-br from-[#FFFFFF] to-[#EEF4FB] dark:from-[#0B1B30] dark:to-[#0B1B30]/20 relative overflow-hidden">
                   <div className="absolute top-0 right-0 p-8 opacity-5 pointer-events-none"><Bot size={150} /></div>
                   <div className="flex justify-between items-center mb-5 relative z-10">
                     <div className="flex items-center gap-3">
-                      <div className="p-2.5 md:p-3 bg-gradient-to-r from-[#B4552D] to-[#B4552D] rounded-xl shadow-lg shadow-[#B4552D]/30 text-[#FFF8EC] shrink-0"><Bot size={22} /></div>
-                      <h3 className="text-lg md:text-xl font-bold font-sans tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-[#B4552D] to-[#B4552D] dark:from-[#C99B2F] dark:to-[#C99B2F]">
+                      <div className="p-2.5 md:p-3 bg-gradient-to-r from-[#0F2A4A] to-[#1D6FE0] rounded-xl shadow-lg shadow-[#1D6FE0]/30 text-[#FFF8EC] shrink-0"><Bot size={22} /></div>
+                      <h3 className="text-lg md:text-xl font-bold font-sans tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-[#0F2A4A] to-[#1D6FE0] dark:from-[#C99B2F] dark:to-[#C99B2F]">
                         {lang === 'ar' ? 'موجز الذكاء الاصطناعي التنبؤي' : 'AI Predictive Summary'}
                       </h3>
                     </div>
                   </div>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 relative z-10">
-                    <div className="bg-[#FFFDF7]/80 dark:bg-[#17110C]/70 backdrop-blur-sm rounded-2xl p-4 md:p-6 border border-[#E7DCC6] dark:border-[#1E4D3B]/50">
-                      <h4 className="font-bold text-[#1E4D3B] dark:text-[#FFF8EC] mb-2.5 flex items-center gap-2 text-sm">
-                        <TrendingUp size={16} className="text-[#1E4D3B] shrink-0" />
+                    <div className="bg-[#FFFFFF]/80 dark:bg-[#0B1B30]/70 backdrop-blur-sm rounded-2xl p-4 md:p-6 border border-[#E2E8F0] dark:border-[#0F2A4A]/50">
+                      <h4 className="font-bold text-[#0F2A4A] dark:text-[#FFF8EC] mb-2.5 flex items-center gap-2 text-sm">
+                        <TrendingUp size={16} className="text-[#0F2A4A] shrink-0" />
                         <span>{lang === 'ar' ? 'نمو الأكاديمية' : 'Academy Growth'}</span>
                       </h4>
-                      <p className="text-sm text-[#3A2F22] dark:text-[#D9B98A] leading-relaxed">
+                      <p className="text-sm text-[#23405F] dark:text-[#A9BCD4] leading-relaxed">
                         {lang === 'ar'
                           ? `تمتلك الأكاديمية حالياً ${courses.length} دورة تقنية. تشير التحليلات إلى نمو مستمر في المحتوى التعليمي.`
                           : `The academy currently has ${courses.length} tech courses. Analytics indicate continuous growth in educational content.`}
                       </p>
                     </div>
-                    <div className="bg-[#FFFDF7]/80 dark:bg-[#17110C]/70 backdrop-blur-sm rounded-2xl p-4 md:p-6 border border-[#E7DCC6] dark:border-[#1E4D3B]/50">
-                      <h4 className="font-bold text-[#1E4D3B] dark:text-[#FFF8EC] mb-2.5 flex items-center gap-2 text-sm">
-                        <AlertTriangle size={16} className="text-[#B4552D] shrink-0" />
+                    <div className="bg-[#FFFFFF]/80 dark:bg-[#0B1B30]/70 backdrop-blur-sm rounded-2xl p-4 md:p-6 border border-[#E2E8F0] dark:border-[#0F2A4A]/50">
+                      <h4 className="font-bold text-[#0F2A4A] dark:text-[#FFF8EC] mb-2.5 flex items-center gap-2 text-sm">
+                        <AlertTriangle size={16} className="text-[#1D6FE0] shrink-0" />
                         <span>{lang === 'ar' ? 'تحليل تفاعل الأعضاء' : 'Member Engagement'}</span>
                       </h4>
-                      <p className="text-sm text-[#3A2F22] dark:text-[#D9B98A] leading-relaxed">
+                      <p className="text-sm text-[#23405F] dark:text-[#A9BCD4] leading-relaxed">
                         {lang === 'ar'
                           ? `لدينا ${allUsers.filter(u => u.role === 'member' || u.role === 'student').length} عضو (طالب/عضو) في مجتمعنا. ننصح بإطلاق فعاليات جديدة لتعزيز تفاعل الأعضاء وتطوير المهارات.`
                           : `We have ${allUsers.filter(u => u.role === 'member' || u.role === 'student').length} members (students/members) in our community. We recommend launching new events to boost engagement.`}
@@ -620,51 +620,51 @@ export default function PresidentDashboard() {
                   </div>
                 </div>
 
-                <Suspense fallback={<div className="p-6 text-center text-[#6B5D4F]">Loading...</div>}><VisitorAnalytics /></Suspense>
+                <Suspense fallback={<div className="p-6 text-center text-[#5B6B82]">Loading...</div>}><VisitorAnalytics /></Suspense>
               </div>
             )}
 
             {/* STRATEGIC VISION TAB */}
             {activeTab === 'vision' && (
               <div className="space-y-6">
-                <div className="glass-card rounded-2xl md:rounded-3xl p-4 sm:p-5 md:p-8 border-t-4 border-[#B4552D]">
+                <div className="glass-card rounded-2xl md:rounded-3xl p-4 sm:p-5 md:p-8 border-t-4 border-[#1D6FE0]">
                   <div className="flex justify-between items-center mb-5 md:mb-6">
-                    <h3 className="text-xl md:text-2xl font-bold flex items-center gap-2 text-[#1E4D3B] dark:text-[#FFF8EC]">
-                      <Target className="text-[#B4552D] shrink-0" size={24} />
+                    <h3 className="text-xl md:text-2xl font-bold flex items-center gap-2 text-[#0F2A4A] dark:text-[#FFF8EC]">
+                      <Target className="text-[#1D6FE0] shrink-0" size={24} />
                       <span>{lang === 'ar' ? 'الأهداف الاستراتيجية لـ GITM' : 'GITM Strategic Goals'}</span>
                     </h3>
                   </div>
 
-                  <p role="note" className="mb-5 p-4 rounded-xl bg-[#F6EFE3] text-[#2B2118] dark:bg-[#1E1710]/40 dark:text-[#F3E6C8] text-sm">{lang === 'ar' ? 'أهداف تخطيطية، وليست إنجازات مكتملة تم التحقق منها. عدد الحسابات المسجلة لا يثبت إتمام التدريب.' : 'Planning goals, not verified completed achievements. Registered accounts do not prove completed training.'}</p>
+                  <p role="note" className="mb-5 p-4 rounded-xl bg-[#FFFFFF] text-[#17233B] dark:bg-[#0B1B30]/40 dark:text-[#EEF4FB] text-sm">{lang === 'ar' ? 'أهداف تخطيطية، وليست إنجازات مكتملة تم التحقق منها. عدد الحسابات المسجلة لا يثبت إتمام التدريب.' : 'Planning goals, not verified completed achievements. Registered accounts do not prove completed training.'}</p>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
-                    <div className="bg-[#FFFDF7]/80 dark:bg-[#17110C]/70 p-4 md:p-6 rounded-2xl border border-[#E7DCC6] dark:border-[#2B2118]">
+                    <div className="bg-[#FFFFFF]/80 dark:bg-[#0B1B30]/70 p-4 md:p-6 rounded-2xl border border-[#E2E8F0] dark:border-[#23405F]">
                       <div className="flex justify-between items-start gap-2 mb-3">
-                        <h4 className="font-bold text-base md:text-lg text-[#1E4D3B] dark:text-[#FFF8EC]">{lang === 'ar' ? 'تدريب الكفاءات المغربية' : 'Train Moroccan Talents'}</h4>
-                        <span className="text-[#8F3E1E] dark:text-[#C99B2F] font-bold shrink-0">{Math.min((allUsers.filter(u => u.role === 'student' || u.role === 'member').length / 10000) * 100, 100).toFixed(1)}%</span>
+                        <h4 className="font-bold text-base md:text-lg text-[#0F2A4A] dark:text-[#FFF8EC]">{lang === 'ar' ? 'تدريب الكفاءات المغربية' : 'Train Moroccan Talents'}</h4>
+                        <span className="text-[#8F3E1E] dark:text-[#9C7A1E] font-bold shrink-0">{Math.min((allUsers.filter(u => u.role === 'student' || u.role === 'member').length / 10000) * 100, 100).toFixed(1)}%</span>
                       </div>
-                      <p className="text-sm text-[#4A3F33] dark:text-[#D9B98A] mb-4 leading-relaxed">{lang === 'ar' ? 'الهدف: تدريب 10,000 طالب في مجالات الذكاء الاصطناعي والتكنولوجيا المتقدمة بحلول 2028.' : 'Goal: Train 10,000 students in AI and advanced tech by 2028.'}</p>
-                      <div className="w-full bg-[#E7DCC6] dark:bg-[#3A2F22] rounded-full h-3">
-                        <div className="bg-gradient-to-r from-[#C99B2F] to-[#B4552D] h-3 rounded-full" style={{ width: `${Math.min((allUsers.filter(u => u.role === 'student' || u.role === 'member').length / 10000) * 100, 100)}%` }} />
+                      <p className="text-sm text-[#5B6B82] dark:text-[#A9BCD4] mb-4 leading-relaxed">{lang === 'ar' ? 'الهدف: تدريب 10,000 طالب في مجالات الذكاء الاصطناعي والتكنولوجيا المتقدمة بحلول 2028.' : 'Goal: Train 10,000 students in AI and advanced tech by 2028.'}</p>
+                      <div className="w-full bg-[#E2E8F0] dark:bg-[#23405F] rounded-full h-3">
+                        <div className="bg-gradient-to-r from-[#C99B2F] to-[#1D6FE0] h-3 rounded-full" style={{ width: `${Math.min((allUsers.filter(u => u.role === 'student' || u.role === 'member').length / 10000) * 100, 100)}%` }} />
                       </div>
-                      <p className="text-end text-xs mt-2 font-bold text-[#4A3F33] dark:text-[#D9B98A]">{allUsers.filter(u => u.role === 'student' || u.role === 'member').length.toLocaleString()} / 10,000</p>
+                      <p className="text-end text-xs mt-2 font-bold text-[#5B6B82] dark:text-[#A9BCD4]">{allUsers.filter(u => u.role === 'student' || u.role === 'member').length.toLocaleString()} / 10,000</p>
                     </div>
 
-                    <div className="bg-[#FFFDF7]/80 dark:bg-[#17110C]/70 p-4 md:p-6 rounded-2xl border border-[#E7DCC6] dark:border-[#2B2118]">
+                    <div className="bg-[#FFFFFF]/80 dark:bg-[#0B1B30]/70 p-4 md:p-6 rounded-2xl border border-[#E2E8F0] dark:border-[#23405F]">
                       <div className="flex justify-between items-start gap-2 mb-3">
-                        <h4 className="font-bold text-base md:text-lg text-[#1E4D3B] dark:text-[#FFF8EC]">{lang === 'ar' ? 'التوسع الإقليمي' : 'Regional Expansion'}</h4>
-                        <span className="text-[#B4552D] dark:text-[#C99B2F] font-bold shrink-0">{lang === 'ar' ? 'غير موثّق' : 'Unverified'}</span>
+                        <h4 className="font-bold text-base md:text-lg text-[#0F2A4A] dark:text-[#FFF8EC]">{lang === 'ar' ? 'التوسع الإقليمي' : 'Regional Expansion'}</h4>
+                        <span className="text-[#1D6FE0] dark:text-[#9C7A1E] font-bold shrink-0">{lang === 'ar' ? 'غير موثّق' : 'Unverified'}</span>
                       </div>
-                      <p className="text-sm text-[#4A3F33] dark:text-[#D9B98A] mb-4 leading-relaxed">{lang === 'ar' ? 'الهدف: افتتاح مختبرات GITM في 5 مدن مغربية رئيسية (الدار البيضاء، الرباط، طنجة، مراكش، أكادير).' : 'Goal: Open GITM labs in 5 major Moroccan cities.'}</p>
-                      <p className="text-end text-xs mt-2 font-bold text-[#4A3F33] dark:text-[#D9B98A] flex items-center justify-end gap-1"><MapPin size={12} /> {lang === 'ar' ? 'لا يوجد مقياس إنجاز موثّق' : 'No verified completion metric'}</p>
+                      <p className="text-sm text-[#5B6B82] dark:text-[#A9BCD4] mb-4 leading-relaxed">{lang === 'ar' ? 'الهدف: افتتاح مختبرات GITM في 5 مدن مغربية رئيسية (الدار البيضاء، الرباط، طنجة، مراكش، أكادير).' : 'Goal: Open GITM labs in 5 major Moroccan cities.'}</p>
+                      <p className="text-end text-xs mt-2 font-bold text-[#5B6B82] dark:text-[#A9BCD4] flex items-center justify-end gap-1"><MapPin size={12} /> {lang === 'ar' ? 'لا يوجد مقياس إنجاز موثّق' : 'No verified completion metric'}</p>
                     </div>
 
-                    <div className="bg-[#FFFDF7]/80 dark:bg-[#17110C]/70 p-4 md:p-6 rounded-2xl border border-[#E7DCC6] dark:border-[#2B2118] md:col-span-2">
+                    <div className="bg-[#FFFFFF]/80 dark:bg-[#0B1B30]/70 p-4 md:p-6 rounded-2xl border border-[#E2E8F0] dark:border-[#23405F] md:col-span-2">
                       <div className="flex justify-between items-start gap-2 mb-3">
-                        <h4 className="font-bold text-base md:text-lg text-[#1E4D3B] dark:text-[#FFF8EC]">{lang === 'ar' ? 'البحث والتطوير (R&D)' : 'Research & Development'}</h4>
-                        <span className="text-[#173B2C] dark:text-[#2E6B4F] font-bold shrink-0">{lang === 'ar' ? 'غير موثّق' : 'Unverified'}</span>
+                        <h4 className="font-bold text-base md:text-lg text-[#0F2A4A] dark:text-[#FFF8EC]">{lang === 'ar' ? 'البحث والتطوير (R&D)' : 'Research & Development'}</h4>
+                        <span className="text-[#0B1B30] dark:text-[#1D6FE0] font-bold shrink-0">{lang === 'ar' ? 'غير موثّق' : 'Unverified'}</span>
                       </div>
-                      <p className="text-sm text-[#4A3F33] dark:text-[#D9B98A] mb-4 leading-relaxed">{lang === 'ar' ? 'الهدف: إطلاق نظام ذكاء اصطناعي مغربي 100% للشركات الناشئة.' : 'Goal: Launch a 100% Moroccan AI system for startups.'}</p>
-                      <p className="text-end text-xs mt-2 font-bold text-[#4A3F33] dark:text-[#D9B98A]">{lang === 'ar' ? 'عدد المشاريع لا يثبت اكتمال البحث والتطوير' : 'Project count does not prove completed R&D'}</p>
+                      <p className="text-sm text-[#5B6B82] dark:text-[#A9BCD4] mb-4 leading-relaxed">{lang === 'ar' ? 'الهدف: إطلاق نظام ذكاء اصطناعي مغربي 100% للشركات الناشئة.' : 'Goal: Launch a 100% Moroccan AI system for startups.'}</p>
+                      <p className="text-end text-xs mt-2 font-bold text-[#5B6B82] dark:text-[#A9BCD4]">{lang === 'ar' ? 'عدد المشاريع لا يثبت اكتمال البحث والتطوير' : 'Project count does not prove completed R&D'}</p>
                     </div>
                   </div>
                 </div>
@@ -674,16 +674,16 @@ export default function PresidentDashboard() {
             {/* ABOUT US CMS TAB */}
             {activeTab === 'about_cms' && (
               <div className="space-y-6">
-                <div className="glass-card rounded-2xl md:rounded-3xl p-4 sm:p-5 md:p-8 border-t-4 border-[#1E4D3B]">
+                <div className="glass-card rounded-2xl md:rounded-3xl p-4 sm:p-5 md:p-8 border-t-4 border-[#0F2A4A]">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
-                    <h3 className="text-lg md:text-xl font-bold flex items-center gap-2 text-[#1E4D3B] dark:text-[#FFF8EC]">
-                      <Info className="text-[#B4552D] shrink-0" size={22} />
+                    <h3 className="text-lg md:text-xl font-bold flex items-center gap-2 text-[#0F2A4A] dark:text-[#FFF8EC]">
+                      <Info className="text-[#1D6FE0] shrink-0" size={22} />
                       <span>{lang === 'ar' ? 'نظام إدارة محتوى (من نحن)' : 'About Us Content Management'}</span>
                     </h3>
                     <button
                       type="button"
                       onClick={handleSaveAbout}
-                      className="w-full sm:w-auto min-h-[44px] bg-gradient-to-r from-[#B4552D] to-[#B4552D] text-[#FFF8EC] px-6 py-2.5 rounded-xl text-sm font-bold shadow-lg hover:shadow-[#B4552D]/30 transition-shadow"
+                      className="w-full sm:w-auto min-h-[44px] bg-gradient-to-r from-[#0F2A4A] to-[#1D6FE0] text-[#FFF8EC] px-6 py-2.5 rounded-xl text-sm font-bold shadow-lg hover:shadow-[#1D6FE0]/30 transition-shadow"
                     >
                       {lang === 'ar' ? 'حفظ التغييرات ونشر' : 'Save & Publish'}
                     </button>
@@ -691,33 +691,33 @@ export default function PresidentDashboard() {
 
                   <div className="space-y-5">
                     <div>
-                      <label className="block text-sm font-bold text-[#3A2F22] dark:text-[#E7DCC6] mb-2">
+                      <label className="block text-sm font-bold text-[#23405F] dark:text-[#E2E8F0] mb-2">
                         {lang === 'ar' ? 'رؤية المجموعة (Vision)' : 'Our Vision'}
                       </label>
                       <textarea
-                        className="w-full bg-[#FFFDF7] dark:bg-[#17110C]/70 border border-[#D9B98A] dark:border-[#3A2F22] rounded-xl p-3.5 text-base sm:text-sm text-[#1E4D3B] dark:text-[#FFF8EC] focus:outline-none focus:ring-2 focus:ring-[#B4552D] transition-all h-28"
+                        className="w-full bg-[#FFFFFF] dark:bg-[#0B1B30]/70 border border-[#A9BCD4] dark:border-[#23405F] rounded-xl p-3.5 text-base sm:text-sm text-[#0F2A4A] dark:text-[#FFF8EC] focus:outline-none focus:ring-2 focus:ring-[#1D6FE0] transition-all h-28"
                         value={lang === 'ar' ? aboutData.vision_ar || '' : aboutData.vision_en || ''}
                         onChange={(e) => setAboutData({ ...aboutData, [lang === 'ar' ? 'vision_ar' : 'vision_en']: e.target.value })}
                       />
                     </div>
 
                     <div>
-                      <label className="block text-sm font-bold text-[#3A2F22] dark:text-[#E7DCC6] mb-2">
+                      <label className="block text-sm font-bold text-[#23405F] dark:text-[#E2E8F0] mb-2">
                         {lang === 'ar' ? 'رسالتنا (Mission)' : 'Our Mission'}
                       </label>
                       <textarea
-                        className="w-full bg-[#FFFDF7] dark:bg-[#17110C]/70 border border-[#D9B98A] dark:border-[#3A2F22] rounded-xl p-3.5 text-base sm:text-sm text-[#1E4D3B] dark:text-[#FFF8EC] focus:outline-none focus:ring-2 focus:ring-[#B4552D] transition-all h-28"
+                        className="w-full bg-[#FFFFFF] dark:bg-[#0B1B30]/70 border border-[#A9BCD4] dark:border-[#23405F] rounded-xl p-3.5 text-base sm:text-sm text-[#0F2A4A] dark:text-[#FFF8EC] focus:outline-none focus:ring-2 focus:ring-[#1D6FE0] transition-all h-28"
                         value={lang === 'ar' ? aboutData.mission_ar || '' : aboutData.mission_en || ''}
                         onChange={(e) => setAboutData({ ...aboutData, [lang === 'ar' ? 'mission_ar' : 'mission_en']: e.target.value })}
                       />
                     </div>
 
                     <div>
-                      <label className="block text-sm font-bold text-[#3A2F22] dark:text-[#E7DCC6] mb-2">
+                      <label className="block text-sm font-bold text-[#23405F] dark:text-[#E2E8F0] mb-2">
                         {lang === 'ar' ? 'تاريخ وإنجازات المجموعة (History & Milestones)' : 'Group History & Milestones'}
                       </label>
                       <textarea
-                        className="w-full bg-[#FFFDF7] dark:bg-[#17110C]/70 border border-[#D9B98A] dark:border-[#3A2F22] rounded-xl p-3.5 text-base sm:text-sm text-[#1E4D3B] dark:text-[#FFF8EC] focus:outline-none focus:ring-2 focus:ring-[#B4552D] transition-all h-36"
+                        className="w-full bg-[#FFFFFF] dark:bg-[#0B1B30]/70 border border-[#A9BCD4] dark:border-[#23405F] rounded-xl p-3.5 text-base sm:text-sm text-[#0F2A4A] dark:text-[#FFF8EC] focus:outline-none focus:ring-2 focus:ring-[#1D6FE0] transition-all h-36"
                         value={lang === 'ar' ? aboutData.history_ar || '' : aboutData.history_en || ''}
                         onChange={(e) => setAboutData({ ...aboutData, [lang === 'ar' ? 'history_ar' : 'history_en']: e.target.value })}
                       />
@@ -730,14 +730,14 @@ export default function PresidentDashboard() {
             {/* MEMBERS TAB (ROLE MANAGEMENT — Horizontally Scrollable Table) */}
             {activeTab === 'members' && (
               <div className="space-y-6">
-                <div className="glass-card rounded-2xl md:rounded-3xl p-4 sm:p-5 md:p-8 border-t-4 border-[#B4552D]">
+                <div className="glass-card rounded-2xl md:rounded-3xl p-4 sm:p-5 md:p-8 border-t-4 border-[#1D6FE0]">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
                     <div>
-                      <h3 className="text-lg md:text-xl font-bold flex items-center gap-2 text-[#1E4D3B] dark:text-[#FFF8EC] mb-1">
-                        <Shield className="text-[#B4552D] shrink-0" size={22} />
+                      <h3 className="text-lg md:text-xl font-bold flex items-center gap-2 text-[#0F2A4A] dark:text-[#FFF8EC] mb-1">
+                        <Shield className="text-[#1D6FE0] shrink-0" size={22} />
                         <span>{lang === 'ar' ? 'إدارة التوظيف والترقيات' : 'Roles & Promotions Management'}</span>
                       </h3>
-                      <p className="text-xs sm:text-sm text-[#4A3F33] dark:text-[#D9B98A] leading-relaxed">
+                      <p className="text-xs sm:text-sm text-[#5B6B82] dark:text-[#A9BCD4] leading-relaxed">
                         {lang === 'ar' ? 'جميع المسجلين الجدد هم (طالب). لا أحد يرتقي إلا بتغيير صلاحياته من هنا، أو بإرسال رابط دعوة خاص.' : 'All new signups are Students. Upgrade their roles here or send a direct invite link.'}
                       </p>
                     </div>
@@ -746,7 +746,7 @@ export default function PresidentDashboard() {
                       onClick={() => {
                         toast.success(lang === 'ar' ? 'تم نسخ رابط الدعوة للفريق: https://gitm.ma/invite/XYZ-123' : 'Team Invite Link Copied: https://gitm.ma/invite/XYZ-123');
                       }}
-                      className="w-full sm:w-auto min-h-[44px] bg-[#17110C] dark:bg-[#221B14] text-[#FFF8EC] px-4 py-2.5 rounded-xl text-sm font-bold flex items-center justify-center gap-2 shadow-md hover:bg-[#2B2118] dark:hover:bg-[#3A2F22] transition-colors shrink-0"
+                      className="w-full sm:w-auto min-h-[44px] bg-[#0B1B30] dark:bg-[#12263F] text-[#FFF8EC] px-4 py-2.5 rounded-xl text-sm font-bold flex items-center justify-center gap-2 shadow-md hover:bg-[#0F2A4A] dark:hover:bg-[#23405F] transition-colors shrink-0"
                     >
                       <Link size={16} /> {lang === 'ar' ? 'إنشاء رابط دعوة' : 'Generate Invite Link'}
                     </button>
@@ -756,41 +756,41 @@ export default function PresidentDashboard() {
                   <div className="overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0">
                     <table className="block sm:table w-full sm:min-w-[680px] text-start border-collapse">
                       <thead className="hidden sm:table-header-group">
-                        <tr className="border-b-2 border-[#E7DCC6] dark:border-[#2B2118] text-[#4A3F33] dark:text-[#D9B98A] uppercase tracking-wider text-xs">
+                        <tr className="border-b-2 border-[#E2E8F0] dark:border-[#23405F] text-[#5B6B82] dark:text-[#A9BCD4] uppercase tracking-wider text-xs">
                           <th className="p-3 font-bold text-start">User</th>
                           <th className="p-3 font-bold text-start">Current Role</th>
                           <th className="p-3 font-bold text-start">Promote To</th>
                           <th className="p-3 font-bold text-end">Actions</th>
                         </tr>
                       </thead>
-                      <tbody className="block sm:table-row-group divide-y divide-[#F6EFE3] dark:divide-[#2B2118]">
+                      <tbody className="block sm:table-row-group divide-y divide-[#E2E8F0] dark:divide-[#23405F]">
                         {allUsers.map(m => (
-                          <tr key={m.id} className={`flex flex-col gap-2 py-3 sm:py-0 sm:table-row hover:bg-[#F6EFE3] dark:hover:bg-[#2B2118]/60 transition-colors ${m.role === 'suspended' ? 'opacity-50' : ''}`}>
+                          <tr key={m.id} className={`flex flex-col gap-2 py-3 sm:py-0 sm:table-row hover:bg-[#FFFFFF] dark:hover:bg-[#0F2A4A]/60 transition-colors ${m.role === 'suspended' ? 'opacity-50' : ''}`}>
                             <td className="block sm:table-cell px-1 py-1 sm:p-3">
                               <div className="flex items-center gap-3">
-                                <div className="w-10 h-10 shrink-0 rounded-full bg-gradient-to-tr from-[#C99B2F] to-[#B4552D] text-[#FFF8EC] flex items-center justify-center font-bold shadow-sm">
+                                <div className="w-10 h-10 shrink-0 rounded-full bg-gradient-to-tr from-[#C99B2F] to-[#1D6FE0] text-[#FFF8EC] flex items-center justify-center font-bold shadow-sm">
                                   {m.name ? m.name.charAt(0).toUpperCase() : '?'}
                                 </div>
                                 <div className="min-w-0 flex-1">
-                                  <p className="font-bold text-sm text-[#1E4D3B] dark:text-[#FFF8EC] flex flex-wrap items-center gap-x-2 gap-y-1">
+                                  <p className="font-bold text-sm text-[#0F2A4A] dark:text-[#FFF8EC] flex flex-wrap items-center gap-x-2 gap-y-1">
                                     <span className="break-words">{m.name}</span>
-                                    {m.membershipId && <span className="text-xs bg-[#F3E6C8] text-[#5A2E18] px-2 py-0.5 rounded-full border border-[#EAD9A8] shrink-0">{m.membershipId}</span>}
+                                    {m.membershipId && <span className="text-xs bg-[#EEF4FB] text-[#5A2E18] px-2 py-0.5 rounded-full border border-[#EAD9A8] shrink-0">{m.membershipId}</span>}
                                   </p>
-                                  <p className="text-xs text-[#4A3F33] dark:text-[#A08B6D] truncate" dir="ltr">{m.email}</p>
+                                  <p className="text-xs text-[#5B6B82] dark:text-[#7C8DA6] truncate" dir="ltr">{m.email}</p>
                                 </div>
                               </div>
                             </td>
                             <td className="block sm:table-cell px-1 py-1 sm:p-3">
                               <span className={`px-2.5 py-1 text-xs rounded-md uppercase font-bold ${
-                                m.role === 'student' ? 'bg-[#EFE6D2] dark:bg-[#221B14] text-[#3A2F22] dark:text-[#E7DCC6]' :
-                                  m.role === 'suspended' ? 'bg-[#F3E6CF] text-[#8A3E20]' : 'bg-[#F3E6CF] dark:bg-[#1E4D3B]/40 text-[#8A3E20] dark:text-[#D9B98A]'
+                                m.role === 'student' ? 'bg-[#EEF4FB] dark:bg-[#12263F] text-[#23405F] dark:text-[#E2E8F0]' :
+                                  m.role === 'suspended' ? 'bg-[#EEF4FB] text-[#8A3E20]' : 'bg-[#EEF4FB] dark:bg-[#0F2A4A]/40 text-[#8A3E20] dark:text-[#A9BCD4]'
                               }`}>{m.role}</span>
                             </td>
                             <td className="block sm:table-cell px-1 py-1 sm:p-3">
                               <select
                                 value={m.role || 'student'}
                                 onChange={(e) => updateUserRole(m.id, e.target.value)}
-                                className="w-full sm:w-auto min-h-[44px] bg-[#FFFDF7] dark:bg-[#17110C] border border-[#D9B98A] dark:border-[#3A2F22] rounded-xl px-3 py-2 text-sm font-semibold text-[#2B2118] dark:text-[#E7DCC6] focus:outline-none focus:ring-2 focus:ring-[#B4552D] cursor-pointer"
+                                className="w-full sm:w-auto min-h-[44px] bg-[#FFFFFF] dark:bg-[#0B1B30] border border-[#A9BCD4] dark:border-[#23405F] rounded-xl px-3 py-2 text-sm font-semibold text-[#17233B] dark:text-[#E2E8F0] focus:outline-none focus:ring-2 focus:ring-[#1D6FE0] cursor-pointer"
                               >
                                 <option value="student">Student (Default)</option>
                                 <option value="member">Member</option>
@@ -800,17 +800,17 @@ export default function PresidentDashboard() {
                                 <option value="partner">Partner</option>
                                 <option value="university">University</option>
                                 <option value="president">President</option>
-                                <option value="suspended" className="text-[#B4552D] font-bold">Suspend Account</option>
+                                <option value="suspended" className="text-[#1D6FE0] font-bold">Suspend Account</option>
                               </select>
                             </td>
                             <td className="block sm:table-cell px-1 py-1 sm:p-3 text-start sm:text-end">
                               <div className="flex flex-wrap sm:justify-end gap-2 items-center">
-                                <label className="min-h-[44px] flex items-center gap-2 cursor-pointer text-xs font-bold text-[#3A2F22] dark:text-[#D9B98A] border border-[#E7DCC6] dark:border-[#3A2F22] px-3 py-1.5 rounded-xl hover:bg-[#F6EFE3] dark:hover:bg-[#2B2118] transition-colors whitespace-nowrap">
+                                <label className="min-h-[44px] flex items-center gap-2 cursor-pointer text-xs font-bold text-[#23405F] dark:text-[#A9BCD4] border border-[#E2E8F0] dark:border-[#23405F] px-3 py-1.5 rounded-xl hover:bg-[#FFFFFF] dark:hover:bg-[#0F2A4A] transition-colors whitespace-nowrap">
                                   <input
                                     type="checkbox"
                                     checked={!!m.isTeamMember}
                                     onChange={() => toggleTeamMember(m.id, !!m.isTeamMember)}
-                                    className="accent-[#B4552D] w-4 h-4"
+                                    className="accent-[#1D6FE0] w-4 h-4"
                                   />
                                   {lang === 'ar' ? 'فريق About' : 'About Team'}
                                 </label>
@@ -818,7 +818,7 @@ export default function PresidentDashboard() {
                                   type="button"
                                   aria-label={lang === 'ar' ? 'عرض الملف' : 'View profile'}
                                   onClick={() => navigate(`/profile/${m.id}`)}
-                                  className="min-w-[44px] min-h-[44px] flex items-center justify-center text-[#3A2F22] dark:text-[#D9B98A] hover:text-[#8F3E1E] transition-colors bg-[#EFE6D2] dark:bg-[#221B14] rounded-xl"
+                                  className="min-w-[44px] min-h-[44px] flex items-center justify-center text-[#23405F] dark:text-[#A9BCD4] hover:text-[#8F3E1E] transition-colors bg-[#EEF4FB] dark:bg-[#12263F] rounded-xl"
                                 >
                                   <Eye size={17} />
                                 </button>
@@ -826,7 +826,7 @@ export default function PresidentDashboard() {
                                   type="button"
                                   aria-label={lang === 'ar' ? 'حذف' : 'Delete'}
                                   onClick={() => handleDelete('user', m.id)}
-                                  className="min-w-[44px] min-h-[44px] flex items-center justify-center text-[#3A2F22] dark:text-[#D9B98A] hover:text-[#B4552D] transition-colors bg-[#EFE6D2] dark:bg-[#221B14] rounded-xl"
+                                  className="min-w-[44px] min-h-[44px] flex items-center justify-center text-[#23405F] dark:text-[#A9BCD4] hover:text-[#1D6FE0] transition-colors bg-[#EEF4FB] dark:bg-[#12263F] rounded-xl"
                                 >
                                   <Trash2 size={17} />
                                 </button>
@@ -846,36 +846,36 @@ export default function PresidentDashboard() {
               <div className="space-y-6">
                 <div className="glass-card rounded-2xl md:rounded-3xl p-4 sm:p-6">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
-                    <h3 className="text-lg md:text-xl font-bold flex items-center gap-2 text-[#1E4D3B] dark:text-[#FFF8EC]">
-                      <Handshake className="text-[#1E4D3B] shrink-0" size={22} />
+                    <h3 className="text-lg md:text-xl font-bold flex items-center gap-2 text-[#0F2A4A] dark:text-[#FFF8EC]">
+                      <Handshake className="text-[#0F2A4A] shrink-0" size={22} />
                       <span>{lang === 'ar' ? 'إدارة الشراكات والجمعيات' : 'Partnerships & NGOs'}</span>
                     </h3>
                     <button
                       type="button"
                       onClick={() => openModal('partner')}
-                      className="w-full sm:w-auto min-h-[44px] bg-gradient-to-r from-[#1E4D3B] to-[#8F3E1E] text-[#FFF8EC] px-4 py-2.5 rounded-xl text-sm font-bold flex items-center justify-center gap-2 shadow-md transition-transform active:scale-[0.98]"
+                      className="w-full sm:w-auto min-h-[44px] bg-gradient-to-r from-[#0F2A4A] to-[#8F3E1E] text-[#FFF8EC] px-4 py-2.5 rounded-xl text-sm font-bold flex items-center justify-center gap-2 shadow-md transition-transform active:scale-[0.98]"
                     >
                       <Plus size={16} /> {lang === 'ar' ? 'إضافة شريك جديد' : 'Add Partner'}
                     </button>
                   </div>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     {partners.length === 0 ? (
-                      <p className="text-[#4A3F33] dark:text-[#D9B98A] text-sm">No partners added yet.</p>
+                      <p className="text-[#5B6B82] dark:text-[#A9BCD4] text-sm">No partners added yet.</p>
                     ) : (
                       partners.map(partner => (
-                        <div key={partner.id} className="p-4 sm:p-5 border border-[#E7DCC6] dark:border-[#2B2118] rounded-2xl bg-[#FFFDF7] dark:bg-[#17110C]/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:shadow-md transition-shadow">
+                        <div key={partner.id} className="p-4 sm:p-5 border border-[#E2E8F0] dark:border-[#23405F] rounded-2xl bg-[#FFFFFF] dark:bg-[#0B1B30]/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:shadow-md transition-shadow">
                           <div className="min-w-0">
-                            <h4 className="font-bold text-base sm:text-lg text-[#1E4D3B] dark:text-[#FFF8EC] break-words">{partner.name}</h4>
-                            <p className="text-xs sm:text-sm text-[#4A3F33] dark:text-[#D9B98A] flex items-center gap-1.5 mt-1">
-                              <CheckCircle size={14} className="text-[#1E4D3B] shrink-0" />
+                            <h4 className="font-bold text-base sm:text-lg text-[#0F2A4A] dark:text-[#FFF8EC] break-words">{partner.name}</h4>
+                            <p className="text-xs sm:text-sm text-[#5B6B82] dark:text-[#A9BCD4] flex items-center gap-1.5 mt-1">
+                              <CheckCircle size={14} className="text-[#0F2A4A] shrink-0" />
                               <span>{partner.type === 'corporate' ? 'Corporate Partner' : partner.type === 'academic' ? 'Academic Partner' : 'NGO'}</span>
                             </p>
                           </div>
-                          <div className="flex items-center justify-between sm:justify-end gap-2 pt-2 sm:pt-0 border-t sm:border-t-0 border-[#F6EFE3] dark:border-[#2B2118]">
-                            <span className={`px-3 py-1 font-bold text-xs rounded-full ${partner.status === 'Active' ? 'bg-[#EDE3C8] text-[#122E22]' : 'bg-[#EFE6D2] text-[#3A2F22]'}`}>{partner.status}</span>
+                          <div className="flex items-center justify-between sm:justify-end gap-2 pt-2 sm:pt-0 border-t sm:border-t-0 border-[#E2E8F0] dark:border-[#23405F]">
+                            <span className={`px-3 py-1 font-bold text-xs rounded-full ${partner.status === 'Active' ? 'bg-[#EAF2FB] text-[#0B1B30]' : 'bg-[#EEF4FB] text-[#23405F]'}`}>{partner.status}</span>
                             <div className="flex gap-1.5">
-                              <button type="button" aria-label="Edit" onClick={() => openModal('partner', partner)} className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-[#4A3F33] dark:text-[#D9B98A] hover:text-[#B4552D] hover:bg-[#EFE6D2] dark:hover:bg-[#2B2118] transition-colors"><Edit size={17} /></button>
-                              <button type="button" aria-label="Delete" onClick={() => handleDelete('partner', partner.id)} className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-[#4A3F33] dark:text-[#D9B98A] hover:text-[#B4552D] hover:bg-[#EFE6D2] dark:hover:bg-[#2B2118] transition-colors"><Trash2 size={17} /></button>
+                              <button type="button" aria-label="Edit" onClick={() => openModal('partner', partner)} className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-[#5B6B82] dark:text-[#A9BCD4] hover:text-[#1D6FE0] hover:bg-[#EEF4FB] dark:hover:bg-[#0F2A4A] transition-colors"><Edit size={17} /></button>
+                              <button type="button" aria-label="Delete" onClick={() => handleDelete('partner', partner.id)} className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-[#5B6B82] dark:text-[#A9BCD4] hover:text-[#1D6FE0] hover:bg-[#EEF4FB] dark:hover:bg-[#0F2A4A] transition-colors"><Trash2 size={17} /></button>
                             </div>
                           </div>
                         </div>
@@ -891,31 +891,31 @@ export default function PresidentDashboard() {
               <div className="space-y-6">
                 <div className="glass-card rounded-2xl md:rounded-3xl p-4 sm:p-6">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
-                    <h3 className="text-lg md:text-xl font-bold flex items-center gap-2 text-[#1E4D3B] dark:text-[#FFF8EC]">
-                      <GraduationCap className="text-[#B4552D] shrink-0" size={22} />
+                    <h3 className="text-lg md:text-xl font-bold flex items-center gap-2 text-[#0F2A4A] dark:text-[#FFF8EC]">
+                      <GraduationCap className="text-[#1D6FE0] shrink-0" size={22} />
                       <span>{lang === 'ar' ? 'الإدارة الأكاديمية والتداريب' : 'Academy & Training Management'}</span>
                     </h3>
                     <button
                       type="button"
                       onClick={() => window.open('/editor/course/new', '_blank')}
-                      className="w-full sm:w-auto min-h-[44px] bg-gradient-to-r from-[#B4552D] to-[#B4552D] text-[#FFF8EC] px-4 py-2.5 rounded-xl text-sm font-bold flex items-center justify-center gap-2 shadow-md transition-transform active:scale-[0.98]"
+                      className="w-full sm:w-auto min-h-[44px] bg-gradient-to-r from-[#0F2A4A] to-[#1D6FE0] text-[#FFF8EC] px-4 py-2.5 rounded-xl text-sm font-bold flex items-center justify-center gap-2 shadow-md transition-transform active:scale-[0.98]"
                     >
                       <Plus size={16} /> {lang === 'ar' ? 'دورة جديدة' : 'New Course'}
                     </button>
                   </div>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     {courses.map(course => (
-                      <div key={course.id} className="p-4 rounded-2xl border border-[#E7DCC6] dark:border-[#2B2118] bg-[#FFFDF7] dark:bg-[#17110C]/60 hover:border-[#D9B98A] dark:hover:border-[#1E4D3B] transition-colors">
+                      <div key={course.id} className="p-4 rounded-2xl border border-[#E2E8F0] dark:border-[#23405F] bg-[#FFFFFF] dark:bg-[#0B1B30]/60 hover:border-[#A9BCD4] dark:hover:border-[#0F2A4A] transition-colors">
                         <div className="flex items-start justify-between gap-2 mb-2">
-                          <h4 className="font-bold text-base text-[#1E4D3B] dark:text-[#FFF8EC] break-words">{course.title}</h4>
-                          <span className={`px-2.5 py-1 text-xs rounded-full uppercase font-bold shrink-0 ${course.status === 'Active' ? 'bg-[#EDE3C8] text-[#122E22]' : 'bg-[#F3E6C8] text-[#7E3A1E]'}`}>{course.status}</span>
+                          <h4 className="font-bold text-base text-[#0F2A4A] dark:text-[#FFF8EC] break-words">{course.title}</h4>
+                          <span className={`px-2.5 py-1 text-xs rounded-full uppercase font-bold shrink-0 ${course.status === 'Active' ? 'bg-[#EAF2FB] text-[#0B1B30]' : 'bg-[#EEF4FB] text-[#7E3A1E]'}`}>{course.status}</span>
                         </div>
-                        <p className="text-sm text-[#4A3F33] dark:text-[#D9B98A] mb-3 flex items-center gap-2"><Users size={14} /> {course.enrolled || 0} {lang === 'ar' ? 'طالب مسجل' : 'Students Enrolled'}</p>
-                        <div className="flex justify-between items-center pt-3 border-t border-[#F6EFE3] dark:border-[#2B2118]">
-                          <span className="text-xs font-semibold text-[#4A3F33] dark:text-[#D9B98A]">Inst: {course.instructor || 'Admin'}</span>
+                        <p className="text-sm text-[#5B6B82] dark:text-[#A9BCD4] mb-3 flex items-center gap-2"><Users size={14} /> {course.enrolled || 0} {lang === 'ar' ? 'طالب مسجل' : 'Students Enrolled'}</p>
+                        <div className="flex justify-between items-center pt-3 border-t border-[#E2E8F0] dark:border-[#23405F]">
+                          <span className="text-xs font-semibold text-[#5B6B82] dark:text-[#A9BCD4]">Inst: {course.instructor || 'Admin'}</span>
                           <div className="flex gap-1.5">
-                            <button type="button" aria-label="Edit" onClick={() => window.open(`/editor/course/edit/${course.id}`, '_blank')} className="min-w-[44px] min-h-[44px] flex items-center justify-center text-[#B4552D] dark:text-[#C99B2F] hover:bg-[#F6EFE3] dark:hover:bg-[#1E4D3B]/30 rounded-xl"><Edit size={17} /></button>
-                            <button type="button" aria-label="Delete" onClick={() => handleDelete('course', course.id)} className="min-w-[44px] min-h-[44px] flex items-center justify-center text-[#B4552D] dark:text-[#C99B2F] hover:bg-[#F6EFE3] dark:hover:bg-[#1E4D3B]/30 rounded-xl"><Trash2 size={17} /></button>
+                            <button type="button" aria-label="Edit" onClick={() => window.open(`/editor/course/edit/${course.id}`, '_blank')} className="min-w-[44px] min-h-[44px] flex items-center justify-center text-[#1D6FE0] dark:text-[#9C7A1E] hover:bg-[#FFFFFF] dark:hover:bg-[#0F2A4A]/30 rounded-xl"><Edit size={17} /></button>
+                            <button type="button" aria-label="Delete" onClick={() => handleDelete('course', course.id)} className="min-w-[44px] min-h-[44px] flex items-center justify-center text-[#1D6FE0] dark:text-[#9C7A1E] hover:bg-[#FFFFFF] dark:hover:bg-[#0F2A4A]/30 rounded-xl"><Trash2 size={17} /></button>
                           </div>
                         </div>
                       </div>
@@ -930,14 +930,14 @@ export default function PresidentDashboard() {
               <div className="space-y-6">
                 <div className="glass-card rounded-2xl md:rounded-3xl p-4 sm:p-6">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
-                    <h3 className="text-lg md:text-xl font-bold flex items-center gap-2 text-[#1E4D3B] dark:text-[#FFF8EC]">
-                      <Rocket className="text-[#B4552D] shrink-0" size={22} />
+                    <h3 className="text-lg md:text-xl font-bold flex items-center gap-2 text-[#0F2A4A] dark:text-[#FFF8EC]">
+                      <Rocket className="text-[#1D6FE0] shrink-0" size={22} />
                       <span>{lang === 'ar' ? 'إدارة المشاريع وفرق العمل' : 'Projects & Teams Management'}</span>
                     </h3>
                     <button
                       type="button"
                       onClick={() => window.open('/editor/project/new', '_blank')}
-                      className="w-full sm:w-auto min-h-[44px] bg-gradient-to-r from-[#B4552D] to-[#8F3E1E] text-[#FFF8EC] px-4 py-2.5 rounded-xl text-sm font-bold flex items-center justify-center gap-2 shadow-md transition-transform active:scale-[0.98]"
+                      className="w-full sm:w-auto min-h-[44px] bg-gradient-to-r from-[#0F2A4A] to-[#8F3E1E] text-[#FFF8EC] px-4 py-2.5 rounded-xl text-sm font-bold flex items-center justify-center gap-2 shadow-md transition-transform active:scale-[0.98]"
                     >
                       <Plus size={16} /> {lang === 'ar' ? 'مشروع جديد' : 'New Project'}
                     </button>
@@ -945,16 +945,16 @@ export default function PresidentDashboard() {
 
                   <div className="space-y-3.5">
                     {projects.map(project => (
-                      <div key={project.id} className="bg-[#FFFDF7]/80 dark:bg-[#17110C]/60 p-4 sm:p-5 rounded-2xl border border-[#E7DCC6] dark:border-[#2B2118] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                      <div key={project.id} className="bg-[#FFFFFF]/80 dark:bg-[#0B1B30]/60 p-4 sm:p-5 rounded-2xl border border-[#E2E8F0] dark:border-[#23405F] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div className="min-w-0">
-                          <h4 className="font-bold text-base sm:text-xl text-[#1E4D3B] dark:text-[#FFF8EC] break-words">{project.titleAr || project.title}</h4>
+                          <h4 className="font-bold text-base sm:text-xl text-[#0F2A4A] dark:text-[#FFF8EC] break-words">{project.titleAr || project.title}</h4>
                           {project.status && (
-                            <span className="bg-[#EDE3C8] text-[#122E22] text-xs font-bold px-2.5 py-1 rounded-full mt-2 inline-block uppercase">{project.status}</span>
+                            <span className="bg-[#EAF2FB] text-[#0B1B30] text-xs font-bold px-2.5 py-1 rounded-full mt-2 inline-block uppercase">{project.status}</span>
                           )}
                         </div>
-                        <div className="flex items-center gap-2 pt-2 sm:pt-0 border-t sm:border-t-0 border-[#F6EFE3] dark:border-[#2B2118]">
-                          <button type="button" aria-label="Edit" onClick={() => window.open(`/editor/project/edit/${project.id}`, '_blank')} className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-[#4A3F33] dark:text-[#D9B98A] hover:text-[#B4552D] hover:bg-[#EFE6D2] dark:hover:bg-[#2B2118] transition-colors"><Edit size={17} /></button>
-                          <button type="button" aria-label="Delete" onClick={() => handleDelete('project', project.id)} className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-[#4A3F33] dark:text-[#D9B98A] hover:text-[#B4552D] hover:bg-[#EFE6D2] dark:hover:bg-[#2B2118] transition-colors"><Trash2 size={17} /></button>
+                        <div className="flex items-center gap-2 pt-2 sm:pt-0 border-t sm:border-t-0 border-[#E2E8F0] dark:border-[#23405F]">
+                          <button type="button" aria-label="Edit" onClick={() => window.open(`/editor/project/edit/${project.id}`, '_blank')} className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-[#5B6B82] dark:text-[#A9BCD4] hover:text-[#1D6FE0] hover:bg-[#EEF4FB] dark:hover:bg-[#0F2A4A] transition-colors"><Edit size={17} /></button>
+                          <button type="button" aria-label="Delete" onClick={() => handleDelete('project', project.id)} className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-[#5B6B82] dark:text-[#A9BCD4] hover:text-[#1D6FE0] hover:bg-[#EEF4FB] dark:hover:bg-[#0F2A4A] transition-colors"><Trash2 size={17} /></button>
                         </div>
                       </div>
                     ))}
@@ -968,34 +968,34 @@ export default function PresidentDashboard() {
               <div className="space-y-6">
                 <div className="glass-card rounded-2xl md:rounded-3xl p-4 sm:p-6">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
-                    <h3 className="text-lg md:text-xl font-bold flex items-center gap-2 text-[#1E4D3B] dark:text-[#FFF8EC]">
-                      <Calendar className="text-[#B4552D] shrink-0" size={22} />
+                    <h3 className="text-lg md:text-xl font-bold flex items-center gap-2 text-[#0F2A4A] dark:text-[#FFF8EC]">
+                      <Calendar className="text-[#1D6FE0] shrink-0" size={22} />
                       <span>{lang === 'ar' ? 'إدارة الفعاليات والهاكاثونات' : 'Events & Hackathons Management'}</span>
                     </h3>
                     <button
                       type="button"
                       onClick={() => window.open('/editor/event/new', '_blank')}
-                      className="w-full sm:w-auto min-h-[44px] bg-gradient-to-r from-[#B4552D] to-[#8F3E1E] text-[#FFF8EC] px-4 py-2.5 rounded-xl text-sm font-bold flex items-center justify-center gap-2 shadow-md transition-transform active:scale-[0.98]"
+                      className="w-full sm:w-auto min-h-[44px] bg-gradient-to-r from-[#0F2A4A] to-[#8F3E1E] text-[#FFF8EC] px-4 py-2.5 rounded-xl text-sm font-bold flex items-center justify-center gap-2 shadow-md transition-transform active:scale-[0.98]"
                     >
                       <Plus size={16} /> {lang === 'ar' ? 'حدث جديد' : 'New Event'}
                     </button>
                   </div>
                   <div className="space-y-3.5">
                     {events.map(event => (
-                      <div key={event.id} className="flex flex-col md:flex-row justify-between items-start md:items-center p-4 bg-[#FFFDF7] dark:bg-[#17110C]/60 rounded-2xl border border-[#E7DCC6] dark:border-[#2B2118] gap-3">
+                      <div key={event.id} className="flex flex-col md:flex-row justify-between items-start md:items-center p-4 bg-[#FFFFFF] dark:bg-[#0B1B30]/60 rounded-2xl border border-[#E2E8F0] dark:border-[#23405F] gap-3">
                         <div className="min-w-0">
-                          <h4 className="font-bold text-[#1E4D3B] dark:text-[#FFF8EC] text-base sm:text-lg break-words">{event.titleAr || event.title}</h4>
-                          <p className="text-xs sm:text-sm text-[#4A3F33] dark:text-[#D9B98A] flex flex-wrap items-center gap-2 mt-1">
+                          <h4 className="font-bold text-[#0F2A4A] dark:text-[#FFF8EC] text-base sm:text-lg break-words">{event.titleAr || event.title}</h4>
+                          <p className="text-xs sm:text-sm text-[#5B6B82] dark:text-[#A9BCD4] flex flex-wrap items-center gap-2 mt-1">
                             <span className="inline-flex items-center gap-1"><Calendar size={14} /> {event.startDate || event.date}</span>
                             <span>•</span>
                             <span className="inline-flex items-center gap-1"><Users size={14} /> {event.attendees || 0} Registered</span>
                           </p>
                         </div>
-                        <div className="flex items-center justify-between md:justify-end gap-2 w-full md:w-auto pt-2 md:pt-0 border-t md:border-t-0 border-[#F6EFE3] dark:border-[#2B2118]">
-                          <span className="px-3 py-1 bg-[#EFE6D2] dark:bg-[#221B14] text-[#3A2F22] dark:text-[#E7DCC6] rounded-full text-xs font-bold">{event.status || 'Published'}</span>
+                        <div className="flex items-center justify-between md:justify-end gap-2 w-full md:w-auto pt-2 md:pt-0 border-t md:border-t-0 border-[#E2E8F0] dark:border-[#23405F]">
+                          <span className="px-3 py-1 bg-[#EEF4FB] dark:bg-[#12263F] text-[#23405F] dark:text-[#E2E8F0] rounded-full text-xs font-bold">{event.status || 'Published'}</span>
                           <div className="flex gap-1.5">
-                            <button type="button" aria-label="Edit" onClick={() => window.open(`/editor/event/edit/${event.id}`, '_blank')} className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-[#4A3F33] dark:text-[#D9B98A] hover:text-[#B4552D] hover:bg-[#EFE6D2] dark:hover:bg-[#2B2118] transition-colors"><Edit size={17} /></button>
-                            <button type="button" aria-label="Delete" onClick={() => handleDelete('event', event.id)} className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-[#4A3F33] dark:text-[#D9B98A] hover:text-[#B4552D] hover:bg-[#EFE6D2] dark:hover:bg-[#2B2118] transition-colors"><Trash2 size={17} /></button>
+                            <button type="button" aria-label="Edit" onClick={() => window.open(`/editor/event/edit/${event.id}`, '_blank')} className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-[#5B6B82] dark:text-[#A9BCD4] hover:text-[#1D6FE0] hover:bg-[#EEF4FB] dark:hover:bg-[#0F2A4A] transition-colors"><Edit size={17} /></button>
+                            <button type="button" aria-label="Delete" onClick={() => handleDelete('event', event.id)} className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-[#5B6B82] dark:text-[#A9BCD4] hover:text-[#1D6FE0] hover:bg-[#EEF4FB] dark:hover:bg-[#0F2A4A] transition-colors"><Trash2 size={17} /></button>
                           </div>
                         </div>
                       </div>
@@ -1004,24 +1004,24 @@ export default function PresidentDashboard() {
                 </div>
 
                 <div className="glass-card rounded-2xl md:rounded-3xl p-4 sm:p-6">
-                  <h3 className="text-base sm:text-lg font-bold mb-4 flex items-center gap-2 text-[#1E4D3B] dark:text-[#FFF8EC]">
-                    <CheckCircle className="text-[#1E4D3B] shrink-0" size={20} />
+                  <h3 className="text-base sm:text-lg font-bold mb-4 flex items-center gap-2 text-[#0F2A4A] dark:text-[#FFF8EC]">
+                    <CheckCircle className="text-[#0F2A4A] shrink-0" size={20} />
                     <span>{lang === 'ar' ? 'طلبات تسجيل الحضور/المشاريع' : 'Registration Requests'}</span>
                   </h3>
                   {(!eventRegistrations || eventRegistrations.length === 0) ? (
-                    <p className="text-sm text-[#4A3F33] dark:text-[#D9B98A] text-center py-5 bg-[#F6EFE3] dark:bg-[#17110C]/50 rounded-xl">No pending requests at the moment.</p>
+                    <p className="text-sm text-[#5B6B82] dark:text-[#A9BCD4] text-center py-5 bg-[#FFFFFF] dark:bg-[#0B1B30]/50 rounded-xl">No pending requests at the moment.</p>
                   ) : (
                     <div className="space-y-3">
                       {eventRegistrations.map(reg => (
-                        <div key={reg.id} className="p-3.5 border border-[#E7DCC6] dark:border-[#3A2F22] rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#FFFDF7] dark:bg-[#17110C]/60">
+                        <div key={reg.id} className="p-3.5 border border-[#E2E8F0] dark:border-[#23405F] rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#FFFFFF] dark:bg-[#0B1B30]/60">
                           <div>
-                            <p className="font-bold text-sm sm:text-base text-[#1E4D3B] dark:text-[#FFF8EC]">{reg.eventTitle}</p>
-                            <p className="text-xs text-[#4A3F33] dark:text-[#D9B98A]">{reg.userName} - {reg.status}</p>
+                            <p className="font-bold text-sm sm:text-base text-[#0F2A4A] dark:text-[#FFF8EC]">{reg.eventTitle}</p>
+                            <p className="text-xs text-[#5B6B82] dark:text-[#A9BCD4]">{reg.userName} - {reg.status}</p>
                           </div>
                           {reg.status === 'pending' && (
                             <div className="flex gap-2">
-                              <button type="button" aria-label="Approve" onClick={() => handleUpdateRegStatus(reg.id, 'approved')} className="min-w-[44px] min-h-[44px] flex items-center justify-center text-[#173B2C] hover:bg-[#F6EFE3] dark:hover:bg-[#2B2118]/30 rounded-xl"><CheckCircle size={20} /></button>
-                              <button type="button" aria-label="Reject" onClick={() => handleUpdateRegStatus(reg.id, 'rejected')} className="min-w-[44px] min-h-[44px] flex items-center justify-center text-[#B4552D] hover:bg-[#F6EFE3] dark:hover:bg-[#1E4D3B]/30 rounded-xl"><XCircle size={20} /></button>
+                              <button type="button" aria-label="Approve" onClick={() => handleUpdateRegStatus(reg.id, 'approved')} className="min-w-[44px] min-h-[44px] flex items-center justify-center text-[#0B1B30] hover:bg-[#FFFFFF] dark:hover:bg-[#0F2A4A]/30 rounded-xl"><CheckCircle size={20} /></button>
+                              <button type="button" aria-label="Reject" onClick={() => handleUpdateRegStatus(reg.id, 'rejected')} className="min-w-[44px] min-h-[44px] flex items-center justify-center text-[#1D6FE0] hover:bg-[#FFFFFF] dark:hover:bg-[#0F2A4A]/30 rounded-xl"><XCircle size={20} /></button>
                             </div>
                           )}
                         </div>
@@ -1037,30 +1037,30 @@ export default function PresidentDashboard() {
               <div className="space-y-6">
                 <div className="glass-card rounded-2xl md:rounded-3xl p-4 sm:p-6">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
-                    <h3 className="text-lg md:text-xl font-bold flex items-center gap-2 text-[#1E4D3B] dark:text-[#FFF8EC]">
-                      <Newspaper className="text-[#B4552D] shrink-0" size={22} />
+                    <h3 className="text-lg md:text-xl font-bold flex items-center gap-2 text-[#0F2A4A] dark:text-[#FFF8EC]">
+                      <Newspaper className="text-[#1D6FE0] shrink-0" size={22} />
                       <span>{lang === 'ar' ? 'إدارة الأخبار والميديا' : 'News & Media Management'}</span>
                     </h3>
                     <button
                       type="button"
                       onClick={() => window.open('/editor/article/new', '_blank')}
-                      className="w-full sm:w-auto min-h-[44px] bg-gradient-to-r from-[#B4552D] to-[#8F3E1E] text-[#FFF8EC] px-4 py-2.5 rounded-xl text-sm font-bold flex items-center justify-center gap-2 shadow-md transition-transform active:scale-[0.98]"
+                      className="w-full sm:w-auto min-h-[44px] bg-gradient-to-r from-[#0F2A4A] to-[#8F3E1E] text-[#FFF8EC] px-4 py-2.5 rounded-xl text-sm font-bold flex items-center justify-center gap-2 shadow-md transition-transform active:scale-[0.98]"
                     >
                       <Plus size={16} /> {lang === 'ar' ? 'مقال جديد' : 'Write Article'}
                     </button>
                   </div>
                   <div className="space-y-3.5">
                     {news.map(n => (
-                      <div key={n.id} className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 border border-[#E7DCC6] dark:border-[#2B2118] rounded-2xl hover:shadow-md transition-shadow bg-[#FFFDF7] dark:bg-[#17110C]/60">
+                      <div key={n.id} className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 border border-[#E2E8F0] dark:border-[#23405F] rounded-2xl hover:shadow-md transition-shadow bg-[#FFFFFF] dark:bg-[#0B1B30]/60">
                         <div className="min-w-0">
-                          <h4 className="font-bold text-base sm:text-lg text-[#1E4D3B] dark:text-[#FFF8EC] break-words">{localizedText(n, 'title', lang, lang === 'ar' ? 'بدون عنوان' : 'Untitled')}</h4>
-                          <p className="text-xs sm:text-sm text-[#4A3F33] dark:text-[#D9B98A] mt-1">{n.date}</p>
+                          <h4 className="font-bold text-base sm:text-lg text-[#0F2A4A] dark:text-[#FFF8EC] break-words">{localizedText(n, 'title', lang, lang === 'ar' ? 'بدون عنوان' : 'Untitled')}</h4>
+                          <p className="text-xs sm:text-sm text-[#5B6B82] dark:text-[#A9BCD4] mt-1">{n.date}</p>
                         </div>
-                        <div className="flex items-center justify-between sm:justify-end gap-3 pt-2 sm:pt-0 border-t sm:border-t-0 border-[#F6EFE3] dark:border-[#2B2118]">
-                          <span className={`px-3 py-1 rounded-full text-xs font-bold ${n.status === 'Published' ? 'bg-[#EDE3C8] text-[#122E22]' : 'bg-[#EFE6D2] text-[#3A2F22] dark:bg-[#221B14] dark:text-[#D9B98A]'}`}>{n.status}</span>
-                          <div className="flex gap-1.5 sm:border-s sm:border-[#E7DCC6] sm:dark:border-[#3A2F22] sm:ps-3">
-                            <button type="button" aria-label="Edit" onClick={() => window.open(`/editor/article/edit/${n.id}`, '_blank')} className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-[#4A3F33] dark:text-[#D9B98A] hover:text-[#B4552D] hover:bg-[#EFE6D2] dark:hover:bg-[#2B2118] transition-colors"><Edit size={17} /></button>
-                            <button type="button" aria-label="Delete" onClick={() => handleDelete('news', n.id)} className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-[#4A3F33] dark:text-[#D9B98A] hover:text-[#B4552D] hover:bg-[#EFE6D2] dark:hover:bg-[#2B2118] transition-colors"><Trash2 size={17} /></button>
+                        <div className="flex items-center justify-between sm:justify-end gap-3 pt-2 sm:pt-0 border-t sm:border-t-0 border-[#E2E8F0] dark:border-[#23405F]">
+                          <span className={`px-3 py-1 rounded-full text-xs font-bold ${n.status === 'Published' ? 'bg-[#EAF2FB] text-[#0B1B30]' : 'bg-[#EEF4FB] text-[#23405F] dark:bg-[#12263F] dark:text-[#A9BCD4]'}`}>{n.status}</span>
+                          <div className="flex gap-1.5 sm:border-s sm:border-[#E2E8F0] sm:dark:border-[#23405F] sm:ps-3">
+                            <button type="button" aria-label="Edit" onClick={() => window.open(`/editor/article/edit/${n.id}`, '_blank')} className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-[#5B6B82] dark:text-[#A9BCD4] hover:text-[#1D6FE0] hover:bg-[#EEF4FB] dark:hover:bg-[#0F2A4A] transition-colors"><Edit size={17} /></button>
+                            <button type="button" aria-label="Delete" onClick={() => handleDelete('news', n.id)} className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-[#5B6B82] dark:text-[#A9BCD4] hover:text-[#1D6FE0] hover:bg-[#EEF4FB] dark:hover:bg-[#0F2A4A] transition-colors"><Trash2 size={17} /></button>
                           </div>
                         </div>
                       </div>
@@ -1075,30 +1075,30 @@ export default function PresidentDashboard() {
               <div className="space-y-6">
                 <div className="glass-card rounded-2xl md:rounded-3xl p-4 sm:p-6">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
-                    <h3 className="text-lg md:text-xl font-bold flex items-center gap-2 text-[#1E4D3B] dark:text-[#FFF8EC]">
-                      <Image className="text-[#B4552D] shrink-0" size={22} />
+                    <h3 className="text-lg md:text-xl font-bold flex items-center gap-2 text-[#0F2A4A] dark:text-[#FFF8EC]">
+                      <Image className="text-[#1D6FE0] shrink-0" size={22} />
                       <span>{lang === 'ar' ? 'إدارة المعرض والصور' : 'Gallery Management'}</span>
                     </h3>
                     <button
                       type="button"
                       onClick={() => openModal('gallery')}
-                      className="w-full sm:w-auto min-h-[44px] bg-gradient-to-r from-[#B4552D] to-[#B4552D] text-[#FFF8EC] px-4 py-2.5 rounded-xl text-sm font-bold flex items-center justify-center gap-2 shadow-md transition-transform active:scale-[0.98]"
+                      className="w-full sm:w-auto min-h-[44px] bg-gradient-to-r from-[#0F2A4A] to-[#1D6FE0] text-[#FFF8EC] px-4 py-2.5 rounded-xl text-sm font-bold flex items-center justify-center gap-2 shadow-md transition-transform active:scale-[0.98]"
                     >
                       <Plus size={16} /> {lang === 'ar' ? 'رفع صور جديدة' : 'Upload Media'}
                     </button>
                   </div>
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
                     {gallery.map(img => (
-                      <div key={img.id} className="relative group rounded-xl overflow-hidden aspect-square bg-[#EFE6D2] dark:bg-[#221B14] border border-[#E7DCC6] dark:border-[#3A2F22]">
-                        <div className="absolute inset-0 bg-gradient-to-tr from-[#B4552D]/20 to-[#B4552D]/20 mix-blend-overlay" />
+                      <div key={img.id} className="relative group rounded-xl overflow-hidden aspect-square bg-[#EEF4FB] dark:bg-[#12263F] border border-[#E2E8F0] dark:border-[#23405F]">
+                        <div className="absolute inset-0 bg-gradient-to-tr from-[#0F2A4A]/20 to-[#1D6FE0]/20 mix-blend-overlay" />
                         <div className="absolute inset-0 flex items-center justify-center opacity-30 group-hover:scale-110 transition-transform duration-500">
-                          <Image size={42} className="text-[#4A3F33] dark:text-[#A08B6D]" />
+                          <Image size={42} className="text-[#5B6B82] dark:text-[#7C8DA6]" />
                         </div>
-                        <div className="absolute inset-0 bg-[#17110C]/60 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2 backdrop-blur-[1px]">
-                          <button type="button" aria-label="Edit" onClick={() => openModal('gallery', img)} className="min-w-[44px] min-h-[44px] flex items-center justify-center bg-[#FFFDF7]/15 hover:bg-[#B4552D] text-[#FFF8EC] rounded-xl transition-colors"><Edit size={17} /></button>
-                          <button type="button" aria-label="Delete" onClick={() => handleDelete('gallery', img.id)} className="min-w-[44px] min-h-[44px] flex items-center justify-center bg-[#FFFDF7]/15 hover:bg-[#B4552D] text-[#FFF8EC] rounded-xl transition-colors"><Trash2 size={17} /></button>
+                        <div className="absolute inset-0 bg-[#0B1B30]/60 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2 backdrop-blur-[1px]">
+                          <button type="button" aria-label="Edit" onClick={() => openModal('gallery', img)} className="min-w-[44px] min-h-[44px] flex items-center justify-center bg-[#FFFFFF]/15 hover:bg-[#B4552D] text-[#FFF8EC] rounded-xl transition-colors"><Edit size={17} /></button>
+                          <button type="button" aria-label="Delete" onClick={() => handleDelete('gallery', img.id)} className="min-w-[44px] min-h-[44px] flex items-center justify-center bg-[#FFFFFF]/15 hover:bg-[#B4552D] text-[#FFF8EC] rounded-xl transition-colors"><Trash2 size={17} /></button>
                         </div>
-                        <div className="absolute bottom-0 left-0 right-0 p-2 bg-gradient-to-t from-[#17110C]/85 to-transparent">
+                        <div className="absolute bottom-0 left-0 right-0 p-2 bg-gradient-to-t from-[#0B1B30]/85 to-transparent">
                           <p className="text-[#FFF8EC] text-xs font-bold truncate">{img.name}</p>
                         </div>
                       </div>
@@ -1111,19 +1111,19 @@ export default function PresidentDashboard() {
             {/* AI TAB */}
             {activeTab === 'ai' && (
               <div className="space-y-6">
-                <div className="glass-card rounded-2xl md:rounded-3xl p-4 sm:p-6 border border-[#E7DCC6] dark:border-[#1E4D3B]/30">
-                  <h3 className="text-lg md:text-xl font-bold mb-5 flex items-center gap-2 text-[#B4552D] dark:text-[#C99B2F]">
+                <div className="glass-card rounded-2xl md:rounded-3xl p-4 sm:p-6 border border-[#E2E8F0] dark:border-[#0F2A4A]/30">
+                  <h3 className="text-lg md:text-xl font-bold mb-5 flex items-center gap-2 text-[#1D6FE0] dark:text-[#9C7A1E]">
                     <BrainCircuit size={22} className="shrink-0" />
                     <span>{lang === 'ar' ? 'إعدادات وكلاء الذكاء الاصطناعي' : 'AI Agents Configuration'}</span>
                   </h3>
 
-                  <p role="note" className="mb-5 p-4 rounded-xl bg-[#F6EFE3] text-[#2B2118] dark:bg-[#1E1710]/40 dark:text-[#F3E6C8] text-sm">{lang === 'ar' ? 'عرض تجريبي محلي فقط: الأرقام والتحكمات أدناه لا تحفظ إعدادات فعلية ولا تشغّل مراقبة مباشرة. خدمة الذكاء الاصطناعي العامة متوقفة مؤقتاً لحين إكمال الحماية.' : 'Local UI demo only: the figures and controls below do not save live settings or run moderation. The public AI service is temporarily disabled pending security work.'}</p>
+                  <p role="note" className="mb-5 p-4 rounded-xl bg-[#FFFFFF] text-[#17233B] dark:bg-[#0B1B30]/40 dark:text-[#EEF4FB] text-sm">{lang === 'ar' ? 'عرض تجريبي محلي فقط: الأرقام والتحكمات أدناه لا تحفظ إعدادات فعلية ولا تشغّل مراقبة مباشرة. خدمة الذكاء الاصطناعي العامة متوقفة مؤقتاً لحين إكمال الحماية.' : 'Local UI demo only: the figures and controls below do not save live settings or run moderation. The public AI service is temporarily disabled pending security work.'}</p>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
-                    <div className="p-4 sm:p-5 bg-[#FFFDF7] dark:bg-[#17110C]/80 rounded-2xl border border-[#E7DCC6] dark:border-[#2B2118]">
+                    <div className="p-4 sm:p-5 bg-[#FFFFFF] dark:bg-[#0B1B30]/80 rounded-2xl border border-[#E2E8F0] dark:border-[#23405F]">
                       <div className="flex justify-between items-start gap-3 mb-4">
                         <div className="min-w-0">
-                          <h4 className="font-bold text-[#1E4D3B] dark:text-[#FFF8EC] flex items-center gap-2"><Bot size={18} className="text-[#B4552D] shrink-0" /> Content Moderation AI</h4>
-                          <p className="text-xs text-[#4A3F33] dark:text-[#D9B98A] mt-1">Scans forums and comments for policy violations.</p>
+                          <h4 className="font-bold text-[#0F2A4A] dark:text-[#FFF8EC] flex items-center gap-2"><Bot size={18} className="text-[#1D6FE0] shrink-0" /> Content Moderation AI</h4>
+                          <p className="text-xs text-[#5B6B82] dark:text-[#A9BCD4] mt-1">Scans forums and comments for policy violations.</p>
                         </div>
                         <button
                           type="button"
@@ -1131,29 +1131,29 @@ export default function PresidentDashboard() {
                           onClick={() => setAiSettings({ ...aiSettings, moderation: { ...aiSettings.moderation, active: !aiSettings.moderation.active } })}
                           className="min-w-[44px] min-h-[44px] flex items-center justify-center shrink-0"
                         >
-                          <div className={`w-11 h-6 rounded-full relative transition-colors ${aiSettings.moderation.active ? 'bg-[#1E4D3B]' : 'bg-[#D9B98A] dark:bg-[#3A2F22]'}`}>
-                            <div className={`absolute top-1 w-4 h-4 bg-[#FFFDF7] rounded-full transition-all ${aiSettings.moderation.active ? 'right-1' : 'left-1'}`} />
+                          <div className={`w-11 h-6 rounded-full relative transition-colors ${aiSettings.moderation.active ? 'bg-[#0F2A4A]' : 'bg-[#A9BCD4] dark:bg-[#23405F]'}`}>
+                            <div className={`absolute top-1 w-4 h-4 bg-[#FFFFFF] rounded-full transition-all ${aiSettings.moderation.active ? 'right-1' : 'left-1'}`} />
                           </div>
                         </button>
                       </div>
-                      <div className="space-y-2 text-xs sm:text-sm text-[#3A2F22] dark:text-[#D9B98A]">
-                        <p className="flex flex-wrap justify-between gap-2"><span>Model:</span> <span className="font-mono bg-[#EFE6D2] dark:bg-[#221B14] px-2 py-0.5 rounded break-all">{aiSettings.moderation.model}</span></p>
+                      <div className="space-y-2 text-xs sm:text-sm text-[#23405F] dark:text-[#A9BCD4]">
+                        <p className="flex flex-wrap justify-between gap-2"><span>Model:</span> <span className="font-mono bg-[#EEF4FB] dark:bg-[#12263F] px-2 py-0.5 rounded break-all">{aiSettings.moderation.model}</span></p>
                         <p className="flex justify-between"><span>Demo Actions/Day:</span> <span className="font-bold">{aiSettings.moderation.actions}</span></p>
                       </div>
                       <button
                         type="button"
                         onClick={() => openModal('ai', { type: 'moderation', model: aiSettings.moderation.model, param: aiSettings.moderation.actions })}
-                        className="mt-4 w-full min-h-[44px] py-2.5 border border-[#D9B98A] dark:border-[#3A2F22] rounded-xl text-sm font-bold text-[#1E4D3B] dark:text-[#FFF8EC] bg-[#F6EFE3] dark:bg-[#221B14] hover:bg-[#EFE6D2] dark:hover:bg-[#3A2F22] transition-colors"
+                        className="mt-4 w-full min-h-[44px] py-2.5 border border-[#A9BCD4] dark:border-[#23405F] rounded-xl text-sm font-bold text-[#0F2A4A] dark:text-[#FFF8EC] bg-[#FFFFFF] dark:bg-[#12263F] hover:bg-[#EEF4FB] dark:hover:bg-[#23405F] transition-colors"
                       >
                         Configure Rules
                       </button>
                     </div>
 
-                    <div className="p-4 sm:p-5 bg-[#FFFDF7] dark:bg-[#17110C]/80 rounded-2xl border border-[#E7DCC6] dark:border-[#2B2118]">
+                    <div className="p-4 sm:p-5 bg-[#FFFFFF] dark:bg-[#0B1B30]/80 rounded-2xl border border-[#E2E8F0] dark:border-[#23405F]">
                       <div className="flex justify-between items-start gap-3 mb-4">
                         <div className="min-w-0">
-                          <h4 className="font-bold text-[#1E4D3B] dark:text-[#FFF8EC] flex items-center gap-2"><Bot size={18} className="text-[#B4552D] shrink-0" /> Predictive Analytics AI</h4>
-                          <p className="text-xs text-[#4A3F33] dark:text-[#D9B98A] mt-1">Generates weekly growth and risk reports.</p>
+                          <h4 className="font-bold text-[#0F2A4A] dark:text-[#FFF8EC] flex items-center gap-2"><Bot size={18} className="text-[#1D6FE0] shrink-0" /> Predictive Analytics AI</h4>
+                          <p className="text-xs text-[#5B6B82] dark:text-[#A9BCD4] mt-1">Generates weekly growth and risk reports.</p>
                         </div>
                         <button
                           type="button"
@@ -1161,19 +1161,19 @@ export default function PresidentDashboard() {
                           onClick={() => setAiSettings({ ...aiSettings, predictive: { ...aiSettings.predictive, active: !aiSettings.predictive.active } })}
                           className="min-w-[44px] min-h-[44px] flex items-center justify-center shrink-0"
                         >
-                          <div className={`w-11 h-6 rounded-full relative transition-colors ${aiSettings.predictive.active ? 'bg-[#1E4D3B]' : 'bg-[#D9B98A] dark:bg-[#3A2F22]'}`}>
-                            <div className={`absolute top-1 w-4 h-4 bg-[#FFFDF7] rounded-full transition-all ${aiSettings.predictive.active ? 'right-1' : 'left-1'}`} />
+                          <div className={`w-11 h-6 rounded-full relative transition-colors ${aiSettings.predictive.active ? 'bg-[#0F2A4A]' : 'bg-[#A9BCD4] dark:bg-[#23405F]'}`}>
+                            <div className={`absolute top-1 w-4 h-4 bg-[#FFFFFF] rounded-full transition-all ${aiSettings.predictive.active ? 'right-1' : 'left-1'}`} />
                           </div>
                         </button>
                       </div>
-                      <div className="space-y-2 text-xs sm:text-sm text-[#3A2F22] dark:text-[#D9B98A]">
-                        <p className="flex flex-wrap justify-between gap-2"><span>Model:</span> <span className="font-mono bg-[#EFE6D2] dark:bg-[#221B14] px-2 py-0.5 rounded break-all">{aiSettings.predictive.model}</span></p>
+                      <div className="space-y-2 text-xs sm:text-sm text-[#23405F] dark:text-[#A9BCD4]">
+                        <p className="flex flex-wrap justify-between gap-2"><span>Model:</span> <span className="font-mono bg-[#EEF4FB] dark:bg-[#12263F] px-2 py-0.5 rounded break-all">{aiSettings.predictive.model}</span></p>
                         <p className="flex justify-between"><span>Demo Confidence Threshold:</span> <span className="font-bold">{aiSettings.predictive.threshold}%</span></p>
                       </div>
                       <button
                         type="button"
                         onClick={() => openModal('ai', { type: 'predictive', model: aiSettings.predictive.model, param: aiSettings.predictive.threshold })}
-                        className="mt-4 w-full min-h-[44px] py-2.5 border border-[#D9B98A] dark:border-[#3A2F22] rounded-xl text-sm font-bold text-[#1E4D3B] dark:text-[#FFF8EC] bg-[#F6EFE3] dark:bg-[#221B14] hover:bg-[#EFE6D2] dark:hover:bg-[#3A2F22] transition-colors"
+                        className="mt-4 w-full min-h-[44px] py-2.5 border border-[#A9BCD4] dark:border-[#23405F] rounded-xl text-sm font-bold text-[#0F2A4A] dark:text-[#FFF8EC] bg-[#FFFFFF] dark:bg-[#12263F] hover:bg-[#EEF4FB] dark:hover:bg-[#23405F] transition-colors"
                       >
                         Adjust Parameters
                       </button>

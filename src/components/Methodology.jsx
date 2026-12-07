@@ -12,7 +12,7 @@ const Methodology = () => {
   const stepIcons = [Clipboard, Code, ShieldCheck, Layers];
 
   return (
-    <section id="methodology" className="py-24 relative overflow-hidden bg-[#17110C]/20 border-y border-[#FFFDF7]/5">
+    <section id="methodology" className="py-24 relative overflow-hidden bg-[#0B1B30]/20 border-y border-[#FFFFFF]/5">
       {/* Background glow orb */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#B4552D]/5 rounded-full blur-3xl animate-pulse-glow -z-10"></div>
 
@@ -23,7 +23,7 @@ const Methodology = () => {
           <h2 className="text-3xl md:text-4xl font-extrabold text-[#FFF8EC] font-sans font-bold tracking-tight tracking-wide mb-4 uppercase">
             {t('methodology.title')}
           </h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-[#2E6B4F] to-[#C99B2F] mx-auto mb-4"></div>
+          <div className="w-20 h-1 bg-gradient-to-r from-[#1D6FE0] to-[#C99B2F] mx-auto mb-4"></div>
           <p className="text-cyber-muted text-sm md:text-base">
             {t('methodology.subtitle')}
           </p>
@@ -44,23 +44,23 @@ const Methodology = () => {
                   onClick={() => setActiveStep(idx)}
                   className={`w-full text-right rtl:text-right ltr:text-left flex items-center space-x-4 rtl:space-x-reverse p-5 rounded-2xl border transition-all duration-300 ${
                     isActive
-                      ? 'glass-emerald border-[#1E4D3B]/30 shadow-glow-emerald bg-[#1E4D3B]/10'
-                      : 'border-[#FFFDF7]/5 bg-[#17110C]/20 text-cyber-muted hover:border-[#FFFDF7]/10 hover:text-[#FFF8EC]'
+                      ? 'glass-emerald border-[#0F2A4A]/30 shadow-glow-emerald bg-[#0F2A4A]/10'
+                      : 'border-[#FFFFFF]/5 bg-[#0B1B30]/20 text-cyber-muted hover:border-[#FFFFFF]/10 hover:text-[#FFF8EC]'
                   }`}
                 >
                   {/* Step Number */}
                   <span className={`font-mono text-2xl font-black ${
-                    isActive ? 'text-[#2E6B4F]' : 'text-cyber-muted/40'
+                    isActive ? 'text-[#1D6FE0]' : 'text-cyber-muted/40'
                   }`}>
                     {step.num}
                   </span>
                   
                   {/* Divider */}
-                  <div className={`w-[1px] h-8 ${isActive ? 'bg-[#1E4D3B]/30' : 'bg-[#F6EFE3]/5'}`}></div>
+                  <div className={`w-[1px] h-8 ${isActive ? 'bg-[#0F2A4A]/30' : 'bg-[#FFFFFF]/5'}`}></div>
                   
                   {/* Icon & Title */}
                   <div className="flex-1 flex items-center space-x-3 rtl:space-x-reverse min-w-0">
-                    <div className={`p-2 rounded-lg ${isActive ? 'bg-[#1E4D3B]/10 text-[#2E6B4F] animate-pulse' : 'bg-[#F6EFE3]/5 text-cyber-muted'}`}>
+                    <div className={`p-2 rounded-lg ${isActive ? 'bg-[#0F2A4A]/10 text-[#1D6FE0] animate-pulse' : 'bg-[#FFFFFF]/5 text-cyber-muted'}`}>
                       <StepIcon size={16} />
                     </div>
                     <span className="font-bold text-xs md:text-sm truncate text-[#FFF8EC]">
@@ -69,7 +69,7 @@ const Methodology = () => {
                   </div>
 
                   <ChevronRight size={16} className={`text-cyber-muted/40 transition-transform ${
-                    isActive ? 'rotate-90 text-[#2E6B4F]' : ''
+                    isActive ? 'rotate-90 text-[#1D6FE0]' : ''
                   }`} />
                 </button>
               );
@@ -77,14 +77,14 @@ const Methodology = () => {
           </div>
 
           {/* Right Column: Detailed Viewport */}
-          <div className="lg:col-span-7 p-8 rounded-2xl glass border border-[#FFFDF7]/5 min-h-[300px] flex flex-col justify-between relative overflow-hidden">
+          <div className="lg:col-span-7 p-8 rounded-2xl glass border border-[#FFFFFF]/5 min-h-[300px] flex flex-col justify-between relative overflow-hidden">
             
             {/* Background scanner line */}
-            <div className="absolute inset-x-0 top-0 h-[1px] bg-[#1E4D3B]/20 shadow-sm animate-float opacity-30"></div>
+            <div className="absolute inset-x-0 top-0 h-[1px] bg-[#0F2A4A]/20 shadow-sm animate-float opacity-30"></div>
 
             <div>
               <div className="flex items-center justify-between mb-6">
-                <span className="font-mono text-[10px] font-bold text-[#2E6B4F] bg-[#1E4D3B]/10 border border-[#1E4D3B]/20 px-2 py-0.5 rounded uppercase tracking-wider">
+                <span className="font-mono text-[10px] font-bold text-[#1D6FE0] bg-[#0F2A4A]/10 border border-[#0F2A4A]/20 px-2 py-0.5 rounded uppercase tracking-wider">
                   Phase {stepsData[activeStep].num}
                 </span>
                 <span className="font-mono text-[10px] text-cyber-muted">
@@ -102,8 +102,8 @@ const Methodology = () => {
             </div>
 
             {/* Phase Core Deliverables Specifications */}
-            <div className="p-5 rounded-xl bg-[#17110C]/40 border border-[#FFFDF7]/5 space-y-2 text-xs">
-              <span className="text-[#FFF8EC] font-bold block border-b border-[#FFFDF7]/5 pb-1.5 uppercase tracking-wider font-sans font-bold tracking-tight text-[10px]">
+            <div className="p-5 rounded-xl bg-[#0B1B30]/40 border border-[#FFFFFF]/5 space-y-2 text-xs">
+              <span className="text-[#FFF8EC] font-bold block border-b border-[#FFFFFF]/5 pb-1.5 uppercase tracking-wider font-sans font-bold tracking-tight text-[10px]">
                 {lang === 'ar' ? 'المخرجات الأساسية لهذه المرحلة الهندسية' : 'Core Phase Deliverables'}
               </span>
               <ul className="space-y-1.5 text-[11px] text-cyber-muted font-sans list-disc list-inside">

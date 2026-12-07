@@ -12,9 +12,9 @@ const GalleryImage = ({ src, alt }) => {
   const [failed, setFailed] = useState(false);
 
   return (
-    <div className="relative rounded-2xl overflow-hidden aspect-video bg-gradient-to-br from-[#E7DCC6] via-[#F6EFE3] to-[#F3E6CF] dark:from-[#2B2118] dark:via-[#17110C] dark:to-[#2B2118] shadow-sm hover:shadow-lg transition-shadow">
+    <div className="relative rounded-2xl overflow-hidden aspect-video bg-gradient-to-br from-[#E2E8F0] via-[#EEF4FB] to-[#EEF4FB] dark:from-[#0F2A4A] dark:via-[#0B1B30] dark:to-[#0B1B30] shadow-sm hover:shadow-lg transition-shadow">
       {!loaded && !failed && (
-        <div className="absolute inset-0 animate-pulse bg-[#E7DCC6] dark:bg-[#221B14]" />
+        <div className="absolute inset-0 animate-pulse bg-[#E2E8F0] dark:bg-[#12263F]" />
       )}
       {!failed && src ? (
         <img
@@ -27,7 +27,7 @@ const GalleryImage = ({ src, alt }) => {
           }`}
         />
       ) : (
-        <div className="w-full h-full flex items-center justify-center text-[#6B5D4F] dark:text-[#A08B6D]">
+        <div className="w-full h-full flex items-center justify-center text-[#5B6B82] dark:text-[#7C8DA6]">
           <ImageIcon size={28} />
         </div>
       )}
@@ -123,7 +123,7 @@ export default function ProjectDetails() {
   if (status !== 'ok') {
     return (
       <div className="min-h-screen pt-24 pb-16 bg-gitm-light dark:bg-gitm-dark flex items-center justify-center px-4">
-        <div className="text-center text-[#3A2F22] dark:text-[#D9B98A]">
+        <div className="text-center text-[#23405F] dark:text-[#A9BCD4]">
           <p className="mb-4">{status === 'loading' ? (lang === 'ar' ? 'جاري التحميل...' : 'Loading...') : (lang === 'ar' ? 'هذا المشروع غير موجود.' : 'Project not found.')}</p>
           <button type="button" onClick={() => navigate(backTarget)} className="px-4 min-h-[44px] rounded-xl bg-gitm-blue text-[#FFF8EC]">{label('العودة للمشاريع','Back to Projects','Retour aux projets')}</button>
         </div>
@@ -145,7 +145,7 @@ export default function ProjectDetails() {
         <button
           type="button"
           onClick={() => navigate(backTarget)}
-          className="mb-4 md:mb-6 inline-flex items-center min-h-[44px] px-2 -mx-2 text-[#3A2F22] dark:text-[#D9B98A] hover:text-gitm-blue dark:hover:text-[#C99B2F] transition font-bold text-sm md:text-base"
+          className="mb-4 md:mb-6 inline-flex items-center min-h-[44px] px-2 -mx-2 text-[#23405F] dark:text-[#A9BCD4] hover:text-gitm-blue dark:hover:text-[#9C7A1E] transition font-bold text-sm md:text-base"
         >
           <ArrowLeft className="w-5 h-5 mr-2 rtl:mr-0 rtl:ml-2 rtl:rotate-180 shrink-0" />
           <span>{label('العودة للمشاريع','Back to Projects','Retour aux projets')}</span>
@@ -156,7 +156,7 @@ export default function ProjectDetails() {
           <h1 className="text-2xl sm:text-3xl md:text-5xl font-black text-gitm-textLight dark:text-[#FFF8EC] mb-3 md:mb-4 leading-tight break-words">
             {currentTitle}
           </h1>
-          {currentSubtitle && <p className="text-sm sm:text-base md:text-xl text-[#3A2F22] dark:text-[#D9B98A] max-w-none mb-5 md:mb-6 leading-relaxed">
+          {currentSubtitle && <p className="text-sm sm:text-base md:text-xl text-[#23405F] dark:text-[#A9BCD4] max-w-none mb-5 md:mb-6 leading-relaxed">
             {currentSubtitle}
           </p>}
           {/* Tags with LTR isolation so '#' never flips to the end in Arabic RTL */}
@@ -165,7 +165,7 @@ export default function ProjectDetails() {
               <span
                 key={i}
                 dir="ltr"
-                className="inline-flex items-center px-3.5 py-1.5 bg-gitm-blue/10 dark:bg-gitm-blue/25 text-gitm-blue dark:text-[#C9A86A] rounded-full text-xs sm:text-sm font-bold whitespace-nowrap"
+                className="inline-flex items-center px-3.5 py-1.5 bg-gitm-blue/10 dark:bg-gitm-blue/25 text-gitm-blue dark:text-[#C99B2F] rounded-full text-xs sm:text-sm font-bold whitespace-nowrap"
               >
                 #{projectCategory(tag,lang)}
               </span>
@@ -181,7 +181,7 @@ export default function ProjectDetails() {
             </a>
           )}
           {project.githubUrl && (
-            <a href={project.githubUrl} target="_blank" rel="noreferrer" aria-label="GitHub" title="GitHub" className="flex items-center justify-center w-12 h-12 bg-[#17110C] hover:bg-[#17110C] text-[#FFF8EC] rounded-full transition-transform hover:-translate-y-1 active:scale-95 shadow-lg">
+            <a href={project.githubUrl} target="_blank" rel="noreferrer" aria-label="GitHub" title="GitHub" className="flex items-center justify-center w-12 h-12 bg-[#0B1B30] hover:bg-[#0B1B30] text-[#FFF8EC] rounded-full transition-transform hover:-translate-y-1 active:scale-95 shadow-lg">
               <Github size={22} />
             </a>
           )}
@@ -200,12 +200,12 @@ export default function ProjectDetails() {
             {/* YouTube Embed */}
             {/* No video? Show the cover / first gallery image instead of leaving the hero area empty. */}
           {!project.ytVideo && project.gallery && project.gallery.length > 0 && (
-            <div className="rounded-2xl overflow-hidden shadow-lg border border-[#E7DCC6] dark:border-[#3A2F22] bg-[#E7DCC6] dark:bg-[#221B14] aspect-video mb-6">
+            <div className="rounded-2xl overflow-hidden shadow-lg border border-[#E2E8F0] dark:border-[#23405F] bg-[#E2E8F0] dark:bg-[#12263F] aspect-video mb-6">
               <img src={project.gallery[0]} alt={currentTitle} className="w-full h-full object-cover" loading="lazy" />
             </div>
           )}
           {project.ytVideo && (
-              <motion.div initial={{ opacity: 0, scale: 0.98 }} animate={{ opacity: 1, scale: 1 }} className="rounded-2xl md:rounded-3xl overflow-hidden shadow-xl aspect-video bg-[#17110C]">
+              <motion.div initial={{ opacity: 0, scale: 0.98 }} animate={{ opacity: 1, scale: 1 }} className="rounded-2xl md:rounded-3xl overflow-hidden shadow-xl aspect-video bg-[#0B1B30]">
                 <iframe
                   width="100%"
                   height="100%"
@@ -219,19 +219,19 @@ export default function ProjectDetails() {
             )}
 
             {/* Idea Explanation */}
-            <div className="bg-[#FFFDF7] dark:bg-gitm-cardDark rounded-2xl md:rounded-3xl p-5 md:p-8 shadow-sm border border-[#E7DCC6] dark:border-gitm-borderDark">
-              <h2 className="text-xl md:text-2xl font-bold mb-4 md:mb-6 text-gitm-blue dark:text-[#C99B2F] flex items-center gap-2.5">
+            <div className="bg-[#FFFFFF] dark:bg-gitm-cardDark rounded-2xl md:rounded-3xl p-5 md:p-8 shadow-sm border border-[#E2E8F0] dark:border-gitm-borderDark">
+              <h2 className="text-xl md:text-2xl font-bold mb-4 md:mb-6 text-gitm-blue dark:text-[#9C7A1E] flex items-center gap-2.5">
                 <Lightbulb className="w-6 h-6 md:w-8 md:h-8 shrink-0" />
                 <span>{label('شرح فكرة المشروع','Project Overview','Présentation du projet')}</span>
               </h2>
-              <div className="whitespace-pre-line break-words prose dark:prose-invert max-w-none text-[#3A2F22] dark:text-[#D9B98A] leading-relaxed font-medium whitespace-pre-line text-sm sm:text-base md:text-lg">
+              <div className="whitespace-pre-line break-words prose dark:prose-invert max-w-none text-[#23405F] dark:text-[#A9BCD4] leading-relaxed font-medium whitespace-pre-line text-sm sm:text-base md:text-lg">
                 {currentExplanation}
               </div>
             </div>
 
             {/* Gallery (16:9 with unified fallback & skeleton) */}
             {project.gallery && project.gallery.length > 0 && (
-              <div className="bg-[#FFFDF7] dark:bg-gitm-cardDark rounded-2xl md:rounded-3xl p-5 md:p-8 shadow-sm border border-[#E7DCC6] dark:border-gitm-borderDark">
+              <div className="bg-[#FFFFFF] dark:bg-gitm-cardDark rounded-2xl md:rounded-3xl p-5 md:p-8 shadow-sm border border-[#E2E8F0] dark:border-gitm-borderDark">
                 <h2 className="text-xl md:text-2xl font-bold mb-4 md:mb-6 text-gitm-textLight dark:text-[#FFF8EC] flex items-center gap-2.5">
                   <ImageIcon className="w-6 h-6 md:w-7 md:h-7 text-gitm-green shrink-0" />
                   <span>{label('معرض الصور','Image Gallery','Galerie d’images')}</span>
@@ -249,7 +249,7 @@ export default function ProjectDetails() {
           <div className="lg:col-span-1 space-y-6">
             {/* Attachments */}
             {project.files && project.files.length > 0 && (
-              <div className="bg-[#FFFDF7] dark:bg-gitm-cardDark rounded-2xl md:rounded-3xl p-5 md:p-6 shadow-sm border border-[#E7DCC6] dark:border-gitm-borderDark lg:sticky lg:top-28">
+              <div className="bg-[#FFFFFF] dark:bg-gitm-cardDark rounded-2xl md:rounded-3xl p-5 md:p-6 shadow-sm border border-[#E2E8F0] dark:border-gitm-borderDark lg:sticky lg:top-28">
                 <h2 className="text-lg font-bold mb-4 md:mb-6 flex items-center gap-2 text-gitm-textLight dark:text-[#FFF8EC]">
                   <Download className="w-5 h-5 md:w-6 md:h-6 text-gitm-red shrink-0" />
                   <span>{label('مرفقات المشروع','Project Attachments','Pièces jointes')}</span>
@@ -259,17 +259,17 @@ export default function ProjectDetails() {
                     <button
                       type="button"
                       key={i}
-                      className="w-full min-h-[56px] flex items-center justify-between p-3.5 md:p-4 rounded-2xl bg-[#F6EFE3] dark:bg-[#1a1a1a] hover:bg-gitm-blue/5 dark:hover:bg-gitm-blue/10 transition-colors group border border-[#E7DCC6]/70 dark:border-[#2B2118] hover:border-gitm-blue/30"
+                      className="w-full min-h-[56px] flex items-center justify-between p-3.5 md:p-4 rounded-2xl bg-[#FFFFFF] dark:bg-[#17233B] hover:bg-gitm-blue/5 dark:hover:bg-gitm-blue/10 transition-colors group border border-[#E2E8F0]/70 dark:border-[#23405F] hover:border-gitm-blue/30"
                     >
                       <div className="flex items-center gap-3.5 overflow-hidden">
                         <div className="w-11 h-11 md:w-12 md:h-12 rounded-xl bg-gitm-blue/10 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-                          <Download className="w-5 h-5 md:w-6 md:h-6 text-gitm-blue dark:text-[#C99B2F]" />
+                          <Download className="w-5 h-5 md:w-6 md:h-6 text-gitm-blue dark:text-[#9C7A1E]" />
                         </div>
                         <div className="text-left rtl:text-right overflow-hidden">
-                          <p className="text-sm font-bold text-gitm-textLight dark:text-[#FFF8EC] truncate group-hover:text-gitm-blue dark:group-hover:text-[#C99B2F] transition-colors">
+                          <p className="text-sm font-bold text-gitm-textLight dark:text-[#FFF8EC] truncate group-hover:text-gitm-blue dark:group-hover:text-[#9C7A1E] transition-colors">
                             {f.name}
                           </p>
-                          <p className="text-xs text-[#4A3F33] dark:text-[#D9B98A] mt-0.5">{f.size}</p>
+                          <p className="text-xs text-[#5B6B82] dark:text-[#A9BCD4] mt-0.5">{f.size}</p>
                         </div>
                       </div>
                     </button>

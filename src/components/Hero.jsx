@@ -26,7 +26,7 @@ const Hero = () => {
 
       <div className="relative mx-auto max-w-5xl px-5 sm:px-8 pt-16 pb-12 md:pt-24 md:pb-16 text-center">
         <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55, ease: 'easeOut' }}>
-          <p className="mb-4 text-xs font-bold uppercase tracking-[0.35em] text-[#B4552D] dark:text-[#E8C87A]">{t('hero.eyebrow')}</p>
+          <p className="mb-4 text-xs font-bold uppercase tracking-[0.35em] text-[#1D6FE0] dark:text-[#E8C87A]">{t('hero.eyebrow')}</p>
       <h1 className="font-display text-gitm-clay dark:text-[#E08A5C] text-5xl sm:text-6xl md:text-7xl leading-[1.15] md:leading-[1.1]">
             {t('hero.tagline')}
           </h1>

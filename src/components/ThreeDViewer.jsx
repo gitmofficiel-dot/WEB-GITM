@@ -85,7 +85,7 @@ const ThreeDViewer = ({ type = 'drone' }) => {
     } catch (e) {
       console.warn("WebGL not supported for 3D Viewer:", e);
       if (containerRef.current) {
-        containerRef.current.innerHTML = '<div class="flex items-center justify-center w-full h-full text-[#A08B6D] text-sm text-center p-4">WebGL is not supported or hardware acceleration is disabled. 3D view unavailable.</div>';
+        containerRef.current.innerHTML = '<div class="flex items-center justify-center w-full h-full text-[#7C8DA6] text-sm text-center p-4">WebGL is not supported or hardware acceleration is disabled. 3D view unavailable.</div>';
       }
       return;
     }
@@ -261,7 +261,7 @@ const ThreeDViewer = ({ type = 'drone' }) => {
   }, [type, lang]);
 
   return (
-    <div className="relative w-full rounded-xl overflow-hidden border border-[#1E4D3B]/20 dark:border-[#FFFDF7]/5 bg-[#17110C] shadow-2xl flex flex-col items-center">
+    <div className="relative w-full rounded-xl overflow-hidden border border-[#0F2A4A]/20 dark:border-[#FFFFFF]/5 bg-[#0B1B30] shadow-2xl flex flex-col items-center">
       {/* 3D Container Canvas target */}
       <div ref={containerRef} className="w-full h-[300px] cursor-grab active:cursor-grabbing"></div>
 
@@ -274,7 +274,7 @@ const ThreeDViewer = ({ type = 'drone' }) => {
             onMouseEnter={() => setHoveredHotspot(hs)}
             onMouseLeave={() => setHoveredHotspot(null)}
             style={{ left: `${hs.screenPos.x}%`, top: `${hs.screenPos.y}%` }}
-            className="absolute -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full border-2 border-[#C99B2F] bg-[#17110C]/60 text-[#FFF8EC] font-mono text-[10px] flex items-center justify-center pointer-events-auto hover:bg-[#C99B2F] hover:text-[#2B2118] transition-all cursor-pointer shadow-glow-cyan"
+            className="absolute -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full border-2 border-[#C99B2F] bg-[#0B1B30]/60 text-[#FFF8EC] font-mono text-[10px] flex items-center justify-center pointer-events-auto hover:bg-[#C99B2F] hover:text-[#17233B] transition-all cursor-pointer shadow-glow-cyan"
           >
             {hs.id}
           </button>
@@ -282,18 +282,18 @@ const ThreeDViewer = ({ type = 'drone' }) => {
       </div>
 
       {/* Hotspot details panel */}
-      <div className="w-full p-4 border-t border-[#1E4D3B]/20 dark:border-[#FFFDF7]/5 bg-[#17110C]/80 backdrop-blur text-right rtl:text-right ltr:text-left text-xs min-h-[90px] flex flex-col justify-center">
+      <div className="w-full p-4 border-t border-[#0F2A4A]/20 dark:border-[#FFFFFF]/5 bg-[#0B1B30]/80 backdrop-blur text-right rtl:text-right ltr:text-left text-xs min-h-[90px] flex flex-col justify-center">
         {clickedHotspot || hoveredHotspot ? (
           <div>
-            <h5 className="font-bold text-[#C99B2F] text-sm mb-1">
+            <h5 className="font-bold text-[#9C7A1E] text-sm mb-1">
               {(clickedHotspot || hoveredHotspot).name}
             </h5>
-            <p className="text-[#A08B6D] leading-relaxed">
+            <p className="text-[#7C8DA6] leading-relaxed">
               {(clickedHotspot || hoveredHotspot).desc}
             </p>
           </div>
         ) : (
-          <p className="text-[#A08B6D] italic text-center">
+          <p className="text-[#7C8DA6] italic text-center">
             {lang === 'ar' 
               ? 'انقر على النقاط الرقمية (1-3) أو اسحب لتدوير اللوحة ثلاثية الأبعاد.' 
               : 'Click on digital hotspots (1-3) or drag/swipe to rotate the 3D model.'}
@@ -302,7 +302,7 @@ const ThreeDViewer = ({ type = 'drone' }) => {
       </div>
 
       {/* Drag helper label */}
-      <span className="absolute top-3 left-3 px-2 py-1 rounded bg-[#17110C]/85 border border-[#1E4D3B]/30 text-[9px] font-mono text-[#C99B2F] select-none tracking-wider">
+      <span className="absolute top-3 left-3 px-2 py-1 rounded bg-[#0B1B30]/85 border border-[#0F2A4A]/30 text-[9px] font-mono text-[#9C7A1E] select-none tracking-wider">
         3D_WEBGL: ROTATABLE
       </span>
     </div>

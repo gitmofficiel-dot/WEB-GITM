@@ -10,10 +10,10 @@ const StarRating = ({ rating }) => (
       <Star
         key={star}
         size={14}
-        className={star <= Math.floor(rating) ? 'text-[#C99B2F] fill-[#C99B2F]' : 'text-[#A08B6D] dark:text-[#4A3F33]'}
+        className={star <= Math.floor(rating) ? 'text-[#9C7A1E] fill-[#C99B2F]' : 'text-[#7C8DA6] dark:text-[#5B6B82]'}
       />
     ))}
-    <span className="text-xs sm:text-sm font-bold text-[#8F3E1E] dark:text-[#C99B2F] ml-1 rtl:ml-0 rtl:mr-1">{rating}</span>
+    <span className="text-xs sm:text-sm font-bold text-[#8F3E1E] dark:text-[#9C7A1E] ml-1 rtl:ml-0 rtl:mr-1">{rating}</span>
   </div>
 );
 
@@ -26,7 +26,7 @@ const CourseCard = ({ course, lang }) => {
 
   return (
     <div className="w-full md:w-[340px] md:max-w-[340px] snap-center min-w-0 flex-shrink-0 group">
-      <div className="glass-card bg-[#FFFDF7] dark:bg-gitm-cardDark/90 backdrop-blur-sm border border-gitm-sandDeep dark:border-gitm-mutedLight rounded-2xl overflow-hidden shadow-md hover:shadow-2xl hover:shadow-gitm-clay/10 dark:hover:shadow-gitm-gold/10 transition-all duration-300 hover:-translate-y-1 h-full flex flex-col">
+      <div className="glass-card bg-[#FFFFFF] dark:bg-gitm-cardDark/90 backdrop-blur-sm border border-gitm-sandDeep dark:border-gitm-mutedLight rounded-2xl overflow-hidden shadow-md hover:shadow-2xl hover:shadow-gitm-clay/10 dark:hover:shadow-gitm-gold/10 transition-all duration-300 hover:-translate-y-1 h-full flex flex-col">
 
         {/* 16:9 Course Cover with Unified Fallback Placeholder */}
         <div className="relative aspect-video w-full overflow-hidden bg-gitm-sandDeep dark:bg-gitm-cardDark">
@@ -46,10 +46,10 @@ const CourseCard = ({ course, lang }) => {
         <div className="p-4 md:p-6 flex-1 flex flex-col">
           {/* Category Badge — cleanly separated above title */}
           <div className="flex items-center justify-between gap-2 mb-3">
-            <span className={`inline-block px-3 py-1 rounded-full text-xs font-bold ${course.badgeColor || 'bg-gitm-goldSoft text-[#8A3E20] dark:bg-[#1E4D3B]/40 dark:text-[#D9B98A]'}`}>
+            <span className={`inline-block px-3 py-1 rounded-full text-xs font-bold ${course.badgeColor || 'bg-gitm-goldSoft text-[#8A3E20] dark:bg-[#0F2A4A]/40 dark:text-[#A9BCD4]'}`}>
               {course.category || 'General'}
             </span>
-            <div className="flex items-center gap-1.5 text-xs sm:text-sm text-[#4A3F33] dark:text-[#D9B98A] shrink-0">
+            <div className="flex items-center gap-1.5 text-xs sm:text-sm text-[#5B6B82] dark:text-[#A9BCD4] shrink-0">
               <Clock size={14} className="text-gitm-clay dark:text-gitm-gold" />
               <span className="font-semibold">{course.hours}h</span>
             </div>
@@ -63,14 +63,14 @@ const CourseCard = ({ course, lang }) => {
           {/* Instructor + Rating */}
           <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-2 mb-4">
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className={`w-9 h-9 shrink-0 rounded-full bg-gradient-to-br ${course.avatarGradient} flex items-center justify-center text-[#FFF8EC] font-bold text-xs shadow ring-2 ring-[#FFFDF7] dark:ring-gitm-mutedLight`}>
+              <div className={`w-9 h-9 shrink-0 rounded-full bg-gradient-to-br ${course.avatarGradient} flex items-center justify-center text-[#FFF8EC] font-bold text-xs shadow ring-2 ring-[#FFFFFF] dark:ring-gitm-mutedLight`}>
                 {course.initials}
               </div>
               <div className="min-w-0">
-                <p className="text-xs text-[#4A3F33] dark:text-[#D9B98A] font-medium">
+                <p className="text-xs text-[#5B6B82] dark:text-[#A9BCD4] font-medium">
                   {lang === 'ar' ? 'المدرب' : 'Instructor'}
                 </p>
-                <p className="text-xs sm:text-sm font-semibold text-gitm-cardDark dark:text-[#F6EFE3] truncate">
+                <p className="text-xs sm:text-sm font-semibold text-gitm-cardDark dark:text-[#FFF8EC] truncate">
                   {course.instructor?.[lang] || course.instructor?.en || course.instructor || 'Unknown'}
                 </p>
               </div>
@@ -83,12 +83,12 @@ const CourseCard = ({ course, lang }) => {
           {/* Progress Section */}
           <div>
             <div className="flex items-center justify-between mb-2">
-              <span className="text-xs font-semibold text-[#4A3F33] dark:text-[#D9B98A]">
+              <span className="text-xs font-semibold text-[#5B6B82] dark:text-[#A9BCD4]">
                 {lang === 'ar' ? 'التقدم' : 'Progress'}
               </span>
               <div className="flex items-center gap-1.5">
                 {isCompleted && <Award size={14} className="text-gitm-clay" />}
-                <span className={`text-xs font-bold ${isCompleted ? 'text-gitm-clay dark:text-[#2E6B4F]' : isNew ? 'text-[#4A3F33] dark:text-[#D9B98A]' : 'text-gitm-goldDeep dark:text-gitm-gold'}`}>
+                <span className={`text-xs font-bold ${isCompleted ? 'text-gitm-clay dark:text-[#1D6FE0]' : isNew ? 'text-[#5B6B82] dark:text-[#A9BCD4]' : 'text-gitm-goldDeep dark:text-gitm-gold'}`}>
                   {isCompleted
                     ? (lang === 'ar' ? '✓ مكتمل' : '✓ Completed')
                     : isNew
@@ -97,11 +97,11 @@ const CourseCard = ({ course, lang }) => {
                 </span>
               </div>
             </div>
-            <div className="w-full bg-[#EFE6D2] dark:bg-gitm-mutedLight/60 rounded-full h-2 overflow-hidden">
+            <div className="w-full bg-[#EEF4FB] dark:bg-gitm-mutedLight/60 rounded-full h-2 overflow-hidden">
               <div
                 className={`h-full rounded-full transition-all duration-700 ${
                   isCompleted
-                    ? 'bg-gradient-to-r from-[#2E6B4F] to-gitm-clay'
+                    ? 'bg-gradient-to-r from-[#1D6FE0] to-gitm-clay'
                     : 'bg-gradient-to-r from-gitm-clay to-gitm-gold'
                 }`}
                 style={{ width: `${course.progress}%` }}
@@ -128,7 +128,7 @@ const AcademySlider = () => {
   };
 
   return (
-    <section className="py-4 md:py-16 bg-transparent md:bg-[#F6EFE3]/50 md:dark:bg-[#221B14]/30 overflow-hidden">
+    <section className="py-4 md:py-16 bg-transparent md:bg-[#FFFFFF]/50 md:dark:bg-[#12263F]/30 overflow-hidden">
       <div className="container mx-auto px-0 md:px-4">
         {/* Header */}
       {/* Slider controls only - the section title is rendered once by Home (SectionHeader, 03). */}
@@ -136,7 +136,7 @@ const AcademySlider = () => {
             <button
               type="button"
               onClick={() => scroll('left')}
-              className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-[#FFFDF7] dark:bg-gitm-cardDark border border-gitm-sandDeep dark:border-gitm-mutedLight hover:bg-[#F6EFE3] dark:hover:bg-gitm-clayDeep/30 text-gitm-mutedLight dark:text-gitm-sandDeep hover:text-gitm-clay dark:hover:text-gitm-gold transition-all duration-300 shadow-sm hover:shadow-md"
+              className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-[#FFFFFF] dark:bg-gitm-cardDark border border-gitm-sandDeep dark:border-gitm-mutedLight hover:bg-[#FFFFFF] dark:hover:bg-gitm-clayDeep/30 text-gitm-mutedLight dark:text-gitm-sandDeep hover:text-gitm-clay dark:hover:text-gitm-gold transition-all duration-300 shadow-sm hover:shadow-md"
               aria-label="Scroll left"
             >
               <ChevronLeft size={20} />
@@ -144,7 +144,7 @@ const AcademySlider = () => {
             <button
               type="button"
               onClick={() => scroll('right')}
-              className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-[#FFFDF7] dark:bg-gitm-cardDark border border-gitm-sandDeep dark:border-gitm-mutedLight hover:bg-[#F6EFE3] dark:hover:bg-gitm-clayDeep/30 text-gitm-mutedLight dark:text-gitm-sandDeep hover:text-gitm-clay dark:hover:text-gitm-gold transition-all duration-300 shadow-sm hover:shadow-md"
+              className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-[#FFFFFF] dark:bg-gitm-cardDark border border-gitm-sandDeep dark:border-gitm-mutedLight hover:bg-[#FFFFFF] dark:hover:bg-gitm-clayDeep/30 text-gitm-mutedLight dark:text-gitm-sandDeep hover:text-gitm-clay dark:hover:text-gitm-gold transition-all duration-300 shadow-sm hover:shadow-md"
               aria-label="Scroll right"
             >
               <ChevronRight size={20} />
@@ -166,7 +166,7 @@ const AcademySlider = () => {
                 key={course.id}
                 course={{
                   ...course,
-                  avatarGradient: course.avatarGradient || 'from-[#B4552D] to-gitm-clay',
+                  avatarGradient: course.avatarGradient || 'from-[#0F2A4A] to-gitm-clay',
                   initials: course.initials || instructorName.substring(0, 2).toUpperCase(),
                   progress: course.progress || 0,
                   rating: course.rating || 4.5,
@@ -177,7 +177,7 @@ const AcademySlider = () => {
             );
           })}
           {(!courses || courses.length === 0) && (
-            <div className="w-full text-center py-6 text-sm text-[#4A3F33] dark:text-[#D9B98A]">
+            <div className="w-full text-center py-6 text-sm text-[#5B6B82] dark:text-[#A9BCD4]">
               {lang === 'ar' ? 'لا توجد دورات حالياً.' : 'No courses available.'}
             </div>
           )}

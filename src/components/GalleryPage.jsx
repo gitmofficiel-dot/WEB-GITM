@@ -110,7 +110,7 @@ export default function GalleryPage() {
             animate={{ opacity: 1, y: 0 }}
             className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-gitm-goldSoft dark:bg-gitm-gold/15 border border-gitm-gold/40 dark:border-gitm-gold/30 mb-4 md:mb-6"
           >
-            <Camera className="w-4 h-4 md:w-5 md:h-5 text-[#8F3E1E] dark:text-[#C99B2F]" />
+            <Camera className="w-4 h-4 md:w-5 md:h-5 text-[#8F3E1E] dark:text-[#9C7A1E]" />
             <span className="font-sans font-bold text-xs sm:text-sm text-gitm-clay dark:text-gitm-gold tracking-wide">
               {lang === 'ar' ? 'معرض الصور' : lang === 'fr' ? 'Notre Galerie' : 'Our Gallery'}
             </span>
@@ -119,7 +119,7 @@ export default function GalleryPage() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="text-2xl sm:text-3xl md:text-6xl font-bold mb-3 md:mb-6 font-sans tracking-tight text-[#17110C] dark:text-[#FFF8EC] leading-tight"
+            className="text-2xl sm:text-3xl md:text-6xl font-bold mb-3 md:mb-6 font-sans tracking-tight text-[#0B1B30] dark:text-[#FFF8EC] leading-tight"
           >
             {lang === 'ar' ? 'التقاط الابتكار' : lang === 'fr' ? "Capturer l'Innovation" : 'Capturing Innovation'}
           </motion.h1>
@@ -127,7 +127,7 @@ export default function GalleryPage() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.2 }}
-            className="text-[#3A2F22] dark:text-[#D9B98A] max-w-2xl md:mx-auto text-sm sm:text-base md:text-lg leading-relaxed"
+            className="text-[#23405F] dark:text-[#A9BCD4] max-w-2xl md:mx-auto text-sm sm:text-base md:text-lg leading-relaxed"
           >
             {lang === 'ar'
               ? 'استكشف اللحظات من فعالياتنا ومشاريعنا الابتكارية عبر المغرب.'
@@ -152,7 +152,7 @@ export default function GalleryPage() {
               className={`min-h-[44px] px-4 md:px-5 py-2 rounded-full text-xs sm:text-sm font-bold border whitespace-nowrap transition-all duration-300 ${
                 filter === f.id
                   ? 'bg-gitm-clay text-[#FFF8EC] border-gitm-clay shadow-sm'
-                  : 'bg-[#FFFDF7] dark:bg-[#17110C] text-[#3A2F22] dark:text-[#E7DCC6] border-[#E7DCC6] dark:border-[#3A2F22] hover:border-gitm-clay hover:text-[#8F3E1E] dark:hover:text-[#C9A86A]'
+                  : 'bg-[#FFFFFF] dark:bg-[#0B1B30] text-[#23405F] dark:text-[#E2E8F0] border-[#E2E8F0] dark:border-[#23405F] hover:border-gitm-clay hover:text-[#8F3E1E] dark:hover:text-[#C99B2F]'
               }`}
             >
               {f.label[lang] || f.label.en}
@@ -166,7 +166,7 @@ export default function GalleryPage() {
             {[1, 2, 3, 4, 5, 6].map((n) => (
               <div
                 key={n}
-                className="aspect-square md:aspect-[4/3] rounded-xl md:rounded-2xl overflow-hidden bg-gitm-sand dark:bg-gitm-cardDark animate-pulse border border-[#E7DCC6]/70 dark:border-[#3A2F22]/70"
+                className="aspect-square md:aspect-[4/3] rounded-xl md:rounded-2xl overflow-hidden bg-gitm-sand dark:bg-gitm-cardDark animate-pulse border border-[#E2E8F0]/70 dark:border-[#23405F]/70"
               />
             ))}
           </div>
@@ -174,10 +174,10 @@ export default function GalleryPage() {
           <motion.div
             initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="bg-[#FFFDF7] dark:bg-[#17110C] max-w-2xl mx-auto p-8 md:p-12 text-center rounded-2xl border border-[#E7DCC6] dark:border-[#2B2118] shadow-sm"
+            className="bg-[#FFFFFF] dark:bg-[#0B1B30] max-w-2xl mx-auto p-8 md:p-12 text-center rounded-2xl border border-[#E2E8F0] dark:border-[#23405F] shadow-sm"
           >
-            <Camera className="w-12 h-12 md:w-16 md:h-16 text-[#A08B6D] mx-auto mb-4 opacity-70" />
-            <h3 className="text-lg md:text-2xl font-sans font-bold tracking-tight text-[#17110C] dark:text-[#FFF8EC]">
+            <Camera className="w-12 h-12 md:w-16 md:h-16 text-[#7C8DA6] mx-auto mb-4 opacity-70" />
+            <h3 className="text-lg md:text-2xl font-sans font-bold tracking-tight text-[#0B1B30] dark:text-[#FFF8EC]">
               {emptyMessage[lang] || emptyMessage.en}
             </h3>
           </motion.div>
@@ -193,33 +193,33 @@ export default function GalleryPage() {
                   exit={{ opacity: 0, scale: 0.96 }}
                   transition={{ duration: 0.3 }}
                   key={item.id}
-                  className="group relative aspect-square md:aspect-[4/3] w-full rounded-xl md:rounded-2xl overflow-hidden bg-[#FFFDF7] dark:bg-[#17110C] border border-[#E7DCC6] dark:border-[#2B2118] cursor-pointer shadow-sm hover:shadow-xl transition-shadow text-start"
+                  className="group relative aspect-square md:aspect-[4/3] w-full rounded-xl md:rounded-2xl overflow-hidden bg-[#FFFFFF] dark:bg-[#0B1B30] border border-[#E2E8F0] dark:border-[#23405F] cursor-pointer shadow-sm hover:shadow-xl transition-shadow text-start"
                   onClick={() => setSelectedImg(item)}
                 >
                   <GalleryTileImage
                     src={item.imageUrl || item.url || item.image}
                     alt={getLocalized(item, 'title', lang)}
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#17110C]/85 via-[#17110C]/20 to-transparent opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-3 md:p-5">
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B1B30]/85 via-[#0B1B30]/20 to-transparent opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-3 md:p-5">
                     <h3 className="text-xs sm:text-sm md:text-lg font-bold text-[#FFF8EC] leading-snug line-clamp-2">
                       {getLocalized(item, 'title', lang)}
                     </h3>
-                    <div className="hidden md:flex items-center gap-4 text-xs text-[#E7DCC6] mt-1.5">
+                    <div className="hidden md:flex items-center gap-4 text-xs text-[#E2E8F0] mt-1.5">
                       {getLocalized(item, 'location', lang) && (
                         <span className="flex items-center gap-1">
-                          <MapPin className="w-3.5 h-3.5 text-[#C99B2F]" />
+                          <MapPin className="w-3.5 h-3.5 text-[#9C7A1E]" />
                           {getLocalized(item, 'location', lang)}
                         </span>
                       )}
                       {item.date && (
                         <span className="flex items-center gap-1">
-                          <Calendar className="w-3.5 h-3.5 text-[#C99B2F]" />
+                          <Calendar className="w-3.5 h-3.5 text-[#9C7A1E]" />
                           {item.date}
                         </span>
                       )}
                     </div>
-                    <div className="hidden md:flex absolute top-3 end-3 bg-[#17110C]/70 p-2 rounded-full backdrop-blur-md border border-[#FFFDF7]/20">
-                      <ZoomIn className="w-4 h-4 text-[#C9A86A]" />
+                    <div className="hidden md:flex absolute top-3 end-3 bg-[#0B1B30]/70 p-2 rounded-full backdrop-blur-md border border-[#FFFFFF]/20">
+                      <ZoomIn className="w-4 h-4 text-[#C99B2F]" />
                     </div>
                   </div>
                 </motion.button>
@@ -248,13 +248,13 @@ export default function GalleryPage() {
               exit={{ opacity: 0 }}
               role="dialog"
               aria-modal="true"
-              className="fixed inset-0 z-[999] flex items-center justify-center p-3 sm:p-6 bg-[#17110C]/90 backdrop-blur-md lightbox-overlay"
+              className="fixed inset-0 z-[999] flex items-center justify-center p-3 sm:p-6 bg-[#0B1B30]/90 backdrop-blur-md lightbox-overlay"
               onClick={() => setSelectedImg(null)}
             >
               <button
                 type="button"
                 aria-label={lang === 'ar' ? 'إغلاق المعاينة' : 'Close preview'}
-                className="fixed top-4 end-4 z-20 flex items-center justify-center w-11 h-11 bg-[#17110C]/90 hover:bg-[#8F3E1E] rounded-full text-[#FFF8EC] transition-colors border border-[#FFFDF7]/25 shadow-lg active:scale-95"
+                className="fixed top-4 end-4 z-20 flex items-center justify-center w-11 h-11 bg-[#0B1B30]/90 hover:bg-[#8F3E1E] rounded-full text-[#FFF8EC] transition-colors border border-[#FFFFFF]/25 shadow-lg active:scale-95"
                 onClick={(e) => { e.stopPropagation(); setSelectedImg(null); }}
               >
                 <X className="w-6 h-6" />
@@ -263,30 +263,30 @@ export default function GalleryPage() {
                 initial={{ scale: 0.94, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
                 exit={{ scale: 0.94, opacity: 0 }}
-                className="relative max-w-4xl w-full max-h-[90dvh] rounded-2xl overflow-hidden bg-[#17110C] border border-[#2B2118] shadow-2xl flex flex-col"
+                className="relative max-w-4xl w-full max-h-[90dvh] rounded-2xl overflow-hidden bg-[#0B1B30] border border-[#23405F] shadow-2xl flex flex-col"
                 onClick={(e) => e.stopPropagation()}
               >
-                <div className="flex-1 min-h-0 flex items-center justify-center bg-[#17110C] p-2">
+                <div className="flex-1 min-h-0 flex items-center justify-center bg-[#0B1B30] p-2">
                   <img
                     src={selectedImg.imageUrl || selectedImg.url || selectedImg.image}
                     alt={getLocalized(selectedImg, 'title', lang)}
                     className="max-w-full max-h-[68dvh] w-auto h-auto object-contain rounded-lg"
                   />
                 </div>
-                <div className="p-4 sm:p-6 bg-[#17110C] border-t border-[#2B2118] shrink-0">
+                <div className="p-4 sm:p-6 bg-[#0B1B30] border-t border-[#23405F] shrink-0">
                   <h3 className="text-base sm:text-xl md:text-2xl font-bold text-[#FFF8EC] mb-2 leading-snug break-words">
                     {getLocalized(selectedImg, 'title', lang)}
                   </h3>
-                  <div className="flex flex-wrap items-center gap-3 sm:gap-6 text-xs sm:text-sm text-[#D9B98A]">
+                  <div className="flex flex-wrap items-center gap-3 sm:gap-6 text-xs sm:text-sm text-[#A9BCD4]">
                     {getLocalized(selectedImg, 'location', lang) && (
                       <span className="flex items-center gap-1.5">
-                        <MapPin className="w-4 h-4 text-[#C99B2F] shrink-0" />
+                        <MapPin className="w-4 h-4 text-[#9C7A1E] shrink-0" />
                         {getLocalized(selectedImg, 'location', lang)}
                       </span>
                     )}
                     {selectedImg.date && (
                       <span className="flex items-center gap-1.5">
-                        <Calendar className="w-4 h-4 text-[#C99B2F] shrink-0" />
+                        <Calendar className="w-4 h-4 text-[#9C7A1E] shrink-0" />
                         {selectedImg.date}
                       </span>
                     )}

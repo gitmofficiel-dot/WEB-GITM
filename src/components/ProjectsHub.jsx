@@ -233,7 +233,7 @@ const ProjectsHub = () => {
               : 'Ideas & Projects Gallery'}
         </h1>
         <div className="w-20 md:w-24 h-1.5 bg-gradient-to-r from-gitm-red to-gitm-blue md:mx-auto mb-4 md:mb-6 rounded-full" />
-        <p className="text-[#3A2F22] dark:text-[#D9B98A] text-sm sm:text-base md:text-lg leading-relaxed">
+        <p className="text-[#23405F] dark:text-[#A9BCD4] text-sm sm:text-base md:text-lg leading-relaxed">
           {lang === 'ar'
             ? 'نشارك الأفكار المبتكرة والحلول الهندسية التي نطورها، إيماناً منا بأن الابتكار يبدأ بفكرة تلهم الجميع.'
             : lang === 'fr'
@@ -268,7 +268,7 @@ const ProjectsHub = () => {
               className={`min-h-[44px] px-4 md:px-5 py-2 rounded-full text-xs sm:text-sm font-bold border transition-all whitespace-nowrap ${
                 selectedCategory === cat
                   ? 'bg-[#B4552D] text-[#FFF8EC] border-gitm-blue shadow-md shadow-gitm-blue/20'
-                  : 'bg-[#FFFDF7] dark:bg-gitm-cardDark text-[#3A2F22] dark:text-[#E7DCC6] border-[#E7DCC6] dark:border-gitm-borderDark hover:border-gitm-blue hover:text-gitm-blue'
+                  : 'bg-[#FFFFFF] dark:bg-gitm-cardDark text-[#23405F] dark:text-[#E2E8F0] border-[#E2E8F0] dark:border-gitm-borderDark hover:border-gitm-blue hover:text-gitm-blue'
               }`}
             >
               {cat === 'all' ? (lang === 'ar' ? 'الكل' : lang === 'fr' ? 'Tous' : 'All') : projectCategory(cat,lang)}
@@ -281,7 +281,7 @@ const ProjectsHub = () => {
       {loading ? (
         <div className="gitm-card-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
           {[1, 2, 3, 4].map((n) => (
-            <div key={n} className="rounded-2xl md:rounded-3xl overflow-hidden bg-[#FFFDF7] dark:bg-gitm-cardDark border border-[#E7DCC6] dark:border-gitm-borderDark shadow-sm animate-pulse">
+            <div key={n} className="rounded-2xl md:rounded-3xl overflow-hidden bg-[#FFFFFF] dark:bg-gitm-cardDark border border-[#E2E8F0] dark:border-gitm-borderDark shadow-sm animate-pulse">
               <div className="aspect-video w-full bg-gitm-sand dark:bg-gitm-cardDark" />
               <div className="p-4 space-y-3">
                 <div className="h-5 w-20 bg-gitm-sand dark:bg-gitm-cardDark rounded-full" />
@@ -293,8 +293,8 @@ const ProjectsHub = () => {
           ))}
         </div>
       ) : currentProjects.length === 0 ? (
-        <div className="text-center py-14 px-4 rounded-2xl bg-[#F6EFE3] dark:bg-gitm-cardDark border border-[#E7DCC6] dark:border-gitm-borderDark">
-          <AlertCircle className="w-12 h-12 text-[#A08B6D] mx-auto mb-4 opacity-70" />
+        <div className="text-center py-14 px-4 rounded-2xl bg-[#FFFFFF] dark:bg-gitm-cardDark border border-[#E2E8F0] dark:border-gitm-borderDark">
+          <AlertCircle className="w-12 h-12 text-[#7C8DA6] mx-auto mb-4 opacity-70" />
           <h3 className="text-lg md:text-2xl font-bold text-gitm-textLight dark:text-[#FFF8EC] mb-1">
             {lang === 'ar' ? 'لا توجد مشاريع مطابقة.' : lang === 'fr' ? 'Aucun projet trouvé.' : 'No projects found.'}
           </h3>
@@ -316,7 +316,7 @@ const ProjectsHub = () => {
                     transition={{ duration: 0.3 }}
                     key={proj.id}
                     onClick={() => navigate(`/project-details/${proj.id}`, { state: { from: `${location.pathname}${location.search}` } })}
-                    className="group rounded-2xl md:rounded-3xl overflow-hidden cursor-pointer bg-[#FFFDF7] dark:bg-gitm-cardDark border border-[#E7DCC6] dark:border-gitm-borderDark shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col"
+                    className="group rounded-2xl md:rounded-3xl overflow-hidden cursor-pointer bg-[#FFFFFF] dark:bg-gitm-cardDark border border-[#E2E8F0] dark:border-gitm-borderDark shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col"
                   >
                     {/* 16:9 Cover Image with Unified Fallback & Skeleton */}
                     <ProjectCardImage
@@ -333,12 +333,12 @@ const ProjectsHub = () => {
                         </span>
                       </div>
 
-                      <h3 className="text-base sm:text-lg font-bold text-[#17110C] dark:text-[#FFF8EC] mb-2 leading-snug line-clamp-2 break-words group-hover:text-gitm-blue dark:group-hover:text-[#C99B2F] transition-colors">
+                      <h3 className="text-base sm:text-lg font-bold text-[#0B1B30] dark:text-[#FFF8EC] mb-2 leading-snug line-clamp-2 break-words group-hover:text-gitm-blue dark:group-hover:text-[#9C7A1E] transition-colors">
                         {title}
                       </h3>
 
                       {desc && (
-                        <p className="text-[#4A3F33] dark:text-[#D9B98A] text-sm line-clamp-2 leading-relaxed mb-4">
+                        <p className="text-[#5B6B82] dark:text-[#A9BCD4] text-sm line-clamp-2 leading-relaxed mb-4">
                           {desc}
                         </p>
                       )}
@@ -351,7 +351,7 @@ const ProjectsHub = () => {
                           e.stopPropagation();
                           navigate(`/project-details/${proj.id}`, { state: { from: `${location.pathname}${location.search}` } });
                         }}
-                        className="w-full min-h-[44px] px-4 py-2.5 rounded-xl bg-[#EFE6D2] dark:bg-[#221B14] group-hover:bg-[#B4552D] text-[#17110C] dark:text-[#FFF8EC] group-hover:text-[#FFF8EC] text-sm font-bold flex items-center justify-center gap-2 transition-colors"
+                        className="w-full min-h-[44px] px-4 py-2.5 rounded-xl bg-[#EEF4FB] dark:bg-[#12263F] group-hover:bg-[#B4552D] text-[#0B1B30] dark:text-[#FFF8EC] group-hover:text-[#FFF8EC] text-sm font-bold flex items-center justify-center gap-2 transition-colors"
                       >
                         <span>
                           {lang === 'ar' ? 'عرض التفاصيل' : lang === 'fr' ? 'Voir les détails' : 'View Details'}

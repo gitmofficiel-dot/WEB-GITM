@@ -97,7 +97,7 @@ html[dir="rtl"] .max-w-7xl {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: theme('colors.gitm.red');
+  background: theme('colors.gitm.blue');
   border-radius: 4px;
 }
 
@@ -296,36 +296,36 @@ body.mobile-drawer-open {
    Tokens live in tailwind.config.js (colors gitm-*).
    ============================================================ */
 :root {
-  --gitm-sand: #F6EFE3;
+  --gitm-sand: #FFFFFF;
   --gitm-clay: #B4552D;
   --gitm-gold: #C99B2F;
-  --gitm-palm: #1E4D3B;
-  --gitm-ink: #2B2118;
+  --gitm-palm: #0F2A4A;
+  --gitm-ink: #17233B;
 }
-::selection { background: #F6EBCE; color: #2B2118; }
-:focus-visible { outline: 2px solid #C99B2F; outline-offset: 2px; }
+::selection { background: #F6EBCE; color: #17233B; }
+:focus-visible { outline: 2px solid #1D6FE0; outline-offset: 2px; }
 @layer components {
   .btn-gitm { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; border-radius: 3px; padding: 0.8rem 1.6rem; font-weight: 700; font-size: 0.95rem; line-height: 1.2; transition: background-color .2s ease, color .2s ease, border-color .2s ease, transform .2s ease, box-shadow .2s ease; cursor: pointer; text-decoration: none; }
   .btn-gitm:active { transform: translateY(1px); }
-  .btn-gitm-primary { background: #B4552D; color: #FFF8EC; box-shadow: 0 10px 24px -10px rgba(180, 85, 45, .55); }
+  .btn-gitm-primary { background: #B4552D; color: #FFF8EC; box-shadow: 0 10px 24px -10px rgba(29, 111, 224, .55); }
   .btn-gitm-primary:hover { background: #8F3E1E; }
-  .btn-gitm-gold { background: #C99B2F; color: #2B2118; }
+  .btn-gitm-gold { background: #C99B2F; color: #17233B; }
   .btn-gitm-gold:hover { background: #9C7A1E; color: #FFF8EC; }
-  .btn-gitm-outline { border: 1.5px solid #2B2118; color: #2B2118; background: transparent; }
-  .btn-gitm-outline:hover { background: #2B2118; color: #F6EFE3; }
-  .btn-gitm-ghost-light { border: 1.5px solid rgba(246, 239, 227, .65); color: #F6EFE3; background: transparent; }
-  .btn-gitm-ghost-light:hover { background: #F6EFE3; color: #2B2118; }
+  .btn-gitm-outline { border: 1.5px solid #17233B; color: #17233B; background: transparent; }
+  .btn-gitm-outline:hover { background: #0F2A4A; color: #FFF8EC; }
+  .btn-gitm-ghost-light { border: 1.5px solid rgba(246, 239, 227, .65); color: #FFF8EC; background: transparent; }
+  .btn-gitm-ghost-light:hover { background: #FFFFFF; color: #17233B; }
   .btn-gitm-sm { padding: 0.55rem 1.1rem; font-size: 0.875rem; }
-  .gitm-card { background: #FFFDF7; border: 1px solid #E7DCC6; border-radius: 6px; box-shadow: 0 10px 30px -12px rgba(43, 33, 24, .18); overflow: hidden; }
-  .dark .gitm-card { background: #221B14; border-color: #3A2F22; }
+  .gitm-card { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 6px; box-shadow: 0 10px 30px -12px rgba(15, 42, 74, .18); overflow: hidden; }
+  .dark .gitm-card { background: #12263F; border-color: #23405F; }
   .gitm-diamond { display: inline-flex; align-items: center; justify-content: center; width: 3.25rem; height: 3.25rem; transform: rotate(45deg); border-radius: 6px; flex: none; }
   .gitm-diamond > * { transform: rotate(-45deg); }
   .gitm-diamond-clay { background: #B4552D; color: #FFF8EC; }
-  .gitm-diamond-gold { background: #C99B2F; color: #2B2118; }
-  .gitm-diamond-palm { background: #1E4D3B; color: #F6EFE3; }
-  .gitm-diamond-ink { background: #2B2118; color: #F6EFE3; }
-  .link-gitm { display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 700; color: #B4552D; text-decoration: none; border-bottom: 1.5px solid transparent; transition: border-color .2s ease, color .2s ease; }
-  .link-gitm:hover { color: #8F3E1E; border-bottom-color: #B4552D; }
+  .gitm-diamond-gold { background: #C99B2F; color: #17233B; }
+  .gitm-diamond-palm { background: #0F2A4A; color: #FFF8EC; }
+  .gitm-diamond-ink { background: #0F2A4A; color: #FFF8EC; }
+  .link-gitm { display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 700; color: #1D6FE0; text-decoration: none; border-bottom: 1.5px solid transparent; transition: border-color .2s ease, color .2s ease; }
+  .link-gitm:hover { color: #0F2A4A; border-bottom-color: #C99B2F; }
   .zellige-band { height: 26px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cg fill='none' stroke='%23C99B2F' stroke-width='1.1'%3E%3Crect x='7' y='7' width='12' height='12'/%3E%3Crect x='7' y='7' width='12' height='12' transform='rotate(45 13 13)'/%3E%3C/g%3E%3C/svg%3E"); background-repeat: repeat-x; background-position: center; background-size: 26px 26px; }
   .zellige-band-clay { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cg fill='none' stroke='%23B4552D' stroke-width='1.1'%3E%3Crect x='7' y='7' width='12' height='12'/%3E%3Crect x='7' y='7' width='12' height='12' transform='rotate(45 13 13)'/%3E%3C/g%3E%3C/svg%3E"); }
 }
@@ -339,8 +339,8 @@ body.mobile-drawer-open {
 .gitm-card-grid > * { height: 100%; display: flex; flex-direction: column; }
 .gitm-card-grid > * > * { height: 100%; }
 /* GITM palette: consistent native controls, focus and selection in both modes */
-input[type='radio'], input[type='checkbox'], input[type='range'] { accent-color: #B4552D; }
-.dark input[type='radio'], .dark input[type='checkbox'], .dark input[type='range'] { accent-color: #D97B4A; }
-:focus-visible { outline: 2px solid #C99B2F; outline-offset: 2px; }
-.dark :focus-visible { outline-color: #E3C26A; }
-::selection { background: #B4552D; color: #FFF8EC; }
+input[type='radio'], input[type='checkbox'], input[type='range'] { accent-color: #1D6FE0; }
+.dark input[type='radio'], .dark input[type='checkbox'], .dark input[type='range'] { accent-color: #19B8D6; }
+:focus-visible { outline: 2px solid #1D6FE0; outline-offset: 2px; }
+.dark :focus-visible { outline-color: #19B8D6; }
+::selection { background: #0F2A4A; color: #FFF8EC; }

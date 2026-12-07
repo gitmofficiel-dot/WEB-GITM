@@ -108,11 +108,11 @@ export default function CodeSimulator({ lang = 'en' }) {
   };
 
   return (
-    <div className="flex flex-col h-[600px] bg-[#17110C] rounded-2xl overflow-hidden border border-[#E7DCC6]/ dark:border-[#3A2F22]/ shadow-2xl">
+    <div className="flex flex-col h-[600px] bg-[#0B1B30] rounded-2xl overflow-hidden border border-[#E2E8F0]/ dark:border-[#23405F]/ shadow-2xl">
       {/* Toolbar */}
-      <div className="flex items-center justify-between px-4 py-3 bg-[#17110C] border-b border-[#E7DCC6] dark:border-[#3A2F22]">
+      <div className="flex items-center justify-between px-4 py-3 bg-[#0B1B30] border-b border-[#E2E8F0] dark:border-[#23405F]">
         <div className="flex items-center gap-3">
-          <Code2 className="text-[#C99B2F]" size={20} />
+          <Code2 className="text-[#9C7A1E]" size={20} />
           <h3 className="font-sans font-bold tracking-tight font-bold text-[#FFF8EC] text-sm">
             {lang === 'ar' ? 'محاكي البرمجة (HackerRank Engine)' : 'Code Simulator (HackerRank Engine)'}
           </h3>
@@ -121,7 +121,7 @@ export default function CodeSimulator({ lang = 'en' }) {
           <select 
             value={language}
             onChange={(e) => handleLanguageChange(e.target.value)}
-            className="bg-[#3A2F22] text-[#FFF8EC] text-xs font-mono px-3 py-1.5 rounded-lg border border-[#4A3F33] focus:outline-none focus:border-[#B4552D]"
+            className="bg-[#23405F] text-[#FFF8EC] text-xs font-mono px-3 py-1.5 rounded-lg border border-[#5B6B82] focus:outline-none focus:border-[#1D6FE0]"
           >
             <option value="javascript">JavaScript (Node.js)</option>
             <option value="python">Python 3.10</option>
@@ -130,7 +130,7 @@ export default function CodeSimulator({ lang = 'en' }) {
 
           <button 
             onClick={() => setCode(defaultCode[language])}
-            className="text-[#4A3F33] dark:text-[#A08B6D] hover:text-[#FFF8EC] transition-colors"
+            className="text-[#5B6B82] dark:text-[#7C8DA6] hover:text-[#FFF8EC] transition-colors"
             title={lang === 'ar' ? 'إعادة التعيين' : 'Reset Code'}
           >
             <RotateCcw size={16} />
@@ -141,8 +141,8 @@ export default function CodeSimulator({ lang = 'en' }) {
             disabled={isRunning}
             className={`flex items-center gap-2 px-4 py-1.5 rounded-lg text-sm font-bold transition-all ${
               isRunning 
-                ? 'bg-[#4A3F33] text-[#4A3F33] dark:text-[#D9B98A] cursor-not-allowed'
-                : 'bg-gradient-to-r from-[#1E4D3B] to-[#B4552D] text-[#FFF8EC] hover:shadow-lg hover:shadow-[#1E4D3B]/20'
+                ? 'bg-[#5B6B82] text-[#5B6B82] dark:text-[#A9BCD4] cursor-not-allowed'
+                : 'bg-gradient-to-r from-[#0F2A4A] to-[#1D6FE0] text-[#FFF8EC] hover:shadow-lg hover:shadow-[#0F2A4A]/20'
             }`}
           >
             {isRunning ? (
@@ -181,21 +181,21 @@ export default function CodeSimulator({ lang = 'en' }) {
         </div>
 
         {/* Terminal/Output Area */}
-        <div className="w-full h-1/3 md:h-auto md:w-1/3 bg-[#120D09] md:border-l border-t md:border-t-0 border-[#E7DCC6]/ dark:border-[#3A2F22]/ flex flex-col">
-          <div className="px-4 py-2 bg-[#17110C] border-b border-[#E7DCC6]/ dark:border-[#3A2F22]/ flex justify-between items-center">
-            <span className="text-xs font-bold text-[#4A3F33] dark:text-[#A08B6D] flex items-center gap-2">
+        <div className="w-full h-1/3 md:h-auto md:w-1/3 bg-[#081426] md:border-l border-t md:border-t-0 border-[#E2E8F0]/ dark:border-[#23405F]/ flex flex-col">
+          <div className="px-4 py-2 bg-[#0B1B30] border-b border-[#E2E8F0]/ dark:border-[#23405F]/ flex justify-between items-center">
+            <span className="text-xs font-bold text-[#5B6B82] dark:text-[#7C8DA6] flex items-center gap-2">
               <Terminal size={14} /> {lang === 'ar' ? 'المخرجات (Console)' : 'Output Console'}
             </span>
-            {status === 'success' && <CheckCircle size={14} className="text-[#1E4D3B]" />}
-            {status === 'error' && <XCircle size={14} className="text-[#B4552D]" />}
+            {status === 'success' && <CheckCircle size={14} className="text-[#0F2A4A]" />}
+            {status === 'error' && <XCircle size={14} className="text-[#1D6FE0]" />}
           </div>
           <div className="p-4 flex-1 overflow-y-auto">
             {output ? (
-              <pre className={`font-mono text-sm whitespace-pre-wrap ${status === 'error' ? 'text-[#C99B2F]' : 'text-[#4A3F33] dark:text-[#D9B98A]'}`}>
+              <pre className={`font-mono text-sm whitespace-pre-wrap ${status === 'error' ? 'text-[#9C7A1E]' : 'text-[#5B6B82] dark:text-[#A9BCD4]'}`}>
                 {output}
               </pre>
             ) : (
-              <div className="h-full flex flex-col items-center justify-center text-[#4A3F33] opacity-50">
+              <div className="h-full flex flex-col items-center justify-center text-[#5B6B82] opacity-50">
                 <Terminal size={48} className="mb-2" />
                 <p className="text-sm font-semibold">
                   {lang === 'ar' ? 'اضغط تشغيل لرؤية المخرجات' : 'Run code to see output'}
@@ -205,21 +205,21 @@ export default function CodeSimulator({ lang = 'en' }) {
           </div>
           {/* Mock Validation Panel */}
           {status === 'success' && (
-            <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="m-4 p-3 bg-[#1E4D3B]/10 border border-[#1E4D3B]/30 rounded-xl">
-              <h4 className="text-[#2E6B4F] font-bold text-sm mb-1 flex items-center gap-2">
+            <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="m-4 p-3 bg-[#0F2A4A]/10 border border-[#0F2A4A]/30 rounded-xl">
+              <h4 className="text-[#1D6FE0] font-bold text-sm mb-1 flex items-center gap-2">
                 <CheckCircle size={14} /> {lang === 'ar' ? 'اجتزت جميع الاختبارات!' : 'All test cases passed!'}
               </h4>
-              <p className="text-[#1E4D3B]/80 text-xs">
+              <p className="text-[#0F2A4A]/80 text-xs">
                 {lang === 'ar' ? 'تم إضافة 100 نقطة لرصيدك.' : '+100 XP added to your profile.'}
               </p>
             </motion.div>
           )}
           {status === 'error' && (
-            <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="m-4 p-3 bg-[#B4552D]/10 border border-[#B4552D]/30 rounded-xl">
-              <h4 className="text-[#C99B2F] font-bold text-sm mb-1 flex items-center gap-2">
+            <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="m-4 p-3 bg-[#B4552D]/10 border border-[#1D6FE0]/30 rounded-xl">
+              <h4 className="text-[#9C7A1E] font-bold text-sm mb-1 flex items-center gap-2">
                 <AlertTriangle size={14} /> {lang === 'ar' ? 'فشل الاختبار' : 'Test failed'}
               </h4>
-              <p className="text-[#B4552D]/80 text-xs">
+              <p className="text-[#1D6FE0]/80 text-xs">
                 {lang === 'ar' ? 'راجع السطر المذكور أعلاه وأعد المحاولة.' : 'Check the error message and try again.'}
               </p>
             </motion.div>

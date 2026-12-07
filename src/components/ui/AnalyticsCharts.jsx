@@ -1,7 +1,7 @@
 import React from 'react';
 
 // A simple, dependency-free bar chart component using CSS
-export const SimpleBarChart = ({ data, height = 200, color = 'from-[#B4552D] to-[#1E4D3B]' }) => {
+export const SimpleBarChart = ({ data, height = 200, color = 'from-[#0F2A4A] to-[#0F2A4A]' }) => {
   if (!data || data.length === 0) return null;
   
   const maxValue = Math.max(...data.map(d => d.value), 1); // Avoid division by zero
@@ -14,7 +14,7 @@ export const SimpleBarChart = ({ data, height = 200, color = 'from-[#B4552D] to-
           return (
             <div key={idx} className="flex-1 flex flex-col items-center justify-end group h-full relative">
               {/* Tooltip */}
-              <div className="absolute -top-8 bg-[#17110C]/80 text-[#FFF8EC] text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity z-10 whitespace-nowrap pointer-events-none">
+              <div className="absolute -top-8 bg-[#0B1B30]/80 text-[#FFF8EC] text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity z-10 whitespace-nowrap pointer-events-none">
                 {item.label}: {item.value}
               </div>
               
@@ -25,7 +25,7 @@ export const SimpleBarChart = ({ data, height = 200, color = 'from-[#B4552D] to-
               ></div>
               
               {/* Label */}
-              <span className="absolute -bottom-6 text-xs text-[#A08B6D] rotate-[-45deg] origin-top-left md:rotate-0 md:origin-center truncate w-full text-center">
+              <span className="absolute -bottom-6 text-xs text-[#7C8DA6] rotate-[-45deg] origin-top-left md:rotate-0 md:origin-center truncate w-full text-center">
                 {item.label}
               </span>
             </div>
@@ -37,7 +37,7 @@ export const SimpleBarChart = ({ data, height = 200, color = 'from-[#B4552D] to-
 };
 
 // A simple progress ring component using SVG
-export const ProgressRing = ({ radius = 40, stroke = 8, progress = 0, color = 'text-[#B4552D]' }) => {
+export const ProgressRing = ({ radius = 40, stroke = 8, progress = 0, color = 'text-[#1D6FE0]' }) => {
   const normalizedRadius = radius - stroke * 2;
   const circumference = normalizedRadius * 2 * Math.PI;
   const strokeDashoffset = circumference - (progress / 100) * circumference;

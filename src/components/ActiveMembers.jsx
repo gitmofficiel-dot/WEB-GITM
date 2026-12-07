@@ -31,19 +31,19 @@ const ActiveMembers = () => {
   }
 
   return (
-    <section className="py-16 bg-[#F6EFE3] dark:bg-[#17110C]">
+    <section className="py-16 bg-[#FFFFFF] dark:bg-[#0B1B30]">
       <div className="container mx-auto px-4 max-w-7xl">
         <div className="flex justify-between items-end mb-10">
           <div>
-            <h2 className="text-3xl md:text-4xl font-bold font-sans font-bold tracking-tight text-[#17110C] dark:text-[#FFF8EC] mb-2 flex items-center gap-3">
-              <Award className="text-[#B4552D]" size={32} />
+            <h2 className="text-3xl md:text-4xl font-bold font-sans font-bold tracking-tight text-[#0B1B30] dark:text-[#FFF8EC] mb-2 flex items-center gap-3">
+              <Award className="text-[#1D6FE0]" size={32} />
               {txt(lang, 'Most Active Members', 'الأعضاء الأكثر نشاطاً', 'Membres les plus actifs', '最活跃成员')}
             </h2>
-            <div className="w-20 h-1 bg-gradient-to-r from-[#C99B2F] to-[#B4552D] rounded-full"></div>
+            <div className="w-20 h-1 bg-gradient-to-r from-[#C99B2F] to-[#1D6FE0] rounded-full"></div>
           </div>
           <button 
             onClick={() => navigate('/about-us')}
-            className="group px-6 py-2 rounded-full border border-[#B4552D]/30 text-[#8F3E1E] dark:text-[#C99B2F] hover:bg-[#F6EFE3] dark:hover:bg-[#C99B2F]/10 transition-all font-semibold text-sm flex items-center gap-2"
+            className="group px-6 py-2 rounded-full border border-[#1D6FE0]/30 text-[#8F3E1E] dark:text-[#9C7A1E] hover:bg-[#FFFFFF] dark:hover:bg-[#C99B2F]/10 transition-all font-semibold text-sm flex items-center gap-2"
           >
             {txt(lang, 'View All Members', 'عرض كل الأعضاء', 'Voir tous les membres', '查看所有成员')}
           </button>
@@ -61,15 +61,15 @@ const ActiveMembers = () => {
                 setSelectedProfileId(member.id);
                 navigate(`/profile/${member.id}`);
               }}
-              className="glass-card card-3d p-6 rounded-2xl bg-[#F6EFE3]/50 dark:bg-[#221B14]/50 backdrop-blur-md border border-[#C9A86A] dark:border-[#3A2F22] hover-lift text-center group cursor-pointer"
+              className="glass-card card-3d p-6 rounded-2xl bg-[#FFFFFF]/50 dark:bg-[#12263F]/50 backdrop-blur-md border border-[#C99B2F] dark:border-[#23405F] hover-lift text-center group cursor-pointer"
             >
               <div className="relative w-24 h-24 mx-auto mb-4">
-                <div className="absolute inset-0 bg-gradient-to-br from-[#C99B2F] to-[#B4552D] rounded-full blur opacity-40 group-hover:opacity-60 transition-opacity"></div>
+                <div className="absolute inset-0 bg-gradient-to-br from-[#C99B2F] to-[#1D6FE0] rounded-full blur opacity-40 group-hover:opacity-60 transition-opacity"></div>
                 {member.photoURL ? (
-                  <img src={member.photoURL} alt={member.name} className="relative w-full h-full rounded-full object-cover border-2 border-[#FFFDF7] dark:border-[#3A2F22]" />
+                  <img src={member.photoURL} alt={member.name} className="relative w-full h-full rounded-full object-cover border-2 border-[#FFFFFF] dark:border-[#23405F]" />
                 ) : (
-                  <div className="relative w-full h-full rounded-full bg-gradient-to-br from-[#E7DCC6] to-[#D9B98A] dark:from-[#3A2F22] dark:to-[#2B2118] flex items-center justify-center border-2 border-[#FFFDF7] dark:border-[#3A2F22] shadow-inner">
-                    <span className="text-3xl font-bold text-[#6B5D4F] dark:text-[#D9B98A]">
+                  <div className="relative w-full h-full rounded-full bg-gradient-to-br from-[#E2E8F0] to-[#A9BCD4] dark:from-[#23405F] dark:to-[#0B1B30] flex items-center justify-center border-2 border-[#FFFFFF] dark:border-[#23405F] shadow-inner">
+                    <span className="text-3xl font-bold text-[#5B6B82] dark:text-[#A9BCD4]">
                       {member.avatar || member.name?.charAt(0) || <User />}
                     </span>
                   </div>
@@ -77,16 +77,16 @@ const ActiveMembers = () => {
                 
                 {/* Badge Count Badge */}
                 {member.badges && member.badges.length > 0 && (
-                  <div className="absolute -bottom-2 -right-2 bg-[#B4552D] text-[#FFF8EC] w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm shadow-lg border-2 border-[#FFFDF7] dark:border-[#2B2118]">
+                  <div className="absolute -bottom-2 -right-2 bg-[#B4552D] text-[#FFF8EC] w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm shadow-lg border-2 border-[#FFFFFF] dark:border-[#23405F]">
                     <Star size={12} className="mr-0.5" /> {member.badges.length}
                   </div>
                 )}
               </div>
               
-              <h3 className="text-lg font-bold text-[#17110C] dark:text-[#FFF8EC] mb-1 group-hover:text-[#B4552D] transition-colors">
+              <h3 className="text-lg font-bold text-[#0B1B30] dark:text-[#FFF8EC] mb-1 group-hover:text-[#1D6FE0] transition-colors">
                 {member.name}
               </h3>
-              <p className="text-sm text-[#6B5D4F] dark:text-[#A08B6D] font-medium mb-3">
+              <p className="text-sm text-[#5B6B82] dark:text-[#7C8DA6] font-medium mb-3">
                 {member.role || 'Member'}
               </p>
               
@@ -97,7 +97,7 @@ const ActiveMembers = () => {
                   </span>
                 ))}
                 {member.badges && member.badges.length > 3 && (
-                  <span className="text-[10px] px-2 py-0.5 rounded-full font-bold bg-[#E4D5B0] text-[#4A3F33] dark:bg-[#3A2F22] dark:text-[#D9B98A]">
+                  <span className="text-[10px] px-2 py-0.5 rounded-full font-bold bg-[#D9E6F5] text-[#5B6B82] dark:bg-[#23405F] dark:text-[#A9BCD4]">
                     +{member.badges.length - 3}
                   </span>
                 )}

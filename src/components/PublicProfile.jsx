@@ -55,16 +55,16 @@ export default function PublicProfile() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center p-6 bg-[#F6EFE3] dark:bg-[#17110C]">
-        <Loader2 className="animate-spin text-[#B4552D]" size={40} />
+      <div className="min-h-screen flex items-center justify-center p-6 bg-[#FFFFFF] dark:bg-[#0B1B30]">
+        <Loader2 className="animate-spin text-[#1D6FE0]" size={40} />
       </div>
     );
   }
 
   if (!firebaseMember) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center p-6 text-center bg-[#F6EFE3] dark:bg-[#17110C]">
-        <h2 className="text-2xl font-bold text-[#B4552D] mb-4">{lang === 'ar' ? 'الملف الشخصي غير موجود' : 'Profile not found'}</h2>
+      <div className="min-h-screen flex flex-col items-center justify-center p-6 text-center bg-[#FFFFFF] dark:bg-[#0B1B30]">
+        <h2 className="text-2xl font-bold text-[#1D6FE0] mb-4">{lang === 'ar' ? 'الملف الشخصي غير موجود' : 'Profile not found'}</h2>
         <button onClick={() => navigate(-1)} className="btn-primary px-6 py-2 rounded-full flex items-center gap-2">
           <ChevronLeft className={lang === 'ar' ? 'rotate-180' : ''} /> {lang === 'ar' ? 'العودة' : 'Go Back'}
         </button>
@@ -133,24 +133,24 @@ export default function PublicProfile() {
       <motion.div variants={containerVariants} initial="hidden" animate="show" className="max-w-5xl mx-auto space-y-8">
         
         {/* Back Button */}
-        <button onClick={() => navigate(-1)} className="mb-2 flex items-center text-[#6B5D4F] hover:text-[#8F3E1E] dark:hover:text-[#C99B2F] font-medium transition-colors w-fit">
+        <button onClick={() => navigate(-1)} className="mb-2 flex items-center text-[#5B6B82] hover:text-[#8F3E1E] dark:hover:text-[#9C7A1E] font-medium transition-colors w-fit">
           <ChevronLeft size={20} className={lang === 'ar' ? 'rotate-180' : ''} />
           {lang === 'ar' ? 'العودة' : 'Back'}
         </button>
 
         {/* Header Section */}
-        <motion.div variants={itemVariants} className="glass-card rounded-3xl p-8 relative overflow-hidden border-t-4 border-[#B4552D]">
+        <motion.div variants={itemVariants} className="glass-card rounded-3xl p-8 relative overflow-hidden border-t-4 border-[#1D6FE0]">
           <div className="flex flex-col md:flex-row gap-8 items-start md:items-center">
             
             <div className="relative">
-              <div className="w-32 h-32 rounded-3xl overflow-hidden bg-gradient-to-tr from-[#C99B2F] to-[#B4552D] p-1 shadow-2xl flex items-center justify-center bg-[#2B2118] text-[#FFF8EC] font-bold text-4xl">
+              <div className="w-32 h-32 rounded-3xl overflow-hidden bg-gradient-to-tr from-[#C99B2F] to-[#1D6FE0] p-1 shadow-2xl flex items-center justify-center bg-[#0F2A4A] text-[#FFF8EC] font-bold text-4xl">
                 {profile.avatar ? (
-                  <img src={profile.avatar} alt={profile.name} className="w-full h-full object-cover rounded-2xl bg-[#FFFDF7] dark:bg-[#17110C]" />
+                  <img src={profile.avatar} alt={profile.name} className="w-full h-full object-cover rounded-2xl bg-[#FFFFFF] dark:bg-[#0B1B30]" />
                 ) : (
                   profile.name.charAt(0)
                 )}
               </div>
-              <div className="absolute -bottom-3 -right-3 rtl:left-[-12px] rtl:right-auto bg-[#1E4D3B] text-[#FFF8EC] p-2 rounded-full border-4 border-[#FFFDF7] dark:border-[#17110C] shadow-lg">
+              <div className="absolute -bottom-3 -right-3 rtl:left-[-12px] rtl:right-auto bg-[#0F2A4A] text-[#FFF8EC] p-2 rounded-full border-4 border-[#FFFFFF] dark:border-[#0B1B30] shadow-lg">
                 <Award size={20} />
               </div>
             </div>
@@ -158,23 +158,23 @@ export default function PublicProfile() {
             <div className="flex-1">
               <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-4">
                 <div>
-                  <h1 className="text-3xl md:text-4xl font-bold text-[#1E4D3B] dark:text-[#FFF8EC] mb-2">{profile.name}</h1>
-                  <h2 className="text-xl text-[#8F3E1E] dark:text-[#C99B2F] font-semibold mb-4">{profile.title}</h2>
+                  <h1 className="text-3xl md:text-4xl font-bold text-[#0F2A4A] dark:text-[#FFF8EC] mb-2">{profile.name}</h1>
+                  <h2 className="text-xl text-[#8F3E1E] dark:text-[#9C7A1E] font-semibold mb-4">{profile.title}</h2>
                   
-                  <div className="flex flex-wrap gap-4 text-sm text-[#6B5D4F] dark:text-[#A08B6D] mb-6">
+                  <div className="flex flex-wrap gap-4 text-sm text-[#5B6B82] dark:text-[#7C8DA6] mb-6">
                     <span className="flex items-center gap-1"><MapPin size={16}/> {profile.location}</span>
                     <span className="flex items-center gap-1"><Mail size={16}/> {profile.email}</span>
                   </div>
                 </div>
                 
                 <div className="flex flex-wrap gap-2 items-center">
-                  {profile.social.github && profile.social.github !== '#' && <a href={profile.social.github} target="_blank" rel="noreferrer" className="w-10 h-10 rounded-xl bg-[#EFE6D2] dark:bg-[#221B14] flex items-center justify-center text-[#4A3F33] dark:text-[#D9B98A] hover:bg-[#E7DCC6] dark:hover:bg-[#3A2F22] transition-colors"><Github size={20}/></a>}
-                  {profile.social.linkedin && profile.social.linkedin !== '#' && <a href={profile.social.linkedin} target="_blank" rel="noreferrer" className="w-10 h-10 rounded-xl bg-[#F6EFE3] dark:bg-[#1E4D3B]/30 flex items-center justify-center text-[#B4552D] dark:text-[#C99B2F] hover:bg-[#F3E6CF] dark:hover:bg-[#1E4D3B]/50 transition-colors"><Linkedin size={20}/></a>}
-                  {profile.social.twitter && profile.social.twitter !== '#' && <a href={profile.social.twitter} target="_blank" rel="noreferrer" className="w-10 h-10 rounded-xl bg-[#F6EFE3] dark:bg-[#221B14]/30 flex items-center justify-center text-[#8F3E1E] dark:text-[#C99B2F] hover:bg-[#EFE3CB] dark:hover:bg-[#2B2118]/50 transition-colors"><Twitter size={20}/></a>}
+                  {profile.social.github && profile.social.github !== '#' && <a href={profile.social.github} target="_blank" rel="noreferrer" className="w-10 h-10 rounded-xl bg-[#EEF4FB] dark:bg-[#12263F] flex items-center justify-center text-[#5B6B82] dark:text-[#A9BCD4] hover:bg-[#E2E8F0] dark:hover:bg-[#23405F] transition-colors"><Github size={20}/></a>}
+                  {profile.social.linkedin && profile.social.linkedin !== '#' && <a href={profile.social.linkedin} target="_blank" rel="noreferrer" className="w-10 h-10 rounded-xl bg-[#FFFFFF] dark:bg-[#0F2A4A]/30 flex items-center justify-center text-[#1D6FE0] dark:text-[#9C7A1E] hover:bg-[#EEF4FB] dark:hover:bg-[#0F2A4A]/50 transition-colors"><Linkedin size={20}/></a>}
+                  {profile.social.twitter && profile.social.twitter !== '#' && <a href={profile.social.twitter} target="_blank" rel="noreferrer" className="w-10 h-10 rounded-xl bg-[#FFFFFF] dark:bg-[#12263F]/30 flex items-center justify-center text-[#8F3E1E] dark:text-[#9C7A1E] hover:bg-[#EEF4FB] dark:hover:bg-[#0F2A4A]/50 transition-colors"><Twitter size={20}/></a>}
                   
                   <button 
                     onClick={handleShare}
-                    className="flex items-center gap-2 px-4 py-2 ml-auto rtl:ml-0 rtl:mr-auto bg-[#B4552D] hover:bg-[#8F3E1E] text-[#FFF8EC] rounded-xl text-sm font-bold transition-all shadow-md hover:shadow-[#B4552D]/30"
+                    className="flex items-center gap-2 px-4 py-2 ml-auto rtl:ml-0 rtl:mr-auto bg-[#B4552D] hover:bg-[#8F3E1E] text-[#FFF8EC] rounded-xl text-sm font-bold transition-all shadow-md hover:shadow-[#1D6FE0]/30"
                   >
                     {copied ? <Check size={18} /> : <Share2 size={18} />}
                     {copied ? (lang === 'ar' ? 'تم النسخ!' : 'Copied!') : (lang === 'ar' ? 'مشاركة الملف' : 'Share Profile')}
@@ -194,24 +194,24 @@ export default function PublicProfile() {
         {/* Stats Row */}
         <motion.div variants={itemVariants} className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div className="glass-card rounded-2xl p-6 flex items-center gap-4">
-            <div className="w-12 h-12 rounded-full bg-[#F3E6CF] dark:bg-[#1E4D3B]/30 flex items-center justify-center text-[#B4552D] dark:text-[#C99B2F]"><Code size={24}/></div>
+            <div className="w-12 h-12 rounded-full bg-[#EEF4FB] dark:bg-[#0F2A4A]/30 flex items-center justify-center text-[#1D6FE0] dark:text-[#9C7A1E]"><Code size={24}/></div>
             <div>
-              <p className="text-3xl font-bold text-[#1E4D3B] dark:text-[#FFF8EC]">{profile.stats.projects}</p>
-              <p className="text-sm font-semibold text-[#6B5D4F] uppercase">{lang === 'ar' ? 'مشاريع مكتملة' : 'Projects Done'}</p>
+              <p className="text-3xl font-bold text-[#0F2A4A] dark:text-[#FFF8EC]">{profile.stats.projects}</p>
+              <p className="text-sm font-semibold text-[#5B6B82] uppercase">{lang === 'ar' ? 'مشاريع مكتملة' : 'Projects Done'}</p>
             </div>
           </div>
           <div className="glass-card rounded-2xl p-6 flex items-center gap-4">
-            <div className="w-12 h-12 rounded-full bg-[#EDE3C8] dark:bg-[#221B14]/30 flex items-center justify-center text-[#173B2C] dark:text-[#2E6B4F]"><Award size={24}/></div>
+            <div className="w-12 h-12 rounded-full bg-[#EAF2FB] dark:bg-[#12263F]/30 flex items-center justify-center text-[#0B1B30] dark:text-[#1D6FE0]"><Award size={24}/></div>
             <div>
-              <p className="text-3xl font-bold text-[#1E4D3B] dark:text-[#FFF8EC]">{profile.stats.certifications}</p>
-              <p className="text-sm font-semibold text-[#6B5D4F] uppercase">{lang === 'ar' ? 'شهادات معتمدة' : 'Certifications'}</p>
+              <p className="text-3xl font-bold text-[#0F2A4A] dark:text-[#FFF8EC]">{profile.stats.certifications}</p>
+              <p className="text-sm font-semibold text-[#5B6B82] uppercase">{lang === 'ar' ? 'شهادات معتمدة' : 'Certifications'}</p>
             </div>
           </div>
           <div className="glass-card rounded-2xl p-6 flex items-center gap-4">
-            <div className="w-12 h-12 rounded-full bg-[#F3E6CF] dark:bg-[#1E4D3B]/30 flex items-center justify-center text-[#B4552D] dark:text-[#C99B2F]"><Heart size={24}/></div>
+            <div className="w-12 h-12 rounded-full bg-[#EEF4FB] dark:bg-[#0F2A4A]/30 flex items-center justify-center text-[#1D6FE0] dark:text-[#9C7A1E]"><Heart size={24}/></div>
             <div>
-              <p className="text-3xl font-bold text-[#1E4D3B] dark:text-[#FFF8EC]">{profile.stats.innovationHours || 120}</p>
-              <p className="text-sm font-semibold text-[#6B5D4F] uppercase">{lang === 'ar' ? 'ساعات الابتكار' : 'Innovation Hours'}</p>
+              <p className="text-3xl font-bold text-[#0F2A4A] dark:text-[#FFF8EC]">{profile.stats.innovationHours || 120}</p>
+              <p className="text-sm font-semibold text-[#5B6B82] uppercase">{lang === 'ar' ? 'ساعات الابتكار' : 'Innovation Hours'}</p>
             </div>
           </div>
         </motion.div>
@@ -221,34 +221,34 @@ export default function PublicProfile() {
           {/* Main Column */}
           <div className="lg:col-span-2 space-y-8">
             <motion.div variants={itemVariants} className="glass-card rounded-3xl p-8">
-              <h3 className="text-xl font-bold text-[#1E4D3B] dark:text-[#FFF8EC] mb-4 flex items-center gap-2"><BookOpen className="text-[#B4552D]"/> {lang === 'ar' ? 'نبذة تعريفية' : 'About Me'}</h3>
-              <p className="text-[#4A3F33] dark:text-[#D9B98A] leading-relaxed">{profile.bio}</p>
+              <h3 className="text-xl font-bold text-[#0F2A4A] dark:text-[#FFF8EC] mb-4 flex items-center gap-2"><BookOpen className="text-[#1D6FE0]"/> {lang === 'ar' ? 'نبذة تعريفية' : 'About Me'}</h3>
+              <p className="text-[#5B6B82] dark:text-[#A9BCD4] leading-relaxed">{profile.bio}</p>
             </motion.div>
 
             <motion.div variants={itemVariants} className="glass-card rounded-3xl p-8">
-              <h3 className="text-xl font-bold text-[#1E4D3B] dark:text-[#FFF8EC] mb-6 flex items-center gap-2"><GraduationCap className="text-[#B4552D]"/> {lang === 'ar' ? 'المسار الأكاديمي' : 'Academic Path'}</h3>
-              <div className="relative border-l-2 border-[#B4552D] ml-4 rtl:ml-0 rtl:mr-4 rtl:border-r-2 rtl:border-l-0 pl-6 rtl:pl-0 rtl:pr-6 space-y-8">
+              <h3 className="text-xl font-bold text-[#0F2A4A] dark:text-[#FFF8EC] mb-6 flex items-center gap-2"><GraduationCap className="text-[#1D6FE0]"/> {lang === 'ar' ? 'المسار الأكاديمي' : 'Academic Path'}</h3>
+              <div className="relative border-l-2 border-[#1D6FE0] ml-4 rtl:ml-0 rtl:mr-4 rtl:border-r-2 rtl:border-l-0 pl-6 rtl:pl-0 rtl:pr-6 space-y-8">
                 {profile.academicPath.length > 0 ? profile.academicPath.map((path, idx) => (
                   <div key={idx} className="relative">
-                    <div className="absolute -left-8 rtl:-left-auto rtl:-right-8 top-1 w-4 h-4 rounded-full bg-[#B4552D] border-4 border-[#FFFDF7] dark:border-[#17110C]"></div>
-                    <h4 className="text-lg font-bold text-[#1E4D3B] dark:text-[#FFF8EC]">{path.title || path.degree}</h4>
-                    <p className="text-sm text-[#8F3E1E] dark:text-[#C99B2F] font-semibold mb-2">{path.institution || 'University'}</p>
-                    <p className="text-xs font-bold text-[#A08B6D] bg-[#EFE6D2] dark:bg-[#221B14] w-fit px-2 py-1 rounded-md">{path.year || `${path.startYear} - ${path.endYear || 'Present'}`}</p>
+                    <div className="absolute -left-8 rtl:-left-auto rtl:-right-8 top-1 w-4 h-4 rounded-full bg-[#B4552D] border-4 border-[#FFFFFF] dark:border-[#0B1B30]"></div>
+                    <h4 className="text-lg font-bold text-[#0F2A4A] dark:text-[#FFF8EC]">{path.title || path.degree}</h4>
+                    <p className="text-sm text-[#8F3E1E] dark:text-[#9C7A1E] font-semibold mb-2">{path.institution || 'University'}</p>
+                    <p className="text-xs font-bold text-[#7C8DA6] bg-[#EEF4FB] dark:bg-[#12263F] w-fit px-2 py-1 rounded-md">{path.year || `${path.startYear} - ${path.endYear || 'Present'}`}</p>
                   </div>
                 )) : (
-                  <p className="text-[#6B5D4F]">{lang === 'ar' ? 'لم يتم إضافة مسار أكاديمي بعد' : 'No academic paths added yet'}</p>
+                  <p className="text-[#5B6B82]">{lang === 'ar' ? 'لم يتم إضافة مسار أكاديمي بعد' : 'No academic paths added yet'}</p>
                 )}
               </div>
             </motion.div>
 
             <motion.div variants={itemVariants} className="glass-card rounded-3xl p-8">
-              <h3 className="text-xl font-bold text-[#1E4D3B] dark:text-[#FFF8EC] mb-6 flex items-center gap-2"><Briefcase className="text-[#B4552D]"/> {lang === 'ar' ? 'المشاريع البارزة' : 'Featured Projects'}</h3>
+              <h3 className="text-xl font-bold text-[#0F2A4A] dark:text-[#FFF8EC] mb-6 flex items-center gap-2"><Briefcase className="text-[#1D6FE0]"/> {lang === 'ar' ? 'المشاريع البارزة' : 'Featured Projects'}</h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {profile.projects.map((proj, idx) => (
-                  <div key={idx} className="border border-[#E7DCC6] dark:border-[#2B2118] rounded-2xl p-5 hover:bg-[#F6EFE3] dark:hover:bg-[#F6EFE3]/ dark:bg-[#221B14]/ transition-colors">
-                    <h4 className="font-bold text-[#1E4D3B] dark:text-[#FFF8EC] mb-1">{proj.name}</h4>
-                    <p className="text-sm text-[#6B5D4F] mb-3">{proj.role}</p>
-                    <span className="px-2 py-1 bg-[#F6EFE3] dark:bg-[#1E4D3B]/30 text-[#B4552D] dark:text-[#C99B2F] text-xs font-bold rounded-lg uppercase">{proj.type}</span>
+                  <div key={idx} className="border border-[#E2E8F0] dark:border-[#23405F] rounded-2xl p-5 hover:bg-[#FFFFFF] dark:hover:bg-[#FFFFFF]/ dark:bg-[#12263F]/ transition-colors">
+                    <h4 className="font-bold text-[#0F2A4A] dark:text-[#FFF8EC] mb-1">{proj.name}</h4>
+                    <p className="text-sm text-[#5B6B82] mb-3">{proj.role}</p>
+                    <span className="px-2 py-1 bg-[#FFFFFF] dark:bg-[#0F2A4A]/30 text-[#1D6FE0] dark:text-[#9C7A1E] text-xs font-bold rounded-lg uppercase">{proj.type}</span>
                   </div>
                 ))}
               </div>
@@ -258,10 +258,10 @@ export default function PublicProfile() {
           {/* Sidebar */}
           <div className="space-y-8">
             <motion.div variants={itemVariants} className="glass-card rounded-3xl p-6">
-              <h3 className="text-xl font-bold text-[#1E4D3B] dark:text-[#FFF8EC] mb-6 flex items-center gap-2"><Zap className="text-[#B4552D]"/> {lang === 'ar' ? 'المهارات التقنية' : 'Technical Skills'}</h3>
+              <h3 className="text-xl font-bold text-[#0F2A4A] dark:text-[#FFF8EC] mb-6 flex items-center gap-2"><Zap className="text-[#1D6FE0]"/> {lang === 'ar' ? 'المهارات التقنية' : 'Technical Skills'}</h3>
               <div className="flex flex-wrap gap-2">
                 {profile.skills.map((skill, idx) => (
-                  <span key={idx} className="px-3 py-1.5 bg-[#EFE6D2] dark:bg-[#221B14] text-[#3A2F22] dark:text-[#D9B98A] rounded-lg text-sm font-semibold border border-[#E7DCC6] dark:border-[#3A2F22]">
+                  <span key={idx} className="px-3 py-1.5 bg-[#EEF4FB] dark:bg-[#12263F] text-[#23405F] dark:text-[#A9BCD4] rounded-lg text-sm font-semibold border border-[#E2E8F0] dark:border-[#23405F]">
                     {skill}
                   </span>
                 ))}
@@ -269,10 +269,10 @@ export default function PublicProfile() {
             </motion.div>
 
             <motion.div variants={itemVariants} className="glass-card rounded-3xl p-6">
-              <h3 className="text-xl font-bold text-[#1E4D3B] dark:text-[#FFF8EC] mb-6 flex items-center gap-2"><Activity className="text-[#B4552D]"/> {lang === 'ar' ? 'الاهتمامات' : 'Interests'}</h3>
+              <h3 className="text-xl font-bold text-[#0F2A4A] dark:text-[#FFF8EC] mb-6 flex items-center gap-2"><Activity className="text-[#1D6FE0]"/> {lang === 'ar' ? 'الاهتمامات' : 'Interests'}</h3>
               <div className="flex flex-wrap gap-2">
                 {profile.interests.map((interest, idx) => (
-                  <span key={idx} className="px-3 py-1.5 bg-[#F6EFE3] dark:bg-[#1E4D3B]/20 text-[#B4552D] dark:text-[#C99B2F] rounded-lg text-sm font-semibold border border-[#F3E6CF] dark:border-[#1E4D3B]/50">
+                  <span key={idx} className="px-3 py-1.5 bg-[#FFFFFF] dark:bg-[#0F2A4A]/20 text-[#1D6FE0] dark:text-[#9C7A1E] rounded-lg text-sm font-semibold border border-[#EEF4FB] dark:border-[#0F2A4A]/50">
                     {interest}
                   </span>
                 ))}

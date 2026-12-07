@@ -71,46 +71,46 @@ const WeatherWidget = () => {
 
   const getWeatherIcon = (code, isOpenWeather = false) => {
     if (isOpenWeather) {
-      if (code >= 200 && code < 600) return <CloudRain className="text-[#C99B2F]" size={24} />;
-      if (code >= 600 && code < 700) return <Cloud className="text-[#E7DCC6]" size={24} />;
-      if (code >= 801 && code <= 804) return <Cloud className="text-[#A08B6D]" size={24} />;
-      return <Sun className="text-[#C99B2F]" size={24} />;
+      if (code >= 200 && code < 600) return <CloudRain className="text-[#9C7A1E]" size={24} />;
+      if (code >= 600 && code < 700) return <Cloud className="text-[#E2E8F0]" size={24} />;
+      if (code >= 801 && code <= 804) return <Cloud className="text-[#7C8DA6]" size={24} />;
+      return <Sun className="text-[#9C7A1E]" size={24} />;
     } else {
-      if (code <= 3) return <Sun className="text-[#C99B2F]" size={24} />;
-      if (code <= 48) return <Cloud className="text-[#A08B6D]" size={24} />;
-      return <CloudRain className="text-[#C99B2F]" size={24} />;
+      if (code <= 3) return <Sun className="text-[#9C7A1E]" size={24} />;
+      if (code <= 48) return <Cloud className="text-[#7C8DA6]" size={24} />;
+      return <CloudRain className="text-[#9C7A1E]" size={24} />;
     }
   };
 
   if (loading) return (
-    <div className="glass-card p-4 rounded-xl flex items-center justify-center h-24 bg-[#F6EFE3]/30 dark:bg-[#221B14]/30 backdrop-blur-md border border-[#FFFDF7]/20 dark:border-[#3A2F22]">
-      <Loader className="animate-spin text-[#1E4D3B]" />
+    <div className="glass-card p-4 rounded-xl flex items-center justify-center h-24 bg-[#FFFFFF]/30 dark:bg-[#12263F]/30 backdrop-blur-md border border-[#FFFFFF]/20 dark:border-[#23405F]">
+      <Loader className="animate-spin text-[#0F2A4A]" />
     </div>
   );
 
   if (error) return (
-    <div className="glass-card p-4 rounded-xl flex items-center justify-center h-24 bg-[#F3E6CF]/30 dark:bg-[#1E4D3B]/30 backdrop-blur-md border border-[#E7DCC6] dark:border-[#1E4D3B] text-[#B4552D] dark:text-[#C99B2F]">
+    <div className="glass-card p-4 rounded-xl flex items-center justify-center h-24 bg-[#EEF4FB]/30 dark:bg-[#0F2A4A]/30 backdrop-blur-md border border-[#E2E8F0] dark:border-[#0F2A4A] text-[#1D6FE0] dark:text-[#9C7A1E]">
       <AlertCircle className="mr-2" /> {lang === 'ar' ? 'خطأ في التحميل' : 'Error loading'}
     </div>
   );
 
   return (
-    <div className="glass-card p-4 rounded-xl bg-[#F6EFE3]/40 dark:bg-[#221B14]/40 backdrop-blur-md border border-[#FFFDF7]/20 dark:border-[#3A2F22]/50 shadow-lg hover-lift transition-transform">
-      <h4 className="text-xs font-semibold text-[#6B5D4F] dark:text-[#A08B6D] mb-2 tracking-wider truncate flex items-center justify-between">
+    <div className="glass-card p-4 rounded-xl bg-[#FFFFFF]/40 dark:bg-[#12263F]/40 backdrop-blur-md border border-[#FFFFFF]/20 dark:border-[#23405F]/50 shadow-lg hover-lift transition-transform">
+      <h4 className="text-xs font-semibold text-[#5B6B82] dark:text-[#7C8DA6] mb-2 tracking-wider truncate flex items-center justify-between">
         <span>{lang === 'ar' ? 'الطقس' : 'Weather'}</span>
-        <span className="text-[#173B2C] dark:text-[#C99B2F] truncate max-w-[100px]" title={cityName}>{cityName}</span>
+        <span className="text-[#0B1B30] dark:text-[#9C7A1E] truncate max-w-[100px]" title={cityName}>{cityName}</span>
       </h4>
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
           {getWeatherIcon(weather.weathercode, weather.isOpenWeather)}
           <div>
-            <div className="text-2xl font-bold font-sans font-bold tracking-tight text-[#2B2118] dark:text-[#FFF8EC]">
+            <div className="text-2xl font-bold font-sans font-bold tracking-tight text-[#17233B] dark:text-[#FFF8EC]">
               {weather.temperature_2m}°C
             </div>
           </div>
         </div>
-        <div className="flex items-center gap-1 text-sm text-[#4A3F33] dark:text-[#D9B98A]">
-          <Wind size={16} className="text-[#1E4D3B] dark:text-[#C99B2F]" />
+        <div className="flex items-center gap-1 text-sm text-[#5B6B82] dark:text-[#A9BCD4]">
+          <Wind size={16} className="text-[#0F2A4A] dark:text-[#9C7A1E]" />
           <span>{weather.windspeed_10m} km/h</span>
         </div>
       </div>

@@ -359,54 +359,54 @@ export default function SmartArticleEditor({ initialData, onCancel, onSave, stan
   // --- Render ---
   if (isPreviewMode) {
     return (
-      <div className="relative min-h-screen bg-[#F6EFE3] dark:bg-[#17110C] p-8 rounded-3xl overflow-hidden">
+      <div className="relative min-h-screen bg-[#FFFFFF] dark:bg-[#0B1B30] p-8 rounded-3xl overflow-hidden">
         {/* Glassmorphism Background Elements */}
         <div className="absolute top-0 right-0 w-96 h-96 bg-[#B4552D]/10 rounded-full blur-3xl -z-10"></div>
         <div className="absolute bottom-0 left-0 w-96 h-96 bg-[#B4552D]/10 rounded-full blur-3xl -z-10"></div>
         
         <button 
           onClick={() => setIsPreviewMode(false)}
-          className="mb-6 flex items-center gap-2 px-4 py-2 bg-[#FFFDF7] dark:bg-[#221B14] rounded-xl shadow-lg hover:bg-[#F6EFE3] border border-[#E7DCC6] dark:border-[#3A2F22] font-bold transition-colors text-[#2B2118] dark:text-[#FFF8EC]"
+          className="mb-6 flex items-center gap-2 px-4 py-2 bg-[#FFFFFF] dark:bg-[#12263F] rounded-xl shadow-lg hover:bg-[#FFFFFF] border border-[#E2E8F0] dark:border-[#23405F] font-bold transition-colors text-[#17233B] dark:text-[#FFF8EC]"
         >
           <ArrowLeft size={20} /> {lang === 'ar' ? 'العودة للمحرر' : 'Back to Editor'}
         </button>
 
         <div className="max-w-4xl mx-auto glass-card rounded-3xl p-8 shadow-2xl relative">
           <div className="flex justify-end mb-4">
-            <span className="px-3 py-1 bg-[#F3E6CF] text-[#8A3E20] dark:bg-[#1E4D3B]/30 dark:text-[#D9B98A] rounded-full text-xs font-bold">
+            <span className="px-3 py-1 bg-[#EEF4FB] text-[#8A3E20] dark:bg-[#0F2A4A]/30 dark:text-[#A9BCD4] rounded-full text-xs font-bold">
               {selectedCategory || (lang === 'ar' ? 'بدون تصنيف' : 'Uncategorized')}
             </span>
           </div>
-          <h1 className="text-4xl font-extrabold text-[#1E4D3B] dark:text-[#FFF8EC] mb-2 leading-tight">{titleAr || (lang === 'ar' ? 'عنوان المقال (عربي)...' : 'Article Title (AR)...')}</h1>
-          {titleEn && <h2 className="text-2xl font-bold text-[#6B5D4F] mb-6">{titleEn}</h2>}
+          <h1 className="text-4xl font-extrabold text-[#0F2A4A] dark:text-[#FFF8EC] mb-2 leading-tight">{titleAr || (lang === 'ar' ? 'عنوان المقال (عربي)...' : 'Article Title (AR)...')}</h1>
+          {titleEn && <h2 className="text-2xl font-bold text-[#5B6B82] mb-6">{titleEn}</h2>}
           {mainImage && <img src={mainImage} alt="Main Article" className="w-full h-64 object-cover rounded-2xl mb-8 shadow-md" />}
           
           <div 
-            className="prose dark:prose-invert max-w-none prose-img:rounded-2xl prose-img:shadow-xl prose-pre:bg-[#FFFDF7] dark:bg-[#17110C] prose-pre:rounded-xl"
+            className="prose dark:prose-invert max-w-none prose-img:rounded-2xl prose-img:shadow-xl prose-pre:bg-[#FFFFFF] dark:bg-[#0B1B30] prose-pre:rounded-xl"
             dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(content || '<p>محتوى المقال...</p>') }}
           />
 
           {(updates || additions) && (
-            <div className="mt-12 p-6 bg-[#EFE6D2] dark:bg-[#221B14]/50 rounded-2xl border border-[#E7DCC6] dark:border-[#3A2F22]">
+            <div className="mt-12 p-6 bg-[#EEF4FB] dark:bg-[#12263F]/50 rounded-2xl border border-[#E2E8F0] dark:border-[#23405F]">
               {updates && (
                 <div className="mb-6">
-                  <h3 className="text-lg font-bold text-[#B4552D] dark:text-[#C99B2F] mb-2 flex items-center gap-2"><Activity size={18}/> {lang === 'ar' ? 'تحديثات' : 'Updates'}</h3>
-                  <div className="text-[#3A2F22] dark:text-[#D9B98A] whitespace-pre-wrap">{updates}</div>
+                  <h3 className="text-lg font-bold text-[#1D6FE0] dark:text-[#9C7A1E] mb-2 flex items-center gap-2"><Activity size={18}/> {lang === 'ar' ? 'تحديثات' : 'Updates'}</h3>
+                  <div className="text-[#23405F] dark:text-[#A9BCD4] whitespace-pre-wrap">{updates}</div>
                 </div>
               )}
               {additions && (
                 <div>
-                  <h3 className="text-lg font-bold text-[#173B2C] dark:text-[#2E6B4F] mb-2 flex items-center gap-2"><Plus size={18}/> {lang === 'ar' ? 'إضافات' : 'Additions'}</h3>
-                  <div className="text-[#3A2F22] dark:text-[#D9B98A] whitespace-pre-wrap">{additions}</div>
+                  <h3 className="text-lg font-bold text-[#0B1B30] dark:text-[#1D6FE0] mb-2 flex items-center gap-2"><Plus size={18}/> {lang === 'ar' ? 'إضافات' : 'Additions'}</h3>
+                  <div className="text-[#23405F] dark:text-[#A9BCD4] whitespace-pre-wrap">{additions}</div>
                 </div>
               )}
             </div>
           )}
 
           {tags.length > 0 && (
-            <div className="mt-12 pt-6 border-t border-[#E7DCC6] dark:border-[#3A2F22] flex flex-wrap gap-2">
+            <div className="mt-12 pt-6 border-t border-[#E2E8F0] dark:border-[#23405F] flex flex-wrap gap-2">
               {tags.map(tag => (
-                <span key={tag} className="px-3 py-1 bg-[#EFE6D2] dark:bg-[#221B14] text-[#4A3F33] dark:text-[#D9B98A] rounded-lg text-sm font-semibold flex items-center gap-1">
+                <span key={tag} className="px-3 py-1 bg-[#EEF4FB] dark:bg-[#12263F] text-[#5B6B82] dark:text-[#A9BCD4] rounded-lg text-sm font-semibold flex items-center gap-1">
                   <Tag size={14}/> {tag}
                 </span>
               ))}
@@ -414,18 +414,18 @@ export default function SmartArticleEditor({ initialData, onCancel, onSave, stan
           )}
 
           {attachments.length > 0 && (
-            <div className="mt-8 pt-6 border-t border-[#E7DCC6] dark:border-[#3A2F22]">
-              <h3 className="text-lg font-bold text-[#1E4D3B] dark:text-[#FFF8EC] mb-4 flex items-center gap-2">
-                <FileText size={20} className="text-[#B4552D]" /> {lang === 'ar' ? 'المرفقات' : 'Attachments'}
+            <div className="mt-8 pt-6 border-t border-[#E2E8F0] dark:border-[#23405F]">
+              <h3 className="text-lg font-bold text-[#0F2A4A] dark:text-[#FFF8EC] mb-4 flex items-center gap-2">
+                <FileText size={20} className="text-[#1D6FE0]" /> {lang === 'ar' ? 'المرفقات' : 'Attachments'}
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {attachments.map((file, i) => (
-                  <div key={i} className="flex items-center justify-between p-4 bg-[#F6EFE3] dark:bg-[#221B14] rounded-xl border border-[#E7DCC6] dark:border-[#3A2F22]">
+                  <div key={i} className="flex items-center justify-between p-4 bg-[#FFFFFF] dark:bg-[#12263F] rounded-xl border border-[#E2E8F0] dark:border-[#23405F]">
                     <div className="flex items-center gap-3">
-                      <div className="p-2 bg-[#F3E6CF] dark:bg-[#1E4D3B]/30 text-[#B4552D] rounded-lg"><FileText size={20}/></div>
+                      <div className="p-2 bg-[#EEF4FB] dark:bg-[#0F2A4A]/30 text-[#1D6FE0] rounded-lg"><FileText size={20}/></div>
                       <div>
-                        <p className="font-bold text-sm text-[#1E4D3B] dark:text-[#FFF8EC] truncate max-w-[200px]">{file.name}</p>
-                        <p className="text-xs text-[#6B5D4F]">{file.size}</p>
+                        <p className="font-bold text-sm text-[#0F2A4A] dark:text-[#FFF8EC] truncate max-w-[200px]">{file.name}</p>
+                        <p className="text-xs text-[#5B6B82]">{file.size}</p>
                       </div>
                     </div>
                   </div>
@@ -439,33 +439,33 @@ export default function SmartArticleEditor({ initialData, onCancel, onSave, stan
   }
 
   if (isLoading) {
-    return <div className="min-h-screen flex items-center justify-center bg-[#F6EFE3] dark:bg-[#17110C]"><Activity className="animate-spin text-[#B4552D]" size={32}/></div>;
+    return <div className="min-h-screen flex items-center justify-center bg-[#FFFFFF] dark:bg-[#0B1B30]"><Activity className="animate-spin text-[#1D6FE0]" size={32}/></div>;
   }
 
   return (
-    <div className={`transition-all duration-500 ${isZenMode ? 'fixed inset-0 z-50 bg-[#F6EFE3] dark:bg-[#17110C] p-4 sm:p-8 overflow-y-auto' : 'w-full min-h-screen bg-[#F6EFE3] dark:bg-[#17110C] pb-12'}`}>
+    <div className={`transition-all duration-500 ${isZenMode ? 'fixed inset-0 z-50 bg-[#FFFFFF] dark:bg-[#0B1B30] p-4 sm:p-8 overflow-y-auto' : 'w-full min-h-screen bg-[#FFFFFF] dark:bg-[#0B1B30] pb-12'}`}>
       
       {/* Draft Modal */}
       {showDraftModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center px-4 bg-[#17110C]/50 backdrop-blur-sm">
-          <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="bg-[#FFFDF7] dark:bg-[#221B14] rounded-2xl p-6 shadow-2xl max-w-sm w-full">
-            <div className="w-12 h-12 bg-[#F3E6C8] dark:bg-[#221B14]/30 text-[#B4552D] rounded-full flex items-center justify-center mx-auto mb-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center px-4 bg-[#0B1B30]/50 backdrop-blur-sm">
+          <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="bg-[#FFFFFF] dark:bg-[#12263F] rounded-2xl p-6 shadow-2xl max-w-sm w-full">
+            <div className="w-12 h-12 bg-[#EEF4FB] dark:bg-[#12263F]/30 text-[#1D6FE0] rounded-full flex items-center justify-center mx-auto mb-4">
               <AlertCircle size={24} />
             </div>
-            <h3 className="text-xl font-bold text-center text-[#2B2118] dark:text-[#FFF8EC] mb-2">
+            <h3 className="text-xl font-bold text-center text-[#17233B] dark:text-[#FFF8EC] mb-2">
               {lang === 'ar' ? 'حفظ كمسودة؟' : 'Save as Draft?'}
             </h3>
-            <p className="text-center text-[#6B5D4F] dark:text-[#A08B6D] mb-6 text-sm">
+            <p className="text-center text-[#5B6B82] dark:text-[#7C8DA6] mb-6 text-sm">
               {lang === 'ar' ? 'لديك تغييرات غير محفوظة. هل تريد حفظها كمسودة قبل المغادرة؟' : 'You have unsaved changes. Do you want to save as draft before leaving?'}
             </p>
             <div className="flex flex-col gap-2">
               <button onClick={() => handleConfirmDraft(true)} className="w-full py-2.5 bg-[#B4552D] hover:bg-[#8A3E20] text-[#FFF8EC] rounded-xl font-bold transition-colors">
                 {lang === 'ar' ? 'حفظ كمسودة' : 'Save as Draft'}
               </button>
-              <button onClick={() => handleConfirmDraft(false)} className="w-full py-2.5 bg-[#EFE6D2] dark:bg-[#3A2F22] hover:bg-[#E7DCC6] dark:hover:bg-[#4A3F33] text-[#3A2F22] dark:text-[#FFF8EC] rounded-xl font-bold transition-colors">
+              <button onClick={() => handleConfirmDraft(false)} className="w-full py-2.5 bg-[#EEF4FB] dark:bg-[#23405F] hover:bg-[#E2E8F0] dark:hover:bg-[#5B6B82] text-[#23405F] dark:text-[#FFF8EC] rounded-xl font-bold transition-colors">
                 {lang === 'ar' ? 'الخروج بدون حفظ' : 'Discard & Leave'}
               </button>
-              <button onClick={() => setShowDraftModal(false)} className="w-full py-2.5 text-[#6B5D4F] hover:text-[#3A2F22] dark:hover:text-[#D9B98A] font-bold transition-colors">
+              <button onClick={() => setShowDraftModal(false)} className="w-full py-2.5 text-[#5B6B82] hover:text-[#23405F] dark:hover:text-[#A9BCD4] font-bold transition-colors">
                 {lang === 'ar' ? 'إلغاء' : 'Cancel'}
               </button>
             </div>
@@ -475,15 +475,15 @@ export default function SmartArticleEditor({ initialData, onCancel, onSave, stan
 
       {/* AI Generator Modal */}
       {showAiModal && (
-        <div className="fixed inset-0 z-[60] flex items-center justify-center px-4 bg-[#17110C]/50 backdrop-blur-sm">
-          <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="bg-[#FFFDF7] dark:bg-[#221B14] rounded-2xl p-6 shadow-2xl max-w-lg w-full">
+        <div className="fixed inset-0 z-[60] flex items-center justify-center px-4 bg-[#0B1B30]/50 backdrop-blur-sm">
+          <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="bg-[#FFFFFF] dark:bg-[#12263F] rounded-2xl p-6 shadow-2xl max-w-lg w-full">
             <div className="flex justify-between items-center mb-4">
-              <h3 className="text-xl font-bold flex items-center gap-2 text-[#B4552D] dark:text-[#C99B2F]">
+              <h3 className="text-xl font-bold flex items-center gap-2 text-[#1D6FE0] dark:text-[#9C7A1E]">
                 <Sparkles size={24} /> {lang === 'ar' ? 'توليد مقال بالذكاء الاصطناعي' : 'Generate Article with AI'}
               </h3>
-              <button onClick={() => setShowAiModal(false)} className="text-[#A08B6D] hover:text-[#4A3F33] dark:hover:text-[#E7DCC6]"><X size={20}/></button>
+              <button onClick={() => setShowAiModal(false)} className="text-[#7C8DA6] hover:text-[#5B6B82] dark:hover:text-[#E2E8F0]"><X size={20}/></button>
             </div>
-            <p className="text-sm text-[#6B5D4F] dark:text-[#A08B6D] mb-4">
+            <p className="text-sm text-[#5B6B82] dark:text-[#7C8DA6] mb-4">
               {lang === 'ar' ? 'استخدم قوة OpenRouter لكتابة مقال صحفي متكامل، أدخل الموضوع أو الفكرة الرئيسية أدناه:' : 'Use the power of OpenRouter to write a comprehensive article. Enter the topic below:'}
             </p>
             <textarea
@@ -491,13 +491,13 @@ export default function SmartArticleEditor({ initialData, onCancel, onSave, stan
               value={aiPrompt}
               onChange={(e) => setAiPrompt(e.target.value)}
               placeholder={lang === 'ar' ? 'مثال: اكتب مقالاً عن أهمية الذكاء الاصطناعي في التعليم الجامعي بالمغرب...' : 'Example: Write an article about the impact of AI in Moroccan education...'}
-              className="w-full p-3 rounded-xl border border-[#E7DCC6] dark:border-[#3A2F22] bg-[#F6EFE3] dark:bg-[#17110C] outline-none focus:border-[#B4552D] text-[#2B2118] dark:text-[#E7DCC6] resize-none mb-4"
+              className="w-full p-3 rounded-xl border border-[#E2E8F0] dark:border-[#23405F] bg-[#FFFFFF] dark:bg-[#0B1B30] outline-none focus:border-[#1D6FE0] text-[#17233B] dark:text-[#E2E8F0] resize-none mb-4"
               dir="auto"
             />
             <button 
               onClick={handleGenerateArticle}
               disabled={!aiPrompt || aiLoading === 'generate'}
-              className="w-full py-3 bg-gradient-to-r from-[#B4552D] to-[#B4552D] text-[#FFF8EC] rounded-xl font-bold flex items-center justify-center gap-2 transition-all hover:shadow-lg disabled:opacity-50"
+              className="w-full py-3 bg-gradient-to-r from-[#0F2A4A] to-[#1D6FE0] text-[#FFF8EC] rounded-xl font-bold flex items-center justify-center gap-2 transition-all hover:shadow-lg disabled:opacity-50"
             >
               {aiLoading === 'generate' ? <Activity size={18} className="animate-spin" /> : <Bot size={18} />}
               {aiLoading === 'generate' ? (lang === 'ar' ? 'جاري التوليد...' : 'Generating...') : (lang === 'ar' ? 'توليد المقال الآن' : 'Generate Article Now')}
@@ -510,28 +510,28 @@ export default function SmartArticleEditor({ initialData, onCancel, onSave, stan
       <div className={`flex flex-col sm:flex-row justify-between items-center gap-4 mb-6 ${isZenMode ? 'max-w-5xl mx-auto' : 'px-6 pt-6'}`}>
         <div className="flex items-center gap-4">
           {!isZenMode && (standalone || onCancel) && (
-             <button onClick={handleCancelClick} className="p-2 bg-[#E7DCC6] hover:bg-[#D9B98A] dark:bg-[#221B14] dark:hover:bg-[#3A2F22] rounded-xl transition-colors">
-               <ArrowLeft size={20} className="text-[#3A2F22] dark:text-[#D9B98A]"/>
+             <button onClick={handleCancelClick} className="p-2 bg-[#E2E8F0] hover:bg-[#A9BCD4] dark:bg-[#12263F] dark:hover:bg-[#23405F] rounded-xl transition-colors">
+               <ArrowLeft size={20} className="text-[#23405F] dark:text-[#A9BCD4]"/>
              </button>
           )}
-          <h2 className="text-2xl font-bold flex items-center gap-2 text-[#1E4D3B] dark:text-[#FFF8EC]">
-            <Edit3 className="text-[#B4552D]" size={28}/> 
+          <h2 className="text-2xl font-bold flex items-center gap-2 text-[#0F2A4A] dark:text-[#FFF8EC]">
+            <Edit3 className="text-[#1D6FE0]" size={28}/> 
             {lang === 'ar' ? 'المحرر الذكي' : 'Smart Editor'}
           </h2>
-          {saveStatus === 'saving' && <span className="text-xs font-bold text-[#6B5D4F] flex items-center gap-1"><Activity size={14} className="animate-spin"/> {lang === 'ar' ? 'جاري الحفظ...' : 'Saving...'}</span>}
-          {saveStatus === 'saved' && <span className="text-xs font-bold text-[#1E4D3B] flex items-center gap-1"><CheckCircle size={14}/> {lang === 'ar' ? 'تم حفظ المسودة' : 'Draft saved'}</span>}
+          {saveStatus === 'saving' && <span className="text-xs font-bold text-[#5B6B82] flex items-center gap-1"><Activity size={14} className="animate-spin"/> {lang === 'ar' ? 'جاري الحفظ...' : 'Saving...'}</span>}
+          {saveStatus === 'saved' && <span className="text-xs font-bold text-[#0F2A4A] flex items-center gap-1"><CheckCircle size={14}/> {lang === 'ar' ? 'تم حفظ المسودة' : 'Draft saved'}</span>}
         </div>
         
         <div className="flex items-center gap-3 w-full sm:w-auto">
           <button 
             onClick={() => setIsPreviewMode(true)}
-            className="flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2 bg-[#EFE6D2] hover:bg-[#E7DCC6] dark:bg-[#221B14] dark:hover:bg-[#3A2F22] text-[#3A2F22] dark:text-[#D9B98A] rounded-xl font-bold transition-colors"
+            className="flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2 bg-[#EEF4FB] hover:bg-[#E2E8F0] dark:bg-[#12263F] dark:hover:bg-[#23405F] text-[#23405F] dark:text-[#A9BCD4] rounded-xl font-bold transition-colors"
           >
             <Eye size={18}/> {lang === 'ar' ? 'معاينة حية' : 'Live Preview'}
           </button>
           <button 
             onClick={() => setIsZenMode(!isZenMode)}
-            className="p-2 bg-[#EFE6D2] hover:bg-[#E7DCC6] dark:bg-[#221B14] dark:hover:bg-[#3A2F22] text-[#3A2F22] dark:text-[#D9B98A] rounded-xl font-bold transition-colors"
+            className="p-2 bg-[#EEF4FB] hover:bg-[#E2E8F0] dark:bg-[#12263F] dark:hover:bg-[#23405F] text-[#23405F] dark:text-[#A9BCD4] rounded-xl font-bold transition-colors"
             title="Zen Mode"
           >
             {isZenMode ? <Minimize size={20}/> : <Maximize size={20}/>}
@@ -539,7 +539,7 @@ export default function SmartArticleEditor({ initialData, onCancel, onSave, stan
           <button 
             onClick={handlePublish}
             disabled={saveStatus === 'saving' || (!titleAr && !titleEn)}
-            className="flex-1 sm:flex-none flex items-center justify-center gap-2 px-6 py-2 bg-gradient-to-r from-[#B4552D] to-[#B4552D] text-[#FFF8EC] rounded-xl font-bold shadow-lg hover:shadow-[#B4552D]/30 hover:scale-105 transition-all disabled:opacity-50"
+            className="flex-1 sm:flex-none flex items-center justify-center gap-2 px-6 py-2 bg-gradient-to-r from-[#0F2A4A] to-[#1D6FE0] text-[#FFF8EC] rounded-xl font-bold shadow-lg hover:shadow-[#1D6FE0]/30 hover:scale-105 transition-all disabled:opacity-50"
           >
             <Save size={18}/> {lang === 'ar' ? 'نشر المقال' : 'Publish'}
           </button>
@@ -555,7 +555,7 @@ export default function SmartArticleEditor({ initialData, onCancel, onSave, stan
             placeholder={lang === 'ar' ? 'عنوان المقال (عربي)' : 'Article Title (AR)'}
             value={titleAr}
             onChange={(e) => setTitleAr(e.target.value)}
-            className="w-full text-3xl font-extrabold p-4 bg-transparent border-b-2 border-transparent hover:border-[#E7DCC6] dark:hover:border-[#2B2118] focus:border-[#B4552D] dark:focus:border-[#B4552D] outline-none text-[#1E4D3B] dark:text-[#FFF8EC] transition-colors"
+            className="w-full text-3xl font-extrabold p-4 bg-transparent border-b-2 border-transparent hover:border-[#E2E8F0] dark:hover:border-[#23405F] focus:border-[#1D6FE0] dark:focus:border-[#1D6FE0] outline-none text-[#0F2A4A] dark:text-[#FFF8EC] transition-colors"
             dir="auto"
           />
           <input 
@@ -563,68 +563,68 @@ export default function SmartArticleEditor({ initialData, onCancel, onSave, stan
             placeholder={lang === 'ar' ? 'عنوان المقال (إنجليزي) - Article Title' : 'Article Title (EN)'}
             value={titleEn}
             onChange={(e) => setTitleEn(e.target.value)}
-            className="w-full text-xl font-bold p-4 bg-transparent border-b-2 border-transparent hover:border-[#E7DCC6] dark:hover:border-[#2B2118] focus:border-[#B4552D] dark:focus:border-[#B4552D] outline-none text-[#1E4D3B] dark:text-[#FFF8EC] transition-colors opacity-80"
+            className="w-full text-xl font-bold p-4 bg-transparent border-b-2 border-transparent hover:border-[#E2E8F0] dark:hover:border-[#23405F] focus:border-[#1D6FE0] dark:focus:border-[#1D6FE0] outline-none text-[#0F2A4A] dark:text-[#FFF8EC] transition-colors opacity-80"
             dir="ltr"
           />
           
-          <div className="glass-card rounded-2xl overflow-hidden border border-[#E7DCC6] dark:border-[#3A2F22] shadow-xl bg-[#FFFDF7] dark:bg-[#17110C]">
+          <div className="glass-card rounded-2xl overflow-hidden border border-[#E2E8F0] dark:border-[#23405F] shadow-xl bg-[#FFFFFF] dark:bg-[#0B1B30]">
             <ReactQuill 
               theme="snow" 
               value={content} 
               onChange={setContent} 
               modules={modules}
               formats={formats}
-              className="h-[60vh] text-[#2B2118] dark:text-[#E7DCC6] font-cairo"
+              className="h-[60vh] text-[#17233B] dark:text-[#E2E8F0] font-cairo"
               placeholder={lang === 'ar' ? 'ابدأ في صياغة مقالك الإبداعي هنا...' : 'Start drafting your creative article here...'}
             />
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="glass-card rounded-2xl p-5 shadow-lg border-l-4 border-[#B4552D]">
-              <h3 className="font-bold text-[#1E4D3B] dark:text-[#FFF8EC] flex items-center gap-2 mb-3">
-                 <Activity size={18} className="text-[#B4552D]"/> {lang === 'ar' ? 'تحديثات للمقال (Updates)' : 'Article Updates'}
+            <div className="glass-card rounded-2xl p-5 shadow-lg border-l-4 border-[#1D6FE0]">
+              <h3 className="font-bold text-[#0F2A4A] dark:text-[#FFF8EC] flex items-center gap-2 mb-3">
+                 <Activity size={18} className="text-[#1D6FE0]"/> {lang === 'ar' ? 'تحديثات للمقال (Updates)' : 'Article Updates'}
               </h3>
               <textarea
                 value={updates}
                 onChange={e => setUpdates(e.target.value)}
                 placeholder={lang === 'ar' ? 'أضف تحديثات جديدة لهذا المقال بمرور الوقت...' : 'Add time-based updates for this article...'}
-                className="w-full p-3 rounded-xl border border-[#E7DCC6] dark:border-[#3A2F22] bg-[#F6EFE3] dark:bg-[#221B14] outline-none focus:border-[#B4552D] text-sm h-24 resize-none text-[#3A2F22] dark:text-[#D9B98A]"
+                className="w-full p-3 rounded-xl border border-[#E2E8F0] dark:border-[#23405F] bg-[#FFFFFF] dark:bg-[#12263F] outline-none focus:border-[#1D6FE0] text-sm h-24 resize-none text-[#23405F] dark:text-[#A9BCD4]"
                 dir="auto"
               />
             </div>
             
-            <div className="glass-card rounded-2xl p-5 shadow-lg border-l-4 border-[#1E4D3B]">
-              <h3 className="font-bold text-[#1E4D3B] dark:text-[#FFF8EC] flex items-center gap-2 mb-3">
-                 <Layers size={18} className="text-[#1E4D3B]"/> {lang === 'ar' ? 'إضافات وملاحظات (Additions)' : 'Additions & Highlights'}
+            <div className="glass-card rounded-2xl p-5 shadow-lg border-l-4 border-[#0F2A4A]">
+              <h3 className="font-bold text-[#0F2A4A] dark:text-[#FFF8EC] flex items-center gap-2 mb-3">
+                 <Layers size={18} className="text-[#0F2A4A]"/> {lang === 'ar' ? 'إضافات وملاحظات (Additions)' : 'Additions & Highlights'}
               </h3>
               <textarea
                 value={additions}
                 onChange={e => setAdditions(e.target.value)}
                 placeholder={lang === 'ar' ? 'أضف ملاحظات أو إضافات بارزة...' : 'Add extra highlights or notes...'}
-                className="w-full p-3 rounded-xl border border-[#E7DCC6] dark:border-[#3A2F22] bg-[#F6EFE3] dark:bg-[#221B14] outline-none focus:border-[#1E4D3B] text-sm h-24 resize-none text-[#3A2F22] dark:text-[#D9B98A]"
+                className="w-full p-3 rounded-xl border border-[#E2E8F0] dark:border-[#23405F] bg-[#FFFFFF] dark:bg-[#12263F] outline-none focus:border-[#0F2A4A] text-sm h-24 resize-none text-[#23405F] dark:text-[#A9BCD4]"
                 dir="auto"
               />
             </div>
           </div>
 
           <div className="glass-card rounded-2xl p-5 shadow-lg space-y-4">
-            <h3 className="font-bold text-[#1E4D3B] dark:text-[#FFF8EC] flex items-center gap-2">
-               <Globe size={18} className="text-[#B4552D]"/> {lang === 'ar' ? 'الوسائط المتعددة (روابط وتضمين)' : 'Media & Embeds'}
+            <h3 className="font-bold text-[#0F2A4A] dark:text-[#FFF8EC] flex items-center gap-2">
+               <Globe size={18} className="text-[#1D6FE0]"/> {lang === 'ar' ? 'الوسائط المتعددة (روابط وتضمين)' : 'Media & Embeds'}
             </h3>
             
             <div>
-              <label className="text-xs font-bold text-[#6B5D4F] mb-1 block">{lang === 'ar' ? 'صورة المقال (رابط)' : 'Main Image URL'}</label>
-              <input type="text" value={mainImage} onChange={(e) => setMainImage(e.target.value)} placeholder="https://..." className="w-full p-2.5 rounded-xl border border-[#E7DCC6] dark:border-[#3A2F22] bg-[#F6EFE3] dark:bg-[#221B14] outline-none focus:border-[#B4552D] text-sm" dir="ltr" />
+              <label className="text-xs font-bold text-[#5B6B82] mb-1 block">{lang === 'ar' ? 'صورة المقال (رابط)' : 'Main Image URL'}</label>
+              <input type="text" value={mainImage} onChange={(e) => setMainImage(e.target.value)} placeholder="https://..." className="w-full p-2.5 rounded-xl border border-[#E2E8F0] dark:border-[#23405F] bg-[#FFFFFF] dark:bg-[#12263F] outline-none focus:border-[#1D6FE0] text-sm" dir="ltr" />
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label className="text-xs font-bold text-[#6B5D4F] mb-1 block">{lang === 'ar' ? 'تضمين فيديو فيسبوك (رابط)' : 'Facebook Video URL'}</label>
-                <input type="text" value={fbVideo} onChange={(e) => setFbVideo(e.target.value)} placeholder="https://facebook.com/..." className="w-full p-2.5 rounded-xl border border-[#E7DCC6] dark:border-[#3A2F22] bg-[#F6EFE3] dark:bg-[#221B14] outline-none focus:border-[#B4552D] text-sm" dir="ltr" />
+                <label className="text-xs font-bold text-[#5B6B82] mb-1 block">{lang === 'ar' ? 'تضمين فيديو فيسبوك (رابط)' : 'Facebook Video URL'}</label>
+                <input type="text" value={fbVideo} onChange={(e) => setFbVideo(e.target.value)} placeholder="https://facebook.com/..." className="w-full p-2.5 rounded-xl border border-[#E2E8F0] dark:border-[#23405F] bg-[#FFFFFF] dark:bg-[#12263F] outline-none focus:border-[#1D6FE0] text-sm" dir="ltr" />
               </div>
               <div>
-                <label className="text-xs font-bold text-[#6B5D4F] mb-1 block">{lang === 'ar' ? 'تضمين فيديو يوتيوب (رابط)' : 'YouTube Video URL'}</label>
-                <input type="text" value={ytVideo} onChange={(e) => setYtVideo(e.target.value)} placeholder="https://youtube.com/watch?v=..." className="w-full p-2.5 rounded-xl border border-[#E7DCC6] dark:border-[#3A2F22] bg-[#F6EFE3] dark:bg-[#221B14] outline-none focus:border-[#B4552D] text-sm" dir="ltr" />
+                <label className="text-xs font-bold text-[#5B6B82] mb-1 block">{lang === 'ar' ? 'تضمين فيديو يوتيوب (رابط)' : 'YouTube Video URL'}</label>
+                <input type="text" value={ytVideo} onChange={(e) => setYtVideo(e.target.value)} placeholder="https://youtube.com/watch?v=..." className="w-full p-2.5 rounded-xl border border-[#E2E8F0] dark:border-[#23405F] bg-[#FFFFFF] dark:bg-[#12263F] outline-none focus:border-[#1D6FE0] text-sm" dir="ltr" />
               </div>
             </div>
           </div>
@@ -635,9 +635,9 @@ export default function SmartArticleEditor({ initialData, onCancel, onSave, stan
           <div className="w-full lg:w-80 space-y-6 shrink-0">
             
             {/* AI Assistant Panel */}
-            <div className="bg-gradient-to-br from-[#B4552D]/10 to-[#B4552D]/10 border border-[#B4552D]/20 rounded-2xl p-5 relative overflow-hidden">
+            <div className="bg-gradient-to-br from-[#0F2A4A]/10 to-[#1D6FE0]/10 border border-[#1D6FE0]/20 rounded-2xl p-5 relative overflow-hidden">
               <div className="absolute top-0 right-0 p-3 opacity-20"><Bot size={64} /></div>
-              <h3 className="font-bold text-[#8A3E20] dark:text-[#C99B2F] mb-4 flex items-center gap-2 relative z-10">
+              <h3 className="font-bold text-[#8A3E20] dark:text-[#9C7A1E] mb-4 flex items-center gap-2 relative z-10">
                 <Sparkles size={20} className="animate-pulse" /> {lang === 'ar' ? 'المساعد التحريري' : 'AI Assistant'}
               </h3>
               
@@ -645,7 +645,7 @@ export default function SmartArticleEditor({ initialData, onCancel, onSave, stan
                 <button 
                   onClick={() => setShowAiModal(true)}
                   disabled={aiLoading !== ''}
-                  className="w-full flex justify-between items-center px-4 py-3 bg-[#FFFDF7]/50 dark:bg-[#17110C]/50 hover:bg-[#FFFDF7] dark:hover:bg-[#F6EFE3] dark:bg-[#221B14] rounded-xl font-bold text-sm text-[#8A3E20] dark:text-[#D9B98A] transition-colors border border-[#E7DCC6] dark:border-[#1E4D3B]"
+                  className="w-full flex justify-between items-center px-4 py-3 bg-[#FFFFFF]/50 dark:bg-[#0B1B30]/50 hover:bg-[#FFFFFF] dark:hover:bg-[#FFFFFF] dark:bg-[#12263F] rounded-xl font-bold text-sm text-[#8A3E20] dark:text-[#A9BCD4] transition-colors border border-[#E2E8F0] dark:border-[#0F2A4A]"
                 >
                   {lang === 'ar' ? 'توليد مقال احترافي (OpenRouter)' : 'Generate Professional Article'}
                   {aiLoading === 'generate' ? <Activity size={16} className="animate-spin" /> : <Bot size={16} />}
@@ -654,7 +654,7 @@ export default function SmartArticleEditor({ initialData, onCancel, onSave, stan
                 <button 
                   onClick={handleProofread}
                   disabled={aiLoading !== ''}
-                  className="w-full flex justify-between items-center px-4 py-3 bg-[#FFFDF7]/50 dark:bg-[#17110C]/50 hover:bg-[#FFFDF7] dark:hover:bg-[#F6EFE3] dark:bg-[#221B14] rounded-xl font-bold text-sm text-[#8A3E20] dark:text-[#D9B98A] transition-colors border border-[#E7DCC6] dark:border-[#1E4D3B]"
+                  className="w-full flex justify-between items-center px-4 py-3 bg-[#FFFFFF]/50 dark:bg-[#0B1B30]/50 hover:bg-[#FFFFFF] dark:hover:bg-[#FFFFFF] dark:bg-[#12263F] rounded-xl font-bold text-sm text-[#8A3E20] dark:text-[#A9BCD4] transition-colors border border-[#E2E8F0] dark:border-[#0F2A4A]"
                 >
                   {lang === 'ar' ? 'تدقيق لغوي وهندسي' : 'Technical Proofread'}
                   {aiLoading === 'proofread' ? <Activity size={16} className="animate-spin" /> : <CheckCircle size={16} />}
@@ -663,7 +663,7 @@ export default function SmartArticleEditor({ initialData, onCancel, onSave, stan
                 <button 
                   onClick={handleSEO}
                   disabled={aiLoading !== ''}
-                  className="w-full flex justify-between items-center px-4 py-3 bg-[#FFFDF7]/50 dark:bg-[#17110C]/50 hover:bg-[#FFFDF7] dark:hover:bg-[#F6EFE3] dark:bg-[#221B14] rounded-xl font-bold text-sm text-[#8A3E20] dark:text-[#D9B98A] transition-colors border border-[#E7DCC6] dark:border-[#1E4D3B]"
+                  className="w-full flex justify-between items-center px-4 py-3 bg-[#FFFFFF]/50 dark:bg-[#0B1B30]/50 hover:bg-[#FFFFFF] dark:hover:bg-[#FFFFFF] dark:bg-[#12263F] rounded-xl font-bold text-sm text-[#8A3E20] dark:text-[#A9BCD4] transition-colors border border-[#E2E8F0] dark:border-[#0F2A4A]"
                 >
                   {lang === 'ar' ? 'تحسين الـ SEO' : 'Optimize SEO'}
                   {aiLoading === 'seo' ? <Activity size={16} className="animate-spin" /> : <Globe size={16} />}
@@ -673,11 +673,11 @@ export default function SmartArticleEditor({ initialData, onCancel, onSave, stan
                   {seoScore && (
                     <motion.div initial={{opacity:0, height:0}} animate={{opacity:1, height:'auto'}} className="pt-3">
                       <div className="flex justify-between text-xs font-bold mb-1">
-                        <span className="text-[#4A3F33] dark:text-[#A08B6D]">SEO Score</span>
-                        <span className="text-[#1E4D3B]">{seoScore}/100</span>
+                        <span className="text-[#5B6B82] dark:text-[#7C8DA6]">SEO Score</span>
+                        <span className="text-[#0F2A4A]">{seoScore}/100</span>
                       </div>
-                      <div className="w-full bg-[#E7DCC6] dark:bg-[#3A2F22] rounded-full h-2 overflow-hidden">
-                        <motion.div initial={{width:0}} animate={{width:`${seoScore}%`}} className="h-full bg-[#1E4D3B] rounded-full" />
+                      <div className="w-full bg-[#E2E8F0] dark:bg-[#23405F] rounded-full h-2 overflow-hidden">
+                        <motion.div initial={{width:0}} animate={{width:`${seoScore}%`}} className="h-full bg-[#0F2A4A] rounded-full" />
                       </div>
                     </motion.div>
                   )}
@@ -687,17 +687,17 @@ export default function SmartArticleEditor({ initialData, onCancel, onSave, stan
 
             {/* Classification */}
             <div className="glass-card rounded-2xl p-5 shadow-lg">
-              <h3 className="font-bold text-[#1E4D3B] dark:text-[#FFF8EC] mb-4 flex items-center gap-2">
-                <Layers size={18} className="text-[#B4552D]" /> {lang === 'ar' ? 'التصنيف والوسوم' : 'Category & Tags'}
+              <h3 className="font-bold text-[#0F2A4A] dark:text-[#FFF8EC] mb-4 flex items-center gap-2">
+                <Layers size={18} className="text-[#1D6FE0]" /> {lang === 'ar' ? 'التصنيف والوسوم' : 'Category & Tags'}
               </h3>
               
               <div className="space-y-4">
                 <div>
-                  <label className="text-xs font-bold text-[#6B5D4F] mb-2 block">{lang === 'ar' ? 'القسم الرئيسي' : 'Main Category'}</label>
+                  <label className="text-xs font-bold text-[#5B6B82] mb-2 block">{lang === 'ar' ? 'القسم الرئيسي' : 'Main Category'}</label>
                   <select 
                     value={selectedCategory} 
                     onChange={e => setSelectedCategory(e.target.value)}
-                    className="w-full p-2.5 rounded-xl border border-[#E7DCC6] dark:border-[#3A2F22] bg-[#F6EFE3] dark:bg-[#221B14] outline-none focus:border-[#B4552D] text-sm"
+                    className="w-full p-2.5 rounded-xl border border-[#E2E8F0] dark:border-[#23405F] bg-[#FFFFFF] dark:bg-[#12263F] outline-none focus:border-[#1D6FE0] text-sm"
                   >
                     <option value="">{lang === 'ar' ? 'اختر القسم...' : 'Select category...'}</option>
                     {PREDEFINED_CATEGORIES.map(c => <option key={c} value={c}>{c}</option>)}
@@ -705,26 +705,26 @@ export default function SmartArticleEditor({ initialData, onCancel, onSave, stan
                 </div>
 
                 <div>
-                  <label className="text-xs font-bold text-[#6B5D4F] mb-2 block">{lang === 'ar' ? 'الوسوم (Tags)' : 'Tags'}</label>
+                  <label className="text-xs font-bold text-[#5B6B82] mb-2 block">{lang === 'ar' ? 'الوسوم (Tags)' : 'Tags'}</label>
                   <div className="flex flex-wrap gap-2 mb-2">
                     <AnimatePresence>
                       {tags.map(tag => (
-                        <motion.span key={tag} initial={{scale:0.8,opacity:0}} animate={{scale:1,opacity:1}} exit={{scale:0.8,opacity:0}} className="px-2 py-1 bg-[#E7DCC6] dark:bg-[#3A2F22] text-[#3A2F22] dark:text-[#D9B98A] text-xs font-bold rounded-lg flex items-center gap-1">
+                        <motion.span key={tag} initial={{scale:0.8,opacity:0}} animate={{scale:1,opacity:1}} exit={{scale:0.8,opacity:0}} className="px-2 py-1 bg-[#E2E8F0] dark:bg-[#23405F] text-[#23405F] dark:text-[#A9BCD4] text-xs font-bold rounded-lg flex items-center gap-1">
                           {tag}
-                          <X size={12} className="cursor-pointer hover:text-[#B4552D]" onClick={() => setTags(tags.filter(t => t !== tag))} />
+                          <X size={12} className="cursor-pointer hover:text-[#1D6FE0]" onClick={() => setTags(tags.filter(t => t !== tag))} />
                         </motion.span>
                       ))}
                     </AnimatePresence>
                   </div>
                   <div className="relative">
-                    <Tag size={16} className="absolute right-3 top-3 text-[#4A3F33] dark:text-[#A08B6D]" />
+                    <Tag size={16} className="absolute right-3 top-3 text-[#5B6B82] dark:text-[#7C8DA6]" />
                     <input 
                       type="text" 
                       value={tagInput}
                       onChange={e => setTagInput(e.target.value)}
                       onKeyDown={handleAddTag}
                       placeholder={lang === 'ar' ? 'أضف وسماً واضغط Enter' : 'Add tag & press Enter'}
-                      className="w-full p-2.5 pr-10 rounded-xl border border-[#E7DCC6] dark:border-[#3A2F22] bg-[#F6EFE3] dark:bg-[#221B14] outline-none focus:border-[#B4552D] text-sm"
+                      className="w-full p-2.5 pr-10 rounded-xl border border-[#E2E8F0] dark:border-[#23405F] bg-[#FFFFFF] dark:bg-[#12263F] outline-none focus:border-[#1D6FE0] text-sm"
                       dir="auto"
                     />
                   </div>
@@ -734,19 +734,19 @@ export default function SmartArticleEditor({ initialData, onCancel, onSave, stan
 
             {/* Attachments */}
             <div className="glass-card rounded-2xl p-5 shadow-lg">
-              <h3 className="font-bold text-[#1E4D3B] dark:text-[#FFF8EC] mb-4 flex items-center gap-2">
-                <FileText size={18} className="text-[#B4552D]" /> {lang === 'ar' ? 'الملفات والمستندات' : 'Attachments'}
+              <h3 className="font-bold text-[#0F2A4A] dark:text-[#FFF8EC] mb-4 flex items-center gap-2">
+                <FileText size={18} className="text-[#1D6FE0]" /> {lang === 'ar' ? 'الملفات والمستندات' : 'Attachments'}
               </h3>
               
               <div className="space-y-3">
                 <AnimatePresence>
                   {attachments.map((file, i) => (
-                    <motion.div key={i} initial={{opacity:0,x:-10}} animate={{opacity:1,x:0}} exit={{opacity:0,x:10}} className="flex items-center justify-between p-2.5 bg-[#F6EFE3] dark:bg-[#221B14] rounded-xl border border-[#E7DCC6] dark:border-[#3A2F22]">
+                    <motion.div key={i} initial={{opacity:0,x:-10}} animate={{opacity:1,x:0}} exit={{opacity:0,x:10}} className="flex items-center justify-between p-2.5 bg-[#FFFFFF] dark:bg-[#12263F] rounded-xl border border-[#E2E8F0] dark:border-[#23405F]">
                       <div className="flex items-center gap-2 overflow-hidden">
-                        <FileText size={16} className="text-[#B4552D] shrink-0"/>
-                        <span className="text-xs font-bold text-[#3A2F22] dark:text-[#D9B98A] truncate">{file.name}</span>
+                        <FileText size={16} className="text-[#1D6FE0] shrink-0"/>
+                        <span className="text-xs font-bold text-[#23405F] dark:text-[#A9BCD4] truncate">{file.name}</span>
                       </div>
-                      <button onClick={() => setAttachments(attachments.filter((_, idx) => idx !== i))} className="text-[#4A3F33] dark:text-[#A08B6D] hover:text-[#B4552D] shrink-0 p-1">
+                      <button onClick={() => setAttachments(attachments.filter((_, idx) => idx !== i))} className="text-[#5B6B82] dark:text-[#7C8DA6] hover:text-[#1D6FE0] shrink-0 p-1">
                         <X size={14}/>
                       </button>
                     </motion.div>
@@ -756,7 +756,7 @@ export default function SmartArticleEditor({ initialData, onCancel, onSave, stan
                 <input type="file" multiple ref={fileInputRef} onChange={handleFileUpload} className="hidden" />
                 <button 
                   onClick={() => fileInputRef.current.click()}
-                  className="w-full flex items-center justify-center gap-2 py-3 border-2 border-dashed border-[#D9B98A] dark:border-[#4A3F33] rounded-xl hover:border-[#B4552D] hover:bg-[#F6EFE3] dark:hover:bg-[#1E4D3B]/20 transition-colors text-[#6B5D4F] font-bold text-sm"
+                  className="w-full flex items-center justify-center gap-2 py-3 border-2 border-dashed border-[#A9BCD4] dark:border-[#5B6B82] rounded-xl hover:border-[#1D6FE0] hover:bg-[#FFFFFF] dark:hover:bg-[#0F2A4A]/20 transition-colors text-[#5B6B82] font-bold text-sm"
                 >
                   <Upload size={16}/> {lang === 'ar' ? 'رفع صور متعددة / فيديو / ملفات' : 'Upload Images / Video / Files'}
                 </button>
@@ -806,10 +806,10 @@ export default function SmartArticleEditor({ initialData, onCancel, onSave, stan
           margin: 16px 0;
         }
         /* Dark mode overrides for quill */
-        .dark .ql-picker { color: #E7DCC6; }
-        .dark .ql-stroke { stroke: #E7DCC6; }
-        .dark .ql-fill { fill: #E7DCC6; }
-        .dark .ql-picker-options { background-color: #2B2118; border-color: #3A2F22; }
+        .dark .ql-picker { color: #E2E8F0; }
+        .dark .ql-stroke { stroke: #E2E8F0; }
+        .dark .ql-fill { fill: #E2E8F0; }
+        .dark .ql-picker-options { background-color: #0F2A4A; border-color: #23405F; }
       `}</style>
     </div>
   );

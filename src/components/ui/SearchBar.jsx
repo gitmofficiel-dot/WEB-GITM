@@ -52,14 +52,14 @@ const SearchBar = ({ onSearch, placeholder, isSearching, debounceTime = 500, val
     <div className="relative w-full max-w-md">
       <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none rtl:left-auto rtl:right-0 rtl:pr-3 rtl:pl-0">
         {isSearching ? (
-          <Loader2 className="h-5 w-5 text-[#B4552D] animate-spin" />
+          <Loader2 className="h-5 w-5 text-[#1D6FE0] animate-spin" />
         ) : (
-          <Search className="h-5 w-5 text-[#A08B6D] dark:text-[#6B5D4F]" />
+          <Search className="h-5 w-5 text-[#7C8DA6] dark:text-[#5B6B82]" />
         )}
       </div>
       <input
         type="text"
-        className="block w-full pl-10 pr-10 py-2 border border-[#B4552D]/30 rounded-full leading-5 bg-[#FFFDF7]/5 dark:bg-[#17110C]/20 text-[#17110C] dark:text-[#FFF8EC] placeholder-[#6B5D4F] focus:outline-none focus:ring-2 focus:ring-[#B4552D] focus:border-[#B4552D] sm:text-sm transition-all glass rtl:pr-10 rtl:pl-10"
+        className="block w-full pl-10 pr-10 py-2 border border-[#1D6FE0]/30 rounded-full leading-5 bg-[#FFFFFF]/5 dark:bg-[#0B1B30]/20 text-[#0B1B30] dark:text-[#FFF8EC] placeholder-[#5B6B82] focus:outline-none focus:ring-2 focus:ring-[#1D6FE0] focus:border-[#1D6FE0] sm:text-sm transition-all glass rtl:pr-10 rtl:pl-10"
         placeholder={placeholder || t('searchPlaceholder', 'Search...')}
         value={query}
         onChange={(e) => setQuery(e.target.value)}
@@ -70,7 +70,7 @@ const SearchBar = ({ onSearch, placeholder, isSearching, debounceTime = 500, val
           type="button"
           onClick={clearSearch}
           aria-label="Clear search"
-          className="absolute inset-y-0 right-0 pr-3 flex items-center rtl:right-auto rtl:left-0 rtl:pl-3 rtl:pr-0 text-[#A08B6D] hover:text-[#4A3F33] dark:hover:text-[#D9B98A]"
+          className="absolute inset-y-0 right-0 pr-3 flex items-center rtl:right-auto rtl:left-0 rtl:pl-3 rtl:pr-0 text-[#7C8DA6] hover:text-[#5B6B82] dark:hover:text-[#A9BCD4]"
         >
           <X className="h-5 w-5" />
         </button>

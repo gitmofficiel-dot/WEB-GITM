@@ -63,8 +63,8 @@ const MediaUploader = ({ onUploadSuccess, resourceType = 'auto', multiple = fals
       <div 
         className={`relative border-2 border-dashed rounded-xl p-8 flex flex-col items-center justify-center transition-all duration-300 ${
           dragActive 
-            ? 'border-[#B4552D] bg-[#B4552D]/10' 
-            : 'border-[#6B5D4F]/30 hover:border-[#B4552D]/50 hover:bg-[#FFFDF7]/5'
+            ? 'border-[#1D6FE0] bg-[#B4552D]/10' 
+            : 'border-[#5B6B82]/30 hover:border-[#1D6FE0]/50 hover:bg-[#FFFFFF]/5'
         } ${uploading ? 'opacity-50 pointer-events-none' : ''}`}
         onDragEnter={handleDrag}
         onDragLeave={handleDrag}
@@ -81,26 +81,26 @@ const MediaUploader = ({ onUploadSuccess, resourceType = 'auto', multiple = fals
         
         {uploading ? (
           <div className="flex flex-col items-center">
-            <Loader2 className="w-12 h-12 text-[#B4552D] animate-spin mb-4" />
-            <p className="text-sm text-[#A08B6D]">Uploading... {progress}%</p>
-            <div className="w-full max-w-xs h-2 bg-[#3A2F22] rounded-full mt-2 overflow-hidden">
+            <Loader2 className="w-12 h-12 text-[#1D6FE0] animate-spin mb-4" />
+            <p className="text-sm text-[#7C8DA6]">Uploading... {progress}%</p>
+            <div className="w-full max-w-xs h-2 bg-[#23405F] rounded-full mt-2 overflow-hidden">
               <div 
-                className="h-full bg-gradient-to-r from-[#B4552D] to-[#1E4D3B] transition-all duration-300"
+                className="h-full bg-gradient-to-r from-[#0F2A4A] to-[#0F2A4A] transition-all duration-300"
                 style={{ width: `${progress}%` }}
               ></div>
             </div>
           </div>
         ) : (
           <>
-            <UploadCloud className="w-12 h-12 text-[#A08B6D] mb-4" />
-            <p className="text-lg font-semibold text-[#E7DCC6]">Drag & Drop files here</p>
-            <p className="text-sm text-[#6B5D4F] mt-2">or click to browse</p>
+            <UploadCloud className="w-12 h-12 text-[#7C8DA6] mb-4" />
+            <p className="text-lg font-semibold text-[#E2E8F0]">Drag & Drop files here</p>
+            <p className="text-sm text-[#5B6B82] mt-2">or click to browse</p>
           </>
         )}
       </div>
 
       {error && (
-        <p className="text-[#B4552D] text-sm mt-2">{error}</p>
+        <p className="text-[#1D6FE0] text-sm mt-2">{error}</p>
       )}
 
       {/* Previews */}
@@ -113,12 +113,12 @@ const MediaUploader = ({ onUploadSuccess, resourceType = 'auto', multiple = fals
               ) : url.match(/\.(mp4|webm|ogg)$/i) ? (
                 <video src={url} className="w-full h-24 object-cover rounded" />
               ) : (
-                <div className="w-full h-24 flex flex-col items-center justify-center bg-[#17110C]/20 rounded">
-                  <FileText className="w-8 h-8 text-[#B4552D]" />
+                <div className="w-full h-24 flex flex-col items-center justify-center bg-[#0B1B30]/20 rounded">
+                  <FileText className="w-8 h-8 text-[#1D6FE0]" />
                   <span className="text-xs mt-1 truncate w-full text-center px-2">{localFiles[idx]?.name || 'Document'}</span>
                 </div>
               )}
-              <div className="absolute inset-0 bg-[#17110C]/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+              <div className="absolute inset-0 bg-[#0B1B30]/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                 <button 
                   onClick={(e) => {
                     e.preventDefault();

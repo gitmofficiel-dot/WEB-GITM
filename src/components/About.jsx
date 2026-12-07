@@ -11,9 +11,9 @@ const MemberCardImage = ({ src, alt }) => {
   const [failed, setFailed] = useState(false);
 
   return (
-    <div className="aspect-[2/1] max-h-40 md:max-h-none md:aspect-[4/5] overflow-hidden relative bg-gradient-to-br from-[#E7DCC6] via-[#F6EFE3] to-[#F3E6CF] dark:from-[#2B2118] dark:via-[#17110C] dark:to-[#2B2118]">
+    <div className="aspect-[2/1] max-h-40 md:max-h-none md:aspect-[4/5] overflow-hidden relative bg-gradient-to-br from-[#E2E8F0] via-[#EEF4FB] to-[#EEF4FB] dark:from-[#0F2A4A] dark:via-[#0B1B30] dark:to-[#0B1B30]">
       {!loaded && !failed && src && (
-        <div className="absolute inset-0 animate-pulse bg-[#E7DCC6] dark:bg-[#221B14]" />
+        <div className="absolute inset-0 animate-pulse bg-[#E2E8F0] dark:bg-[#12263F]" />
       )}
       {src && !failed ? (
         <img
@@ -26,11 +26,11 @@ const MemberCardImage = ({ src, alt }) => {
           }`}
         />
       ) : (
-        <div className="w-full h-full flex items-center justify-center text-[#6B5D4F] dark:text-[#A08B6D]">
+        <div className="w-full h-full flex items-center justify-center text-[#5B6B82] dark:text-[#7C8DA6]">
           <User size={40} />
         </div>
       )}
-      <div className="absolute inset-0 bg-gradient-to-t from-[#17110C]/75 via-[#17110C]/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#0B1B30]/75 via-[#0B1B30]/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
     </div>
   );
 };
@@ -102,11 +102,11 @@ export default function About() {
     return (
       <div className="min-h-screen pt-24 md:pt-32 pb-16 px-4 bg-gitm-light dark:bg-gitm-dark">
         <div className="max-w-7xl mx-auto space-y-6 animate-pulse">
-          <div className="h-8 w-48 bg-[#E7DCC6] dark:bg-[#221B14] rounded-full mx-auto" />
-          <div className="h-10 w-3/4 bg-[#E7DCC6] dark:bg-[#221B14] rounded-xl mx-auto" />
+          <div className="h-8 w-48 bg-[#E2E8F0] dark:bg-[#12263F] rounded-full mx-auto" />
+          <div className="h-10 w-3/4 bg-[#E2E8F0] dark:bg-[#12263F] rounded-xl mx-auto" />
           <div className="gitm-card-grid grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-8 mt-8">
             {[1, 2, 3].map(n => (
-              <div key={n} className="h-52 rounded-2xl bg-[#E7DCC6] dark:bg-[#221B14]" />
+              <div key={n} className="h-52 rounded-2xl bg-[#E2E8F0] dark:bg-[#12263F]" />
             ))}
           </div>
         </div>
@@ -185,30 +185,30 @@ export default function About() {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ delay: i * 0.06 }}
-      className="bg-[#FFFDF7] dark:bg-gitm-cardDark rounded-2xl overflow-hidden shadow-soft border border-[#E7DCC6] dark:border-[#2B2118] group hover:-translate-y-1 transition-transform duration-300 flex flex-col"
+      className="bg-[#FFFFFF] dark:bg-gitm-cardDark rounded-2xl overflow-hidden shadow-soft border border-[#E2E8F0] dark:border-[#23405F] group hover:-translate-y-1 transition-transform duration-300 flex flex-col"
     >
       <MemberCardImage src={member.image} alt={member.name} />
       <div className="p-4 md:p-6 flex-1 flex flex-col">
-        <h4 className="text-base md:text-xl font-bold text-[#17110C] dark:text-[#FFF8EC] mb-1 leading-snug break-words">
+        <h4 className="text-base md:text-xl font-bold text-[#0B1B30] dark:text-[#FFF8EC] mb-1 leading-snug break-words">
           {lang === 'ar' ? member.name_ar : member.name}
         </h4>
         <p className="text-gitm-red font-semibold text-xs md:text-sm mb-3 break-words">
           {lang === 'ar' ? member.role_ar : member.role}
         </p>
-        <div className="flex items-center gap-1.5 text-xs md:text-sm text-[#3A2F22] dark:text-[#D9B98A] bg-[#EFE6D2] dark:bg-[#221B14]/70 px-3 py-2 rounded-xl justify-center md:justify-start mb-3 mt-auto">
+        <div className="flex items-center gap-1.5 text-xs md:text-sm text-[#23405F] dark:text-[#A9BCD4] bg-[#EEF4FB] dark:bg-[#12263F]/70 px-3 py-2 rounded-xl justify-center md:justify-start mb-3 mt-auto">
           <Activity size={14} className="text-gitm-green shrink-0" />
           <span className="font-bold">{member.projectsCount}</span>
           <span>{lang === 'ar' ? 'مشاريع' : 'Projects'}</span>
         </div>
         {member.socialLinks && (member.socialLinks.linkedin || member.socialLinks.github || member.socialLinks.facebook) && (
-          <div className="flex items-center gap-2 pt-2 border-t border-[#F6EFE3] dark:border-[#2B2118]">
+          <div className="flex items-center gap-2 pt-2 border-t border-[#E2E8F0] dark:border-[#23405F]">
             {member.socialLinks.linkedin && (
               <a
                 href={member.socialLinks.linkedin}
                 target="_blank"
                 rel="noreferrer"
                 aria-label={`${member.name} LinkedIn`}
-                className="min-w-[44px] min-h-[44px] md:min-w-0 md:min-h-0 flex items-center justify-center rounded-xl text-[#4A3F33] dark:text-[#D9B98A] hover:text-[#B4552D] transition-colors"
+                className="min-w-[44px] min-h-[44px] md:min-w-0 md:min-h-0 flex items-center justify-center rounded-xl text-[#5B6B82] dark:text-[#A9BCD4] hover:text-[#1D6FE0] transition-colors"
               >
                 <Linkedin size={18} />
               </a>
@@ -219,7 +219,7 @@ export default function About() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label={`${member.name} GitHub`}
-                className="min-w-[44px] min-h-[44px] md:min-w-0 md:min-h-0 flex items-center justify-center rounded-xl text-[#4A3F33] dark:text-[#D9B98A] hover:text-[#17110C] dark:hover:text-[#FFF8EC] transition-colors"
+                className="min-w-[44px] min-h-[44px] md:min-w-0 md:min-h-0 flex items-center justify-center rounded-xl text-[#5B6B82] dark:text-[#A9BCD4] hover:text-[#0B1B30] dark:hover:text-[#FFF8EC] transition-colors"
               >
                 <Github size={18} />
               </a>
@@ -230,7 +230,7 @@ export default function About() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label={`${member.name} Facebook`}
-                className="min-w-[44px] min-h-[44px] md:min-w-0 md:min-h-0 flex items-center justify-center rounded-xl text-[#4A3F33] dark:text-[#D9B98A] hover:text-[#B4552D] transition-colors"
+                className="min-w-[44px] min-h-[44px] md:min-w-0 md:min-h-0 flex items-center justify-center rounded-xl text-[#5B6B82] dark:text-[#A9BCD4] hover:text-[#1D6FE0] transition-colors"
               >
                 <Globe size={18} />
               </a>
@@ -257,10 +257,10 @@ export default function About() {
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gitm-red/10 text-gitm-red font-bold text-xs sm:text-sm mb-4 md:mb-6 border border-gitm-red/20">
             {lang === 'ar' ? 'منظمة وطنية ذات رؤية عالمية' : 'National Organization, Global Vision'}
           </div>
-          <h1 className="text-2xl sm:text-3xl md:text-6xl font-bold tracking-tight text-[#17110C] dark:text-[#FFF8EC] mb-3 md:mb-8 leading-tight">
+          <h1 className="text-2xl sm:text-3xl md:text-6xl font-bold tracking-tight text-[#0B1B30] dark:text-[#FFF8EC] mb-3 md:mb-8 leading-tight">
             {lang === 'ar' ? 'نصنع التكنولوجيا من المغرب إلى العالم' : 'Building Tech from Morocco to the World'}
           </h1>
-          <p className="text-sm sm:text-base md:text-2xl text-[#3A2F22] dark:text-[#D9B98A] leading-relaxed">
+          <p className="text-sm sm:text-base md:text-2xl text-[#23405F] dark:text-[#A9BCD4] leading-relaxed">
             {lang === 'ar'
               ? 'المجموعة المغربية للابتكار التكنولوجي (GITM) تساهم في التحول الرقمي وتفتح آفاقاً للشباب المغربي لتطوير مهاراتهم التقنية.'
               : 'The Moroccan Group for Technological Innovation (GITM) contributes to digital transformation and opens horizons for Moroccan youth to develop their tech skills.'}
@@ -271,45 +271,45 @@ export default function About() {
         <div className="gitm-card-grid grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-8 mb-8 md:mb-20">
           <motion.div
             initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}
-            className="rounded-2xl md:rounded-3xl p-5 md:p-8 group border border-[#E7DCC6] dark:border-[#2B2118] border-t-4 border-t-gitm-red bg-[#FFFDF7] dark:bg-gitm-cardDark shadow-soft"
+            className="rounded-2xl md:rounded-3xl p-5 md:p-8 group border border-[#E2E8F0] dark:border-[#23405F] border-t-4 border-t-gitm-red bg-[#FFFFFF] dark:bg-gitm-cardDark shadow-soft"
           >
             <div className="w-12 h-12 md:w-16 md:h-16 rounded-2xl bg-gitm-red/10 flex items-center justify-center text-gitm-red mb-4 md:mb-6 group-hover:scale-105 transition-transform">
               <Target size={26} className="md:w-8 md:h-8" />
             </div>
-            <h2 className="text-lg md:text-2xl font-bold text-[#17110C] dark:text-[#FFF8EC] mb-2.5 md:mb-4">
+            <h2 className="text-lg md:text-2xl font-bold text-[#0B1B30] dark:text-[#FFF8EC] mb-2.5 md:mb-4">
               {lang === 'ar' ? 'الرؤية العالمية' : 'Global Vision'}
             </h2>
-            <p className="text-sm md:text-base text-[#3A2F22] dark:text-[#D9B98A] leading-relaxed font-medium">
+            <p className="text-sm md:text-base text-[#23405F] dark:text-[#A9BCD4] leading-relaxed font-medium">
               {lang === 'ar' ? aboutData?.vision_ar : aboutData?.vision_en}
             </p>
           </motion.div>
 
           <motion.div
             initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}
-            className="rounded-2xl md:rounded-3xl p-5 md:p-8 group border border-[#E7DCC6] dark:border-[#2B2118] border-t-4 border-t-gitm-green bg-[#FFFDF7] dark:bg-gitm-cardDark shadow-soft"
+            className="rounded-2xl md:rounded-3xl p-5 md:p-8 group border border-[#E2E8F0] dark:border-[#23405F] border-t-4 border-t-gitm-green bg-[#FFFFFF] dark:bg-gitm-cardDark shadow-soft"
           >
             <div className="w-12 h-12 md:w-16 md:h-16 rounded-2xl bg-gitm-green/10 flex items-center justify-center text-gitm-green mb-4 md:mb-6 group-hover:scale-105 transition-transform">
               <Flag size={26} className="md:w-8 md:h-8" />
             </div>
-            <h2 className="text-lg md:text-2xl font-bold text-[#17110C] dark:text-[#FFF8EC] mb-2.5 md:mb-4">
+            <h2 className="text-lg md:text-2xl font-bold text-[#0B1B30] dark:text-[#FFF8EC] mb-2.5 md:mb-4">
               {lang === 'ar' ? 'الرسالة الوطنية' : 'National Mission'}
             </h2>
-            <p className="text-sm md:text-base text-[#3A2F22] dark:text-[#D9B98A] leading-relaxed font-medium">
+            <p className="text-sm md:text-base text-[#23405F] dark:text-[#A9BCD4] leading-relaxed font-medium">
               {lang === 'ar' ? aboutData?.mission_ar : aboutData?.mission_en}
             </p>
           </motion.div>
 
           <motion.div
             initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}
-            className="rounded-2xl md:rounded-3xl p-5 md:p-8 group border border-[#E7DCC6] dark:border-[#2B2118] border-t-4 border-t-[#17110C] dark:border-t-white bg-[#FFFDF7] dark:bg-gitm-cardDark shadow-soft"
+            className="rounded-2xl md:rounded-3xl p-5 md:p-8 group border border-[#E2E8F0] dark:border-[#23405F] border-t-4 border-t-[#0B1B30] dark:border-t-white bg-[#FFFFFF] dark:bg-gitm-cardDark shadow-soft"
           >
-            <div className="w-12 h-12 md:w-16 md:h-16 rounded-2xl bg-[#EFE6D2] dark:bg-[#221B14] flex items-center justify-center text-[#17110C] dark:text-[#FFF8EC] mb-4 md:mb-6 group-hover:scale-105 transition-transform">
+            <div className="w-12 h-12 md:w-16 md:h-16 rounded-2xl bg-[#EEF4FB] dark:bg-[#12263F] flex items-center justify-center text-[#0B1B30] dark:text-[#FFF8EC] mb-4 md:mb-6 group-hover:scale-105 transition-transform">
               <Library size={26} className="md:w-8 md:h-8" />
             </div>
-            <h2 className="text-lg md:text-2xl font-bold text-[#17110C] dark:text-[#FFF8EC] mb-2.5 md:mb-4">
+            <h2 className="text-lg md:text-2xl font-bold text-[#0B1B30] dark:text-[#FFF8EC] mb-2.5 md:mb-4">
               {lang === 'ar' ? 'رحلة التأسيس' : 'Our Journey'}
             </h2>
-            <p className="text-sm md:text-base text-[#3A2F22] dark:text-[#D9B98A] leading-relaxed font-medium">
+            <p className="text-sm md:text-base text-[#23405F] dark:text-[#A9BCD4] leading-relaxed font-medium">
               {lang === 'ar'
                 ? 'تأسست GITM لتوحيد جهود المبدعين والمبتكرين المغاربة. نسعى لتوفير بيئة تكنولوجية متكاملة تفتح آفاقاً جديدة للشباب المغربي.'
                 : 'GITM was founded to unite Moroccan creators and innovators. We strive to provide an integrated technological environment that opens new horizons for Moroccan youth.'}
@@ -322,17 +322,17 @@ export default function About() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.35 }}
-          className="mb-8 md:mb-20 bg-[#FFFDF7] dark:bg-gitm-cardDark p-5 md:p-8 rounded-2xl md:rounded-3xl shadow-soft border border-[#E7DCC6] dark:border-[#2B2118]"
+          className="mb-8 md:mb-20 bg-[#FFFFFF] dark:bg-gitm-cardDark p-5 md:p-8 rounded-2xl md:rounded-3xl shadow-soft border border-[#E2E8F0] dark:border-[#23405F]"
         >
           <div className="flex flex-col md:flex-row items-start md:items-center gap-6 md:gap-8">
             <div className="flex-1 text-start">
-              <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold text-[#17110C] dark:text-[#FFF8EC] mb-2 md:mb-4">
+              <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold text-[#0B1B30] dark:text-[#FFF8EC] mb-2 md:mb-4">
                 {lang === 'ar' ? 'محمد غزاوني' : 'MOHAMMED RHZAOUNI'}
               </h2>
               <p className="text-base md:text-2xl text-gitm-red font-bold mb-4 md:mb-6">
                 {lang === 'ar' ? 'مؤسس المجموعة والمشرف العام' : 'Founder & General Supervisor'}
               </p>
-              <div className="space-y-3 text-[#3A2F22] dark:text-[#D9B98A] leading-relaxed font-medium text-sm sm:text-base md:text-lg">
+              <div className="space-y-3 text-[#23405F] dark:text-[#A9BCD4] leading-relaxed font-medium text-sm sm:text-base md:text-lg">
                 <p>
                   {lang === 'ar' ? 'تاريخ ومكان الازدياد: 31 يناير 2004 بمدينة وادي زم، المغرب.' : 'Born: January 31, 2004 in Oued Zem, Morocco.'}
                 </p>
@@ -349,47 +349,47 @@ export default function About() {
         {/* Impact Stats (Compact 2-col on mobile, 3-col on tablet/desktop) */}
         <motion.div
           initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4 }}
-          className="rounded-2xl md:rounded-3xl bg-[#FFFDF7] dark:bg-gitm-cardDark border border-[#E7DCC6] dark:border-gitm-borderDark p-5 md:p-16 text-center relative overflow-hidden shadow-soft"
+          className="rounded-2xl md:rounded-3xl bg-[#FFFFFF] dark:bg-gitm-cardDark border border-[#E2E8F0] dark:border-gitm-borderDark p-5 md:p-16 text-center relative overflow-hidden shadow-soft"
         >
           <div className="absolute inset-0 bg-gradient-to-r from-gitm-red/10 via-transparent to-gitm-green/10 pointer-events-none" />
 
-          <h2 className="text-xl md:text-4xl font-bold text-[#17110C] dark:text-[#FFF8EC] mb-6 md:mb-14 relative z-10">
+          <h2 className="text-xl md:text-4xl font-bold text-[#0B1B30] dark:text-[#FFF8EC] mb-6 md:mb-14 relative z-10">
             {lang === 'ar' ? 'أرقامنا وإنجازاتنا' : 'Our Impact'}
           </h2>
 
           <div className="gitm-card-grid grid grid-cols-2 sm:grid-cols-3 gap-4 md:gap-12 relative z-10">
-            <div className="flex flex-col items-center p-4 rounded-2xl bg-[#F6EFE3] dark:bg-[#221B14]/60 border border-[#F6EFE3] dark:border-[#3A2F22]/60">
+            <div className="flex flex-col items-center p-4 rounded-2xl bg-[#FFFFFF] dark:bg-[#12263F]/60 border border-[#E2E8F0] dark:border-[#23405F]/60">
               <div className="p-2.5 md:p-4 bg-gitm-red/15 rounded-full mb-3 md:mb-5">
                 <Rocket size={26} className="text-gitm-red md:w-10 md:h-10" />
               </div>
-              <span className="text-2xl sm:text-3xl md:text-5xl font-bold text-[#17110C] dark:text-[#FFF8EC] mb-1 md:mb-3">
+              <span className="text-2xl sm:text-3xl md:text-5xl font-bold text-[#0B1B30] dark:text-[#FFF8EC] mb-1 md:mb-3">
                 {aboutData?.stats?.founded || '2026'}
               </span>
-              <span className="text-xs sm:text-sm md:text-lg text-[#3A2F22] dark:text-[#D9B98A] font-bold">
+              <span className="text-xs sm:text-sm md:text-lg text-[#23405F] dark:text-[#A9BCD4] font-bold">
                 {lang === 'ar' ? 'الانطلاقة' : 'Launch'}
               </span>
             </div>
 
-            <div className="flex flex-col items-center p-4 rounded-2xl bg-[#F6EFE3] dark:bg-[#221B14]/60 border border-[#F6EFE3] dark:border-[#3A2F22]/60">
-              <div className="p-2.5 md:p-4 bg-[#E7DCC6] dark:bg-[#FFFDF7]/10 rounded-full mb-3 md:mb-5">
-                <Activity size={26} className="text-[#17110C] dark:text-[#FFF8EC] md:w-10 md:h-10" />
+            <div className="flex flex-col items-center p-4 rounded-2xl bg-[#FFFFFF] dark:bg-[#12263F]/60 border border-[#E2E8F0] dark:border-[#23405F]/60">
+              <div className="p-2.5 md:p-4 bg-[#E2E8F0] dark:bg-[#FFFFFF]/10 rounded-full mb-3 md:mb-5">
+                <Activity size={26} className="text-[#0B1B30] dark:text-[#FFF8EC] md:w-10 md:h-10" />
               </div>
-              <span className="text-2xl sm:text-3xl md:text-5xl font-bold text-[#17110C] dark:text-[#FFF8EC] mb-1 md:mb-3">
+              <span className="text-2xl sm:text-3xl md:text-5xl font-bold text-[#0B1B30] dark:text-[#FFF8EC] mb-1 md:mb-3">
                 {realCounts.projects > 0 ? realCounts.projects : ''}
               </span>
-              <span className="text-xs sm:text-sm md:text-lg text-[#3A2F22] dark:text-[#D9B98A] font-bold">
+              <span className="text-xs sm:text-sm md:text-lg text-[#23405F] dark:text-[#A9BCD4] font-bold">
                 {lang === 'ar' ? 'مشروعاً مبتكراً' : 'Innovative Projects'}
               </span>
             </div>
 
-            <div className="col-span-2 sm:col-span-1 flex flex-col items-center p-4 rounded-2xl bg-[#F6EFE3] dark:bg-[#221B14]/60 border border-[#F6EFE3] dark:border-[#3A2F22]/60">
+            <div className="col-span-2 sm:col-span-1 flex flex-col items-center p-4 rounded-2xl bg-[#FFFFFF] dark:bg-[#12263F]/60 border border-[#E2E8F0] dark:border-[#23405F]/60">
               <div className="p-2.5 md:p-4 bg-gitm-green/15 rounded-full mb-3 md:mb-5">
                 <Users size={26} className="text-gitm-green md:w-10 md:h-10" />
               </div>
-              <span className="text-2xl sm:text-3xl md:text-5xl font-bold text-[#17110C] dark:text-[#FFF8EC] mb-1 md:mb-3">
+              <span className="text-2xl sm:text-3xl md:text-5xl font-bold text-[#0B1B30] dark:text-[#FFF8EC] mb-1 md:mb-3">
                 {realCounts.members > 0 ? realCounts.members : ''}
               </span>
-              <span className="text-xs sm:text-sm md:text-lg text-[#3A2F22] dark:text-[#D9B98A] font-bold">
+              <span className="text-xs sm:text-sm md:text-lg text-[#23405F] dark:text-[#A9BCD4] font-bold">
                 {lang === 'ar' ? 'عضو أكاديمي' : 'Academic Members'}
               </span>
             </div>
@@ -402,17 +402,17 @@ export default function About() {
             initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}
             className="text-start md:text-center mb-8 md:mb-14"
           >
-            <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold text-[#17110C] dark:text-[#FFF8EC] mb-3 md:mb-5">
+            <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold text-[#0B1B30] dark:text-[#FFF8EC] mb-3 md:mb-5">
               {lang === 'ar' ? 'فريقنا المتميز' : 'Our Exceptional Team'}
             </h2>
-            <p className="text-sm sm:text-base md:text-xl text-[#3A2F22] dark:text-[#D9B98A] max-w-2xl md:mx-auto leading-relaxed">
+            <p className="text-sm sm:text-base md:text-xl text-[#23405F] dark:text-[#A9BCD4] max-w-2xl md:mx-auto leading-relaxed">
               {lang === 'ar' ? 'نخبة من المهندسين والباحثين الذين يقودون رؤية GITM إلى أرض الواقع.' : 'An elite group of engineers and researchers turning GITM vision into reality.'}
             </p>
           </motion.div>
 
           {/* Official Team */}
           {teamMembers.official.length > 0 && (<div className="mb-12 md:mb-20">
-            <h3 className="text-lg md:text-2xl font-bold text-[#17110C] dark:text-[#FFF8EC] mb-5 md:mb-8 border-b border-[#E7DCC6] dark:border-[#2B2118] pb-3 md:pb-4">
+            <h3 className="text-lg md:text-2xl font-bold text-[#0B1B30] dark:text-[#FFF8EC] mb-5 md:mb-8 border-b border-[#E2E8F0] dark:border-[#23405F] pb-3 md:pb-4">
               {lang === 'ar' ? 'أعضاء الفريق الرسميين' : 'Official Team Members'}
             </h3>
             <div className="gitm-card-grid grid grid-cols-1 min-[420px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
@@ -422,7 +422,7 @@ export default function About() {
 
           {/* Internal Team */}
           {teamMembers.internal.length > 0 && (<div>
-            <h3 className="text-lg md:text-2xl font-bold text-[#17110C] dark:text-[#FFF8EC] mb-5 md:mb-8 border-b border-[#E7DCC6] dark:border-[#2B2118] pb-3 md:pb-4">
+            <h3 className="text-lg md:text-2xl font-bold text-[#0B1B30] dark:text-[#FFF8EC] mb-5 md:mb-8 border-b border-[#E2E8F0] dark:border-[#23405F] pb-3 md:pb-4">
               {lang === 'ar' ? 'أعضاء الفريق الداخلي' : 'Internal Team'}
             </h3>
             <div className="gitm-card-grid grid grid-cols-1 min-[420px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">

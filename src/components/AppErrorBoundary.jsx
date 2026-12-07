@@ -31,8 +31,8 @@ export default class AppErrorBoundary extends React.Component {
           padding: 24,
           textAlign: 'center',
           fontFamily: 'system-ui, sans-serif',
-          background: '#1E4D3B',
-          color: '#FFFDF7',
+          background: '#0F2A4A',
+          color: '#FFFFFF',
         }}
       >
         <h1 style={{ fontSize: 22, margin: 0 }}>
@@ -50,7 +50,7 @@ export default class AppErrorBoundary extends React.Component {
               borderRadius: 8,
               border: 0,
               background: '#e65c1a',
-              color: '#FFFDF7',
+              color: '#FFFFFF',
               fontSize: 16,
               cursor: 'pointer',
             }}
@@ -63,8 +63,8 @@ export default class AppErrorBoundary extends React.Component {
               padding: '10px 20px',
               borderRadius: 8,
               background: 'transparent',
-              border: '1px solid #FFFDF7',
-              color: '#FFFDF7',
+              border: '1px solid #FFFFFF',
+              color: '#FFFFFF',
               fontSize: 16,
               textDecoration: 'none',
             }}

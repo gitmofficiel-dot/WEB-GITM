@@ -65,31 +65,31 @@ export default function MembersDashboard() {
   return (
     <div className="space-y-6">
       <div className="flex justify-between items-center">
-        <h3 className="text-2xl font-bold text-[#1E4D3B] dark:text-[#FFF8EC] flex items-center gap-2">
-          <Users className="text-[#B4552D]" /> {lang === 'ar' ? 'إدارة الأعضاء' : 'Members Management'}
+        <h3 className="text-2xl font-bold text-[#0F2A4A] dark:text-[#FFF8EC] flex items-center gap-2">
+          <Users className="text-[#1D6FE0]" /> {lang === 'ar' ? 'إدارة الأعضاء' : 'Members Management'}
         </h3>
-        {actionStatus === 'success' && <span className="text-[#1E4D3B] font-bold flex items-center gap-2"><CheckCircle size={16}/> {lang === 'ar' ? 'تم التحديث بنجاح' : 'Updated successfully'}</span>}
+        {actionStatus === 'success' && <span className="text-[#0F2A4A] font-bold flex items-center gap-2"><CheckCircle size={16}/> {lang === 'ar' ? 'تم التحديث بنجاح' : 'Updated successfully'}</span>}
       </div>
 
       <div className="glass-card rounded-2xl p-6">
         {loading ? (
-          <div className="flex justify-center p-8"><Loader2 className="animate-spin text-[#B4552D]" size={32}/></div>
+          <div className="flex justify-center p-8"><Loader2 className="animate-spin text-[#1D6FE0]" size={32}/></div>
         ) : (
           <div className="space-y-3">
             {users.map((user, i) => (
               <motion.div key={user.id} custom={i} variants={cardVariants} initial="hidden" animate="visible"
-                className="flex flex-col md:flex-row justify-between items-start md:items-center p-4 border border-[#E7DCC6] dark:border-[#3A2F22] rounded-xl bg-[#FFFDF7] dark:bg-[#17110C]/50 hover:shadow-md transition-shadow gap-3"
+                className="flex flex-col md:flex-row justify-between items-start md:items-center p-4 border border-[#E2E8F0] dark:border-[#23405F] rounded-xl bg-[#FFFFFF] dark:bg-[#0B1B30]/50 hover:shadow-md transition-shadow gap-3"
               >
                 <div className="flex-1 flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-lg bg-[#F3E6CF] dark:bg-[#1E4D3B]/30 flex items-center justify-center text-[#B4552D] shrink-0 overflow-hidden">
+                  <div className="w-12 h-12 rounded-lg bg-[#EEF4FB] dark:bg-[#0F2A4A]/30 flex items-center justify-center text-[#1D6FE0] shrink-0 overflow-hidden">
                     {user.imageUrl ? <img src={user.imageUrl} alt="" className="w-full h-full object-cover" /> : <Users size={24} />}
                   </div>
                   <div>
-                    <h4 className="font-bold text-[#1E4D3B] dark:text-[#FFF8EC]">{user.nameLatin || user.name || user.email}</h4>
+                    <h4 className="font-bold text-[#0F2A4A] dark:text-[#FFF8EC]">{user.nameLatin || user.name || user.email}</h4>
                     <div className="flex flex-wrap gap-3 mt-1">
-                      <span className="text-xs text-[#6B5D4F] flex items-center gap-1"><Mail size={12}/> {user.email}</span>
-                      <span className="text-xs text-[#6B5D4F] flex items-center gap-1"><Shield size={12}/> {user.role || 'student'}</span>
-                      {user.membershipId && <span className="text-xs text-[#6B5D4F] flex items-center gap-1"><Award size={12}/> ID: {user.membershipId}</span>}
+                      <span className="text-xs text-[#5B6B82] flex items-center gap-1"><Mail size={12}/> {user.email}</span>
+                      <span className="text-xs text-[#5B6B82] flex items-center gap-1"><Shield size={12}/> {user.role || 'student'}</span>
+                      {user.membershipId && <span className="text-xs text-[#5B6B82] flex items-center gap-1"><Award size={12}/> ID: {user.membershipId}</span>}
                     </div>
                   </div>
                 </div>
@@ -98,28 +98,28 @@ export default function MembersDashboard() {
                   {editingUser === user.id ? (
                     <div className="flex gap-2 items-center">
                       <select 
-                        className="p-1 rounded-md border border-[#E7DCC6] dark:border-[#3A2F22] text-sm bg-[#FFFDF7] dark:bg-[#221B14]"
+                        className="p-1 rounded-md border border-[#E2E8F0] dark:border-[#23405F] text-sm bg-[#FFFFFF] dark:bg-[#12263F]"
                         defaultValue={user.role || 'student'}
                         onChange={(e) => handleUpdateRole(user.id, e.target.value)}
                       >
                         {roles.map(r => <option key={r} value={r}>{r}</option>)}
                       </select>
-                      <button onClick={() => setEditingUser(null)} className="text-[#6B5D4F] text-xs underline">{lang === 'ar' ? 'إلغاء' : 'Cancel'}</button>
+                      <button onClick={() => setEditingUser(null)} className="text-[#5B6B82] text-xs underline">{lang === 'ar' ? 'إلغاء' : 'Cancel'}</button>
                     </div>
                   ) : (
-                    <span className="px-3 py-1 text-[10px] rounded-full uppercase font-bold bg-[#F3E6CF] text-[#8A3E20] dark:bg-[#1E4D3B]/30 dark:text-[#C99B2F]">
+                    <span className="px-3 py-1 text-[10px] rounded-full uppercase font-bold bg-[#EEF4FB] text-[#8A3E20] dark:bg-[#0F2A4A]/30 dark:text-[#9C7A1E]">
                       {user.role || 'student'}
                     </span>
                   )}
-                  <div className="flex gap-1 border-l border-[#E7DCC6] dark:border-[#3A2F22] pl-3">
-                    <button onClick={() => setEditingUser(user.id)} className="text-[#B4552D] hover:bg-[#F6EFE3] dark:hover:bg-[#1E4D3B]/20 p-2 rounded-lg transition-colors"><Edit size={15}/></button>
-                    <button onClick={() => handleDeleteUser(user.id)} className="text-[#B4552D] hover:bg-[#F6EFE3] dark:hover:bg-[#1E4D3B]/20 p-2 rounded-lg transition-colors"><Trash2 size={15}/></button>
+                  <div className="flex gap-1 border-l border-[#E2E8F0] dark:border-[#23405F] pl-3">
+                    <button onClick={() => setEditingUser(user.id)} className="text-[#1D6FE0] hover:bg-[#FFFFFF] dark:hover:bg-[#0F2A4A]/20 p-2 rounded-lg transition-colors"><Edit size={15}/></button>
+                    <button onClick={() => handleDeleteUser(user.id)} className="text-[#1D6FE0] hover:bg-[#FFFFFF] dark:hover:bg-[#0F2A4A]/20 p-2 rounded-lg transition-colors"><Trash2 size={15}/></button>
                   </div>
                 </div>
               </motion.div>
             ))}
             {users.length === 0 && (
-              <p className="text-center text-[#6B5D4F] font-bold py-8">{lang === 'ar' ? 'لا يوجد أعضاء' : 'No members found'}</p>
+              <p className="text-center text-[#5B6B82] font-bold py-8">{lang === 'ar' ? 'لا يوجد أعضاء' : 'No members found'}</p>
             )}
           </div>
         )}

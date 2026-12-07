@@ -28,8 +28,8 @@ export default defineConfig({
         name: 'GITM Innovation Tech',
         short_name: 'GITM',
         description: 'GITM - Groupe Innovation Technologique Maroc',
-        theme_color: '#1E4D3B',
-        background_color: '#F6EFE3',
+        theme_color: '#0F2A4A',
+        background_color: '#FFFFFF',
         display: 'standalone',
         icons: [
           {

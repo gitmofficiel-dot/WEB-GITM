@@ -37,7 +37,7 @@ const Section = ({ title, subtitle, icon: Icon, children, bgClass, linkText, lin
   const navigate = useNavigate();
   const tone = colorTheme === 'green' ? 'palm' : colorTheme === 'blue' || colorTheme === 'gold' ? 'gold' : 'clay';
   const band = tone === 'palm'
-    ? 'bg-[#1E4D3B] dark:bg-[#1E4D3B] border-y border-[#1E4D3B] dark:border-[#1E4D3B]'
+    ? 'bg-[#0F2A4A] dark:bg-[#0F2A4A] border-y border-[#0F2A4A] dark:border-[#0F2A4A]'
     : tone === 'gold'
     ? 'bg-gitm-paper dark:bg-gitm-cardDark border-y border-gitm-sandDeep dark:border-gitm-borderDark'
     : '';
@@ -63,10 +63,10 @@ export default function Home() {
 
       <LazySection><Suspense fallback={null}><PartnersSlider />
       <div className="mx-auto mt-8 w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-        <p className="mb-4 text-center text-[11px] font-bold uppercase tracking-[0.3em] text-[#B4552D] dark:text-[#E8C87A]">{t('partners.eyebrow')}</p>
+        <p className="mb-4 text-center text-[11px] font-bold uppercase tracking-[0.3em] text-[#1D6FE0] dark:text-[#E8C87A]">{t('partners.eyebrow')}</p>
         <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 border-y border-[#C99B2F]/40 py-5">
           {[t('partners.cat1'), t('partners.cat2'), t('partners.cat3'), t('partners.cat4')].map((c) => (
-            <span key={c} className="flex items-center gap-2 text-sm font-semibold text-[#2B2118] dark:text-[#FFF8EC]"><ZelligeStar className="h-4 w-4 text-[#C99B2F]" />{c}</span>
+            <span key={c} className="flex items-center gap-2 text-sm font-semibold text-[#17233B] dark:text-[#FFF8EC]"><ZelligeStar className="h-4 w-4 text-[#9C7A1E]" />{c}</span>
           ))}
         </div>
       </div>
@@ -78,7 +78,7 @@ export default function Home() {
         subtitle={t('home.newsSubtitle')}
         eyebrow={'01 — ' + t('home.newsEyebrow')} arTitle={translations.ar.home.newsTitle}
         icon={Newspaper}
-        bgClass="bg-[#FFFDF7]/10 dark:bg-[#17110C]/20 backdrop-blur-sm border-b border-[#FFFDF7]/20 dark:border-[#FFFDF7]/5"
+        bgClass="bg-[#FFFFFF]/10 dark:bg-[#0B1B30]/20 backdrop-blur-sm border-b border-[#FFFFFF]/20 dark:border-[#FFFFFF]/5"
         colorTheme="red"
         linkText={t('home.newsBrowseAll')}
         linkUrl="/news"
@@ -94,7 +94,7 @@ export default function Home() {
         subtitle={t('home.eventsSubtitle')}
         eyebrow={'02 — ' + t('home.eventsEyebrow')} arTitle={translations.ar.home.eventsTitle}
         icon={Calendar}
-        bgClass="bg-[#17110C]/5 dark:bg-[#17110C]/30 backdrop-blur-md border-b border-[#FFFDF7]/20 dark:border-[#FFFDF7]/5"
+        bgClass="bg-[#0B1B30]/5 dark:bg-[#0B1B30]/30 backdrop-blur-md border-b border-[#FFFFFF]/20 dark:border-[#FFFFFF]/5"
         colorTheme="blue"
         linkText={t('home.eventsSchedule')}
         linkUrl="/events"
@@ -110,7 +110,7 @@ export default function Home() {
         subtitle={t('home.academySubtitle')}
         eyebrow={'03 — ' + t('home.academyEyebrow')} arTitle={translations.ar.home.academyTitle}
         icon={GraduationCap}
-        bgClass="bg-[#FFFDF7]/10 dark:bg-[#17110C]/20 backdrop-blur-sm border-b border-[#FFFDF7]/20 dark:border-[#FFFDF7]/5"
+        bgClass="bg-[#FFFFFF]/10 dark:bg-[#0B1B30]/20 backdrop-blur-sm border-b border-[#FFFFFF]/20 dark:border-[#FFFFFF]/5"
         colorTheme="green"
         linkText={t('home.academyExplore')}
         linkUrl="/academy"
@@ -126,7 +126,7 @@ export default function Home() {
         subtitle={t('home.teamSubtitle')}
         eyebrow={'04 — ' + t('home.teamEyebrow')} arTitle={translations.ar.home.teamTitle}
         icon={Users}
-        bgClass="bg-[#17110C]/5 dark:bg-[#17110C]/30 backdrop-blur-md"
+        bgClass="bg-[#0B1B30]/5 dark:bg-[#0B1B30]/30 backdrop-blur-md"
         colorTheme="red"
         linkText={t('home.teamAbout')}
         linkUrl="/about-us"
@@ -141,7 +141,7 @@ export default function Home() {
         title={t('home.joinTitle')}
         subtitle={t('home.joinSubtitle')}
         icon={UserPlus}
-        bgClass="bg-[#FFFDF7]/10 dark:bg-[#17110C]/20 backdrop-blur-sm border-b border-[#FFFDF7]/20 dark:border-[#FFFDF7]/5"
+        bgClass="bg-[#FFFFFF]/10 dark:bg-[#0B1B30]/20 backdrop-blur-sm border-b border-[#FFFFFF]/20 dark:border-[#FFFFFF]/5"
         colorTheme="blue"
       >
         <div className="glass-card p-5 md:p-12 rounded-2xl md:rounded-3xl shadow-xl flex flex-col md:flex-row items-stretch md:items-center justify-between gap-6 md:gap-12 bg-gitm-clay dark:bg-gitm-clayDeep border-gitm-gold/50">
@@ -155,15 +155,15 @@ export default function Home() {
             </h3>
             <ul className="space-y-3 mb-2 md:mb-6 text-sm md:text-base text-gitm-sand dark:text-gitm-sand leading-relaxed">
               <li className="flex items-start gap-2.5">
-                <ArrowRight size={18} className={`mt-1 text-[#C99B2F] dark:text-[#E8C87A] shrink-0 ${lang === 'ar' ? 'rotate-180' : ''}`} />
+                <ArrowRight size={18} className={`mt-1 text-[#9C7A1E] dark:text-[#E8C87A] shrink-0 ${lang === 'ar' ? 'rotate-180' : ''}`} />
                 <span>{lang === 'ar' ? 'طالب هندسة أو تكنولوجيا، أو خريج شغوف بالابتكار.' : 'Engineering or technology student, or a graduate passionate about innovation.'}</span>
               </li>
               <li className="flex items-start gap-2.5">
-                <ArrowRight size={18} className={`mt-1 text-[#C99B2F] dark:text-[#E8C87A] shrink-0 ${lang === 'ar' ? 'rotate-180' : ''}`} />
+                <ArrowRight size={18} className={`mt-1 text-[#9C7A1E] dark:text-[#E8C87A] shrink-0 ${lang === 'ar' ? 'rotate-180' : ''}`} />
                 <span>{lang === 'ar' ? 'الالتزام بحضور الفعاليات والمساهمة الفعالة في مشاريع الجمعية.' : "Commitment to attend events and actively contribute to the association's projects."}</span>
               </li>
               <li className="flex items-start gap-2.5">
-                <ArrowRight size={18} className={`mt-1 text-[#C99B2F] dark:text-[#E8C87A] shrink-0 ${lang === 'ar' ? 'rotate-180' : ''}`} />
+                <ArrowRight size={18} className={`mt-1 text-[#9C7A1E] dark:text-[#E8C87A] shrink-0 ${lang === 'ar' ? 'rotate-180' : ''}`} />
                 <span>{lang === 'ar' ? 'الموافقة على سياسة الخصوصية وقانون الجمعية الداخلي.' : "Agreement to the privacy policy and the association's internal regulations."}</span>
               </li>
             </ul>
@@ -182,7 +182,7 @@ export default function Home() {
               <button
                 type="button"
                 onClick={() => navigate('/register')}
-                className="inline-flex items-center justify-center gap-2 rounded-[3px] bg-[#F6EFE3] px-8 py-3.5 text-sm font-bold text-[#B4552D] shadow-lg transition hover:bg-[#FFFDF7] w-full md:w-auto min-h-[48px] text-base md:text-lg"
+                className="inline-flex items-center justify-center gap-2 rounded-[3px] bg-[#FFFFFF] px-8 py-3.5 text-sm font-bold text-[#1D6FE0] shadow-lg transition hover:bg-[#FFFFFF] w-full md:w-auto min-h-[48px] text-base md:text-lg"
               >
                 <UserPlus size={20} className="md:w-[22px] md:h-[22px]" />
                 <span>{t('home.joinCta')} ↗</span>

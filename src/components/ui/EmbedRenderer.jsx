@@ -24,7 +24,7 @@ const EmbedRenderer = ({ url }) => {
   const fbMatch = url.match(/facebook\.com\/.*\/videos\/.*/);
   if (fbMatch) {
     return (
-      <div className="relative w-full overflow-hidden rounded-xl flex justify-center bg-[#17110C]/20" style={{ paddingTop: '56.25%' }}>
+      <div className="relative w-full overflow-hidden rounded-xl flex justify-center bg-[#0B1B30]/20" style={{ paddingTop: '56.25%' }}>
         <iframe
           className="absolute inset-0 w-full h-full"
           src={`https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(url)}&show_text=false`}
@@ -43,7 +43,7 @@ const EmbedRenderer = ({ url }) => {
       href={url} 
       target="_blank" 
       rel="noopener noreferrer"
-      className="inline-block px-4 py-2 bg-[#FFFDF7]/5 border border-[#B4552D]/30 rounded-lg text-[#C99B2F] hover:bg-[#B4552D]/10 transition-colors break-all"
+      className="inline-block px-4 py-2 bg-[#FFFFFF]/5 border border-[#1D6FE0]/30 rounded-lg text-[#9C7A1E] hover:bg-[#B4552D]/10 transition-colors break-all"
     >
       {url}
     </a>

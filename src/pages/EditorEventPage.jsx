@@ -6,7 +6,7 @@ const SmartEventEditor = lazy(() => import('../components/dashboards/SmartEventE
 
 export default function EditorEventPage() {
   return (
-    <Suspense fallback={<div className="p-6 text-center text-[#6B5D4F]">Loading...</div>}>
+    <Suspense fallback={<div className="p-6 text-center text-[#5B6B82]">Loading...</div>}>
       <SmartEventEditor standalone />
     </Suspense>
   );

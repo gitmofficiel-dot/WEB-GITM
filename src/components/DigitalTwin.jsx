@@ -59,14 +59,14 @@ const DigitalTwin = () => {
         
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-12">
-          <span className="px-3 py-1 rounded-full text-[10px] font-bold bg-[#C99B2F]/10 text-[#C99B2F] border border-[#C99B2F]/20 uppercase tracking-wider mb-3 inline-block">
+          <span className="px-3 py-1 rounded-full text-[10px] font-bold bg-[#C99B2F]/10 text-[#9C7A1E] border border-[#C99B2F]/20 uppercase tracking-wider mb-3 inline-block">
             {lang === 'ar' ? 'التوأم الرقمي للمدينة الذكية' : 'Smart City Digital Twin Module'}
           </span>
-          <h2 className="text-3xl md:text-4xl font-extrabold text-[#1E4D3B] dark:text-[#FFF8EC] font-sans font-bold tracking-tight tracking-wide mb-4 uppercase">
+          <h2 className="text-3xl md:text-4xl font-extrabold text-[#0F2A4A] dark:text-[#FFF8EC] font-sans font-bold tracking-tight tracking-wide mb-4 uppercase">
             {lang === 'ar' ? 'مراقبة تقاطع الدار البيضاء الذكي' : 'Casablanca Smart Intersection Node'}
           </h2>
           <div className="w-20 h-1 bg-[#C99B2F] mx-auto mb-4"></div>
-          <p className="text-[#4A3F33] dark:text-cyber-muted text-sm leading-relaxed">
+          <p className="text-[#5B6B82] dark:text-cyber-muted text-sm leading-relaxed">
             {lang === 'ar' 
               ? 'بث مباشر تفاعلي ثلاثي الأبعاد يعكس حالة تشغيل النظام الفعلي، حركة المرور، وسرعة المعالجة بناءً على بيانات الـ IoT الواردة من الحافة.' 
               : 'Interactive real-time 3D twin simulating active hardware node operations, vehicle flows, and edge computing latencies.'}
@@ -74,28 +74,28 @@ const DigitalTwin = () => {
         </div>
 
         {/* Controls */}
-        <div className="flex justify-between items-center mb-6 p-4 rounded-xl glass border border-[#1E4D3B]/20">
+        <div className="flex justify-between items-center mb-6 p-4 rounded-xl glass border border-[#0F2A4A]/20">
           <div className="flex items-center space-x-3 rtl:space-x-reverse">
             <button
               onClick={() => setIsPlaying(!isPlaying)}
               className={`p-2.5 rounded-lg border transition-all ${
                 isPlaying 
-                  ? 'border-[#B4552D]/20 text-[#B4552D] hover:bg-[#B4552D]/10' 
-                  : 'border-[#C99B2F]/20 text-[#C99B2F] hover:bg-[#C99B2F]/10'
+                  ? 'border-[#1D6FE0]/20 text-[#1D6FE0] hover:bg-[#B4552D]/10' 
+                  : 'border-[#C99B2F]/20 text-[#9C7A1E] hover:bg-[#C99B2F]/10'
               }`}
             >
               {isPlaying ? <Pause size={18} /> : <Play size={18} />}
             </button>
-            <span className="text-xs font-mono text-[#1E4D3B] dark:text-cyber-muted">
+            <span className="text-xs font-mono text-[#0F2A4A] dark:text-cyber-muted">
               {lang === 'ar' 
                 ? (isPlaying ? 'البث الحي: نشط' : 'البث الحي: متوقف مؤقتاً') 
                 : (isPlaying ? 'LIVE STREAM: ACTIVE' : 'LIVE STREAM: PAUSED')}
             </span>
           </div>
 
-          <div className="flex items-center space-x-4 rtl:space-x-reverse font-mono text-[10px] text-[#6B5D4F] dark:text-cyber-muted">
-            <span className="flex items-center gap-1.5"><Activity size={12} className="text-[#C99B2F] animate-pulse" /> EDGE_RTT: 12ms</span>
-            <span className="flex items-center gap-1.5"><Cpu size={12} className="text-[#C99B2F]" /> GPU_TEMP: 64°C</span>
+          <div className="flex items-center space-x-4 rtl:space-x-reverse font-mono text-[10px] text-[#5B6B82] dark:text-cyber-muted">
+            <span className="flex items-center gap-1.5"><Activity size={12} className="text-[#9C7A1E] animate-pulse" /> EDGE_RTT: 12ms</span>
+            <span className="flex items-center gap-1.5"><Cpu size={12} className="text-[#9C7A1E]" /> GPU_TEMP: 64°C</span>
           </div>
         </div>
 
@@ -103,8 +103,8 @@ const DigitalTwin = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           
           {/* Visual Twin Canvas Simulator (Left/col-span-8) */}
-          <div className="lg:col-span-8 p-6 rounded-2xl glass border border-[#1E4D3B]/20 flex flex-col justify-between min-h-[450px] relative bg-[#17110C]/40 overflow-hidden">
-            <div className="absolute top-4 left-4 font-mono text-[9px] text-[#C99B2F] tracking-widest uppercase">
+          <div className="lg:col-span-8 p-6 rounded-2xl glass border border-[#0F2A4A]/20 flex flex-col justify-between min-h-[450px] relative bg-[#0B1B30]/40 overflow-hidden">
+            <div className="absolute top-4 left-4 font-mono text-[9px] text-[#9C7A1E] tracking-widest uppercase">
               COORDINATE_GRID: CASA_BD_M1
             </div>
 
@@ -113,15 +113,15 @@ const DigitalTwin = () => {
               <svg viewBox="0 0 800 400" className="w-full max-w-2xl h-auto">
                 {/* Background Roads */}
                 {/* Horizontal Road */}
-                <rect x="0" y="150" width="800" height="100" fill="#2B2118" />
-                <line x1="0" y1="200" x2="800" y2="200" stroke="#FFFDF7" strokeWidth="2" strokeDasharray="10,10" />
+                <rect x="0" y="150" width="800" height="100" fill="#17233B" />
+                <line x1="0" y1="200" x2="800" y2="200" stroke="#FFFFFF" strokeWidth="2" strokeDasharray="10,10" />
 
                 {/* Vertical Road */}
-                <rect x="350" y="0" width="100" height="400" fill="#2B2118" />
-                <line x1="400" y1="0" x2="400" y2="400" stroke="#FFFDF7" strokeWidth="2" strokeDasharray="10,10" />
+                <rect x="350" y="0" width="100" height="400" fill="#17233B" />
+                <line x1="400" y1="0" x2="400" y2="400" stroke="#FFFFFF" strokeWidth="2" strokeDasharray="10,10" />
 
                 {/* Intersection box */}
-                <rect x="350" y="150" width="100" height="100" fill="#3A2F22" />
+                <rect x="350" y="150" width="100" height="100" fill="#23405F" />
 
                 {/* North-South Traffic Lights */}
                 <circle cx="330" cy="130" r="10" fill={trafficLights.northSouth === 'GREEN' ? '#C99B2F' : '#B4552D'} className="shadow-glow-emerald" />
@@ -134,7 +134,7 @@ const DigitalTwin = () => {
                 {/* Moving Vehicles representation */}
                 {/* Vehicles on Horizontal Road (East-West) */}
                 <rect x={trafficLights.eastWest === 'GREEN' ? '120' : '220'} y="165" width="30" height="15" rx="3" fill="#C99B2F" opacity="0.9" />
-                <rect x={trafficLights.eastWest === 'GREEN' ? '480' : '420'} y="220" width="30" height="15" rx="3" fill="#1E4D3B" opacity="0.9" />
+                <rect x={trafficLights.eastWest === 'GREEN' ? '480' : '420'} y="220" width="30" height="15" rx="3" fill="#0F2A4A" opacity="0.9" />
 
                 {/* Vehicles on Vertical Road (North-South) */}
                 <rect x="365" y={trafficLights.northSouth === 'GREEN' ? '80' : '100'} width="15" height="30" rx="3" fill="#B4552D" opacity="0.9" />
@@ -146,15 +146,15 @@ const DigitalTwin = () => {
               </svg>
 
               {/* Graphical Info Overlay */}
-              <div className="absolute top-2 right-2 bg-[#FFFDF7]/ dark:bg-[#17110C]/ border border-[#1E4D3B]/30 p-3 rounded-lg text-[10px] font-mono text-left" style={{ direction: 'ltr' }}>
-                <div className="text-[#C99B2F] font-bold mb-1">DETECTION RADAR:</div>
+              <div className="absolute top-2 right-2 bg-[#FFFFFF]/ dark:bg-[#0B1B30]/ border border-[#0F2A4A]/30 p-3 rounded-lg text-[10px] font-mono text-left" style={{ direction: 'ltr' }}>
+                <div className="text-[#9C7A1E] font-bold mb-1">DETECTION RADAR:</div>
                 <div className="text-[#FFF8EC]/80">CLASS: SEDAN_COUNT_5</div>
                 <div className="text-[#FFF8EC]/80">SPEED: 42 KM/H</div>
                 <div className="text-[#FFF8EC]/80">Consensus: STABLE</div>
               </div>
             </div>
 
-            <div className="border-t border-[#1E4D3B]/20 pt-4 text-right rtl:text-right ltr:text-left text-xs text-[#6B5D4F] dark:text-cyber-muted">
+            <div className="border-t border-[#0F2A4A]/20 pt-4 text-right rtl:text-right ltr:text-left text-xs text-[#5B6B82] dark:text-cyber-muted">
               {lang === 'ar' 
                 ? 'تقوم كاميرات YOLOv8 بمراقبة وتعديل إشارات المرور آلياً لتقليل زمن الانتظار.' 
                 : 'YOLOv8 Edge cameras monitor vehicle grids and optimize signal timing adaptively.'}
@@ -165,54 +165,54 @@ const DigitalTwin = () => {
           <div className="lg:col-span-4 flex flex-col justify-between gap-6">
             
             {/* Box 1: KPI Statistics */}
-            <div className="p-6 rounded-2xl glass border border-[#1E4D3B]/20 bg-[#F6EFE3] dark:bg-[#17110C]/20 space-y-4">
-              <h3 className="text-sm font-bold text-[#1E4D3B] dark:text-[#FFF8EC] uppercase tracking-wider font-sans font-bold tracking-tight">
+            <div className="p-6 rounded-2xl glass border border-[#0F2A4A]/20 bg-[#FFFFFF] dark:bg-[#0B1B30]/20 space-y-4">
+              <h3 className="text-sm font-bold text-[#0F2A4A] dark:text-[#FFF8EC] uppercase tracking-wider font-sans font-bold tracking-tight">
                 {lang === 'ar' ? 'البيانات الحية الميدانية' : 'Live Intersection Telemetry'}
               </h3>
 
               <div className="space-y-4">
                 <div>
-                  <span className="text-[10px] text-[#4A3F33] dark:text-[#A08B6D] dark:text-[#A08B6D] block uppercase tracking-wider">
+                  <span className="text-[10px] text-[#5B6B82] dark:text-[#7C8DA6] dark:text-[#7C8DA6] block uppercase tracking-wider">
                     {lang === 'ar' ? 'إجمالي المركبات المكتشفة' : 'Vehicles Detected'}
                   </span>
                   <div className="flex items-baseline space-x-2 rtl:space-x-reverse mt-1">
-                    <span className="text-3xl font-black text-[#1E4D3B] dark:text-[#FFF8EC] font-sans font-bold tracking-tight">{vehicleCount}</span>
-                    <span className="text-xs text-[#4A3F33] dark:text-[#A08B6D] dark:text-cyber-muted">cars/min</span>
+                    <span className="text-3xl font-black text-[#0F2A4A] dark:text-[#FFF8EC] font-sans font-bold tracking-tight">{vehicleCount}</span>
+                    <span className="text-xs text-[#5B6B82] dark:text-[#7C8DA6] dark:text-cyber-muted">cars/min</span>
                   </div>
                 </div>
 
                 <div>
-                  <span className="text-[10px] text-[#4A3F33] dark:text-[#A08B6D] dark:text-[#A08B6D] block uppercase tracking-wider">
+                  <span className="text-[10px] text-[#5B6B82] dark:text-[#7C8DA6] dark:text-[#7C8DA6] block uppercase tracking-wider">
                     {lang === 'ar' ? 'تأخير الازدحام التقاطعي' : 'Intersection Delay'}
                   </span>
                   <div className="flex items-baseline space-x-2 rtl:space-x-reverse mt-1">
-                    <span className="text-3xl font-black text-[#C99B2F] font-sans font-bold tracking-tight">{intersectionDelay}</span>
-                    <span className="text-xs text-[#4A3F33] dark:text-[#A08B6D] dark:text-cyber-muted">seconds</span>
+                    <span className="text-3xl font-black text-[#9C7A1E] font-sans font-bold tracking-tight">{intersectionDelay}</span>
+                    <span className="text-xs text-[#5B6B82] dark:text-[#7C8DA6] dark:text-cyber-muted">seconds</span>
                   </div>
                 </div>
 
                 <div>
-                  <span className="text-[10px] text-[#4A3F33] dark:text-[#A08B6D] dark:text-[#A08B6D] block uppercase tracking-wider">
+                  <span className="text-[10px] text-[#5B6B82] dark:text-[#7C8DA6] dark:text-[#7C8DA6] block uppercase tracking-wider">
                     {lang === 'ar' ? 'استهلاك معالج الرسوميات (Edge)' : 'Edge GPU Load'}
                   </span>
                   <div className="flex items-baseline space-x-2 rtl:space-x-reverse mt-1">
-                    <span className="text-3xl font-black text-[#C99B2F] font-sans font-bold tracking-tight">{gpuLoad}%</span>
-                    <span className="text-xs text-[#4A3F33] dark:text-[#A08B6D] dark:text-cyber-muted">Maxwell Core</span>
+                    <span className="text-3xl font-black text-[#9C7A1E] font-sans font-bold tracking-tight">{gpuLoad}%</span>
+                    <span className="text-xs text-[#5B6B82] dark:text-[#7C8DA6] dark:text-cyber-muted">Maxwell Core</span>
                   </div>
                 </div>
               </div>
             </div>
 
             {/* Box 2: SVG Chart */}
-            <div className="p-6 rounded-2xl glass border border-[#1E4D3B]/20 bg-[#F6EFE3] dark:bg-[#17110C]/20 flex flex-col justify-between">
+            <div className="p-6 rounded-2xl glass border border-[#0F2A4A]/20 bg-[#FFFFFF] dark:bg-[#0B1B30]/20 flex flex-col justify-between">
               <div>
-                <h3 className="text-sm font-bold text-[#1E4D3B] dark:text-[#FFF8EC] uppercase tracking-wider font-sans font-bold tracking-tight mb-4 flex items-center gap-2">
-                  <BarChart2 size={16} className="text-[#C99B2F]" />
+                <h3 className="text-sm font-bold text-[#0F2A4A] dark:text-[#FFF8EC] uppercase tracking-wider font-sans font-bold tracking-tight mb-4 flex items-center gap-2">
+                  <BarChart2 size={16} className="text-[#9C7A1E]" />
                   <span>{lang === 'ar' ? 'مخطط كفاءة التدفق' : 'Flow Density Index'}</span>
                 </h3>
 
                 {/* SVG Line Graph */}
-                <div className="w-full h-32 bg-[#17110C]/40 rounded-lg p-2 border border-[#FFFDF7]/5 relative">
+                <div className="w-full h-32 bg-[#0B1B30]/40 rounded-lg p-2 border border-[#FFFFFF]/5 relative">
                   <svg className="w-full h-full" viewBox="0 0 200 100" preserveAspectRatio="none">
                     <polyline
                       fill="none"
@@ -233,9 +233,9 @@ const DigitalTwin = () => {
                 </div>
               </div>
 
-              <div className="text-[10px] text-[#6B5D4F] dark:text-cyber-muted font-mono flex justify-between mt-4">
+              <div className="text-[10px] text-[#5B6B82] dark:text-cyber-muted font-mono flex justify-between mt-4">
                 <span>INDEX_SAMPLING: AUTO</span>
-                <span className="text-[#C99B2F]">SYS: STABLE</span>
+                <span className="text-[#9C7A1E]">SYS: STABLE</span>
               </div>
             </div>
 

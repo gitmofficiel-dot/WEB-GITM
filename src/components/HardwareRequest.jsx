@@ -108,14 +108,14 @@ const HardwareRequest = () => {
         
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-12">
-          <span className="px-3 py-1 rounded-full text-[10px] font-bold bg-[#C99B2F]/10 text-[#C99B2F] border border-[#C99B2F]/20 uppercase tracking-wider mb-3 inline-block">
+          <span className="px-3 py-1 rounded-full text-[10px] font-bold bg-[#C99B2F]/10 text-[#9C7A1E] border border-[#C99B2F]/20 uppercase tracking-wider mb-3 inline-block">
             {lang === 'ar' ? 'مخزن العتاد الرقمي' : 'Hardware Request & Inventory'}
           </span>
-          <h2 className="text-3xl md:text-4xl font-extrabold text-[#1E4D3B] dark:text-[#FFF8EC] font-sans font-bold tracking-tight tracking-wide mb-4 uppercase">
+          <h2 className="text-3xl md:text-4xl font-extrabold text-[#0F2A4A] dark:text-[#FFF8EC] font-sans font-bold tracking-tight tracking-wide mb-4 uppercase">
             {lang === 'ar' ? 'نظام إعارة الأجهزة والمعدات' : 'Hardware Request System'}
           </h2>
           <div className="w-20 h-1 bg-[#C99B2F] mx-auto mb-4"></div>
-          <p className="text-[#4A3F33] dark:text-cyber-muted text-sm leading-relaxed">
+          <p className="text-[#5B6B82] dark:text-cyber-muted text-sm leading-relaxed">
             {lang === 'ar' 
               ? 'تسمح هذه البوابة للطلاب والمهندسين بحجز واستعارة أجهزة الفحص، والمتحكمات، والحساسات من مختبرات المجموعة لتنفيذ مشاريعهم.' 
               : 'Allows students and engineers to request loans for oscilloscopes, microcontrollers, and sensors from the GITM inventory.'}
@@ -127,14 +127,14 @@ const HardwareRequest = () => {
           
           {/* Inventory Catalogue (Left/col-span-8) */}
           <div className="lg:col-span-8 space-y-6">
-            <div className="p-4 rounded-xl glass border border-[#1E4D3B]/20 flex items-center space-x-2 rtl:space-x-reverse bg-[#F6EFE3] dark:bg-[#17110C]/20">
-              <Search className="text-[#4A3F33] dark:text-[#A08B6D] dark:text-cyber-muted" size={16} />
+            <div className="p-4 rounded-xl glass border border-[#0F2A4A]/20 flex items-center space-x-2 rtl:space-x-reverse bg-[#FFFFFF] dark:bg-[#0B1B30]/20">
+              <Search className="text-[#5B6B82] dark:text-[#7C8DA6] dark:text-cyber-muted" size={16} />
               <input
                 type="text"
                 placeholder={lang === 'ar' ? 'ابحث عن جهاز (مثال: STM32, LiDAR)...' : 'Search hardware (e.g. STM32, LiDAR)...'}
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="bg-transparent border-none outline-none text-xs flex-1 text-[#1E4D3B] dark:text-[#FFF8EC]"
+                className="bg-transparent border-none outline-none text-xs flex-1 text-[#0F2A4A] dark:text-[#FFF8EC]"
               />
             </div>
 
@@ -149,28 +149,28 @@ const HardwareRequest = () => {
                   className={`p-5 rounded-xl border transition-spring cursor-pointer flex flex-col justify-between ${
                     selectedItem?.id === item.id 
                       ? 'border-[#C99B2F] bg-[#C99B2F]/5' 
-                      : 'border-[#1E4D3B]/20 dark:border-[#FFFDF7]/5 bg-[#F6EFE3] dark:bg-[#17110C]/20 hover:border-[#1E4D3B]/40'
+                      : 'border-[#0F2A4A]/20 dark:border-[#FFFFFF]/5 bg-[#FFFFFF] dark:bg-[#0B1B30]/20 hover:border-[#0F2A4A]/40'
                   }`}
                 >
                   <div>
                     <div className="flex justify-between items-start mb-2">
-                      <span className="text-[9px] font-mono font-bold bg-[#1E4D3B]/20 text-[#1E4D3B] dark:text-[#A08B6D] px-2 py-0.5 rounded">
+                      <span className="text-[9px] font-mono font-bold bg-[#0F2A4A]/20 text-[#0F2A4A] dark:text-[#7C8DA6] px-2 py-0.5 rounded">
                         {item.category}
                       </span>
-                      <span className="text-[10px] font-mono text-[#4A3F33] dark:text-[#A08B6D] dark:text-cyber-muted">
+                      <span className="text-[10px] font-mono text-[#5B6B82] dark:text-[#7C8DA6] dark:text-cyber-muted">
                         CODE: {item.code}
                       </span>
                     </div>
 
-                    <h4 className="text-sm font-bold text-[#1E4D3B] dark:text-[#FFF8EC] mb-2">{item.name}</h4>
-                    <p className="text-xs text-[#6B5D4F] dark:text-cyber-muted leading-relaxed line-clamp-2">{item.desc}</p>
+                    <h4 className="text-sm font-bold text-[#0F2A4A] dark:text-[#FFF8EC] mb-2">{item.name}</h4>
+                    <p className="text-xs text-[#5B6B82] dark:text-cyber-muted leading-relaxed line-clamp-2">{item.desc}</p>
                   </div>
 
-                  <div className="flex justify-between items-center mt-4 pt-3 border-t border-[#1E4D3B]/10 dark:border-[#FFFDF7]/5 text-[10px]">
-                    <span className="text-[#4A3F33] dark:text-[#A08B6D] dark:text-cyber-muted">
+                  <div className="flex justify-between items-center mt-4 pt-3 border-t border-[#0F2A4A]/10 dark:border-[#FFFFFF]/5 text-[10px]">
+                    <span className="text-[#5B6B82] dark:text-[#7C8DA6] dark:text-cyber-muted">
                       {lang === 'ar' ? `المجموع الكلي: ${item.total}` : `Total Stock: ${item.total}`}
                     </span>
-                    <span className={`font-bold ${item.available > 0 ? 'text-[#C99B2F]' : 'text-[#C99B2F]'}`}>
+                    <span className={`font-bold ${item.available > 0 ? 'text-[#9C7A1E]' : 'text-[#9C7A1E]'}`}>
                       {lang === 'ar' 
                         ? (item.available > 0 ? `متاح للإعارة: ${item.available}` : 'غير متوفر حالياً') 
                         : (item.available > 0 ? `Available: ${item.available}` : 'Out of Stock')}
@@ -181,29 +181,29 @@ const HardwareRequest = () => {
             </div>
 
             {/* Active Requests Tracker */}
-            <div className="p-6 rounded-2xl glass border border-[#1E4D3B]/20 bg-[#F6EFE3] dark:bg-[#17110C]/20">
-              <h3 className="text-sm font-bold text-[#1E4D3B] dark:text-[#FFF8EC] uppercase tracking-wider font-sans font-bold tracking-tight mb-4">
+            <div className="p-6 rounded-2xl glass border border-[#0F2A4A]/20 bg-[#FFFFFF] dark:bg-[#0B1B30]/20">
+              <h3 className="text-sm font-bold text-[#0F2A4A] dark:text-[#FFF8EC] uppercase tracking-wider font-sans font-bold tracking-tight mb-4">
                 {lang === 'ar' ? 'سجل طلبات الاستعارة النشطة' : 'Active Hardware Loan Log'}
               </h3>
               <div className="overflow-x-auto">
                 <table className="w-full text-right rtl:text-right ltr:text-left text-xs font-mono">
                   <thead>
-                    <tr className="border-b border-[#1E4D3B]/20 text-[#4A3F33] dark:text-[#A08B6D] dark:text-cyber-muted">
+                    <tr className="border-b border-[#0F2A4A]/20 text-[#5B6B82] dark:text-[#7C8DA6] dark:text-cyber-muted">
                       <th className="pb-2 font-bold">{lang === 'ar' ? 'اسم الجهاز' : 'Device'}</th>
                       <th className="pb-2 font-bold">{lang === 'ar' ? 'المستعير' : 'Borrower'}</th>
                       <th className="pb-2 font-bold">{lang === 'ar' ? 'تاريخ الإرجاع' : 'Return Date'}</th>
                       <th className="pb-2 font-bold">{lang === 'ar' ? 'الحالة' : 'Status'}</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#1E4D3B]/10 dark:divide-[#FFFDF7]/5">
+                  <tbody className="divide-y divide-[#0F2A4A]/10 dark:divide-[#FFFFFF]/5">
                     {borrowRequests.map(req => (
-                      <tr key={req.id} className="text-[#1E4D3B] dark:text-cyber-text">
+                      <tr key={req.id} className="text-[#0F2A4A] dark:text-cyber-text">
                         <td className="py-2.5 font-bold">{req.name}</td>
                         <td className="py-2.5">{req.requester}</td>
                         <td className="py-2.5">{req.returnDate}</td>
                         <td className="py-2.5">
                           <span className={`px-2 py-0.5 rounded text-[9px] font-bold ${
-                            req.status === 'APPROVED' ? 'bg-[#C99B2F]/15 text-[#C99B2F]' : 'bg-[#B4552D]/15 text-[#C99B2F]'
+                            req.status === 'APPROVED' ? 'bg-[#C99B2F]/15 text-[#9C7A1E]' : 'bg-[#B4552D]/15 text-[#9C7A1E]'
                           }`}>
                             {req.status}
                           </span>
@@ -217,41 +217,41 @@ const HardwareRequest = () => {
           </div>
 
           {/* Borrow Form panel (Right/col-span-4) */}
-          <div className="lg:col-span-4 p-6 rounded-2xl glass border border-[#1E4D3B]/20 bg-[#F6EFE3] dark:bg-[#17110C]/20 space-y-6">
+          <div className="lg:col-span-4 p-6 rounded-2xl glass border border-[#0F2A4A]/20 bg-[#FFFFFF] dark:bg-[#0B1B30]/20 space-y-6">
             <div className="flex justify-between items-center">
-              <h3 className="text-sm font-bold text-[#1E4D3B] dark:text-[#FFF8EC] uppercase tracking-wider font-sans font-bold tracking-tight">
+              <h3 className="text-sm font-bold text-[#0F2A4A] dark:text-[#FFF8EC] uppercase tracking-wider font-sans font-bold tracking-tight">
                 {lang === 'ar' ? 'طلب إعارة عتاد جديد' : 'New Loan Request'}
               </h3>
-              <Package size={18} className="text-[#C99B2F]" />
+              <Package size={18} className="text-[#9C7A1E]" />
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-4 text-right rtl:text-right ltr:text-left text-xs">
               <div>
-                <label className="block text-[#4A3F33] dark:text-[#A08B6D] dark:text-cyber-muted mb-1">{lang === 'ar' ? 'اسم الطالب / المهندس' : 'Full Name'}</label>
+                <label className="block text-[#5B6B82] dark:text-[#7C8DA6] dark:text-cyber-muted mb-1">{lang === 'ar' ? 'اسم الطالب / المهندس' : 'Full Name'}</label>
                 <input
                   type="text"
                   required
                   placeholder={lang === 'ar' ? 'مثال: سارة الفاسي' : 'e.g. Sara Fassi'}
                   value={formData.name}
                   onChange={(e) => setFormData(f => ({ ...f, name: e.target.value }))}
-                  className="w-full p-2.5 rounded-lg border border-[#1E4D3B]/20 dark:border-[#FFFDF7]/5 bg-[#F6EFE3] dark:bg-[#17110C]/40 text-[#1E4D3B] dark:text-[#FFF8EC] outline-none"
+                  className="w-full p-2.5 rounded-lg border border-[#0F2A4A]/20 dark:border-[#FFFFFF]/5 bg-[#FFFFFF] dark:bg-[#0B1B30]/40 text-[#0F2A4A] dark:text-[#FFF8EC] outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-[#4A3F33] dark:text-[#A08B6D] dark:text-cyber-muted mb-1">{lang === 'ar' ? 'البريد الإلكتروني المهني' : 'Work Email'}</label>
+                <label className="block text-[#5B6B82] dark:text-[#7C8DA6] dark:text-cyber-muted mb-1">{lang === 'ar' ? 'البريد الإلكتروني المهني' : 'Work Email'}</label>
                 <input
                   type="email"
                   required
                   placeholder="name@gitm.ma"
                   value={formData.email}
                   onChange={(e) => setFormData(f => ({ ...f, email: e.target.value }))}
-                  className="w-full p-2.5 rounded-lg border border-[#1E4D3B]/20 dark:border-[#FFFDF7]/5 bg-[#F6EFE3] dark:bg-[#17110C]/40 text-[#1E4D3B] dark:text-[#FFF8EC] outline-none font-mono"
+                  className="w-full p-2.5 rounded-lg border border-[#0F2A4A]/20 dark:border-[#FFFFFF]/5 bg-[#FFFFFF] dark:bg-[#0B1B30]/40 text-[#0F2A4A] dark:text-[#FFF8EC] outline-none font-mono"
                 />
               </div>
 
               <div>
-                <label className="block text-[#4A3F33] dark:text-[#A08B6D] dark:text-cyber-muted mb-1">
+                <label className="block text-[#5B6B82] dark:text-[#7C8DA6] dark:text-cyber-muted mb-1">
                   {lang === 'ar' ? 'رمز الباركود للجهاز' : 'Device Barcode/Code'}
                 </label>
                 <div className="flex space-x-2 rtl:space-x-reverse items-center">
@@ -261,12 +261,12 @@ const HardwareRequest = () => {
                     placeholder="e.g. MCU-F401-01"
                     value={formData.itemCode}
                     onChange={(e) => setFormData(f => ({ ...f, itemCode: e.target.value }))}
-                    className="flex-1 p-2.5 rounded-lg border border-[#1E4D3B]/20 dark:border-[#FFFDF7]/5 bg-[#F6EFE3] dark:bg-[#17110C]/40 text-[#1E4D3B] dark:text-[#FFF8EC] outline-none font-mono"
+                    className="flex-1 p-2.5 rounded-lg border border-[#0F2A4A]/20 dark:border-[#FFFFFF]/5 bg-[#FFFFFF] dark:bg-[#0B1B30]/40 text-[#0F2A4A] dark:text-[#FFF8EC] outline-none font-mono"
                   />
                   <button
                     type="button"
                     onClick={startScannerSim}
-                    className="p-2.5 rounded-lg bg-[#1E4D3B]/20 border border-[#1E4D3B]/30 hover:border-[#C99B2F]/50 text-[#C99B2F] hover:bg-[#C99B2F]/10 transition-all"
+                    className="p-2.5 rounded-lg bg-[#0F2A4A]/20 border border-[#0F2A4A]/30 hover:border-[#C99B2F]/50 text-[#9C7A1E] hover:bg-[#C99B2F]/10 transition-all"
                     title={lang === 'ar' ? 'مسح باركود' : 'Scan Barcode'}
                   >
                     <Scan size={16} />
@@ -275,11 +275,11 @@ const HardwareRequest = () => {
               </div>
 
               <div>
-                <label className="block text-[#4A3F33] dark:text-[#A08B6D] dark:text-cyber-muted mb-1">{lang === 'ar' ? 'مدة الإعارة المطلوبة' : 'Loan Duration'}</label>
+                <label className="block text-[#5B6B82] dark:text-[#7C8DA6] dark:text-cyber-muted mb-1">{lang === 'ar' ? 'مدة الإعارة المطلوبة' : 'Loan Duration'}</label>
                 <select
                   value={formData.duration}
                   onChange={(e) => setFormData(f => ({ ...f, duration: e.target.value }))}
-                  className="w-full p-2.5 rounded-lg border border-[#1E4D3B]/20 dark:border-[#FFFDF7]/5 bg-[#F6EFE3] dark:bg-[#17110C]/40 text-[#1E4D3B] dark:text-[#FFF8EC] outline-none"
+                  className="w-full p-2.5 rounded-lg border border-[#0F2A4A]/20 dark:border-[#FFFFFF]/5 bg-[#FFFFFF] dark:bg-[#0B1B30]/40 text-[#0F2A4A] dark:text-[#FFF8EC] outline-none"
                 >
                   <option value="3">{lang === 'ar' ? '3 أيام' : '3 Days'}</option>
                   <option value="7">{lang === 'ar' ? 'أسبوع واحد' : '1 Week'}</option>
@@ -291,7 +291,7 @@ const HardwareRequest = () => {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full py-3 mt-2 rounded-lg bg-gradient-to-r from-[#C99B2F] to-[#1E4D3B] text-[#2B2118] font-black uppercase tracking-wider hover:shadow-glow-emerald transition-all text-center disabled:opacity-50"
+                className="w-full py-3 mt-2 rounded-lg bg-gradient-to-r from-[#C99B2F] to-[#0F2A4A] text-[#17233B] font-black uppercase tracking-wider hover:shadow-glow-emerald transition-all text-center disabled:opacity-50"
               >
                 {isSubmitting ? '...' : (lang === 'ar' ? 'إرسال طلب الإعارة العتادية' : 'Submit Loan Request')}
               </button>
@@ -304,15 +304,15 @@ const HardwareRequest = () => {
 
       {/* Barcode Scanner Simulator Modal */}
       {scannerOpen && (
-        <div className="fixed inset-0 bg-[#17110C]/85 flex items-center justify-center z-50 p-6 backdrop-blur-sm">
-          <div className="max-w-md w-full p-6 rounded-2xl glass border border-[#1E4D3B]/30 text-center space-y-6">
-            <div className="flex justify-between items-center border-b border-[#1E4D3B]/20 pb-3">
-              <span className="text-xs font-mono text-[#C99B2F] font-bold">BARCODE_SCANNER_v1.0</span>
+        <div className="fixed inset-0 bg-[#0B1B30]/85 flex items-center justify-center z-50 p-6 backdrop-blur-sm">
+          <div className="max-w-md w-full p-6 rounded-2xl glass border border-[#0F2A4A]/30 text-center space-y-6">
+            <div className="flex justify-between items-center border-b border-[#0F2A4A]/20 pb-3">
+              <span className="text-xs font-mono text-[#9C7A1E] font-bold">BARCODE_SCANNER_v1.0</span>
               <span className="text-[#FFF8EC]/60 font-mono text-[9px]">CONNECTING_CAMERA...</span>
             </div>
 
             {/* Viewfinder simulation */}
-            <div className="relative aspect-square max-w-[280px] mx-auto border-2 border-dashed border-[#C99B2F] rounded-xl overflow-hidden bg-[#FFFDF7] dark:bg-[#17110C] flex items-center justify-center">
+            <div className="relative aspect-square max-w-[280px] mx-auto border-2 border-dashed border-[#C99B2F] rounded-xl overflow-hidden bg-[#FFFFFF] dark:bg-[#0B1B30] flex items-center justify-center">
               <Camera size={48} className="text-[#FFF8EC]/20 animate-pulse" />
               
               {/* Horizontal laser scan line */}
@@ -327,14 +327,14 @@ const HardwareRequest = () => {
             </div>
 
             <div className="space-y-2">
-              <p className="text-xs text-[#A08B6D]">
+              <p className="text-xs text-[#7C8DA6]">
                 {lang === 'ar' 
                   ? 'جاري محاكاة الوصول لكاميرا الهاتف/الحاسوب للتعرف على الرمز التلقائي.' 
                   : 'Simulating camera view feed to recognize physical device barcode.'}
               </p>
               
               {/* Progress bar */}
-              <div className="w-full h-1 bg-[#F6EFE3]/5 rounded-full overflow-hidden">
+              <div className="w-full h-1 bg-[#FFFFFF]/5 rounded-full overflow-hidden">
                 <div 
                   style={{ width: `${scannerProgress}%` }}
                   className="h-full bg-[#C99B2F] transition-all"

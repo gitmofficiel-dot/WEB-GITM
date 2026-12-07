@@ -63,9 +63,9 @@ const SearchableMultiSelect = ({ options, selected, onChange, placeholder, lang 
       <div className="flex flex-wrap gap-2 mb-2">
         <AnimatePresence>
           {selected.map(s => (
-            <motion.span key={s} initial={{scale:0.8,opacity:0}} animate={{scale:1,opacity:1}} exit={{scale:0.8,opacity:0}} className="px-3 py-1 bg-[#F6EFE3] dark:bg-[#1E4D3B]/30 text-[#B4552D] dark:text-[#C99B2F] text-sm font-bold rounded-lg flex items-center gap-2 border border-[#F3E6CF] dark:border-[#1E4D3B]">
+            <motion.span key={s} initial={{scale:0.8,opacity:0}} animate={{scale:1,opacity:1}} exit={{scale:0.8,opacity:0}} className="px-3 py-1 bg-[#FFFFFF] dark:bg-[#0F2A4A]/30 text-[#1D6FE0] dark:text-[#9C7A1E] text-sm font-bold rounded-lg flex items-center gap-2 border border-[#EEF4FB] dark:border-[#0F2A4A]">
               {s}
-              <X size={14} className="cursor-pointer hover:text-[#B4552D] transition-colors" onClick={() => handleRemove(s)} />
+              <X size={14} className="cursor-pointer hover:text-[#1D6FE0] transition-colors" onClick={() => handleRemove(s)} />
             </motion.span>
           ))}
         </AnimatePresence>
@@ -77,19 +77,19 @@ const SearchableMultiSelect = ({ options, selected, onChange, placeholder, lang 
           onChange={e => { setQuery(e.target.value); setIsOpen(true); }}
           onFocus={() => setIsOpen(true)}
           placeholder={placeholder}
-          className="w-full p-3 rounded-xl border border-[#E7DCC6] dark:border-[#3A2F22] bg-[#FFFDF7]/50 dark:bg-[#17110C]/50 outline-none focus:ring-2 focus:ring-[#B4552D]"
+          className="w-full p-3 rounded-xl border border-[#E2E8F0] dark:border-[#23405F] bg-[#FFFFFF]/50 dark:bg-[#0B1B30]/50 outline-none focus:ring-2 focus:ring-[#1D6FE0]"
           dir="auto"
         />
         <AnimatePresence>
           {isOpen && (query || filteredOptions.length > 0) && (
-            <motion.div initial={{opacity:0,y:-10}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-10}} className="absolute z-50 w-full mt-2 max-h-60 overflow-y-auto bg-[#FFFDF7] dark:bg-[#221B14] border border-[#E7DCC6] dark:border-[#3A2F22] rounded-xl shadow-xl">
+            <motion.div initial={{opacity:0,y:-10}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-10}} className="absolute z-50 w-full mt-2 max-h-60 overflow-y-auto bg-[#FFFFFF] dark:bg-[#12263F] border border-[#E2E8F0] dark:border-[#23405F] rounded-xl shadow-xl">
               {filteredOptions.map(opt => (
-                <div key={opt} onClick={() => handleAdd(opt)} className="px-4 py-3 hover:bg-[#EFE6D2] dark:hover:bg-[#3A2F22] cursor-pointer text-[#1E4D3B] dark:text-[#FFF8EC] border-b border-[#F6EFE3] dark:border-[#3A2F22] last:border-0">
+                <div key={opt} onClick={() => handleAdd(opt)} className="px-4 py-3 hover:bg-[#EEF4FB] dark:hover:bg-[#23405F] cursor-pointer text-[#0F2A4A] dark:text-[#FFF8EC] border-b border-[#E2E8F0] dark:border-[#23405F] last:border-0">
                   {opt}
                 </div>
               ))}
               {query && !options.includes(query) && !selected.includes(query) && (
-                <div onClick={() => handleAdd(query)} className="px-4 py-3 hover:bg-[#F6EFE3] dark:hover:bg-[#1E4D3B]/20 cursor-pointer text-[#B4552D] font-bold flex items-center gap-2 border-t border-[#F6EFE3] dark:border-[#3A2F22]">
+                <div onClick={() => handleAdd(query)} className="px-4 py-3 hover:bg-[#FFFFFF] dark:hover:bg-[#0F2A4A]/20 cursor-pointer text-[#1D6FE0] font-bold flex items-center gap-2 border-t border-[#E2E8F0] dark:border-[#23405F]">
                   <Plus size={16}/> {lang === 'ar' ? `إضافة "${query}" كمهارة جديدة` : `Add "${query}" as new`}
                 </div>
               )}
@@ -266,11 +266,11 @@ export default function UserProfileSettings({ currentUser: propUser }) {
   };
 
   const CVPreview = () => (
-    <div className="bg-[#FFFDF7] dark:bg-[#17110C]/50 text-[#2B2118] dark:text-[#E7DCC6] p-8 rounded-2xl shadow-lg border border-[#E7DCC6] dark:border-[#2B2118] mt-6 relative overflow-hidden">
+    <div className="bg-[#FFFFFF] dark:bg-[#0B1B30]/50 text-[#17233B] dark:text-[#E2E8F0] p-8 rounded-2xl shadow-lg border border-[#E2E8F0] dark:border-[#23405F] mt-6 relative overflow-hidden">
       <div className="absolute -top-10 -right-10 w-32 h-32 bg-[#B4552D]/10 rounded-full blur-2xl"></div>
       
-      <div className="flex flex-col md:flex-row gap-6 items-start border-b border-[#E7DCC6] dark:border-[#2B2118] pb-6 relative z-10">
-        <div className="w-24 h-24 rounded-2xl bg-[#E7DCC6] dark:bg-[#221B14] text-[#6B5D4F] flex items-center justify-center text-4xl font-bold shadow-xl overflow-hidden border-2 border-transparent shrink-0">
+      <div className="flex flex-col md:flex-row gap-6 items-start border-b border-[#E2E8F0] dark:border-[#23405F] pb-6 relative z-10">
+        <div className="w-24 h-24 rounded-2xl bg-[#E2E8F0] dark:bg-[#12263F] text-[#5B6B82] flex items-center justify-center text-4xl font-bold shadow-xl overflow-hidden border-2 border-transparent shrink-0">
           {profileImage ? (
             <img src={profileImage} alt="Profile" className="w-full h-full object-cover" />
           ) : (
@@ -280,9 +280,9 @@ export default function UserProfileSettings({ currentUser: propUser }) {
         <div className="flex-1 w-full">
           <div className="flex justify-between items-start">
             <div>
-              <h2 className="text-3xl font-bold text-[#1E4D3B] dark:text-[#FFF8EC]">{formData.nameLatin || currentUser.name}</h2>
-              {formData.nameAr && <h3 className="text-xl font-bold text-[#1E4D3B]/80 dark:text-[#FFF8EC]/80 font-cairo mt-1">{formData.nameAr}</h3>}
-              <p className="text-[#B4552D] dark:text-[#C99B2F] font-semibold text-lg uppercase tracking-wider mt-1">
+              <h2 className="text-3xl font-bold text-[#0F2A4A] dark:text-[#FFF8EC]">{formData.nameLatin || currentUser.name}</h2>
+              {formData.nameAr && <h3 className="text-xl font-bold text-[#0F2A4A]/80 dark:text-[#FFF8EC]/80 font-cairo mt-1">{formData.nameAr}</h3>}
+              <p className="text-[#1D6FE0] dark:text-[#9C7A1E] font-semibold text-lg uppercase tracking-wider mt-1">
                 {currentUser.role === 'president' ? (lang === 'ar' ? 'رئيس' : 'President') :
                  currentUser.role === 'teacher' ? (lang === 'ar' ? 'أستاذ' : 'Teacher') :
                  currentUser.role === 'supervisor' ? (lang === 'ar' ? 'مشرف' : 'Supervisor') :
@@ -290,17 +290,17 @@ export default function UserProfileSettings({ currentUser: propUser }) {
               </p>
             </div>
             {currentUser.membershipId ? (
-              <div className="bg-[#EFE6D2] dark:bg-[#221B14] px-3 py-1 rounded-lg border border-[#E7DCC6] dark:border-[#3A2F22] shrink-0">
-                <p className="text-[10px] text-[#4A3F33] dark:text-[#A08B6D] font-bold uppercase">{lang === 'ar' ? 'رقم العضوية' : 'Membership ID'}</p>
-                <p className="font-mono text-sm font-bold text-[#1E4D3B] dark:text-[#FFF8EC]">{currentUser.membershipId}</p>
+              <div className="bg-[#EEF4FB] dark:bg-[#12263F] px-3 py-1 rounded-lg border border-[#E2E8F0] dark:border-[#23405F] shrink-0">
+                <p className="text-[10px] text-[#5B6B82] dark:text-[#7C8DA6] font-bold uppercase">{lang === 'ar' ? 'رقم العضوية' : 'Membership ID'}</p>
+                <p className="font-mono text-sm font-bold text-[#0F2A4A] dark:text-[#FFF8EC]">{currentUser.membershipId}</p>
               </div>
             ) : (
-              <span className="px-3 py-1 bg-[#F6EFE3] text-[#8F3E1E] text-xs font-bold rounded-lg border border-[#EAD9A8] shrink-0 whitespace-nowrap">
+              <span className="px-3 py-1 bg-[#FFFFFF] text-[#8F3E1E] text-xs font-bold rounded-lg border border-[#EAD9A8] shrink-0 whitespace-nowrap">
                 {lang === 'ar' ? 'طالب - بدون عضوية' : 'Student - No ID'}
               </span>
             )}
           </div>
-          <div className="flex flex-wrap gap-4 mt-3 text-[#6B5D4F] dark:text-[#A08B6D] text-sm">
+          <div className="flex flex-wrap gap-4 mt-3 text-[#5B6B82] dark:text-[#7C8DA6] text-sm">
             <span className="flex items-center gap-1"><Mail size={16}/> {formData.email || currentUser.email}</span>
             <span className="flex items-center gap-1"><Globe size={16}/> Morocco</span>
           </div>
@@ -308,7 +308,7 @@ export default function UserProfileSettings({ currentUser: propUser }) {
           {(formData.github || formData.linkedin || formData.facebook || formData.instagram) && (
             <div className="flex flex-wrap gap-3 mt-4">
               {formData.github && (
-                <a href={formData.github} target="_blank" rel="noreferrer" className="flex items-center gap-2 px-4 py-2 bg-[#FFFDF7] dark:bg-[#17110C] hover:bg-[#F6EFE3] dark:bg-[#221B14] text-[#FFF8EC] text-sm font-bold rounded-xl transition-all shadow-md hover:shadow-[#17110C]/20">
+                <a href={formData.github} target="_blank" rel="noreferrer" className="flex items-center gap-2 px-4 py-2 bg-[#FFFFFF] dark:bg-[#0B1B30] hover:bg-[#FFFFFF] dark:bg-[#12263F] text-[#FFF8EC] text-sm font-bold rounded-xl transition-all shadow-md hover:shadow-[#0B1B30]/20">
                   <Github size={16}/> GitHub
                 </a>
               )}
@@ -318,7 +318,7 @@ export default function UserProfileSettings({ currentUser: propUser }) {
                 </a>
               )}
               {formData.facebook && (
-                <a href={formData.facebook} target="_blank" rel="noreferrer" className="flex items-center gap-2 px-4 py-2 bg-[#1877F2] hover:bg-[#1E4D3B] text-[#FFF8EC] text-sm font-bold rounded-xl transition-all shadow-md hover:shadow-[#1877F2]/20">
+                <a href={formData.facebook} target="_blank" rel="noreferrer" className="flex items-center gap-2 px-4 py-2 bg-[#1877F2] hover:bg-[#0F2A4A] text-[#FFF8EC] text-sm font-bold rounded-xl transition-all shadow-md hover:shadow-[#1877F2]/20">
                   <Facebook size={16}/> Facebook
                 </a>
               )}
@@ -331,7 +331,7 @@ export default function UserProfileSettings({ currentUser: propUser }) {
           )}
 
           {formData.bio && (
-            <p className="mt-4 text-sm text-[#4A3F33] dark:text-[#D9B98A] leading-relaxed border-t border-[#F6EFE3] dark:border-[#2B2118] pt-3">
+            <p className="mt-4 text-sm text-[#5B6B82] dark:text-[#A9BCD4] leading-relaxed border-t border-[#E2E8F0] dark:border-[#23405F] pt-3">
               {formData.bio}
             </p>
           )}
@@ -340,48 +340,48 @@ export default function UserProfileSettings({ currentUser: propUser }) {
       
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-6 relative z-10">
         <div>
-          <h3 className="text-xl font-bold text-[#1E4D3B] dark:text-[#FFF8EC] mb-4 flex items-center gap-2"><Award size={20} className="text-[#B4552D]"/> {lang === 'ar' ? 'الشارات والأوسمة' : 'Badges'}</h3>
+          <h3 className="text-xl font-bold text-[#0F2A4A] dark:text-[#FFF8EC] mb-4 flex items-center gap-2"><Award size={20} className="text-[#1D6FE0]"/> {lang === 'ar' ? 'الشارات والأوسمة' : 'Badges'}</h3>
           <div className="flex flex-wrap gap-2 mb-6">
             {(currentUser.badges || []).length > 0 ? currentUser.badges.map(b => (
-              <span key={b} className="px-3 py-1 bg-[#F6EFE3] dark:bg-[#221B14]/20 text-[#7E3A1E] dark:text-[#C99B2F] font-bold rounded-lg text-sm uppercase tracking-wide border border-[#F3E6C8] dark:border-[#5A2E18]">
+              <span key={b} className="px-3 py-1 bg-[#FFFFFF] dark:bg-[#12263F]/20 text-[#7E3A1E] dark:text-[#9C7A1E] font-bold rounded-lg text-sm uppercase tracking-wide border border-[#EEF4FB] dark:border-[#5A2E18]">
                 {b}
               </span>
             )) : (
-              <p className="text-sm text-[#4A3F33] dark:text-[#A08B6D]">{lang === 'ar' ? 'لا توجد شارات حالياً.' : 'No badges earned yet.'}</p>
+              <p className="text-sm text-[#5B6B82] dark:text-[#7C8DA6]">{lang === 'ar' ? 'لا توجد شارات حالياً.' : 'No badges earned yet.'}</p>
             )}
           </div>
 
-          <h3 className="text-xl font-bold text-[#1E4D3B] dark:text-[#FFF8EC] mb-4 flex items-center gap-2"><Briefcase size={20} className="text-[#B4552D]"/> {lang === 'ar' ? 'المهارات التقنية' : 'Technical Skills'}</h3>
+          <h3 className="text-xl font-bold text-[#0F2A4A] dark:text-[#FFF8EC] mb-4 flex items-center gap-2"><Briefcase size={20} className="text-[#1D6FE0]"/> {lang === 'ar' ? 'المهارات التقنية' : 'Technical Skills'}</h3>
           <div className="flex flex-wrap gap-2 mb-6">
             {skills.length > 0 ? skills.map((s,i) => (
-              <span key={i} className="px-3 py-1 bg-[#F6EFE3] dark:bg-[#221B14]/20 text-[#7E3A1E] dark:text-[#C99B2F] font-bold rounded-lg text-sm border border-[#EFE3CB] dark:border-[#2B2118]">
+              <span key={i} className="px-3 py-1 bg-[#FFFFFF] dark:bg-[#12263F]/20 text-[#7E3A1E] dark:text-[#9C7A1E] font-bold rounded-lg text-sm border border-[#EEF4FB] dark:border-[#23405F]">
                 {s}
               </span>
-            )) : <p className="text-sm text-[#4A3F33] dark:text-[#A08B6D]">{lang === 'ar' ? 'لم تتم الإضافة' : 'None added'}</p>}
+            )) : <p className="text-sm text-[#5B6B82] dark:text-[#7C8DA6]">{lang === 'ar' ? 'لم تتم الإضافة' : 'None added'}</p>}
           </div>
 
-          <h3 className="text-xl font-bold text-[#1E4D3B] dark:text-[#FFF8EC] mb-4 flex items-center gap-2"><Globe size={20} className="text-[#B4552D]"/> {lang === 'ar' ? 'الاهتمامات' : 'Interests'}</h3>
+          <h3 className="text-xl font-bold text-[#0F2A4A] dark:text-[#FFF8EC] mb-4 flex items-center gap-2"><Globe size={20} className="text-[#1D6FE0]"/> {lang === 'ar' ? 'الاهتمامات' : 'Interests'}</h3>
           <div className="flex flex-wrap gap-2">
             {interests.length > 0 ? interests.map((s,i) => (
-              <span key={i} className="px-3 py-1 bg-[#F6EFE3] dark:bg-[#1E4D3B]/20 text-[#8A3E20] dark:text-[#C99B2F] font-bold rounded-lg text-sm border border-[#F3E6CF] dark:border-[#1E4D3B]">
+              <span key={i} className="px-3 py-1 bg-[#FFFFFF] dark:bg-[#0F2A4A]/20 text-[#8A3E20] dark:text-[#9C7A1E] font-bold rounded-lg text-sm border border-[#EEF4FB] dark:border-[#0F2A4A]">
                 {s}
               </span>
-            )) : <p className="text-sm text-[#4A3F33] dark:text-[#A08B6D]">{lang === 'ar' ? 'لم تتم الإضافة' : 'None added'}</p>}
+            )) : <p className="text-sm text-[#5B6B82] dark:text-[#7C8DA6]">{lang === 'ar' ? 'لم تتم الإضافة' : 'None added'}</p>}
           </div>
         </div>
         <div>
-          <h3 className="text-xl font-bold text-[#1E4D3B] dark:text-[#FFF8EC] mb-4 flex items-center gap-2"><GraduationCap size={20} className="text-[#B4552D]"/> {lang === 'ar' ? 'المسار الأكاديمي' : 'Academic Path'}</h3>
+          <h3 className="text-xl font-bold text-[#0F2A4A] dark:text-[#FFF8EC] mb-4 flex items-center gap-2"><GraduationCap size={20} className="text-[#1D6FE0]"/> {lang === 'ar' ? 'المسار الأكاديمي' : 'Academic Path'}</h3>
           <div className="space-y-3">
             {academicPaths.length > 0 ? academicPaths.map((path, i) => (
-              <div key={i} className="bg-[#F6EFE3] dark:bg-[#221B14]/50 p-4 rounded-xl border border-[#F6EFE3] dark:border-[#3A2F22] relative overflow-hidden">
+              <div key={i} className="bg-[#FFFFFF] dark:bg-[#12263F]/50 p-4 rounded-xl border border-[#E2E8F0] dark:border-[#23405F] relative overflow-hidden">
                 <div className="absolute left-0 top-0 bottom-0 w-1 bg-[#B4552D] rounded-l-xl"></div>
-                <p className="font-bold text-[#1E4D3B] dark:text-[#FFF8EC]">{path.degree}</p>
-                <p className="text-sm font-semibold text-[#6B5D4F] mt-1">
+                <p className="font-bold text-[#0F2A4A] dark:text-[#FFF8EC]">{path.degree}</p>
+                <p className="text-sm font-semibold text-[#5B6B82] mt-1">
                   {formatPathDate(path.startYear, path.startMonth)} - {formatPathDate(path.endYear, path.endMonth) || (lang === 'ar' ? 'الآن' : 'Present')}
                 </p>
               </div>
             )) : (
-              <p className="text-sm text-[#4A3F33] dark:text-[#A08B6D]">{lang === 'ar' ? 'لم تتم إضافة مسارات' : 'No academic paths added'}</p>
+              <p className="text-sm text-[#5B6B82] dark:text-[#7C8DA6]">{lang === 'ar' ? 'لم تتم إضافة مسارات' : 'No academic paths added'}</p>
             )}
           </div>
         </div>
@@ -391,22 +391,22 @@ export default function UserProfileSettings({ currentUser: propUser }) {
 
   return (
     <div className="space-y-6">
-      <div className="flex gap-4 border-b border-[#E7DCC6] dark:border-[#2B2118] pb-2 overflow-x-auto hide-scrollbar">
+      <div className="flex gap-4 border-b border-[#E2E8F0] dark:border-[#23405F] pb-2 overflow-x-auto hide-scrollbar">
         <button 
           onClick={() => setActiveSubTab('profile')}
-          className={`flex items-center gap-2 px-4 py-2 font-bold transition-all border-b-2 whitespace-nowrap ${activeSubTab === 'profile' ? 'border-[#B4552D] text-[#B4552D] dark:text-[#C99B2F]' : 'border-transparent text-[#6B5D4F] hover:text-[#2B2118] dark:hover:text-[#4A3F33] dark:text-[#D9B98A]'}`}
+          className={`flex items-center gap-2 px-4 py-2 font-bold transition-all border-b-2 whitespace-nowrap ${activeSubTab === 'profile' ? 'border-[#1D6FE0] text-[#1D6FE0] dark:text-[#9C7A1E]' : 'border-transparent text-[#5B6B82] hover:text-[#17233B] dark:hover:text-[#5B6B82] dark:text-[#A9BCD4]'}`}
         >
           <User size={18}/> {lang === 'ar' ? 'الملف الشخصي و السيرة الذاتية' : 'Profile & CV'}
         </button>
         <button 
           onClick={() => setActiveSubTab('settings')}
-          className={`flex items-center gap-2 px-4 py-2 font-bold transition-all border-b-2 whitespace-nowrap ${activeSubTab === 'settings' ? 'border-[#B4552D] text-[#B4552D] dark:text-[#C99B2F]' : 'border-transparent text-[#6B5D4F] hover:text-[#2B2118] dark:hover:text-[#4A3F33] dark:text-[#D9B98A]'}`}
+          className={`flex items-center gap-2 px-4 py-2 font-bold transition-all border-b-2 whitespace-nowrap ${activeSubTab === 'settings' ? 'border-[#1D6FE0] text-[#1D6FE0] dark:text-[#9C7A1E]' : 'border-transparent text-[#5B6B82] hover:text-[#17233B] dark:hover:text-[#5B6B82] dark:text-[#A9BCD4]'}`}
         >
           <Settings size={18}/> {lang === 'ar' ? 'الإعدادات' : 'Settings'}
         </button>
         <button 
           onClick={() => setActiveSubTab('membership')}
-          className={`flex items-center gap-2 px-4 py-2 font-bold transition-all border-b-2 whitespace-nowrap ${activeSubTab === 'membership' ? 'border-[#B4552D] text-[#B4552D] dark:text-[#C99B2F]' : 'border-transparent text-[#6B5D4F] hover:text-[#2B2118] dark:hover:text-[#4A3F33] dark:text-[#D9B98A]'}`}
+          className={`flex items-center gap-2 px-4 py-2 font-bold transition-all border-b-2 whitespace-nowrap ${activeSubTab === 'membership' ? 'border-[#1D6FE0] text-[#1D6FE0] dark:text-[#9C7A1E]' : 'border-transparent text-[#5B6B82] hover:text-[#17233B] dark:hover:text-[#5B6B82] dark:text-[#A9BCD4]'}`}
         >
           <QrCode size={18}/> {lang === 'ar' ? 'البطاقة الرقمية' : 'Digital ID Card'}
         </button>
@@ -416,15 +416,15 @@ export default function UserProfileSettings({ currentUser: propUser }) {
         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="glass-card rounded-3xl p-6">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
             <div>
-              <h3 className="text-xl font-bold flex items-center gap-2 text-[#1E4D3B] dark:text-[#FFF8EC] mb-2">
-                <User className="text-[#B4552D]" size={24}/> {lang === 'ar' ? 'معاينة السيرة الذاتية (CV)' : 'CV Preview'}
+              <h3 className="text-xl font-bold flex items-center gap-2 text-[#0F2A4A] dark:text-[#FFF8EC] mb-2">
+                <User className="text-[#1D6FE0]" size={24}/> {lang === 'ar' ? 'معاينة السيرة الذاتية (CV)' : 'CV Preview'}
               </h3>
             </div>
             <div className="flex flex-wrap items-center gap-3">
               <button onClick={handleCopyProfileLink} className="bg-[#B4552D] hover:bg-[#8F3E1E] text-[#FFF8EC] px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 transition-colors shadow-md">
                 <Share2 size={16}/> {lang === 'ar' ? 'مشاركة الملف الشخصي' : 'Share Profile'}
               </button>
-              <button onClick={handleCopyCVLink} className="bg-[#F6EFE3] dark:bg-[#221B14] text-[#1E4D3B] dark:text-[#FFF8EC] border border-[#E7DCC6] dark:border-[#3A2F22] px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 hover:bg-[#EFE6D2] dark:hover:bg-[#3A2F22] transition-colors shadow-sm">
+              <button onClick={handleCopyCVLink} className="bg-[#FFFFFF] dark:bg-[#12263F] text-[#0F2A4A] dark:text-[#FFF8EC] border border-[#E2E8F0] dark:border-[#23405F] px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 hover:bg-[#EEF4FB] dark:hover:bg-[#23405F] transition-colors shadow-sm">
                 <Copy size={16}/> {lang === 'ar' ? 'نسخ رابط CV' : 'Copy CV Link'}
               </button>
             </div>
@@ -436,11 +436,11 @@ export default function UserProfileSettings({ currentUser: propUser }) {
       {activeSubTab === 'membership' && (
         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="flex justify-center p-4">
           {currentUser.membershipId ? (
-            <div className="w-full max-w-sm bg-gradient-to-br from-[#1E4D3B] to-[#17110C] rounded-3xl overflow-hidden shadow-2xl border border-[#3A2F22] relative text-[#FFF8EC]">
+            <div className="w-full max-w-sm bg-gradient-to-br from-[#0F2A4A] to-[#0B1B30] rounded-3xl overflow-hidden shadow-2xl border border-[#23405F] relative text-[#FFF8EC]">
               {/* Card Header */}
-              <div className="bg-[#B4552D]/20 px-6 py-4 flex justify-between items-center border-b border-[#FFFDF7]/10">
-                <h3 className="font-sans font-bold tracking-tight font-black text-xl text-[#C99B2F] tracking-wider">GITM</h3>
-                <span className="text-xs uppercase tracking-widest font-bold text-[#D9B98A]">Member ID</span>
+              <div className="bg-[#B4552D]/20 px-6 py-4 flex justify-between items-center border-b border-[#FFFFFF]/10">
+                <h3 className="font-sans font-bold tracking-tight font-black text-xl text-[#9C7A1E] tracking-wider">GITM</h3>
+                <span className="text-xs uppercase tracking-widest font-bold text-[#A9BCD4]">Member ID</span>
               </div>
               
               {/* Card Body */}
@@ -448,25 +448,25 @@ export default function UserProfileSettings({ currentUser: propUser }) {
                 <div className="flex justify-between items-start mb-6">
                   <div>
                     <h2 className="text-2xl font-bold mb-1">{formData.nameLatin || currentUser.name}</h2>
-                    <p className="text-[#C99B2F] text-sm font-semibold uppercase tracking-wider">{currentUser.role}</p>
+                    <p className="text-[#9C7A1E] text-sm font-semibold uppercase tracking-wider">{currentUser.role}</p>
                   </div>
-                  <div className="w-16 h-16 rounded-xl overflow-hidden bg-[#2B2118] border-2 border-[#4A3F33] flex-shrink-0">
+                  <div className="w-16 h-16 rounded-xl overflow-hidden bg-[#0F2A4A] border-2 border-[#5B6B82] flex-shrink-0">
                     {profileImage ? (
                       <img src={profileImage} alt="Profile" className="w-full h-full object-cover" />
                     ) : (
-                      <div className="w-full h-full flex items-center justify-center text-2xl font-bold text-[#A08B6D]">
+                      <div className="w-full h-full flex items-center justify-center text-2xl font-bold text-[#7C8DA6]">
                         {(formData.nameLatin || currentUser.name).charAt(0)}
                       </div>
                     )}
                   </div>
                 </div>
 
-                <div className="flex items-center gap-6 mt-8 border-t border-[#FFFDF7]/10 pt-6">
-                  <div className="bg-[#FFFDF7] p-2 rounded-xl">
-                    <QRCodeSVG value={`https://gitm.ma/profile/${currentUser.uid || currentUser.id || currentUser.membershipId}`} size={70} fgColor="#1E4D3B" />
+                <div className="flex items-center gap-6 mt-8 border-t border-[#FFFFFF]/10 pt-6">
+                  <div className="bg-[#FFFFFF] p-2 rounded-xl">
+                    <QRCodeSVG value={`https://gitm.ma/profile/${currentUser.uid || currentUser.id || currentUser.membershipId}`} size={70} fgColor="#0F2A4A" />
                   </div>
                   <div>
-                    <p className="text-[10px] text-[#A08B6D] uppercase tracking-widest mb-1">ID Number</p>
+                    <p className="text-[10px] text-[#7C8DA6] uppercase tracking-widest mb-1">ID Number</p>
                     <p className="font-mono text-lg font-bold tracking-widest">{currentUser.membershipId}</p>
                   </div>
                 </div>
@@ -474,11 +474,11 @@ export default function UserProfileSettings({ currentUser: propUser }) {
             </div>
           ) : (
             <div className="glass-card rounded-3xl p-4 md:p-8 text-center max-w-lg w-full">
-              <Award className="w-16 h-16 text-[#A08B6D] mx-auto mb-4" />
-              <h3 className="text-xl font-bold text-[#1E4D3B] dark:text-[#FFF8EC] mb-2">
+              <Award className="w-16 h-16 text-[#7C8DA6] mx-auto mb-4" />
+              <h3 className="text-xl font-bold text-[#0F2A4A] dark:text-[#FFF8EC] mb-2">
                 {lang === 'ar' ? 'لا توجد عضوية نشطة' : 'No Active Membership'}
               </h3>
-              <p className="text-[#6B5D4F] dark:text-[#A08B6D] mb-6">
+              <p className="text-[#5B6B82] dark:text-[#7C8DA6] mb-6">
                 {lang === 'ar' 
                   ? 'لم يتم إصدار بطاقة عضوية رقمية لحسابك بعد. يرجى إكمال ملفك الشخصي والتواصل مع الإدارة.' 
                   : 'A digital membership card has not been issued for your account yet. Please complete your profile and contact administration.'}
@@ -491,29 +491,29 @@ export default function UserProfileSettings({ currentUser: propUser }) {
       {activeSubTab === 'settings' && (
         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-6">
           <div className="glass-card rounded-3xl p-6">
-            <h3 className="text-xl font-bold mb-6 flex items-center gap-2 text-[#1E4D3B] dark:text-[#FFF8EC]">
-              <Edit3 className="text-[#B4552D]" size={24}/> {lang === 'ar' ? 'تعديل البيانات الأساسية' : 'Edit Personal Info'}
+            <h3 className="text-xl font-bold mb-6 flex items-center gap-2 text-[#0F2A4A] dark:text-[#FFF8EC]">
+              <Edit3 className="text-[#1D6FE0]" size={24}/> {lang === 'ar' ? 'تعديل البيانات الأساسية' : 'Edit Personal Info'}
             </h3>
             
             <div className="space-y-8">
               {/* Functional Image Upload */}
-              <div className="flex items-center gap-4 border-b border-[#E7DCC6] dark:border-[#2B2118] pb-6">
+              <div className="flex items-center gap-4 border-b border-[#E2E8F0] dark:border-[#23405F] pb-6">
                 <div 
                   onClick={() => fileInputRef.current.click()}
-                  className="w-24 h-24 rounded-2xl bg-[#E7DCC6] dark:bg-[#221B14] flex items-center justify-center relative group overflow-hidden cursor-pointer border-2 border-dashed border-[#A08B6D] hover:border-[#B4552D] transition-colors shadow-lg"
+                  className="w-24 h-24 rounded-2xl bg-[#E2E8F0] dark:bg-[#12263F] flex items-center justify-center relative group overflow-hidden cursor-pointer border-2 border-dashed border-[#7C8DA6] hover:border-[#1D6FE0] transition-colors shadow-lg"
                 >
                   {profileImage ? (
                     <img src={profileImage} alt="Profile" className="w-full h-full object-cover" />
                   ) : (
-                    <span className="text-3xl font-bold text-[#6B5D4F] dark:text-[#A08B6D]">{(formData.nameLatin || currentUser.name).charAt(0)}</span>
+                    <span className="text-3xl font-bold text-[#5B6B82] dark:text-[#7C8DA6]">{(formData.nameLatin || currentUser.name).charAt(0)}</span>
                   )}
-                  <div className="absolute inset-0 bg-[#17110C]/60 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                  <div className="absolute inset-0 bg-[#0B1B30]/60 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
                     <Camera className="text-[#FFF8EC]" size={24} />
                   </div>
                 </div>
                 <div>
                   <input type="file" accept="image/*" ref={fileInputRef} onChange={handleImageUpload} className="hidden" />
-                  <button onClick={() => fileInputRef.current.click()} className="px-6 py-2.5 bg-[#EFE6D2] hover:bg-[#E7DCC6] dark:bg-[#221B14] dark:hover:bg-[#3A2F22] rounded-xl text-sm font-bold transition-colors text-[#2B2118] dark:text-[#FFF8EC]">
+                  <button onClick={() => fileInputRef.current.click()} className="px-6 py-2.5 bg-[#EEF4FB] hover:bg-[#E2E8F0] dark:bg-[#12263F] dark:hover:bg-[#23405F] rounded-xl text-sm font-bold transition-colors text-[#17233B] dark:text-[#FFF8EC]">
                     {lang === 'ar' ? 'تغيير الصورة الشخصية' : 'Change Profile Photo'}
                   </button>
                 </div>
@@ -522,38 +522,38 @@ export default function UserProfileSettings({ currentUser: propUser }) {
               {/* Basic Info */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div>
-                  <label className="text-sm font-bold text-[#6B5D4F] mb-2 block">{lang === 'ar' ? 'الاسم الكامل (لاتيني)' : 'Full Name (Latin)'}</label>
-                  <input type="text" value={formData.nameLatin} onChange={e => setFormData({...formData, nameLatin: e.target.value})} className="w-full p-3 rounded-xl border border-[#E7DCC6] dark:border-[#3A2F22] bg-[#FFFDF7]/50 dark:bg-[#17110C]/50 outline-none focus:ring-2 focus:ring-[#B4552D]" />
+                  <label className="text-sm font-bold text-[#5B6B82] mb-2 block">{lang === 'ar' ? 'الاسم الكامل (لاتيني)' : 'Full Name (Latin)'}</label>
+                  <input type="text" value={formData.nameLatin} onChange={e => setFormData({...formData, nameLatin: e.target.value})} className="w-full p-3 rounded-xl border border-[#E2E8F0] dark:border-[#23405F] bg-[#FFFFFF]/50 dark:bg-[#0B1B30]/50 outline-none focus:ring-2 focus:ring-[#1D6FE0]" />
                 </div>
                 <div>
-                  <label className="text-sm font-bold text-[#6B5D4F] mb-2 block">{lang === 'ar' ? 'الاسم الكامل (عربي)' : 'Full Name (Arabic)'}</label>
-                  <input type="text" value={formData.nameAr} onChange={e => setFormData({...formData, nameAr: e.target.value})} className="w-full p-3 rounded-xl border border-[#E7DCC6] dark:border-[#3A2F22] bg-[#FFFDF7]/50 dark:bg-[#17110C]/50 outline-none focus:ring-2 focus:ring-[#B4552D] font-cairo" dir="rtl" />
+                  <label className="text-sm font-bold text-[#5B6B82] mb-2 block">{lang === 'ar' ? 'الاسم الكامل (عربي)' : 'Full Name (Arabic)'}</label>
+                  <input type="text" value={formData.nameAr} onChange={e => setFormData({...formData, nameAr: e.target.value})} className="w-full p-3 rounded-xl border border-[#E2E8F0] dark:border-[#23405F] bg-[#FFFFFF]/50 dark:bg-[#0B1B30]/50 outline-none focus:ring-2 focus:ring-[#1D6FE0] font-cairo" dir="rtl" />
                 </div>
                 <div>
-                  <label className="text-sm font-bold text-[#6B5D4F] mb-2 block">{lang === 'ar' ? 'البريد الإلكتروني' : 'Email'}</label>
-                  <input type="email" value={formData.email} onChange={e => setFormData({...formData, email: e.target.value})} className="w-full p-3 rounded-xl border border-[#E7DCC6] dark:border-[#3A2F22] bg-[#FFFDF7]/50 dark:bg-[#17110C]/50 outline-none focus:ring-2 focus:ring-[#B4552D]" />
+                  <label className="text-sm font-bold text-[#5B6B82] mb-2 block">{lang === 'ar' ? 'البريد الإلكتروني' : 'Email'}</label>
+                  <input type="email" value={formData.email} onChange={e => setFormData({...formData, email: e.target.value})} className="w-full p-3 rounded-xl border border-[#E2E8F0] dark:border-[#23405F] bg-[#FFFFFF]/50 dark:bg-[#0B1B30]/50 outline-none focus:ring-2 focus:ring-[#1D6FE0]" />
                 </div>
                 <div className="sm:col-span-2">
-                  <label className="text-sm font-bold text-[#6B5D4F] mb-2 block">{lang === 'ar' ? 'نبذة تعريفية (Bio)' : 'Bio'}</label>
-                  <textarea rows="3" value={formData.bio} onChange={e => setFormData({...formData, bio: e.target.value})} className="w-full p-3 rounded-xl border border-[#E7DCC6] dark:border-[#3A2F22] bg-[#FFFDF7]/50 dark:bg-[#17110C]/50 outline-none focus:ring-2 focus:ring-[#B4552D]"></textarea>
+                  <label className="text-sm font-bold text-[#5B6B82] mb-2 block">{lang === 'ar' ? 'نبذة تعريفية (Bio)' : 'Bio'}</label>
+                  <textarea rows="3" value={formData.bio} onChange={e => setFormData({...formData, bio: e.target.value})} className="w-full p-3 rounded-xl border border-[#E2E8F0] dark:border-[#23405F] bg-[#FFFFFF]/50 dark:bg-[#0B1B30]/50 outline-none focus:ring-2 focus:ring-[#1D6FE0]"></textarea>
                 </div>
               </div>
 
               {/* Academic Path */}
-              <div className="border-t border-[#E7DCC6] dark:border-[#2B2118] pt-8">
-                <h4 className="font-bold text-[#1E4D3B] dark:text-[#FFF8EC] mb-4 flex items-center gap-2"><GraduationCap size={18} className="text-[#B4552D]"/> {lang === 'ar' ? 'مهارات المسار الأكاديمي' : 'Academic Path'}</h4>
+              <div className="border-t border-[#E2E8F0] dark:border-[#23405F] pt-8">
+                <h4 className="font-bold text-[#0F2A4A] dark:text-[#FFF8EC] mb-4 flex items-center gap-2"><GraduationCap size={18} className="text-[#1D6FE0]"/> {lang === 'ar' ? 'مهارات المسار الأكاديمي' : 'Academic Path'}</h4>
                 
                 <div className="space-y-4 mb-6">
                   <AnimatePresence>
                     {academicPaths.map((path, idx) => (
-                      <motion.div key={idx} initial={{opacity:0,y:10}} animate={{opacity:1,y:0}} exit={{opacity:0,height:0}} className="flex items-center justify-between bg-[#F6EFE3] dark:bg-[#221B14] p-4 rounded-xl border border-[#E7DCC6] dark:border-[#3A2F22]">
+                      <motion.div key={idx} initial={{opacity:0,y:10}} animate={{opacity:1,y:0}} exit={{opacity:0,height:0}} className="flex items-center justify-between bg-[#FFFFFF] dark:bg-[#12263F] p-4 rounded-xl border border-[#E2E8F0] dark:border-[#23405F]">
                         <div>
-                          <p className="font-bold text-[#1E4D3B] dark:text-[#FFF8EC]">{path.degree}</p>
-                          <p className="text-sm text-[#6B5D4F]">
+                          <p className="font-bold text-[#0F2A4A] dark:text-[#FFF8EC]">{path.degree}</p>
+                          <p className="text-sm text-[#5B6B82]">
                             {formatPathDate(path.startYear, path.startMonth)} - {formatPathDate(path.endYear, path.endMonth) || (lang === 'ar' ? 'الآن' : 'Present')}
                           </p>
                         </div>
-                        <button onClick={() => handleRemovePath(idx)} className="p-2 text-[#B4552D] hover:bg-[#F6EFE3] dark:hover:bg-[#1E4D3B]/20 rounded-lg transition-colors">
+                        <button onClick={() => handleRemovePath(idx)} className="p-2 text-[#1D6FE0] hover:bg-[#FFFFFF] dark:hover:bg-[#0F2A4A]/20 rounded-lg transition-colors">
                           <Trash2 size={18} />
                         </button>
                       </motion.div>
@@ -561,24 +561,24 @@ export default function UserProfileSettings({ currentUser: propUser }) {
                   </AnimatePresence>
                 </div>
 
-                <div className="bg-[#F6EFE3] dark:bg-[#17110C]/30 p-5 rounded-xl border border-[#E7DCC6] dark:border-[#2B2118] space-y-4">
+                <div className="bg-[#FFFFFF] dark:bg-[#0B1B30]/30 p-5 rounded-xl border border-[#E2E8F0] dark:border-[#23405F] space-y-4">
                   <div>
-                    <label className="text-xs font-bold text-[#6B5D4F] mb-1 block">{lang === 'ar' ? 'التخصص أو الشهادة' : 'Degree or Major'}</label>
-                    <input type="text" value={newPath.degree} onChange={e => setNewPath({...newPath, degree: e.target.value})} className="w-full p-2.5 rounded-lg border border-[#E7DCC6] dark:border-[#3A2F22] bg-[#FFFDF7] dark:bg-[#17110C] outline-none focus:ring-2 focus:ring-[#B4552D]" />
+                    <label className="text-xs font-bold text-[#5B6B82] mb-1 block">{lang === 'ar' ? 'التخصص أو الشهادة' : 'Degree or Major'}</label>
+                    <input type="text" value={newPath.degree} onChange={e => setNewPath({...newPath, degree: e.target.value})} className="w-full p-2.5 rounded-lg border border-[#E2E8F0] dark:border-[#23405F] bg-[#FFFFFF] dark:bg-[#0B1B30] outline-none focus:ring-2 focus:ring-[#1D6FE0]" />
                   </div>
                   
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="flex gap-2">
                       <div className="flex-1">
-                        <label className="text-xs font-bold text-[#6B5D4F] mb-1 block">{lang === 'ar' ? 'شهر البداية' : 'Start Month'}</label>
-                        <select value={newPath.startMonth} onChange={e => setNewPath({...newPath, startMonth: e.target.value})} className="w-full p-2.5 rounded-lg border border-[#E7DCC6] dark:border-[#3A2F22] bg-[#FFFDF7] dark:bg-[#17110C] outline-none">
+                        <label className="text-xs font-bold text-[#5B6B82] mb-1 block">{lang === 'ar' ? 'شهر البداية' : 'Start Month'}</label>
+                        <select value={newPath.startMonth} onChange={e => setNewPath({...newPath, startMonth: e.target.value})} className="w-full p-2.5 rounded-lg border border-[#E2E8F0] dark:border-[#23405F] bg-[#FFFFFF] dark:bg-[#0B1B30] outline-none">
                           <option value="">{lang === 'ar' ? 'الشهر' : 'Month'}</option>
                           {MONTHS.map(m => <option key={m.value} value={m.value}>{lang === 'ar' ? m.ar : m.en}</option>)}
                         </select>
                       </div>
                       <div className="flex-1">
-                        <label className="text-xs font-bold text-[#6B5D4F] mb-1 block">{lang === 'ar' ? 'سنة البداية' : 'Start Year'}</label>
-                        <select value={newPath.startYear} onChange={e => setNewPath({...newPath, startYear: e.target.value})} className="w-full p-2.5 rounded-lg border border-[#E7DCC6] dark:border-[#3A2F22] bg-[#FFFDF7] dark:bg-[#17110C] outline-none">
+                        <label className="text-xs font-bold text-[#5B6B82] mb-1 block">{lang === 'ar' ? 'سنة البداية' : 'Start Year'}</label>
+                        <select value={newPath.startYear} onChange={e => setNewPath({...newPath, startYear: e.target.value})} className="w-full p-2.5 rounded-lg border border-[#E2E8F0] dark:border-[#23405F] bg-[#FFFFFF] dark:bg-[#0B1B30] outline-none">
                           <option value="">{lang === 'ar' ? 'السنة' : 'Year'}</option>
                           {years.map(y => <option key={`s-${y}`} value={y}>{y}</option>)}
                         </select>
@@ -587,15 +587,15 @@ export default function UserProfileSettings({ currentUser: propUser }) {
 
                     <div className="flex gap-2">
                       <div className="flex-1">
-                        <label className="text-xs font-bold text-[#6B5D4F] mb-1 block">{lang === 'ar' ? 'شهر النهاية' : 'End Month'}</label>
-                        <select value={newPath.endMonth} onChange={e => setNewPath({...newPath, endMonth: e.target.value})} className="w-full p-2.5 rounded-lg border border-[#E7DCC6] dark:border-[#3A2F22] bg-[#FFFDF7] dark:bg-[#17110C] outline-none">
+                        <label className="text-xs font-bold text-[#5B6B82] mb-1 block">{lang === 'ar' ? 'شهر النهاية' : 'End Month'}</label>
+                        <select value={newPath.endMonth} onChange={e => setNewPath({...newPath, endMonth: e.target.value})} className="w-full p-2.5 rounded-lg border border-[#E2E8F0] dark:border-[#23405F] bg-[#FFFFFF] dark:bg-[#0B1B30] outline-none">
                           <option value="">{lang === 'ar' ? 'الآن' : 'Present'}</option>
                           {MONTHS.map(m => <option key={m.value} value={m.value}>{lang === 'ar' ? m.ar : m.en}</option>)}
                         </select>
                       </div>
                       <div className="flex-1">
-                        <label className="text-xs font-bold text-[#6B5D4F] mb-1 block">{lang === 'ar' ? 'سنة النهاية' : 'End Year'}</label>
-                        <select value={newPath.endYear} onChange={e => setNewPath({...newPath, endYear: e.target.value})} className="w-full p-2.5 rounded-lg border border-[#E7DCC6] dark:border-[#3A2F22] bg-[#FFFDF7] dark:bg-[#17110C] outline-none">
+                        <label className="text-xs font-bold text-[#5B6B82] mb-1 block">{lang === 'ar' ? 'سنة النهاية' : 'End Year'}</label>
+                        <select value={newPath.endYear} onChange={e => setNewPath({...newPath, endYear: e.target.value})} className="w-full p-2.5 rounded-lg border border-[#E2E8F0] dark:border-[#23405F] bg-[#FFFFFF] dark:bg-[#0B1B30] outline-none">
                           <option value="">{lang === 'ar' ? 'الآن' : 'Present'}</option>
                           {years.map(y => <option key={`e-${y}`} value={y}>{y}</option>)}
                         </select>
@@ -612,10 +612,10 @@ export default function UserProfileSettings({ currentUser: propUser }) {
               </div>
 
               {/* Advanced Portfolio Data (Skills & Interests) */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8 border-t border-[#E7DCC6] dark:border-[#2B2118] pt-8">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8 border-t border-[#E2E8F0] dark:border-[#23405F] pt-8">
                 <div>
-                  <h4 className="font-bold text-[#1E4D3B] dark:text-[#FFF8EC] mb-2 flex items-center gap-2"><Briefcase size={18} className="text-[#B4552D]"/> {lang === 'ar' ? 'المهارات التقنية' : 'Technical Skills'}</h4>
-                  <p className="text-xs text-[#6B5D4F] mb-4">{lang === 'ar' ? 'ابحث عن المهارة أو قم بكتابتها وإضافتها' : 'Search for a skill or type to add a new one'}</p>
+                  <h4 className="font-bold text-[#0F2A4A] dark:text-[#FFF8EC] mb-2 flex items-center gap-2"><Briefcase size={18} className="text-[#1D6FE0]"/> {lang === 'ar' ? 'المهارات التقنية' : 'Technical Skills'}</h4>
+                  <p className="text-xs text-[#5B6B82] mb-4">{lang === 'ar' ? 'ابحث عن المهارة أو قم بكتابتها وإضافتها' : 'Search for a skill or type to add a new one'}</p>
                   <SearchableMultiSelect 
                     options={PREDEFINED_SKILLS} 
                     selected={skills} 
@@ -625,8 +625,8 @@ export default function UserProfileSettings({ currentUser: propUser }) {
                   />
                 </div>
                 <div>
-                  <h4 className="font-bold text-[#1E4D3B] dark:text-[#FFF8EC] mb-2 flex items-center gap-2"><Globe size={18} className="text-[#B4552D]"/> {lang === 'ar' ? 'الاهتمامات ومجالات البحث' : 'Interests & Research Fields'}</h4>
-                  <p className="text-xs text-[#6B5D4F] mb-4">{lang === 'ar' ? 'ابحث عن الاهتمامات أو قم بكتابتها وإضافتها' : 'Search for interests or type to add'}</p>
+                  <h4 className="font-bold text-[#0F2A4A] dark:text-[#FFF8EC] mb-2 flex items-center gap-2"><Globe size={18} className="text-[#1D6FE0]"/> {lang === 'ar' ? 'الاهتمامات ومجالات البحث' : 'Interests & Research Fields'}</h4>
+                  <p className="text-xs text-[#5B6B82] mb-4">{lang === 'ar' ? 'ابحث عن الاهتمامات أو قم بكتابتها وإضافتها' : 'Search for interests or type to add'}</p>
                   <SearchableMultiSelect 
                     options={PREDEFINED_INTERESTS} 
                     selected={interests} 
@@ -638,24 +638,24 @@ export default function UserProfileSettings({ currentUser: propUser }) {
               </div>
 
               {/* Social Links */}
-              <div className="border-t border-[#E7DCC6] dark:border-[#2B2118] pt-8">
-                <h4 className="font-bold text-[#1E4D3B] dark:text-[#FFF8EC] mb-4 flex items-center gap-2"><Globe size={18} className="text-[#B4552D]"/> {lang === 'ar' ? 'الروابط وحسابات التواصل' : 'Social & Portfolio Links'}</h4>
+              <div className="border-t border-[#E2E8F0] dark:border-[#23405F] pt-8">
+                <h4 className="font-bold text-[#0F2A4A] dark:text-[#FFF8EC] mb-4 flex items-center gap-2"><Globe size={18} className="text-[#1D6FE0]"/> {lang === 'ar' ? 'الروابط وحسابات التواصل' : 'Social & Portfolio Links'}</h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="flex items-center gap-3">
-                    <Github className="text-[#3A2F22] dark:text-[#D9B98A]" size={20} />
-                    <input type="url" placeholder="GitHub URL" value={formData.github} onChange={e => setFormData({...formData, github: e.target.value})} className="flex-1 p-3 rounded-xl border border-[#E7DCC6] dark:border-[#3A2F22] bg-[#FFFDF7]/50 dark:bg-[#17110C]/50 outline-none focus:ring-2 focus:ring-[#B4552D]" dir="ltr"/>
+                    <Github className="text-[#23405F] dark:text-[#A9BCD4]" size={20} />
+                    <input type="url" placeholder="GitHub URL" value={formData.github} onChange={e => setFormData({...formData, github: e.target.value})} className="flex-1 p-3 rounded-xl border border-[#E2E8F0] dark:border-[#23405F] bg-[#FFFFFF]/50 dark:bg-[#0B1B30]/50 outline-none focus:ring-2 focus:ring-[#1D6FE0]" dir="ltr"/>
                   </div>
                   <div className="flex items-center gap-3">
-                    <Linkedin className="text-[#B4552D]" size={20} />
-                    <input type="url" placeholder="LinkedIn URL" value={formData.linkedin} onChange={e => setFormData({...formData, linkedin: e.target.value})} className="flex-1 p-3 rounded-xl border border-[#E7DCC6] dark:border-[#3A2F22] bg-[#FFFDF7]/50 dark:bg-[#17110C]/50 outline-none focus:ring-2 focus:ring-[#B4552D]" dir="ltr" />
+                    <Linkedin className="text-[#1D6FE0]" size={20} />
+                    <input type="url" placeholder="LinkedIn URL" value={formData.linkedin} onChange={e => setFormData({...formData, linkedin: e.target.value})} className="flex-1 p-3 rounded-xl border border-[#E2E8F0] dark:border-[#23405F] bg-[#FFFFFF]/50 dark:bg-[#0B1B30]/50 outline-none focus:ring-2 focus:ring-[#1D6FE0]" dir="ltr" />
                   </div>
                   <div className="flex items-center gap-3">
-                    <Facebook className="text-[#B4552D]" size={20} />
-                    <input type="url" placeholder="Facebook URL" value={formData.facebook} onChange={e => setFormData({...formData, facebook: e.target.value})} className="flex-1 p-3 rounded-xl border border-[#E7DCC6] dark:border-[#3A2F22] bg-[#FFFDF7]/50 dark:bg-[#17110C]/50 outline-none focus:ring-2 focus:ring-[#B4552D]" dir="ltr" />
+                    <Facebook className="text-[#1D6FE0]" size={20} />
+                    <input type="url" placeholder="Facebook URL" value={formData.facebook} onChange={e => setFormData({...formData, facebook: e.target.value})} className="flex-1 p-3 rounded-xl border border-[#E2E8F0] dark:border-[#23405F] bg-[#FFFFFF]/50 dark:bg-[#0B1B30]/50 outline-none focus:ring-2 focus:ring-[#1D6FE0]" dir="ltr" />
                   </div>
                   <div className="flex items-center gap-3">
-                    <Instagram className="text-[#B4552D]" size={20} />
-                    <input type="url" placeholder="Instagram URL" value={formData.instagram} onChange={e => setFormData({...formData, instagram: e.target.value})} className="flex-1 p-3 rounded-xl border border-[#E7DCC6] dark:border-[#3A2F22] bg-[#FFFDF7]/50 dark:bg-[#17110C]/50 outline-none focus:ring-2 focus:ring-[#B4552D]" dir="ltr" />
+                    <Instagram className="text-[#1D6FE0]" size={20} />
+                    <input type="url" placeholder="Instagram URL" value={formData.instagram} onChange={e => setFormData({...formData, instagram: e.target.value})} className="flex-1 p-3 rounded-xl border border-[#E2E8F0] dark:border-[#23405F] bg-[#FFFFFF]/50 dark:bg-[#0B1B30]/50 outline-none focus:ring-2 focus:ring-[#1D6FE0]" dir="ltr" />
                   </div>
                 </div>
               </div>
@@ -663,12 +663,12 @@ export default function UserProfileSettings({ currentUser: propUser }) {
               <div className="pt-8 flex justify-end items-center gap-4">
                 <AnimatePresence>
                   {saveStatus === 'success' && (
-                    <motion.span initial={{opacity:0, x:10}} animate={{opacity:1, x:0}} exit={{opacity:0, x:10}} className="text-[#1E4D3B] font-bold flex items-center gap-2">
+                    <motion.span initial={{opacity:0, x:10}} animate={{opacity:1, x:0}} exit={{opacity:0, x:10}} className="text-[#0F2A4A] font-bold flex items-center gap-2">
                       <CheckCircle size={20}/> {lang === 'ar' ? 'تم الحفظ بنجاح!' : 'Saved successfully!'}
                     </motion.span>
                   )}
                   {saveStatus === 'error' && (
-                    <motion.span initial={{opacity:0, x:10}} animate={{opacity:1, x:0}} exit={{opacity:0, x:10}} className="text-[#B4552D] font-bold flex items-center gap-2">
+                    <motion.span initial={{opacity:0, x:10}} animate={{opacity:1, x:0}} exit={{opacity:0, x:10}} className="text-[#1D6FE0] font-bold flex items-center gap-2">
                       <AlertCircle size={20}/> {lang === 'ar' ? 'حدث خطأ!' : 'Error saving!'}
                     </motion.span>
                   )}
@@ -677,7 +677,7 @@ export default function UserProfileSettings({ currentUser: propUser }) {
                 <button 
                   onClick={handleSaveProfile}
                   disabled={saveStatus === 'loading'}
-                  className={`bg-gradient-to-r from-[#B4552D] to-[#B4552D] text-[#FFF8EC] px-8 py-3 rounded-xl font-bold shadow-lg transition-all ${saveStatus === 'loading' ? 'opacity-70 cursor-not-allowed' : 'hover:shadow-[#B4552D]/30 hover:scale-105'}`}
+                  className={`bg-gradient-to-r from-[#0F2A4A] to-[#1D6FE0] text-[#FFF8EC] px-8 py-3 rounded-xl font-bold shadow-lg transition-all ${saveStatus === 'loading' ? 'opacity-70 cursor-not-allowed' : 'hover:shadow-[#1D6FE0]/30 hover:scale-105'}`}
                 >
                   {saveStatus === 'loading' 
                     ? (lang === 'ar' ? 'جاري الحفظ...' : 'Saving...') 

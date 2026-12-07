@@ -78,9 +78,9 @@ const CommentsSection = ({ targetId, targetType = 'news' }) => {
   };
 
   return (
-    <div className="mt-12 bg-[#FFFDF7]/5 border border-[#FFFDF7]/10 rounded-2xl p-6">
+    <div className="mt-12 bg-[#FFFFFF]/5 border border-[#FFFFFF]/10 rounded-2xl p-6">
       <h3 className="text-xl font-bold text-[#FFF8EC] mb-6 flex items-center gap-2">
-        <MessageSquare className="w-5 h-5 text-[#B4552D]" />
+        <MessageSquare className="w-5 h-5 text-[#1D6FE0]" />
         {t('comments', 'Comments')} ({comments.length})
       </h3>
 
@@ -88,11 +88,11 @@ const CommentsSection = ({ targetId, targetType = 'news' }) => {
       {currentUser ? (
         <form onSubmit={handleSubmit} className="mb-8">
           <div className="flex gap-4">
-            <div className="w-10 h-10 rounded-full bg-[#2B2118]/50 flex items-center justify-center border border-[#B4552D]/30 overflow-hidden flex-shrink-0">
+            <div className="w-10 h-10 rounded-full bg-[#0F2A4A]/50 flex items-center justify-center border border-[#1D6FE0]/30 overflow-hidden flex-shrink-0">
               {currentUser.photoURL ? (
                 <img src={currentUser.photoURL} alt="Avatar" className="w-full h-full object-cover" />
               ) : (
-                <span className="text-[#C99B2F] font-bold uppercase">{currentUser.name?.charAt(0) || 'U'}</span>
+                <span className="text-[#9C7A1E] font-bold uppercase">{currentUser.name?.charAt(0) || 'U'}</span>
               )}
             </div>
             <div className="flex-1 relative">
@@ -100,28 +100,28 @@ const CommentsSection = ({ targetId, targetType = 'news' }) => {
                 value={newComment}
                 onChange={(e) => setNewComment(e.target.value)}
                 placeholder={t('writeComment', 'Write a comment...')}
-                className="w-full bg-[#17110C]/20 border border-[#FFFDF7]/10 rounded-xl p-3 text-[#FFF8EC] placeholder-[#6B5D4F] focus:outline-none focus:border-[#B4552D] focus:ring-1 focus:ring-[#B4552D] resize-none"
+                className="w-full bg-[#0B1B30]/20 border border-[#FFFFFF]/10 rounded-xl p-3 text-[#FFF8EC] placeholder-[#5B6B82] focus:outline-none focus:border-[#1D6FE0] focus:ring-1 focus:ring-[#1D6FE0] resize-none"
                 rows="3"
                 disabled={isSubmitting}
               />
               <button
                 type="submit"
                 disabled={!newComment.trim() || isSubmitting}
-                className="absolute bottom-3 right-3 p-2 bg-gradient-to-r from-[#B4552D] to-[#1E4D3B] text-[#FFF8EC] rounded-lg disabled:opacity-50 hover:scale-105 transition-transform rtl:right-auto rtl:left-3"
+                className="absolute bottom-3 right-3 p-2 bg-gradient-to-r from-[#0F2A4A] to-[#0F2A4A] text-[#FFF8EC] rounded-lg disabled:opacity-50 hover:scale-105 transition-transform rtl:right-auto rtl:left-3"
               >
                 <Send className="w-4 h-4 rtl:rotate-180" />
               </button>
             </div>
           </div>
           {error && (
-            <div className="mt-2 text-[#C99B2F] text-sm flex items-center gap-1 ml-14 rtl:ml-0 rtl:mr-14">
+            <div className="mt-2 text-[#9C7A1E] text-sm flex items-center gap-1 ml-14 rtl:ml-0 rtl:mr-14">
               <ShieldAlert className="w-4 h-4" /> {error}
             </div>
           )}
         </form>
       ) : (
-        <div className="mb-8 p-4 bg-[#17110C]/20 rounded-xl text-center border border-[#FFFDF7]/5">
-          <p className="text-[#A08B6D]">{t('loginToComment', 'Please log in to join the conversation.')}</p>
+        <div className="mb-8 p-4 bg-[#0B1B30]/20 rounded-xl text-center border border-[#FFFFFF]/5">
+          <p className="text-[#7C8DA6]">{t('loginToComment', 'Please log in to join the conversation.')}</p>
         </div>
       )}
 
@@ -129,37 +129,37 @@ const CommentsSection = ({ targetId, targetType = 'news' }) => {
       <div className="space-y-6">
         {comments.map((comment) => (
           <div key={comment.id} className="flex gap-4">
-            <div className="w-10 h-10 rounded-full bg-[#2B2118] flex items-center justify-center overflow-hidden flex-shrink-0">
+            <div className="w-10 h-10 rounded-full bg-[#0F2A4A] flex items-center justify-center overflow-hidden flex-shrink-0">
               {comment.userPhotoUrl ? (
                 <img src={comment.userPhotoUrl} alt="Avatar" className="w-full h-full object-cover" />
               ) : (
-                <span className="text-[#A08B6D] font-bold uppercase">{comment.userName?.charAt(0) || 'U'}</span>
+                <span className="text-[#7C8DA6] font-bold uppercase">{comment.userName?.charAt(0) || 'U'}</span>
               )}
             </div>
             <div className="flex-1">
-              <div className="bg-[#17110C]/20 border border-[#FFFDF7]/5 rounded-2xl rounded-tl-none p-4 rtl:rounded-tl-2xl rtl:rounded-tr-none">
+              <div className="bg-[#0B1B30]/20 border border-[#FFFFFF]/5 rounded-2xl rounded-tl-none p-4 rtl:rounded-tl-2xl rtl:rounded-tr-none">
                 <div className="flex justify-between items-start mb-2">
                   <div>
                     <span className="font-bold text-[#FFF8EC] mr-2">{comment.userName}</span>
                     {comment.userRole === 'president' && (
-                      <span className="text-[10px] bg-[#B4552D]/20 text-[#C99B2F] px-2 py-0.5 rounded-full border border-[#B4552D]/30">Admin</span>
+                      <span className="text-[10px] bg-[#B4552D]/20 text-[#9C7A1E] px-2 py-0.5 rounded-full border border-[#1D6FE0]/30">Admin</span>
                     )}
                     {comment.userRole === 'teacher' && (
-                      <span className="text-[10px] bg-[#1E4D3B]/20 text-[#2E6B4F] px-2 py-0.5 rounded-full border border-[#1E4D3B]/30">Instructor</span>
+                      <span className="text-[10px] bg-[#0F2A4A]/20 text-[#1D6FE0] px-2 py-0.5 rounded-full border border-[#0F2A4A]/30">Instructor</span>
                     )}
                   </div>
                   {(currentUser?.uid === comment.userId || currentUser?.role === 'president') && (
                     <button 
                       onClick={() => handleDelete(comment.id)}
-                      className="text-[#6B5D4F] hover:text-[#C99B2F] transition-colors"
+                      className="text-[#5B6B82] hover:text-[#9C7A1E] transition-colors"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
                   )}
                 </div>
-                <p className="text-[#D9B98A] whitespace-pre-wrap text-sm leading-relaxed">{comment.text}</p>
+                <p className="text-[#A9BCD4] whitespace-pre-wrap text-sm leading-relaxed">{comment.text}</p>
               </div>
-              <div className="mt-1 ml-2 text-xs text-[#6B5D4F] flex gap-4 rtl:ml-0 rtl:mr-2">
+              <div className="mt-1 ml-2 text-xs text-[#5B6B82] flex gap-4 rtl:ml-0 rtl:mr-2">
                 <span>{formatDate(comment.createdAt)}</span>
               </div>
             </div>

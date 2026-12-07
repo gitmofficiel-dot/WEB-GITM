@@ -6,12 +6,12 @@ export default function PrivacyPolicy() {
   
   return (
     <div className="max-w-4xl mx-auto p-6 md:p-12 glass rounded-2xl mt-10">
-      <h1 className="text-3xl md:text-5xl font-bold mb-8 text-[#C99B2F]">
+      <h1 className="text-3xl md:text-5xl font-bold mb-8 text-[#9C7A1E]">
         {lang === 'ar' ? 'سياسة الخصوصية' : 'Privacy Policy'}
       </h1>
-    <p className="text-sm text-[#6B5D4F] dark:text-[#A08B6D] mb-6">{lang === 'ar' ? 'آخر تحديث: 4 ديسمبر 2026' : 'Last updated: 4 December 2026'}</p>
+    <p className="text-sm text-[#5B6B82] dark:text-[#7C8DA6] mb-6">{lang === 'ar' ? 'آخر تحديث: 4 ديسمبر 2026' : 'Last updated: 4 December 2026'}</p>
       
-      <div className="space-y-6 text-[#D9B98A] leading-relaxed">
+      <div className="space-y-6 text-[#A9BCD4] leading-relaxed">
         <section>
           <h2 className="text-xl font-bold text-[#FFF8EC] mb-3">
             {lang === 'ar' ? '1. جمع البيانات' : '1. Data Collection'}

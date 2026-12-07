@@ -44,16 +44,16 @@ export default function LiveGithubStats({ repoUrl }) {
   return (
     <div className="flex gap-3 text-xs font-medium">
       {loading ? (
-        <span className="text-[#6B5D4F] animate-pulse">Loading stats...</span>
+        <span className="text-[#5B6B82] animate-pulse">Loading stats...</span>
       ) : error ? (
-        <span className="text-[#6B5D4F] flex items-center gap-1"><AlertCircle size={12}/> Offline</span>
+        <span className="text-[#5B6B82] flex items-center gap-1"><AlertCircle size={12}/> Offline</span>
       ) : (
         <>
-          <motion.div initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} className="flex items-center gap-1 text-[#B4552D] bg-[#B4552D]/10 px-2 py-1 rounded-md border border-[#B4552D]/20">
-            <Star size={14} className="fill-[#B4552D]" />
+          <motion.div initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} className="flex items-center gap-1 text-[#1D6FE0] bg-[#B4552D]/10 px-2 py-1 rounded-md border border-[#1D6FE0]/20">
+            <Star size={14} className="fill-[#1D6FE0]" />
             <span>{stats.stars}</span>
           </motion.div>
-          <motion.div initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.1 }} className="flex items-center gap-1 text-[#4A3F33] dark:text-[#A08B6D] bg-[#F6EFE3] dark:bg-[#221B14] px-2 py-1 rounded-md border border-[#E7DCC6] dark:border-[#3A2F22]">
+          <motion.div initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.1 }} className="flex items-center gap-1 text-[#5B6B82] dark:text-[#7C8DA6] bg-[#FFFFFF] dark:bg-[#12263F] px-2 py-1 rounded-md border border-[#E2E8F0] dark:border-[#23405F]">
             <GitFork size={14} />
             <span>{stats.forks}</span>
           </motion.div>

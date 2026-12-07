@@ -30,11 +30,11 @@ const Countdown = ({ targetDate, lang }) => {
         { label: lang === 'ar' ? 'دقائق' : 'Mins', value: timeLeft.minutes },
         { label: lang === 'ar' ? 'ثواني' : 'Secs', value: timeLeft.seconds }
       ].map((item, i) => (
-        <div key={i} className="flex flex-col items-center justify-center bg-[#FFFDF7] dark:bg-[#17110C]/80 border border-gitm-sandDeep dark:border-gitm-mutedLight p-2.5 sm:p-3 rounded-xl shadow-inner">
+        <div key={i} className="flex flex-col items-center justify-center bg-[#FFFFFF] dark:bg-[#0B1B30]/80 border border-gitm-sandDeep dark:border-gitm-mutedLight p-2.5 sm:p-3 rounded-xl shadow-inner">
           <span className="text-lg sm:text-2xl font-sans font-bold tracking-tight text-gitm-clayDeep dark:text-gitm-gold">
             {item.value.toString().padStart(2, '0')}
           </span>
-          <span className="text-xs text-[#4A3F33] dark:text-[#D9B98A] font-medium">{item.label}</span>
+          <span className="text-xs text-[#5B6B82] dark:text-[#A9BCD4] font-medium">{item.label}</span>
         </div>
       ))}
     </div>
@@ -58,7 +58,7 @@ const TechExhibitions = () => {
 
   if (exhibitions.length === 0) {
     return (
-      <div className="py-6 px-4 text-center rounded-2xl bg-[#F6EFE3] dark:bg-gitm-cardDark/50 border border-gitm-sandDeep dark:border-gitm-mutedLight/70 text-sm text-[#4A3F33] dark:text-[#D9B98A]">
+      <div className="py-6 px-4 text-center rounded-2xl bg-[#FFFFFF] dark:bg-gitm-cardDark/50 border border-gitm-sandDeep dark:border-gitm-mutedLight/70 text-sm text-[#5B6B82] dark:text-[#A9BCD4]">
         {lang === 'ar' ? 'لا توجد معارض أو فعاليات قادمة حالياً.' : 'No upcoming exhibitions or events right now.'}
       </div>
     );
@@ -68,19 +68,19 @@ const TechExhibitions = () => {
   const nextEventCover = nextEvent ? (nextEvent.imageUrl || nextEvent.image || null) : null;
 
   return (
-    <section className="py-4 md:py-16 bg-transparent md:bg-gradient-to-b md:from-[#FFFDF7] md:to-[#FFFDF7] md:dark:from-[#17110C] md:dark:to-[#2B2118]">
+    <section className="py-4 md:py-16 bg-transparent md:bg-gradient-to-b md:from-[#FFFFFF] md:to-[#FFFFFF] md:dark:from-[#0B1B30] md:dark:to-[#0B1B30]">
       <div className="container mx-auto px-0 md:px-4">
         <div className="text-start md:text-center mb-6 md:mb-12">
-          <h2 className="text-xl sm:text-2xl md:text-4xl font-bold font-sans tracking-tight text-[#17110C] dark:text-[#FFF8EC] mb-2 md:mb-4">
+          <h2 className="text-xl sm:text-2xl md:text-4xl font-bold font-sans tracking-tight text-[#0B1B30] dark:text-[#FFF8EC] mb-2 md:mb-4">
             {lang === 'ar' ? 'المعارض التقنية القادمة' : 'Upcoming Tech Exhibitions'}
           </h2>
-          <p className="text-sm md:text-base text-gitm-mutedLight dark:text-[#D9B98A] max-w-2xl md:mx-auto">
+          <p className="text-sm md:text-base text-gitm-mutedLight dark:text-[#A9BCD4] max-w-2xl md:mx-auto">
             {lang === 'ar' ? 'انضم إلينا في أكبر المعارض والمؤتمرات التقنية في المنطقة.' : 'Join us at the biggest tech exhibitions and conferences in the region.'}
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 md:gap-8">
-          <div className="lg:col-span-1 glass-card p-5 md:p-8 rounded-2xl md:rounded-3xl bg-[#F6EFE3]/90 dark:bg-[#221B14] border border-[#D8C9A3] dark:border-gitm-clayDeep/50 shadow-xl relative overflow-hidden group">
+          <div className="lg:col-span-1 glass-card p-5 md:p-8 rounded-2xl md:rounded-3xl bg-[#FFFFFF]/90 dark:bg-[#12263F] border border-[#C9D9EE] dark:border-gitm-clayDeep/50 shadow-xl relative overflow-hidden group">
             <div className="absolute top-0 right-0 w-32 h-32 bg-gitm-clay/10 dark:bg-gitm-gold/10 rounded-bl-full -z-10 group-hover:scale-150 transition-transform duration-500" />
             <span className="bg-[#B4552D] text-[#FFF8EC] text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide mb-3 inline-block">
               {lang === 'ar' ? 'الحدث القادم' : 'Next Event'}
@@ -90,13 +90,13 @@ const TechExhibitions = () => {
                 <img src={nextEventCover} alt={lang === 'ar' ? (nextEvent.title_ar || nextEvent.title || nextEvent.titleEn) : (nextEvent.title_en || nextEvent.titleEn || nextEvent.title)} className="w-full h-full object-cover" loading="lazy" />
               </div>
             ) : null}
-            <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-[#17110C] dark:text-[#FFF8EC] mb-2 leading-snug break-words">
+            <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-[#0B1B30] dark:text-[#FFF8EC] mb-2 leading-snug break-words">
               {lang === 'ar'
                 ? (nextEvent.title_ar || nextEvent.title || nextEvent.titleEn)
                 : (nextEvent.title_en || nextEvent.titleEn || nextEvent.title)}
             </h3>
             <p
-              className="text-sm text-gitm-mutedLight dark:text-[#D9B98A] mb-4 leading-relaxed"
+              className="text-sm text-gitm-mutedLight dark:text-[#A9BCD4] mb-4 leading-relaxed"
               dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize((nextEvent.description_ar || nextEvent.description_en || nextEvent.description || '').substring(0, 100) + '...') }}
             />
 
@@ -116,20 +116,20 @@ const TechExhibitions = () => {
               <motion.div
                 whileHover={{ scale: 1.01 }}
                 key={exhibition.id}
-                className="flex flex-col md:flex-row items-start md:items-center justify-between p-4 md:p-6 rounded-2xl bg-[#FFFDF7] dark:bg-[#221B14]/70 border border-gitm-sandDeep dark:border-[#3A2F22] shadow-sm hover:shadow-md transition-all gap-3 md:gap-4"
+                className="flex flex-col md:flex-row items-start md:items-center justify-between p-4 md:p-6 rounded-2xl bg-[#FFFFFF] dark:bg-[#12263F]/70 border border-gitm-sandDeep dark:border-[#23405F] shadow-sm hover:shadow-md transition-all gap-3 md:gap-4"
               >
                 <div className="flex-1 min-w-0">
-                  <h4 className="text-base sm:text-lg md:text-xl font-bold text-[#17110C] dark:text-[#FFF8EC] mb-1.5 leading-snug break-words">
+                  <h4 className="text-base sm:text-lg md:text-xl font-bold text-[#0B1B30] dark:text-[#FFF8EC] mb-1.5 leading-snug break-words">
                     {lang === 'ar'
                       ? (exhibition.title_ar || exhibition.title || exhibition.titleEn)
                       : (exhibition.title_en || exhibition.titleEn || exhibition.title)}
                   </h4>
                   <p
-                    className="text-sm text-[#4A3F33] dark:text-[#D9B98A] leading-relaxed"
+                    className="text-sm text-[#5B6B82] dark:text-[#A9BCD4] leading-relaxed"
                     dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize((exhibition.description_ar || exhibition.description_en || exhibition.description || '').substring(0, 80) + '...') }}
                   />
                 </div>
-                <div className="flex flex-wrap md:flex-col gap-3 md:gap-2 w-full md:w-auto md:min-w-[200px] pt-2 md:pt-0 border-t md:border-t-0 border-[#F6EFE3] dark:border-gitm-mutedLight">
+                <div className="flex flex-wrap md:flex-col gap-3 md:gap-2 w-full md:w-auto md:min-w-[200px] pt-2 md:pt-0 border-t md:border-t-0 border-[#E2E8F0] dark:border-gitm-mutedLight">
                   <div className="flex items-center gap-2 text-xs sm:text-sm text-gitm-mutedLight dark:text-gitm-sandDeep font-medium">
                     <CalendarDays size={16} className="text-gitm-clay dark:text-gitm-gold shrink-0" />
                     <span>{exhibition.startDate || exhibition.date}</span>

@@ -26,20 +26,20 @@ export default function PartnersSlider() {
   const duplicatedPartners = [...partnerList, ...partnerList];
 
   return (
-    <div className="w-full overflow-hidden bg-[#FFFDF7] dark:bg-gitm-cardDark py-8 md:py-12 relative border-y border-[#E7DCC6] dark:border-gitm-borderDark">
+    <div className="w-full overflow-hidden bg-[#FFFFFF] dark:bg-gitm-cardDark py-8 md:py-12 relative border-y border-[#E2E8F0] dark:border-gitm-borderDark">
 
       <div className="text-center mb-6 md:mb-10 px-4">
         <h3 className="text-xl md:text-2xl font-bold text-gitm-textLight dark:text-[#FFF8EC] mb-2 leading-snug">
           {lang === 'ar' ? 'الشركاء الاستراتيجيون والمؤسسات الداعمة' : 'Strategic Partners & Supporting Institutions'}
         </h3>
-        <p className="text-sm md:text-base text-gitm-mutedLight dark:text-[#D9B98A]">
+        <p className="text-sm md:text-base text-gitm-mutedLight dark:text-[#A9BCD4]">
           {lang === 'ar' ? 'نعمل جنباً إلى جنب مع كبرى المؤسسات الوطنية والعالمية' : 'Working alongside major national and global institutions'}
         </p>
       </div>
 
       {/* Left/Right Fades */}
-      <div className="absolute left-0 top-0 bottom-0 w-10 md:w-24 bg-gradient-to-r from-[#FFFDF7] dark:from-gitm-cardDark to-transparent z-10 pointer-events-none" />
-      <div className="absolute right-0 top-0 bottom-0 w-10 md:w-24 bg-gradient-to-l from-[#FFFDF7] dark:from-gitm-cardDark to-transparent z-10 pointer-events-none" />
+      <div className="absolute left-0 top-0 bottom-0 w-10 md:w-24 bg-gradient-to-r from-[#FFFFFF] dark:from-gitm-cardDark to-transparent z-10 pointer-events-none" />
+      <div className="absolute right-0 top-0 bottom-0 w-10 md:w-24 bg-gradient-to-l from-[#FFFFFF] dark:from-gitm-cardDark to-transparent z-10 pointer-events-none" />
 
       {/* Marquee Container */}
       <div className="flex w-fit group">
@@ -47,9 +47,9 @@ export default function PartnersSlider() {
           {duplicatedPartners.map((partner, index) => (
             <div
               key={`${partner.id || partner.name}-${index}`}
-              className="flex items-center gap-3 md:gap-4 min-w-[260px] sm:min-w-[320px] max-w-[340px] md:max-w-[400px] p-4 bg-[#F6EFE3] dark:bg-[#1a1a1a] border border-[#E7DCC6] dark:border-gitm-borderDark rounded-2xl cursor-pointer hover:border-gitm-red hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
+              className="flex items-center gap-3 md:gap-4 min-w-[260px] sm:min-w-[320px] max-w-[340px] md:max-w-[400px] p-4 bg-[#FFFFFF] dark:bg-[#17233B] border border-[#E2E8F0] dark:border-gitm-borderDark rounded-2xl cursor-pointer hover:border-gitm-red hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
             >
-              <div className="p-2.5 md:p-3 bg-[#FFFDF7] dark:bg-[#17110C] rounded-xl shadow-sm shrink-0">
+              <div className="p-2.5 md:p-3 bg-[#FFFFFF] dark:bg-[#0B1B30] rounded-xl shadow-sm shrink-0">
                 {partner.icon ? (
                   <img src={partner.icon} alt={partner.name} className="w-8 h-8 object-contain" />
                 ) : (
@@ -62,7 +62,7 @@ export default function PartnersSlider() {
                 </h4>
                 {partner.description && (
                   <p
-                    className="text-xs text-[#4A3F33] dark:text-[#D9B98A] mt-1 line-clamp-2"
+                    className="text-xs text-[#5B6B82] dark:text-[#A9BCD4] mt-1 line-clamp-2"
                     title={lang === 'ar' ? (partner.descriptionAr || partner.description) : (partner.descriptionEn || partner.description)}
                   >
                     {lang === 'ar' ? (partner.descriptionAr || partner.description) : (partner.descriptionEn || partner.description)}

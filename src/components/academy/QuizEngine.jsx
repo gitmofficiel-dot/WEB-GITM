@@ -77,20 +77,20 @@ const QuizEngine = ({ questions = [], onComplete, onFail, lang = 'en' }) => {
           className="flex flex-col items-center justify-center space-y-4"
         >
           {passed ? (
-            <CheckCircle className="w-20 h-20 text-[#1E4D3B] mb-4" />
+            <CheckCircle className="w-20 h-20 text-[#0F2A4A] mb-4" />
           ) : (
-            <AlertTriangle className="w-20 h-20 text-[#B4552D] mb-4" />
+            <AlertTriangle className="w-20 h-20 text-[#1D6FE0] mb-4" />
           )}
-          <h2 className="text-3xl font-bold dark:text-[#FFF8EC] text-[#17110C]">
+          <h2 className="text-3xl font-bold dark:text-[#FFF8EC] text-[#0B1B30]">
             {passed ? t.passed : t.failed}
           </h2>
-          <p className="text-xl dark:text-[#D9B98A] text-[#4A3F33]">
-            {t.score}: <span className={`font-bold ${passed ? 'text-[#1E4D3B]' : 'text-[#B4552D]'}`}>{score}%</span>
+          <p className="text-xl dark:text-[#A9BCD4] text-[#5B6B82]">
+            {t.score}: <span className={`font-bold ${passed ? 'text-[#0F2A4A]' : 'text-[#1D6FE0]'}`}>{score}%</span>
           </p>
           {!passed && (
             <button 
               onClick={handleRetry}
-              className="mt-6 flex items-center px-6 py-3 bg-[#173B2C] text-[#FFF8EC] rounded-lg hover:bg-[#122E22] transition-colors btn-primary"
+              className="mt-6 flex items-center px-6 py-3 bg-[#0B1B30] text-[#FFF8EC] rounded-lg hover:bg-[#0B1B30] transition-colors btn-primary"
             >
               <RefreshCw className={`w-5 h-5 ${isRtl ? 'ml-2' : 'mr-2'}`} />
               {t.retry}
@@ -107,13 +107,13 @@ const QuizEngine = ({ questions = [], onComplete, onFail, lang = 'en' }) => {
     <div className={`w-full max-w-3xl mx-auto ${isRtl ? 'rtl' : 'ltr'}`} dir={isRtl ? 'rtl' : 'ltr'}>
       {/* Progress Bar */}
       <div className="mb-8">
-        <div className="flex justify-between text-sm font-medium dark:text-[#A08B6D] text-[#6B5D4F] mb-2">
+        <div className="flex justify-between text-sm font-medium dark:text-[#7C8DA6] text-[#5B6B82] mb-2">
           <span>{t.question} {currentQuestionIndex + 1} {t.of} {questions.length}</span>
           <span>{Math.round(progress)}%</span>
         </div>
-        <div className="w-full h-2 bg-[#E7DCC6] dark:bg-[#3A2F22] rounded-full overflow-hidden quiz-progress">
+        <div className="w-full h-2 bg-[#E2E8F0] dark:bg-[#23405F] rounded-full overflow-hidden quiz-progress">
           <motion.div 
-            className="h-full bg-[#1E4D3B] quiz-progress-bar"
+            className="h-full bg-[#0F2A4A] quiz-progress-bar"
             initial={{ width: 0 }}
             animate={{ width: `${progress}%` }}
             transition={{ duration: 0.3 }}
@@ -128,9 +128,9 @@ const QuizEngine = ({ questions = [], onComplete, onFail, lang = 'en' }) => {
           animate={{ opacity: 1, x: 0 }}
           exit={{ opacity: 0, x: isRtl ? 20 : -20 }}
           transition={{ duration: 0.2 }}
-          className="glass-card p-6 md:p-8 rounded-2xl dark:bg-[#221B14]/50 bg-[#FFFDF7]/50 backdrop-blur-md shadow-xl border border-[#E7DCC6]/50 dark:border-[#3A2F22]/50"
+          className="glass-card p-6 md:p-8 rounded-2xl dark:bg-[#12263F]/50 bg-[#FFFFFF]/50 backdrop-blur-md shadow-xl border border-[#E2E8F0]/50 dark:border-[#23405F]/50"
         >
-          <h3 className="text-xl md:text-2xl font-semibold dark:text-[#FFF8EC] text-[#17110C] mb-6">
+          <h3 className="text-xl md:text-2xl font-semibold dark:text-[#FFF8EC] text-[#0B1B30] mb-6">
             {currentQuestion?.question}
           </h3>
 
@@ -142,8 +142,8 @@ const QuizEngine = ({ questions = [], onComplete, onFail, lang = 'en' }) => {
                   key={index}
                   className={`flex items-center p-4 rounded-xl cursor-pointer transition-all duration-200 border
                     ${isSelected 
-                      ? 'border-[#1E4D3B] bg-[#F6EFE3] dark:bg-[#1E4D3B]/10 dark:border-[#1E4D3B]/50' 
-                      : 'border-[#E7DCC6] dark:border-[#3A2F22] hover:border-[#7A9B7E] dark:hover:border-[#1E4D3B]/30 hover:bg-[#F6EFE3] dark:hover:bg-[#2B2118]/50'
+                      ? 'border-[#0F2A4A] bg-[#FFFFFF] dark:bg-[#0F2A4A]/10 dark:border-[#0F2A4A]/50' 
+                      : 'border-[#E2E8F0] dark:border-[#23405F] hover:border-[#7FB3E8] dark:hover:border-[#0F2A4A]/30 hover:bg-[#FFFFFF] dark:hover:bg-[#0F2A4A]/50'
                     }`}
                 >
                   <input
@@ -155,24 +155,24 @@ const QuizEngine = ({ questions = [], onComplete, onFail, lang = 'en' }) => {
                     className="hidden"
                   />
                   <div className={`relative flex items-center justify-center w-6 h-6 rounded-full border-2 ${isRtl ? 'ml-4' : 'mr-4'}
-                    ${isSelected ? 'border-[#1E4D3B]' : 'border-[#A08B6D] dark:border-[#6B5D4F]'}`}
+                    ${isSelected ? 'border-[#0F2A4A]' : 'border-[#7C8DA6] dark:border-[#5B6B82]'}`}
                   >
-                    {isSelected && <motion.div layoutId="radio" className="w-3 h-3 rounded-full bg-[#1E4D3B]" />}
+                    {isSelected && <motion.div layoutId="radio" className="w-3 h-3 rounded-full bg-[#0F2A4A]" />}
                   </div>
-                  <span className="text-lg dark:text-[#E7DCC6] text-[#3A2F22]">{option}</span>
+                  <span className="text-lg dark:text-[#E2E8F0] text-[#23405F]">{option}</span>
                 </label>
               );
             })}
           </div>
 
-          <div className="flex justify-between mt-8 pt-6 border-t border-[#E7DCC6] dark:border-[#3A2F22]">
+          <div className="flex justify-between mt-8 pt-6 border-t border-[#E2E8F0] dark:border-[#23405F]">
             <button
               onClick={handlePrev}
               disabled={currentQuestionIndex === 0}
               className={`flex items-center px-4 py-2 rounded-lg font-medium transition-colors
                 ${currentQuestionIndex === 0 
-                  ? 'text-[#A08B6D] dark:text-[#4A3F33] cursor-not-allowed' 
-                  : 'text-[#3A2F22] dark:text-[#D9B98A] hover:bg-[#EFE6D2] dark:hover:bg-[#2B2118]'}`}
+                  ? 'text-[#7C8DA6] dark:text-[#5B6B82] cursor-not-allowed' 
+                  : 'text-[#23405F] dark:text-[#A9BCD4] hover:bg-[#EEF4FB] dark:hover:bg-[#0F2A4A]'}`}
             >
               {isRtl ? <ChevronRight className="w-5 h-5 ml-1" /> : <ChevronLeft className="w-5 h-5 mr-1" />}
               {t.prev}
@@ -183,8 +183,8 @@ const QuizEngine = ({ questions = [], onComplete, onFail, lang = 'en' }) => {
               disabled={selectedAnswers[currentQuestionIndex] === undefined}
               className={`flex items-center px-6 py-2 rounded-lg font-medium transition-all
                 ${selectedAnswers[currentQuestionIndex] === undefined
-                  ? 'bg-[#D9B98A] dark:bg-[#3A2F22] text-[#6B5D4F] dark:text-[#A08B6D] cursor-not-allowed'
-                  : 'bg-[#173B2C] hover:bg-[#122E22] text-[#FFF8EC] shadow-lg shadow-[#1E4D3B]/30'}`}
+                  ? 'bg-[#A9BCD4] dark:bg-[#23405F] text-[#5B6B82] dark:text-[#7C8DA6] cursor-not-allowed'
+                  : 'bg-[#0B1B30] hover:bg-[#0B1B30] text-[#FFF8EC] shadow-lg shadow-[#0F2A4A]/30'}`}
             >
               {currentQuestionIndex === questions.length - 1 ? t.submit : t.next}
               {isRtl ? <ChevronLeft className="w-5 h-5 mr-1" /> : <ChevronRight className="w-5 h-5 ml-1" />}

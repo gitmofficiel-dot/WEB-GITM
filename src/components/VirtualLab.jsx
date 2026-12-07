@@ -19,7 +19,7 @@ class WebGLErrorBoundary extends React.Component {
   render() {
     if (this.state.hasError) {
       return (
-        <div className="w-full h-full min-h-[400px] flex items-center justify-center text-[#A08B6D] bg-[#17110C]">
+        <div className="w-full h-full min-h-[400px] flex items-center justify-center text-[#7C8DA6] bg-[#0B1B30]">
           <p className="text-center px-4">
             WebGL is not supported or hardware acceleration is disabled on your device.<br/>
             3D Virtual Lab is unavailable.
@@ -59,7 +59,7 @@ function TechNode({ position, color, label, icon: Icon, testData }) {
             color={hovered ? '#B4552D' : color} 
             metalness={0.8}
             roughness={0.2}
-            emissive={active ? '#B4552D' : '#17110C'}
+            emissive={active ? '#B4552D' : '#0B1B30'}
             emissiveIntensity={0.5}
           />
         </mesh>
@@ -67,25 +67,25 @@ function TechNode({ position, color, label, icon: Icon, testData }) {
         {/* HTML Overlay attached to the 3D object */}
         {(hovered || active) && (
           <Html position={[0, 1.5, 0]} center>
-              <div className="bg-[#FFFDF7]/ dark:bg-[#17110C]/ backdrop-blur-md border border-[#B4552D]/30 text-[#FFF8EC] p-3 rounded-xl shadow-2xl w-48 animate-fade-in-up pointer-events-none">
-                <div className="flex items-center gap-2 mb-2 text-[#C99B2F]">
+              <div className="bg-[#FFFFFF]/ dark:bg-[#0B1B30]/ backdrop-blur-md border border-[#1D6FE0]/30 text-[#FFF8EC] p-3 rounded-xl shadow-2xl w-48 animate-fade-in-up pointer-events-none">
+                <div className="flex items-center gap-2 mb-2 text-[#9C7A1E]">
                   <Icon size={16} />
                   <h4 className="font-bold text-sm font-sans font-bold tracking-tight">{label}</h4>
                 </div>
                 {active && testData ? (
-                  <div className="text-xs text-[#4A3F33] dark:text-[#D9B98A] space-y-1">
-                    <p className="text-[#2E6B4F] font-bold mb-2">Status: Active & Streaming</p>
-                    <div className="font-mono bg-[#F6EFE3] dark:bg-[#221B14] p-2 rounded border border-[#E7DCC6] dark:border-[#3A2F22] text-[10px] break-words overflow-y-auto max-h-32 scrollbar-thin scrollbar-thumb-[#4A3F33]">
-                      <span className="text-[#C99B2F]">ID:</span> {testData.id} <br/>
-                      {testData.title && <><span className="text-[#C99B2F]">Title:</span> {testData.title}<br/></>}
-                      {testData.name && <><span className="text-[#C99B2F]">Name:</span> {testData.name}<br/></>}
-                      {testData.email && <><span className="text-[#C99B2F]">Email:</span> {testData.email}<br/></>}
-                      {testData.body && <><span className="text-[#C99B2F]">Data:</span> {testData.body.substring(0, 50)}...<br/></>}
-                      {testData.completed !== undefined && <><span className="text-[#C99B2F]">Status:</span> {testData.completed ? 'Pass' : 'Fail'}<br/></>}
+                  <div className="text-xs text-[#5B6B82] dark:text-[#A9BCD4] space-y-1">
+                    <p className="text-[#1D6FE0] font-bold mb-2">Status: Active & Streaming</p>
+                    <div className="font-mono bg-[#FFFFFF] dark:bg-[#12263F] p-2 rounded border border-[#E2E8F0] dark:border-[#23405F] text-[10px] break-words overflow-y-auto max-h-32 scrollbar-thin scrollbar-thumb-[#5B6B82]">
+                      <span className="text-[#9C7A1E]">ID:</span> {testData.id} <br/>
+                      {testData.title && <><span className="text-[#9C7A1E]">Title:</span> {testData.title}<br/></>}
+                      {testData.name && <><span className="text-[#9C7A1E]">Name:</span> {testData.name}<br/></>}
+                      {testData.email && <><span className="text-[#9C7A1E]">Email:</span> {testData.email}<br/></>}
+                      {testData.body && <><span className="text-[#9C7A1E]">Data:</span> {testData.body.substring(0, 50)}...<br/></>}
+                      {testData.completed !== undefined && <><span className="text-[#9C7A1E]">Status:</span> {testData.completed ? 'Pass' : 'Fail'}<br/></>}
                     </div>
                   </div>
                 ) : (
-                  <p className="text-xs text-[#4A3F33] dark:text-[#D9B98A]">
+                  <p className="text-xs text-[#5B6B82] dark:text-[#A9BCD4]">
                     Click to activate node and view data streams.
                   </p>
                 )}
@@ -145,7 +145,7 @@ export default function VirtualLab() {
         <h1 className="text-4xl md:text-5xl font-sans font-bold tracking-tight font-bold gradient-text mb-4">
           {txt(lang, 'GITM 3D Virtual Lab', 'مختبر GITM الافتراضي 3D', 'Laboratoire Virtuel 3D', 'GITM 3D虚拟实验室')}
         </h1>
-        <p className="text-[#4A3F33] dark:text-[#A08B6D]">
+        <p className="text-[#5B6B82] dark:text-[#7C8DA6]">
           {txt(
             lang, 
             'Interact with our Edge AI and IoT hardware nodes in real-time. Drag to rotate, scroll to zoom, click nodes to interact.', 
@@ -156,13 +156,13 @@ export default function VirtualLab() {
         </p>
       </div>
 
-      <div className="flex-1 min-h-[600px] w-full relative rounded-3xl overflow-hidden glass-card border-2 border-[#B4552D]/20 shadow-sm group">
+      <div className="flex-1 min-h-[600px] w-full relative rounded-3xl overflow-hidden glass-card border-2 border-[#1D6FE0]/20 shadow-sm group">
         <div className="absolute top-4 left-4 z-10 flex gap-2">
-          <span className="px-3 py-1 bg-[#B4552D]/20 text-[#B4552D] border border-[#B4552D]/30 rounded-full text-xs font-bold uppercase backdrop-blur-md">
+          <span className="px-3 py-1 bg-[#B4552D]/20 text-[#1D6FE0] border border-[#1D6FE0]/30 rounded-full text-xs font-bold uppercase backdrop-blur-md">
             <span className="inline-block w-2 h-2 rounded-full bg-[#B4552D] animate-pulse mr-2 rtl:ml-2 rtl:mr-0"></span>
             Live Render
           </span>
-          <span className="px-3 py-1 bg-[#B4552D]/20 text-[#B4552D] border border-[#B4552D]/30 rounded-full text-xs font-bold uppercase backdrop-blur-md">
+          <span className="px-3 py-1 bg-[#B4552D]/20 text-[#1D6FE0] border border-[#1D6FE0]/30 rounded-full text-xs font-bold uppercase backdrop-blur-md">
             WebGL 2.0
           </span>
         </div>
@@ -170,18 +170,18 @@ export default function VirtualLab() {
         {/* 3D Canvas - Optimized for performance */}
         <WebGLErrorBoundary>
           <Canvas camera={{ position: [0, 2, 8], fov: 50 }} dpr={[1, 1.5]} performance={{ min: 0.5 }}>
-            <color attach="background" args={['#17110C']} />
+            <color attach="background" args={['#0B1B30']} />
             <ambientLight intensity={0.8} />
             <spotLight position={[10, 10, 10]} angle={0.2} penumbra={1} intensity={2} color="#B4552D" />
-            <pointLight position={[-10, -10, -10]} intensity={1.5} color="#1E4D3B" />
+            <pointLight position={[-10, -10, -10]} intensity={1.5} color="#0F2A4A" />
             
             <Suspense fallback={null}>
               {/* Main Center Node */}
-              <TechNode position={[0, 0, 0]} color="#2B2118" label="Core Processing Unit" icon={Cpu} testData={testDataItems[0]} />
+              <TechNode position={[0, 0, 0]} color="#17233B" label="Core Processing Unit" icon={Cpu} testData={testDataItems[0]} />
               
               {/* Satellite Nodes */}
-              <TechNode position={[-3, 1, -2]} color="#3A2F22" label="Sensor Array Alpha" icon={Activity} testData={testDataItems[1]} />
-              <TechNode position={[3, -1, 1]} color="#3A2F22" label="Comms Module (5G)" icon={Wifi} testData={testDataItems[2]} />
+              <TechNode position={[-3, 1, -2]} color="#23405F" label="Sensor Array Alpha" icon={Activity} testData={testDataItems[1]} />
+              <TechNode position={[3, -1, 1]} color="#23405F" label="Comms Module (5G)" icon={Wifi} testData={testDataItems[2]} />
             </Suspense>
             
             <OrbitControls 
@@ -195,31 +195,31 @@ export default function VirtualLab() {
         </WebGLErrorBoundary>
 
         {/* Bottom controls overlay */}
-        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-4 bg-[#FFFDF7]/ dark:bg-[#17110C]/ backdrop-blur-md px-8 py-4 rounded-3xl border border-[#B4552D]/30 shadow-sm">
+        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-4 bg-[#FFFFFF]/ dark:bg-[#0B1B30]/ backdrop-blur-md px-8 py-4 rounded-3xl border border-[#1D6FE0]/30 shadow-sm">
           <div className="flex gap-2">
             <button 
               onClick={() => fetchData('telemetry')}
               disabled={loading}
-              className={`px-4 py-2 rounded-xl text-sm font-bold transition-all ${dataType === 'telemetry' ? 'bg-[#8F3E1E] text-[#FFF8EC] shadow-sm' : 'bg-[#F6EFE3] dark:bg-[#221B14] text-[#4A3F33] dark:text-[#D9B98A] hover:bg-[#3A2F22] border border-[#E7DCC6] dark:border-[#3A2F22]'}`}
+              className={`px-4 py-2 rounded-xl text-sm font-bold transition-all ${dataType === 'telemetry' ? 'bg-[#8F3E1E] text-[#FFF8EC] shadow-sm' : 'bg-[#FFFFFF] dark:bg-[#12263F] text-[#5B6B82] dark:text-[#A9BCD4] hover:bg-[#23405F] border border-[#E2E8F0] dark:border-[#23405F]'}`}
             >
               Live Telemetry
             </button>
             <button 
               onClick={() => fetchData('nodes')}
               disabled={loading}
-              className={`px-4 py-2 rounded-xl text-sm font-bold transition-all ${dataType === 'nodes' ? 'bg-[#B4552D] text-[#FFF8EC] shadow-sm' : 'bg-[#F6EFE3] dark:bg-[#221B14] text-[#4A3F33] dark:text-[#D9B98A] hover:bg-[#3A2F22] border border-[#E7DCC6] dark:border-[#3A2F22]'}`}
+              className={`px-4 py-2 rounded-xl text-sm font-bold transition-all ${dataType === 'nodes' ? 'bg-[#B4552D] text-[#FFF8EC] shadow-sm' : 'bg-[#FFFFFF] dark:bg-[#12263F] text-[#5B6B82] dark:text-[#A9BCD4] hover:bg-[#23405F] border border-[#E2E8F0] dark:border-[#23405F]'}`}
             >
               Cluster Nodes
             </button>
             <button 
               onClick={() => fetchData('logs')}
               disabled={loading}
-              className={`px-4 py-2 rounded-xl text-sm font-bold transition-all ${dataType === 'logs' ? 'bg-[#173B2C] text-[#FFF8EC] shadow-sm' : 'bg-[#F6EFE3] dark:bg-[#221B14] text-[#4A3F33] dark:text-[#D9B98A] hover:bg-[#3A2F22] border border-[#E7DCC6] dark:border-[#3A2F22]'}`}
+              className={`px-4 py-2 rounded-xl text-sm font-bold transition-all ${dataType === 'logs' ? 'bg-[#0B1B30] text-[#FFF8EC] shadow-sm' : 'bg-[#FFFFFF] dark:bg-[#12263F] text-[#5B6B82] dark:text-[#A9BCD4] hover:bg-[#23405F] border border-[#E2E8F0] dark:border-[#23405F]'}`}
             >
               System Logs
             </button>
           </div>
-          <p className="text-xs font-medium text-[#4A3F33] dark:text-[#A08B6D]">Left Click Node: View Data | Drag: Rotate | Scroll: Zoom</p>
+          <p className="text-xs font-medium text-[#5B6B82] dark:text-[#7C8DA6]">Left Click Node: View Data | Drag: Rotate | Scroll: Zoom</p>
         </div>
       </div>
     </div>
