@@ -6,7 +6,7 @@ import { getStorage } from "firebase/storage";
 
 const firebaseConfig = {
   apiKey: import.meta.env.VITE_FIREBASE_API_KEY || "AIzaSyD3XilfoO1zmlnC_CQZ3BpRNteMU5x7jDA",
-  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN || "gitm-1b637.firebaseapp.com",
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN || "gitm.pages.dev",
   projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID || "gitm-1b637",
   storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET || "gitm-1b637.firebasestorage.app",
   messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID || "486384483277",

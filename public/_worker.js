@@ -5,6 +5,7 @@ import { onRequest as handleAI } from './ai-proxy.js';
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname.startsWith('/__/auth/')) { return fetch('https://gitm-1b637.firebaseapp.com' + url.pathname + url.search, { method: request.method, headers: request.headers, body: (request.method === 'GET' || request.method === 'HEAD') ? undefined : request.body, redirect: 'manual' }); }
     if (url.pathname === '/mcp' || url.pathname === '/mcp/') {
       return handleMcp(request, env);
     }
