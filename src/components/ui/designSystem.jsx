@@ -55,7 +55,7 @@ export function EmptyState({ icon: Icon, title, message, action, actionLabel }) 
   const { language } = useLanguage();
   return (
     <div className="gitm-card px-6 py-6 text-center">
-      <div className="mx-auto mb-4 flex justify-center text-gitm-gold">
+      <div className="mx-auto mb-4 flex justify-center text-[#1D6FE0] dark:text-[#A9BCD4]">
         {Icon ? <Icon className="w-9 h-9" /> : <ZelligeStar className="w-9 h-9" />}
       </div>
       <p className="font-display text-xl text-gitm-ink dark:text-gitm-textDark">{title}</p>
@@ -76,7 +76,7 @@ export function NoImage({ icon: Icon, className = '', label }) {
   return (
     <div className={`relative flex items-center justify-center bg-[#EEF4FB] dark:bg-gitm-cardDark ${className}`} role="img" aria-label={label || 'No image'}>
       <div aria-hidden="true" className="absolute inset-0 zellige-band opacity-40" />
-      <span className="relative flex flex-col items-center gap-2 text-gitm-gold">
+      <span className="relative flex flex-col items-center gap-2 text-[#1D6FE0] dark:text-[#A9BCD4]">
         <ZelligeStar className="w-8 h-8" />
         {Icon && <Icon className="w-7 h-7 text-gitm-clay/70" />}
         {label && <span className="sr-only">{label}</span>}
