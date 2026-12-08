@@ -36,8 +36,8 @@ export function SectionHeader({ icon: Icon, title, subtitle, tone = 'clay', acti
         )}
         <div>
           {eyebrow && (<p className={"mb-2 text-[11px] font-bold uppercase tracking-[0.3em] " + (inverse ? "text-[#E8C87A]" : "text-[#1D6FE0] dark:text-[#E8C87A]")}>{eyebrow}</p>)}
-          <h2 className={"font-display text-3xl md:text-4xl leading-tight " + (inverse ? "text-[#FFF8EC] dark:text-[#FFF8EC]" : "text-gitm-ink dark:text-gitm-textDark")}>{title}{arTitle && arTitle !== title && (<span className="mx-3 font-amiri text-2xl text-[#1D6FE0] dark:text-[#E8C87A] md:text-3xl">{arTitle}</span>)}</h2>
-          {subtitle && <p className={"mt-2 text-base max-w-2xl leading-relaxed " + (inverse ? "text-[#FFF8EC]/75" : "text-gitm-mutedLight dark:text-gitm-mutedDark")}>{subtitle}</p>}
+          <h2 className={"font-display text-3xl md:text-4xl leading-tight " + (inverse ? "text-[#FFFFFF] dark:text-[#FFFFFF]" : "text-gitm-ink dark:text-gitm-textDark")}>{title}{arTitle && arTitle !== title && (<span className="mx-3 font-amiri text-2xl text-[#1D6FE0] dark:text-[#E8C87A] md:text-3xl">{arTitle}</span>)}</h2>
+          {subtitle && <p className={"mt-2 text-base max-w-2xl leading-relaxed " + (inverse ? "text-[#FFFFFF]/75" : "text-gitm-mutedLight dark:text-gitm-mutedDark")}>{subtitle}</p>}
         </div>
       </div>
       {action && actionLabel && (
@@ -54,7 +54,7 @@ export function SectionHeader({ icon: Icon, title, subtitle, tone = 'clay', acti
 export function EmptyState({ icon: Icon, title, message, action, actionLabel }) {
   const { language } = useLanguage();
   return (
-    <div className="gitm-card px-6 py-10 text-center">
+    <div className="gitm-card px-6 py-6 text-center">
       <div className="mx-auto mb-4 flex justify-center text-gitm-gold">
         {Icon ? <Icon className="w-9 h-9" /> : <ZelligeStar className="w-9 h-9" />}
       </div>
@@ -74,7 +74,7 @@ export function EmptyState({ icon: Icon, title, message, action, actionLabel }) 
    Never a stock photo, never a generated picture — just the mark. */
 export function NoImage({ icon: Icon, className = '', label }) {
   return (
-    <div className={`relative flex items-center justify-center bg-gitm-sandDeep dark:bg-gitm-cardDark ${className}`} role="img" aria-label={label || 'No image'}>
+    <div className={`relative flex items-center justify-center bg-[#EEF4FB] dark:bg-gitm-cardDark ${className}`} role="img" aria-label={label || 'No image'}>
       <div aria-hidden="true" className="absolute inset-0 zellige-band opacity-40" />
       <span className="relative flex flex-col items-center gap-2 text-gitm-gold">
         <ZelligeStar className="w-8 h-8" />

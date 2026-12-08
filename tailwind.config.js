@@ -13,18 +13,18 @@ export default {
           red: '#B4552D',
       clay: '#B4552D',
       clayDeep: '#8F3E1E',
-      claySoft: '#F3E2D6',
+      claySoft: '#EEF4FB',
       sand: '#FFFFFF',
-      sandDeep: '#EFE3CE',
+      sandDeep: '#E2E8F0',
       paper: '#FFFFFF',
       gold: '#C99B2F',
       goldDeep: '#9C7A1E',
-      goldSoft: '#F6EBCE',
+      goldSoft: '#EEF4FB',
       palm: '#0F2A4A',
-      palmDeep: '#143626',
-      palmSoft: '#DFEAE2',
+      palmDeep: '#0B1B30',
+      palmSoft: '#EEF4FB',
       ink: '#17233B',
-      inkSoft: '#4A3A28', // Moroccan Red
+      inkSoft: '#5B6B82', // Moroccan Red
           green: '#0F2A4A', // Moroccan Green
           blue: '#1D6FE0', // Palm Green - warm palette, no blue
           cyan: '#19B8D6', // Modern Tech Cyan
@@ -39,7 +39,7 @@ export default {
           cardLight: '#FFFFFF', // Very subtle off-white for cards
           borderLight: '#E2E8F0',
 
-          textDark: '#FFF8EC',
+          textDark: '#FFFFFF',
           textLight: '#17233B',
           mutedDark: '#A9BCD4',
           mutedLight: '#5B6B82'

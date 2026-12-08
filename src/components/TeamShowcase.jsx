@@ -11,7 +11,7 @@ const MemberAvatar = ({ src, alt }) => {
 
   if (!src || imgError) {
     return (
-      <div className="w-full h-full flex items-center justify-center bg-gitm-sandDeep dark:bg-gitm-cardDark text-gitm-clay dark:text-gitm-gold">
+      <div className="w-full h-full flex items-center justify-center bg-[#EEF4FB] dark:bg-[#12263F] text-[#1D6FE0] dark:text-[#A9BCD4]">
         <User size={40} />
       </div>
     );
@@ -89,8 +89,8 @@ export default function TeamShowcase() {
             onClick={() => setActiveFilter(filter.id)}
             className={`min-h-[44px] px-5 md:px-6 py-2.5 rounded-xl text-sm font-bold transition-all border whitespace-nowrap ${
               activeFilter === filter.id
-                ? 'bg-gitm-red text-[#FFF8EC] border-gitm-red shadow-lg shadow-gitm-red/20'
-                : 'bg-[#FFFFFF] dark:bg-gitm-cardDark text-[#23405F] dark:text-gitm-sandDeep border-[#E2E8F0] dark:border-gitm-borderDark hover:border-gitm-red hover:text-gitm-red'
+                ? 'bg-gitm-red text-[#FFFFFF] border-gitm-red shadow-lg shadow-gitm-red/20'
+                : 'bg-[#FFFFFF] dark:bg-gitm-cardDark text-[#23405F] dark:text-gitm-sandDeep border-[#E2E8F0] dark:border-gitm-borderDark hover:border-[#1D6FE0] hover:text-[#1D6FE0]'
             }`}
           >
             {lang === 'ar' ? filter.labelAr : filter.labelEn}
@@ -133,17 +133,17 @@ export default function TeamShowcase() {
                     onClick={(e) => e.stopPropagation()}
                   >
                     {member.socials?.linkedin && (
-                      <a href={member.socials.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" className="w-11 h-11 md:w-10 md:h-10 rounded-full bg-gitm-red flex items-center justify-center text-[#FFF8EC] hover:bg-[#8A3E20] transition-colors shadow-lg">
+                      <a href={member.socials.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" className="w-11 h-11 md:w-10 md:h-10 rounded-full bg-gitm-red flex items-center justify-center text-[#FFFFFF] hover:bg-[#8A3E20] transition-colors shadow-lg">
                         <Linkedin size={18} />
                       </a>
                     )}
                     {member.socials?.github && (
-                      <a href={member.socials.github} target="_blank" rel="noreferrer" aria-label="GitHub" className="w-11 h-11 md:w-10 md:h-10 rounded-full bg-[#0B1B30] flex items-center justify-center text-[#FFF8EC] hover:bg-[#0F2A4A] transition-colors shadow-lg">
+                      <a href={member.socials.github} target="_blank" rel="noreferrer" aria-label="GitHub" className="w-11 h-11 md:w-10 md:h-10 rounded-full bg-[#0B1B30] flex items-center justify-center text-[#FFFFFF] hover:bg-[#0F2A4A] transition-colors shadow-lg">
                         <Github size={18} />
                       </a>
                     )}
                     {member.socials?.twitter && (
-                      <a href={member.socials.twitter} target="_blank" rel="noreferrer" aria-label="Twitter" className="w-11 h-11 md:w-10 md:h-10 rounded-full bg-gitm-green flex items-center justify-center text-[#FFF8EC] hover:bg-[#0B1B30] transition-colors shadow-lg">
+                      <a href={member.socials.twitter} target="_blank" rel="noreferrer" aria-label="Twitter" className="w-11 h-11 md:w-10 md:h-10 rounded-full bg-gitm-green flex items-center justify-center text-[#FFFFFF] hover:bg-[#0B1B30] transition-colors shadow-lg">
                         <Twitter size={18} />
                       </a>
                     )}
@@ -151,7 +151,7 @@ export default function TeamShowcase() {
                 </div>
 
                 <div className="p-4 md:p-8 flex-1 flex flex-col bg-[#FFFFFF] dark:bg-gitm-cardDark border-t-2 md:border-t-4 border-gitm-red">
-                  <h3 className="break-normal text-base md:text-2xl lg:text-3xl font-bold mb-1 md:mb-2 text-gitm-textLight dark:text-[#FFF8EC] group-hover:text-gitm-red transition-colors leading-snug">
+                  <h3 className="break-normal text-base md:text-2xl lg:text-3xl font-bold mb-1 md:mb-2 text-gitm-textLight dark:text-[#FFFFFF] group-hover:text-gitm-red transition-colors leading-snug">
                     {lang === 'ar' ? member.nameAr : member.nameEn}
                   </h3>
                   <p className="text-xs md:text-base lg:text-lg text-gitm-green font-bold mb-2 md:mb-5">

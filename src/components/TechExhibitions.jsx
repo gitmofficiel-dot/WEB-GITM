@@ -30,7 +30,7 @@ const Countdown = ({ targetDate, lang }) => {
         { label: lang === 'ar' ? 'دقائق' : 'Mins', value: timeLeft.minutes },
         { label: lang === 'ar' ? 'ثواني' : 'Secs', value: timeLeft.seconds }
       ].map((item, i) => (
-        <div key={i} className="flex flex-col items-center justify-center bg-[#FFFFFF] dark:bg-[#0B1B30]/80 border border-gitm-sandDeep dark:border-gitm-mutedLight p-2.5 sm:p-3 rounded-xl shadow-inner">
+        <div key={i} className="flex flex-col items-center justify-center bg-[#FFFFFF] dark:bg-[#0B1B30]/80 border border-[#E2E8F0] dark:border-gitm-mutedLight p-2.5 sm:p-3 rounded-xl shadow-inner">
           <span className="text-lg sm:text-2xl font-sans font-bold tracking-tight text-gitm-clayDeep dark:text-gitm-gold">
             {item.value.toString().padStart(2, '0')}
           </span>
@@ -58,7 +58,7 @@ const TechExhibitions = () => {
 
   if (exhibitions.length === 0) {
     return (
-      <div className="py-6 px-4 text-center rounded-2xl bg-[#FFFFFF] dark:bg-gitm-cardDark/50 border border-gitm-sandDeep dark:border-gitm-mutedLight/70 text-sm text-[#5B6B82] dark:text-[#A9BCD4]">
+      <div className="py-6 px-4 text-center rounded-2xl bg-[#FFFFFF] dark:bg-gitm-cardDark/50 border border-[#E2E8F0] dark:border-gitm-mutedLight/70 text-sm text-[#5B6B82] dark:text-[#A9BCD4]">
         {lang === 'ar' ? 'لا توجد معارض أو فعاليات قادمة حالياً.' : 'No upcoming exhibitions or events right now.'}
       </div>
     );
@@ -71,7 +71,7 @@ const TechExhibitions = () => {
     <section className="py-4 md:py-16 bg-transparent md:bg-gradient-to-b md:from-[#FFFFFF] md:to-[#FFFFFF] md:dark:from-[#0B1B30] md:dark:to-[#0B1B30]">
       <div className="container mx-auto px-0 md:px-4">
         <div className="text-start md:text-center mb-6 md:mb-12">
-          <h2 className="text-xl sm:text-2xl md:text-4xl font-bold font-sans tracking-tight text-[#0B1B30] dark:text-[#FFF8EC] mb-2 md:mb-4">
+          <h2 className="text-xl sm:text-2xl md:text-4xl font-bold font-sans tracking-tight text-[#0B1B30] dark:text-[#FFFFFF] mb-2 md:mb-4">
             {lang === 'ar' ? 'المعارض التقنية القادمة' : 'Upcoming Tech Exhibitions'}
           </h2>
           <p className="text-sm md:text-base text-gitm-mutedLight dark:text-[#A9BCD4] max-w-2xl md:mx-auto">
@@ -81,8 +81,8 @@ const TechExhibitions = () => {
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 md:gap-8">
           <div className="lg:col-span-1 glass-card p-5 md:p-8 rounded-2xl md:rounded-3xl bg-[#FFFFFF]/90 dark:bg-[#12263F] border border-[#C9D9EE] dark:border-gitm-clayDeep/50 shadow-xl relative overflow-hidden group">
-            <div className="absolute top-0 right-0 w-32 h-32 bg-gitm-clay/10 dark:bg-gitm-gold/10 rounded-bl-full -z-10 group-hover:scale-150 transition-transform duration-500" />
-            <span className="bg-[#B4552D] text-[#FFF8EC] text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide mb-3 inline-block">
+            <div className="absolute top-0 right-0 w-32 h-32 bg-[#1D6FE0]/5 dark:bg-[#1D6FE0]/5 rounded-bl-full -z-10 group-hover:scale-150 transition-transform duration-500" />
+            <span className="bg-[#B4552D] text-[#FFFFFF] text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide mb-3 inline-block">
               {lang === 'ar' ? 'الحدث القادم' : 'Next Event'}
             </span>
             {nextEventCover ? (
@@ -90,7 +90,7 @@ const TechExhibitions = () => {
                 <img src={nextEventCover} alt={lang === 'ar' ? (nextEvent.title_ar || nextEvent.title || nextEvent.titleEn) : (nextEvent.title_en || nextEvent.titleEn || nextEvent.title)} className="w-full h-full object-cover" loading="lazy" />
               </div>
             ) : null}
-            <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-[#0B1B30] dark:text-[#FFF8EC] mb-2 leading-snug break-words">
+            <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-[#0B1B30] dark:text-[#FFFFFF] mb-2 leading-snug break-words">
               {lang === 'ar'
                 ? (nextEvent.title_ar || nextEvent.title || nextEvent.titleEn)
                 : (nextEvent.title_en || nextEvent.titleEn || nextEvent.title)}
@@ -104,7 +104,7 @@ const TechExhibitions = () => {
 
             <button
               type="button"
-              className="w-full min-h-[48px] py-3 bg-gitm-clay hover:bg-gitm-clayDeep dark:bg-[#8F3E1E] dark:hover:bg-gitm-goldDeep text-[#FFF8EC] rounded-xl font-bold text-sm sm:text-base transition-colors flex items-center justify-center gap-2 active:scale-[0.98]"
+              className="w-full min-h-[48px] py-3 bg-gitm-clay hover:bg-gitm-clayDeep dark:bg-[#8F3E1E] dark:hover:bg-gitm-goldDeep text-[#FFFFFF] rounded-xl font-bold text-sm sm:text-base transition-colors flex items-center justify-center gap-2 active:scale-[0.98]"
             >
               <Ticket size={18} />
               <span>{lang === 'ar' ? 'سجل الآن' : 'Register Now'}</span>
@@ -116,10 +116,10 @@ const TechExhibitions = () => {
               <motion.div
                 whileHover={{ scale: 1.01 }}
                 key={exhibition.id}
-                className="flex flex-col md:flex-row items-start md:items-center justify-between p-4 md:p-6 rounded-2xl bg-[#FFFFFF] dark:bg-[#12263F]/70 border border-gitm-sandDeep dark:border-[#23405F] shadow-sm hover:shadow-md transition-all gap-3 md:gap-4"
+                className="flex flex-col md:flex-row items-start md:items-center justify-between p-4 md:p-6 rounded-2xl bg-[#FFFFFF] dark:bg-[#12263F]/70 border border-[#E2E8F0] dark:border-[#23405F] shadow-sm hover:shadow-md transition-all gap-3 md:gap-4"
               >
                 <div className="flex-1 min-w-0">
-                  <h4 className="text-base sm:text-lg md:text-xl font-bold text-[#0B1B30] dark:text-[#FFF8EC] mb-1.5 leading-snug break-words">
+                  <h4 className="text-base sm:text-lg md:text-xl font-bold text-[#0B1B30] dark:text-[#FFFFFF] mb-1.5 leading-snug break-words">
                     {lang === 'ar'
                       ? (exhibition.title_ar || exhibition.title || exhibition.titleEn)
                       : (exhibition.title_en || exhibition.titleEn || exhibition.title)}

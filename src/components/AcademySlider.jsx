@@ -46,31 +46,31 @@ const CourseCard = ({ course, lang }) => {
         <div className="p-4 md:p-6 flex-1 flex flex-col">
           {/* Category Badge — cleanly separated above title */}
           <div className="flex items-center justify-between gap-2 mb-3">
-            <span className={`inline-block px-3 py-1 rounded-full text-xs font-bold ${course.badgeColor || 'bg-gitm-goldSoft text-[#8A3E20] dark:bg-[#0F2A4A]/40 dark:text-[#A9BCD4]'}`}>
+            <span className={`inline-block px-3 py-1 rounded-full text-xs font-bold ${course.badgeColor || 'bg-[#EEF4FB] text-[#8A3E20] dark:bg-[#0F2A4A]/40 dark:text-[#A9BCD4]'}`}>
               {course.category || 'General'}
             </span>
-            <div className="flex items-center gap-1.5 text-xs sm:text-sm text-[#5B6B82] dark:text-[#A9BCD4] shrink-0">
+            <div className="flex items-center gap-1.5 text-xs sm:text-sm text-[#C9D9EE] shrink-0">
               <Clock size={14} className="text-gitm-clay dark:text-gitm-gold" />
               <span className="font-semibold">{course.hours}h</span>
             </div>
           </div>
 
           {/* Course Title */}
-          <h3 className="text-base sm:text-lg font-bold text-gitm-cardDark dark:text-[#FFF8EC] mb-3 leading-snug whitespace-normal break-words group-hover:text-gitm-clay dark:group-hover:text-gitm-gold transition-colors">
+          <h3 className="text-base sm:text-lg font-bold text-gitm-cardDark dark:text-[#FFFFFF] mb-3 leading-snug whitespace-normal break-words group-hover:text-gitm-clay dark:group-hover:text-gitm-gold transition-colors">
             {courseTitle}
           </h3>
 
           {/* Instructor + Rating */}
           <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-2 mb-4">
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className={`w-9 h-9 shrink-0 rounded-full bg-gradient-to-br ${course.avatarGradient} flex items-center justify-center text-[#FFF8EC] font-bold text-xs shadow ring-2 ring-[#FFFFFF] dark:ring-gitm-mutedLight`}>
+              <div className={`w-9 h-9 shrink-0 rounded-full bg-gradient-to-br ${course.avatarGradient} flex items-center justify-center text-[#FFFFFF] font-bold text-xs shadow ring-2 ring-[#FFFFFF] dark:ring-gitm-mutedLight`}>
                 {course.initials}
               </div>
               <div className="min-w-0">
-                <p className="text-xs text-[#5B6B82] dark:text-[#A9BCD4] font-medium">
+                <p className="text-xs text-[#C9D9EE] font-medium">
                   {lang === 'ar' ? 'المدرب' : 'Instructor'}
                 </p>
-                <p className="text-xs sm:text-sm font-semibold text-gitm-cardDark dark:text-[#FFF8EC] truncate">
+                <p className="text-xs sm:text-sm font-semibold text-gitm-cardDark dark:text-[#FFFFFF] truncate">
                   {course.instructor?.[lang] || course.instructor?.en || course.instructor || 'Unknown'}
                 </p>
               </div>
@@ -83,12 +83,12 @@ const CourseCard = ({ course, lang }) => {
           {/* Progress Section */}
           <div>
             <div className="flex items-center justify-between mb-2">
-              <span className="text-xs font-semibold text-[#5B6B82] dark:text-[#A9BCD4]">
+              <span className="text-xs font-semibold text-[#C9D9EE]">
                 {lang === 'ar' ? 'التقدم' : 'Progress'}
               </span>
               <div className="flex items-center gap-1.5">
                 {isCompleted && <Award size={14} className="text-gitm-clay" />}
-                <span className={`text-xs font-bold ${isCompleted ? 'text-gitm-clay dark:text-[#1D6FE0]' : isNew ? 'text-[#5B6B82] dark:text-[#A9BCD4]' : 'text-gitm-goldDeep dark:text-gitm-gold'}`}>
+                <span className={`text-xs font-bold ${isCompleted ? 'text-gitm-clay dark:text-[#1D6FE0]' : isNew ? 'text-[#C9D9EE]' : 'text-[#1D6FE0] dark:text-gitm-gold'}`}>
                   {isCompleted
                     ? (lang === 'ar' ? '✓ مكتمل' : '✓ Completed')
                     : isNew
@@ -129,14 +129,14 @@ const AcademySlider = () => {
 
   return (
     <section className="py-4 md:py-16 bg-transparent md:bg-[#FFFFFF]/50 md:dark:bg-[#12263F]/30 overflow-hidden">
-      <div className="container mx-auto px-0 md:px-4">
+      <div className="container mx-auto px-4 md:px-6">
         {/* Header */}
       {/* Slider controls only - the section title is rendered once by Home (SectionHeader, 03). */}
       <div className="flex items-center justify-end gap-2.5 mb-4 md:mb-6">
             <button
               type="button"
               onClick={() => scroll('left')}
-              className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-[#FFFFFF] dark:bg-gitm-cardDark border border-gitm-sandDeep dark:border-gitm-mutedLight hover:bg-[#FFFFFF] dark:hover:bg-gitm-clayDeep/30 text-gitm-mutedLight dark:text-gitm-sandDeep hover:text-gitm-clay dark:hover:text-gitm-gold transition-all duration-300 shadow-sm hover:shadow-md"
+              className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-[#0F2A4A] border border-[#23405F] text-white hover:bg-[#1D6FE0] hover:text-white transition-all duration-300 shadow-sm hover:shadow-md"
               aria-label="Scroll left"
             >
               <ChevronLeft size={20} />
@@ -144,7 +144,7 @@ const AcademySlider = () => {
             <button
               type="button"
               onClick={() => scroll('right')}
-              className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-[#FFFFFF] dark:bg-gitm-cardDark border border-gitm-sandDeep dark:border-gitm-mutedLight hover:bg-[#FFFFFF] dark:hover:bg-gitm-clayDeep/30 text-gitm-mutedLight dark:text-gitm-sandDeep hover:text-gitm-clay dark:hover:text-gitm-gold transition-all duration-300 shadow-sm hover:shadow-md"
+              className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-[#0F2A4A] border border-[#23405F] text-white hover:bg-[#1D6FE0] hover:text-white transition-all duration-300 shadow-sm hover:shadow-md"
               aria-label="Scroll right"
             >
               <ChevronRight size={20} />
@@ -177,18 +177,18 @@ const AcademySlider = () => {
             );
           })}
           {(!courses || courses.length === 0) && (
-            <div className="w-full text-center py-6 text-sm text-[#5B6B82] dark:text-[#A9BCD4]">
+            <div className="w-full text-center py-6 text-sm text-[#C9D9EE]">
               {lang === 'ar' ? 'لا توجد دورات حالياً.' : 'No courses available.'}
             </div>
           )}
         </div>
 
         {/* CTA Button (Full-width 48px on mobile) */}
-        <div className="text-center mt-6 md:mt-10">
+        <div className="text-center mt-4 md:mt-6">
           <button
             type="button"
             onClick={() => navigate('/academy')}
-            className="w-full sm:w-auto min-h-[48px] group relative inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-[3px] bg-[#B4552D] hover:bg-[#8F3E1E] text-[#FFF8EC] font-bold text-sm shadow-lg shadow-gitm-clay/25 dark:shadow-gitm-gold/25 hover:shadow-xl transition-all duration-300 hover:scale-[1.02] active:scale-[0.98]"
+            className="w-full sm:w-auto min-h-[48px] group relative inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-[3px] bg-[#B4552D] hover:bg-[#8F3E1E] text-[#FFFFFF] font-bold text-sm shadow-lg shadow-gitm-clay/25 dark:shadow-gitm-gold/25 hover:shadow-xl transition-all duration-300 hover:scale-[1.02] active:scale-[0.98]"
           >
             <span>{lang === 'ar' ? 'استكشف الأكاديمية' : 'Explore Academy'}</span>
             <ChevronRight size={18} className={`transition-transform ${lang === 'ar' ? 'rotate-180 group-hover:-translate-x-1' : 'group-hover:translate-x-1'}`} />
