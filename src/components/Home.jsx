@@ -83,7 +83,7 @@ export default function Home() {
         linkText={t('home.newsBrowseAll')}
         linkUrl="/news"
       >
-        <div className="glass-card p-4 md:p-8 rounded-2xl md:rounded-3xl shadow-xl">
+        <div>
           <LazySection><Suspense fallback={null}><LatestNews /></Suspense></LazySection>
         </div>
       </Section>
@@ -99,7 +99,7 @@ export default function Home() {
         linkText={t('home.eventsSchedule')}
         linkUrl="/events"
       >
-        <div className="glass-card p-4 md:p-8 rounded-2xl md:rounded-3xl shadow-xl">
+        <div>
           <LazySection><Suspense fallback={null}><TechExhibitions /></Suspense></LazySection>
         </div>
       </Section>
@@ -115,7 +115,7 @@ export default function Home() {
         linkText={t('home.academyExplore')}
         linkUrl="/academy"
       >
-        <div className="glass-card p-4 md:p-10 rounded-2xl md:rounded-3xl shadow-xl">
+        <div>
           <LazySection><Suspense fallback={null}><AcademySlider /></Suspense></LazySection>
         </div>
       </Section>
@@ -131,7 +131,7 @@ export default function Home() {
         linkText={t('home.teamAbout')}
         linkUrl="/about-us"
       >
-        <div className="glass-card p-4 md:p-8 rounded-2xl md:rounded-3xl shadow-xl">
+        <div>
           <LazySection><Suspense fallback={null}><TeamShowcase /></Suspense></LazySection>
         </div>
       </Section>

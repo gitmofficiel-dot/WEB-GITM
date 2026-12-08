@@ -128,7 +128,7 @@ const AcademySlider = () => {
   };
 
   return (
-    <section className="py-4 md:py-16 bg-transparent md:bg-[#FFFFFF]/50 md:dark:bg-[#12263F]/30 overflow-hidden">
+    <section className="py-5 md:py-7 bg-[#12263F] border border-[#23405F] rounded-2xl overflow-hidden">
       <div className="container mx-auto px-4 md:px-6">
         {/* Header */}
       {/* Slider controls only - the section title is rendered once by Home (SectionHeader, 03). */}
