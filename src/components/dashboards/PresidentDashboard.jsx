@@ -897,7 +897,7 @@ export default function PresidentDashboard() {
                     </h3>
                     <button
                       type="button"
-                      onClick={() => window.open('/editor/course/new', '_blank')}
+                      onClick={() => navigate('/editor/course/new')}
                       className="w-full sm:w-auto min-h-[44px] bg-gradient-to-r from-[#0F2A4A] to-[#1D6FE0] text-[#FFF8EC] px-4 py-2.5 rounded-xl text-sm font-bold flex items-center justify-center gap-2 shadow-md transition-transform active:scale-[0.98]"
                     >
                       <Plus size={16} /> {lang === 'ar' ? 'دورة جديدة' : 'New Course'}
@@ -914,7 +914,7 @@ export default function PresidentDashboard() {
                         <div className="flex justify-between items-center pt-3 border-t border-[#E2E8F0] dark:border-[#23405F]">
                           <span className="text-xs font-semibold text-[#5B6B82] dark:text-[#A9BCD4]">Inst: {course.instructor || 'Admin'}</span>
                           <div className="flex gap-1.5">
-                            <button type="button" aria-label="Edit" onClick={() => window.open(`/editor/course/edit/${course.id}`, '_blank')} className="min-w-[44px] min-h-[44px] flex items-center justify-center text-[#1D6FE0] dark:text-[#9C7A1E] hover:bg-[#FFFFFF] dark:hover:bg-[#0F2A4A]/30 rounded-xl"><Edit size={17} /></button>
+                            <button type="button" aria-label="Edit" onClick={() => navigate(`/editor/course/edit/${course.id}`)} className="min-w-[44px] min-h-[44px] flex items-center justify-center text-[#1D6FE0] dark:text-[#9C7A1E] hover:bg-[#FFFFFF] dark:hover:bg-[#0F2A4A]/30 rounded-xl"><Edit size={17} /></button>
                             <button type="button" aria-label="Delete" onClick={() => handleDelete('course', course.id)} className="min-w-[44px] min-h-[44px] flex items-center justify-center text-[#1D6FE0] dark:text-[#9C7A1E] hover:bg-[#FFFFFF] dark:hover:bg-[#0F2A4A]/30 rounded-xl"><Trash2 size={17} /></button>
                           </div>
                         </div>
@@ -936,7 +936,7 @@ export default function PresidentDashboard() {
                     </h3>
                     <button
                       type="button"
-                      onClick={() => window.open('/editor/project/new', '_blank')}
+                      onClick={() => navigate('/editor/project/new')}
                       className="w-full sm:w-auto min-h-[44px] bg-gradient-to-r from-[#0F2A4A] to-[#8F3E1E] text-[#FFF8EC] px-4 py-2.5 rounded-xl text-sm font-bold flex items-center justify-center gap-2 shadow-md transition-transform active:scale-[0.98]"
                     >
                       <Plus size={16} /> {lang === 'ar' ? 'مشروع جديد' : 'New Project'}
@@ -953,7 +953,7 @@ export default function PresidentDashboard() {
                           )}
                         </div>
                         <div className="flex items-center gap-2 pt-2 sm:pt-0 border-t sm:border-t-0 border-[#E2E8F0] dark:border-[#23405F]">
-                          <button type="button" aria-label="Edit" onClick={() => window.open(`/editor/project/edit/${project.id}`, '_blank')} className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-[#5B6B82] dark:text-[#A9BCD4] hover:text-[#1D6FE0] hover:bg-[#EEF4FB] dark:hover:bg-[#0F2A4A] transition-colors"><Edit size={17} /></button>
+                          <button type="button" aria-label="Edit" onClick={() => navigate(`/editor/project/edit/${project.id}`)} className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-[#5B6B82] dark:text-[#A9BCD4] hover:text-[#1D6FE0] hover:bg-[#EEF4FB] dark:hover:bg-[#0F2A4A] transition-colors"><Edit size={17} /></button>
                           <button type="button" aria-label="Delete" onClick={() => handleDelete('project', project.id)} className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-[#5B6B82] dark:text-[#A9BCD4] hover:text-[#1D6FE0] hover:bg-[#EEF4FB] dark:hover:bg-[#0F2A4A] transition-colors"><Trash2 size={17} /></button>
                         </div>
                       </div>
@@ -974,7 +974,7 @@ export default function PresidentDashboard() {
                     </h3>
                     <button
                       type="button"
-                      onClick={() => window.open('/editor/event/new', '_blank')}
+                      onClick={() => navigate('/editor/event/new')}
                       className="w-full sm:w-auto min-h-[44px] bg-gradient-to-r from-[#0F2A4A] to-[#8F3E1E] text-[#FFF8EC] px-4 py-2.5 rounded-xl text-sm font-bold flex items-center justify-center gap-2 shadow-md transition-transform active:scale-[0.98]"
                     >
                       <Plus size={16} /> {lang === 'ar' ? 'حدث جديد' : 'New Event'}
@@ -994,7 +994,7 @@ export default function PresidentDashboard() {
                         <div className="flex items-center justify-between md:justify-end gap-2 w-full md:w-auto pt-2 md:pt-0 border-t md:border-t-0 border-[#E2E8F0] dark:border-[#23405F]">
                           <span className="px-3 py-1 bg-[#EEF4FB] dark:bg-[#12263F] text-[#23405F] dark:text-[#E2E8F0] rounded-full text-xs font-bold">{event.status || 'Published'}</span>
                           <div className="flex gap-1.5">
-                            <button type="button" aria-label="Edit" onClick={() => window.open(`/editor/event/edit/${event.id}`, '_blank')} className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-[#5B6B82] dark:text-[#A9BCD4] hover:text-[#1D6FE0] hover:bg-[#EEF4FB] dark:hover:bg-[#0F2A4A] transition-colors"><Edit size={17} /></button>
+                            <button type="button" aria-label="Edit" onClick={() => navigate(`/editor/event/edit/${event.id}`)} className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-[#5B6B82] dark:text-[#A9BCD4] hover:text-[#1D6FE0] hover:bg-[#EEF4FB] dark:hover:bg-[#0F2A4A] transition-colors"><Edit size={17} /></button>
                             <button type="button" aria-label="Delete" onClick={() => handleDelete('event', event.id)} className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-[#5B6B82] dark:text-[#A9BCD4] hover:text-[#1D6FE0] hover:bg-[#EEF4FB] dark:hover:bg-[#0F2A4A] transition-colors"><Trash2 size={17} /></button>
                           </div>
                         </div>
@@ -1043,7 +1043,7 @@ export default function PresidentDashboard() {
                     </h3>
                     <button
                       type="button"
-                      onClick={() => window.open('/editor/article/new', '_blank')}
+                      onClick={() => navigate('/editor/article/new')}
                       className="w-full sm:w-auto min-h-[44px] bg-gradient-to-r from-[#0F2A4A] to-[#8F3E1E] text-[#FFF8EC] px-4 py-2.5 rounded-xl text-sm font-bold flex items-center justify-center gap-2 shadow-md transition-transform active:scale-[0.98]"
                     >
                       <Plus size={16} /> {lang === 'ar' ? 'مقال جديد' : 'Write Article'}
@@ -1059,7 +1059,7 @@ export default function PresidentDashboard() {
                         <div className="flex items-center justify-between sm:justify-end gap-3 pt-2 sm:pt-0 border-t sm:border-t-0 border-[#E2E8F0] dark:border-[#23405F]">
                           <span className={`px-3 py-1 rounded-full text-xs font-bold ${n.status === 'Published' ? 'bg-[#EAF2FB] text-[#0B1B30]' : 'bg-[#EEF4FB] text-[#23405F] dark:bg-[#12263F] dark:text-[#A9BCD4]'}`}>{n.status}</span>
                           <div className="flex gap-1.5 sm:border-s sm:border-[#E2E8F0] sm:dark:border-[#23405F] sm:ps-3">
-                            <button type="button" aria-label="Edit" onClick={() => window.open(`/editor/article/edit/${n.id}`, '_blank')} className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-[#5B6B82] dark:text-[#A9BCD4] hover:text-[#1D6FE0] hover:bg-[#EEF4FB] dark:hover:bg-[#0F2A4A] transition-colors"><Edit size={17} /></button>
+                            <button type="button" aria-label="Edit" onClick={() => navigate(`/editor/article/edit/${n.id}`)} className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-[#5B6B82] dark:text-[#A9BCD4] hover:text-[#1D6FE0] hover:bg-[#EEF4FB] dark:hover:bg-[#0F2A4A] transition-colors"><Edit size={17} /></button>
                             <button type="button" aria-label="Delete" onClick={() => handleDelete('news', n.id)} className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-[#5B6B82] dark:text-[#A9BCD4] hover:text-[#1D6FE0] hover:bg-[#EEF4FB] dark:hover:bg-[#0F2A4A] transition-colors"><Trash2 size={17} /></button>
                           </div>
                         </div>

@@ -52,7 +52,7 @@ const NewsCard = ({ item, index, lang, onOpen }) => {
 };
 
 const LatestNews = () => {
-  const { lang, news } = useLanguage();
+  const { lang, news, newsLoaded } = useLanguage();
   const navigate = useNavigate();
 
   const sourceNews = news || [];
@@ -81,7 +81,12 @@ const LatestNews = () => {
               />
             ))}
           </AnimatePresence>
-          {officialNews.length === 0 && (
+          {officialNews.length === 0 && !newsLoaded && (
+            <div className="col-span-full text-center py-6 px-4 rounded-2xl bg-[#FFFFFF] dark:bg-gitm-cardDark/50 border border-[#E2E8F0] dark:border-gitm-mutedLight/70 text-sm text-[#5B6B82] dark:text-[#A9BCD4]" role="status">
+              {lang === 'ar' ? 'جارٍ تحميل الأخبار…' : 'Loading news…'}
+            </div>
+          )}
+          {officialNews.length === 0 && newsLoaded && (
             <div className="col-span-full text-center py-6 px-4 rounded-2xl bg-[#FFFFFF] dark:bg-gitm-cardDark/50 border border-[#E2E8F0] dark:border-gitm-mutedLight/70 text-sm text-[#5B6B82] dark:text-[#A9BCD4]">
               {lang === 'ar' ? 'لا توجد أخبار رسمية حالياً.' : 'No official news available.'}
             </div>

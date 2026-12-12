@@ -20,7 +20,7 @@ export default defineConfig({
     contentApi,
     react(),
     VitePWA({
-      workbox: { skipWaiting: true, clientsClaim: true, cleanupOutdatedCaches: true, globIgnores: ['**/_worker.js', '**/content-feed.js', '**/ai-proxy.js'], navigateFallbackDenylist: [/^\/api\//, /^\/__\/auth\//] },
+      workbox: { skipWaiting: true, clientsClaim: true, cleanupOutdatedCaches: true, globIgnores: ['**/_worker.js', '**/content-feed.js', '**/ai-proxy.js', '**/mcp-server.js'], navigateFallback: null }, // Deep-link navigations (dashboard/editor) must reach the server SPA fallback; a stale precache navigation handler made new-tab deep links fail with ERR_FAILED while in-app navigation worked.
       registerType: 'autoUpdate',
       injectRegister: false,
       includeAssets: ['favicon.svg', 'logo.png'],
