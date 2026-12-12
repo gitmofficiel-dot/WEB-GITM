@@ -14,7 +14,26 @@ import { db } from '../../config/firebase';
 import { toast } from '../../utils/toast';
 import DOMPurify from 'dompurify';
 
-const PREDEFINED_CATEGORIES = ['مشاريع الأنظمة المدمجة', 'أخبار الروبوت علي', 'تغطيات الهاكاثون', 'تحديثات NABD-X', 'ورشات عمل', 'أكاديمية GITM', 'Technology'];
+const PREDEFINED_CATEGORIES = ['مقالات / أخبار', 'مشاريع الأنظمة المدمجة', 'أخبار الروبوت علي', 'تغطيات الهاكاثون', 'تحديثات NABD-X', 'ورشات عمل', 'أكاديمية GITM', 'Technology'];
+// Imported/external articles (autoFetchService) store the body only in
+// descriptionAr/descriptionEn and have no category/tags fields, while
+// editor-written articles use content/category/tags. Normalize both shapes
+// (including nested localized objects) so editing never shows an empty body.
+const asText = (v) => (typeof v === 'string' ? v : (v && typeof v === 'object' ? (v.ar || v.en || v.fr || '') : ''));
+const pickText = (data, keys) => {
+  for (const k of keys) { const t = asText(data?.[k]); if (t.trim()) return t; }
+  return '';
+};
+const BODY_KEYS = ['content', 'contentAr', 'content_ar', 'contentEn', 'content_en', 'body', 'descriptionAr', 'description_ar', 'descriptionEn', 'description_en', 'description', 'summaryAr', 'summary_ar', 'summaryEn', 'summary_en', 'summary', 'excerpt'];
+const CATEGORY_KEYS = ['category', 'categoryAr', 'category_ar', 'section', 'classification', 'type'];
+const pickTags = (data) => {
+  const raw = data?.tags ?? data?.keywords ?? data?.labels;
+  const list = Array.isArray(raw) ? raw : (typeof raw === 'string' ? raw.split(',') : []);
+  const tags = list.map(t => asText(t) || (t && typeof t === 'object' ? (t.name || t.label || '') : '')).map(t => t.trim()).filter(Boolean);
+  // Imported articles carry no tags; their real source is the honest tag.
+  if (!tags.length && data?.source) tags.push(String(data.source).trim());
+  return [...new Set(tags)];
+};
 
 export default function SmartArticleEditor({ initialData, onCancel, onSave, standalone }) {
   const { lang } = useLanguage();
@@ -27,7 +46,8 @@ export default function SmartArticleEditor({ initialData, onCancel, onSave, stan
   // States
   const [titleAr, setTitleAr] = useState(initialData?.titleAr || initialData?.title || '');
   const [titleEn, setTitleEn] = useState(initialData?.titleEn || '');
-  const [content, setContent] = useState(initialData?.content || '');
+  const [content, setContent] = useState(pickText(initialData, BODY_KEYS));
+  const [originalData, setOriginalData] = useState(initialData || null);
   const [mainImage, setMainImage] = useState(initialData?.mainImage || '');
   const [fbVideo, setFbVideo] = useState(initialData?.fbVideo || '');
   const [ytVideo, setYtVideo] = useState(initialData?.ytVideo || '');
@@ -39,8 +59,8 @@ export default function SmartArticleEditor({ initialData, onCancel, onSave, stan
   const [lastSaved, setLastSaved] = useState(null);
   
   // Categories & Tags
-  const [selectedCategory, setSelectedCategory] = useState(initialData?.category || '');
-  const [tags, setTags] = useState(initialData?.tags || []);
+  const [selectedCategory, setSelectedCategory] = useState(pickText(initialData, CATEGORY_KEYS) || (initialData ? 'مقالات / أخبار' : ''));
+  const [tags, setTags] = useState(pickTags(initialData));
   const [tagInput, setTagInput] = useState('');
 
   // Attachments
@@ -64,9 +84,10 @@ export default function SmartArticleEditor({ initialData, onCancel, onSave, stan
             const data = docSnap.data();
             setTitleAr(data.titleAr || data.title_ar || data.title?.ar || (typeof data.title === 'string' ? data.title : '') || '');
             setTitleEn(data.titleEn || data.title_en || data.title?.en || '');
-            setContent(data.content || data.contentAr || data.content_ar || data.contentEn || data.content_en || data.body || data.description || '');
-            setTags(Array.isArray(data.tags) ? data.tags : (typeof data.tags === 'string' ? data.tags.split(',').map(t => t.trim()).filter(Boolean) : []));
-            setSelectedCategory(data.category || data.categoryAr || data.category_ar || '');
+            setOriginalData(data);
+            setContent(pickText(data, BODY_KEYS));
+            setTags(pickTags(data));
+            setSelectedCategory(pickText(data, CATEGORY_KEYS) || 'مقالات / أخبار');
             setMainImage(data.imageUrl || data.mainImage || data.image || data.coverImage || data.thumbnail || '');
             setFbVideo(data.fbVideo || data.facebookVideo || '');
             setYtVideo(data.ytVideo || data.youtubeVideo || '');
@@ -185,6 +206,8 @@ export default function SmartArticleEditor({ initialData, onCancel, onSave, stan
           titleEn,
           title: titleAr || titleEn,
           content,
+          descriptionAr: content,
+          descriptionEn: content,
           tags,
           category: selectedCategory,
           attachments,
@@ -225,7 +248,7 @@ export default function SmartArticleEditor({ initialData, onCancel, onSave, stan
   };
 
   const handlePublish = async () => {
-    const articleData = { titleAr, titleEn, title_ar: titleAr, title_en: titleEn, titleFr: '', titleZh: '', titleTzm: '', title: titleAr || titleEn, contentAr: content, content_ar: content, contentEn: '', contentFr: '', contentZh: '', contentTzm: '', content, tags, category: selectedCategory, attachments, imageUrl: mainImage, mainImage, image: mainImage, fbVideo, ytVideo, updates, additions };
+    const articleData = { titleAr, titleEn, title_ar: titleAr, title_en: titleEn, titleFr: originalData?.titleFr || '', titleZh: originalData?.titleZh || '', titleTzm: originalData?.titleTzm || '', title: titleAr || titleEn, contentAr: content, content_ar: content, contentEn: originalData?.contentEn || originalData?.content_en || '', contentFr: originalData?.contentFr || '', contentZh: originalData?.contentZh || '', contentTzm: originalData?.contentTzm || '', content, descriptionAr: content, descriptionEn: content, tags, category: selectedCategory, attachments, imageUrl: mainImage, mainImage, image: mainImage, fbVideo, ytVideo, updates, additions, ...(originalData?.source ? { source: originalData.source } : {}), ...(originalData?.url ? { url: originalData.url } : {}) };
     localStorage.removeItem('gitm_article_draft');
     
     if (standalone) {
@@ -235,7 +258,7 @@ export default function SmartArticleEditor({ initialData, onCancel, onSave, stan
           ...articleData,
           author: user?.displayName || 'Admin',
           status: 'Published',
-          date: new Date().toISOString().split('T')[0],
+          date: originalData?.date || new Date().toISOString().split('T')[0],
           updatedAt: serverTimestamp(),
         };
 
