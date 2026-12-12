@@ -8,8 +8,10 @@ import { NoImage } from './ui/designSystem';
 const NewsCard = ({ item, index, lang, onOpen }) => {
   const [imgError, setImgError] = useState(false);
   const title = lang === 'ar'
-    ? (item.title_ar || item.title?.ar || item.title_en || item.title?.en || item.title)
-    : (item.title_en || item.title?.en || item.title_ar || item.title?.ar || item.title);
+    ? (item.titleAr || item.title_ar || item.title?.ar || item.titleEn || item.title_en || item.title?.en || (typeof item.title === 'string' ? item.title : ''))
+    : (item.titleEn || item.title_en || item.title?.en || item.titleAr || item.title_ar || item.title?.ar || (typeof item.title === 'string' ? item.title : ''));
+  const coverImage = item.imageUrl || item.image || item.mainImage || item.coverImage || '';
+  const displayDate = typeof item.date === 'string' ? item.date : '';
 
   return (
     <motion.article
@@ -23,9 +25,9 @@ const NewsCard = ({ item, index, lang, onOpen }) => {
     >
       {/* 16:9 Cover Image with Unified Fallback Placeholder */}
       <div className="relative aspect-video w-full overflow-hidden bg-gitm-sandDeep dark:bg-gitm-cardDark">
-        {item.image && !imgError ? (
+        {coverImage && !imgError ? (
           <img
-            src={item.image}
+            src={coverImage}
             alt={title}
             onError={() => setImgError(true)}
             className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
@@ -37,10 +39,10 @@ const NewsCard = ({ item, index, lang, onOpen }) => {
 
       {/* Card Body — zero overlap between date/badge and title */}
       <div className="p-4 md:p-5 flex-1 flex flex-col">
-        {item.date && (
+        {displayDate && (
           <div className="flex items-center gap-1.5 text-xs font-semibold text-gitm-clay dark:text-gitm-gold mb-2">
             <Calendar size={13} className="shrink-0" />
-            <span>{item.date}</span>
+            <span>{displayDate}</span>
           </div>
         )}
         <h3 className="text-base md:text-lg font-bold text-gitm-cardDark dark:text-[#FFFFFF] leading-snug line-clamp-2 break-words group-hover:text-gitm-clay dark:group-hover:text-gitm-gold transition-colors">
@@ -57,9 +59,20 @@ const LatestNews = () => {
 
   const sourceNews = news || [];
 
+  const hasTitle = (item) => Boolean(
+    item && (item.titleAr || item.titleEn || item.titleFr || item.title_ar || item.title_en ||
+      (typeof item.title === 'string' && item.title) || item.title?.ar || item.title?.en)
+  );
+  const dateValue = (item) => {
+    const raw = item?.date || item?.createdAt || item?.updatedAt;
+    if (!raw) return 0;
+    if (typeof raw === 'object' && typeof raw.seconds === 'number') return raw.seconds * 1000;
+    const t = new Date(raw).getTime();
+    return Number.isNaN(t) ? 0 : t;
+  };
   const officialNews = sourceNews
-    .filter(item => item.title || item.title_ar || item.title_en)
-    .sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0))
+    .filter(hasTitle)
+    .sort((a, b) => dateValue(b) - dateValue(a))
     .slice(0, 4);
 
   return (

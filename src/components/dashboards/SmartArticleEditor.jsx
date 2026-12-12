@@ -62,17 +62,17 @@ export default function SmartArticleEditor({ initialData, onCancel, onSave, stan
           const docSnap = await getDoc(docRef);
           if (docSnap.exists()) {
             const data = docSnap.data();
-            setTitleAr(data.titleAr || data.title || '');
-            setTitleEn(data.titleEn || '');
-            setContent(data.content || '');
-            setTags(data.tags || []);
-            setSelectedCategory(data.category || '');
-            setMainImage(data.imageUrl || data.mainImage || '');
-            setFbVideo(data.fbVideo || '');
-            setYtVideo(data.ytVideo || '');
+            setTitleAr(data.titleAr || data.title_ar || data.title?.ar || (typeof data.title === 'string' ? data.title : '') || '');
+            setTitleEn(data.titleEn || data.title_en || data.title?.en || '');
+            setContent(data.content || data.contentAr || data.content_ar || data.contentEn || data.content_en || data.body || data.description || '');
+            setTags(Array.isArray(data.tags) ? data.tags : (typeof data.tags === 'string' ? data.tags.split(',').map(t => t.trim()).filter(Boolean) : []));
+            setSelectedCategory(data.category || data.categoryAr || data.category_ar || '');
+            setMainImage(data.imageUrl || data.mainImage || data.image || data.coverImage || data.thumbnail || '');
+            setFbVideo(data.fbVideo || data.facebookVideo || '');
+            setYtVideo(data.ytVideo || data.youtubeVideo || '');
             setUpdates(data.updates || '');
             setAdditions(data.additions || '');
-            setAttachments(data.attachments || []);
+            setAttachments(Array.isArray(data.attachments) ? data.attachments : []);
           }
         } catch (error) {
           console.error("Error fetching article:", error);
@@ -82,6 +82,11 @@ export default function SmartArticleEditor({ initialData, onCancel, onSave, stan
         }
       };
       fetchArticle();
+    } else if (standalone && !id) {
+      // A brand-new article must start empty: never restore a draft left
+      // over from editing another article in the same browser.
+      localStorage.removeItem('gitm_article_draft');
+      setIsLoading(false);
     } else if (!initialData) {
       const savedDraft = localStorage.getItem('gitm_article_draft');
       if (savedDraft) {
@@ -106,6 +111,7 @@ export default function SmartArticleEditor({ initialData, onCancel, onSave, stan
   }, [standalone, id]);
 
   useEffect(() => {
+    if (id) return; // editing an existing article must not pollute the new-article draft
     const timer = setTimeout(() => {
       if (titleAr || content) {
         setSaveStatus('saving');
@@ -119,7 +125,7 @@ export default function SmartArticleEditor({ initialData, onCancel, onSave, stan
     }, 3000); // Auto-save 3 seconds after last keystroke
 
     return () => clearTimeout(timer);
-  }, [titleAr, titleEn, content, tags, selectedCategory, mainImage, fbVideo, ytVideo, updates, additions]);
+  }, [id, titleAr, titleEn, content, tags, selectedCategory, mainImage, fbVideo, ytVideo, updates, additions]);
 
   // --- Quill Modules ---
   const modules = {
@@ -209,12 +215,17 @@ export default function SmartArticleEditor({ initialData, onCancel, onSave, stan
       }
     }
     
-    if (standalone && !id) localStorage.removeItem('gitm_article_draft');
-    window.close();
+    if (standalone) localStorage.removeItem('gitm_article_draft');
+    setShowDraftModal(false);
+    if (standalone) {
+      navigate('/dashboard');
+    } else if (onCancel) {
+      onCancel();
+    }
   };
 
   const handlePublish = async () => {
-    const articleData = { titleAr, titleEn, titleFr: '', titleZh: '', titleTzm: '', title: titleAr || titleEn, contentAr: content, contentEn: '', contentFr: '', contentZh: '', contentTzm: '', content, tags, category: selectedCategory, attachments, imageUrl: mainImage, mainImage, fbVideo, ytVideo, updates, additions };
+    const articleData = { titleAr, titleEn, title_ar: titleAr, title_en: titleEn, titleFr: '', titleZh: '', titleTzm: '', title: titleAr || titleEn, contentAr: content, content_ar: content, contentEn: '', contentFr: '', contentZh: '', contentTzm: '', content, tags, category: selectedCategory, attachments, imageUrl: mainImage, mainImage, image: mainImage, fbVideo, ytVideo, updates, additions };
     localStorage.removeItem('gitm_article_draft');
     
     if (standalone) {
@@ -237,7 +248,7 @@ export default function SmartArticleEditor({ initialData, onCancel, onSave, stan
           await addDoc(collection(db, 'news'), dataToSave);
           toast.success(lang === 'ar' ? 'تم نشر المقال بنجاح' : 'Article published successfully');
         }
-        window.close();
+        navigate('/dashboard');
       } catch (error) {
         console.error(error);
         toast.error(lang === 'ar' ? 'حدث خطأ أثناء النشر' : 'Error publishing article');
@@ -700,6 +711,9 @@ export default function SmartArticleEditor({ initialData, onCancel, onSave, stan
                     className="w-full p-2.5 rounded-xl border border-[#E2E8F0] dark:border-[#23405F] bg-[#FFFFFF] dark:bg-[#12263F] outline-none focus:border-[#1D6FE0] text-sm"
                   >
                     <option value="">{lang === 'ar' ? 'اختر القسم...' : 'Select category...'}</option>
+                    {selectedCategory && !PREDEFINED_CATEGORIES.includes(selectedCategory) && (
+                      <option value={selectedCategory}>{selectedCategory}</option>
+                    )}
                     {PREDEFINED_CATEGORIES.map(c => <option key={c} value={c}>{c}</option>)}
                   </select>
                 </div>
