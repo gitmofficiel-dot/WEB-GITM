@@ -50,6 +50,13 @@ export default defineConfig({
   ],
   build: {
     chunkSizeWarningLimit: 1000,
+    // Vite/Rolldown otherwise re-adds the heavy charts/editor vendor chunks
+    // to the initial load as preload imports of the entry chunk, even though
+    // the editors are lazy-loaded (verified over three builds). Disabling
+    // modulePreload keeps them out of the initial load; they are still fetched
+    // on demand when an /editor/* or dashboard route opens. The entry chunk's
+    // own static imports (react, vendor, firebase, icons, motion) still load.
+    modulePreload: false,
     rollupOptions: {
       output: {
           manualChunks(id) {
