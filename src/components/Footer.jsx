@@ -46,10 +46,9 @@ export default function Footer() {
             <div className="flex items-center gap-3">
               <span className="inline-flex items-center justify-center bg-[#FFFFFF] rounded-xl p-1.5 shadow-sm shrink-0">
                 <img
-                  src="/gitm-logo.png"
+                  src="/gitm-logo.webp"
                   alt="GITM Logo"
-                  className="w-9 h-9 md:w-10 md:h-10 object-contain"
-                />
+                  className="w-9 h-9 md:w-10 md:h-10 object-contain" width={320} height={379} loading="lazy" decoding="async" />
               </span>
               <h2 className="font-sans font-bold text-2xl text-[#FFF8EC] tracking-wider">GITM</h2>
             </div>
@@ -177,7 +176,7 @@ export default function Footer() {
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-1.5">
               <span className="inline-flex items-center justify-center bg-[#FFFFFF] rounded-md p-0.5 shadow-sm shrink-0">
-                <img src="/gitm-logo.png" alt="GITM Logo" className="w-5 h-5 object-contain" />
+                <img src="/gitm-logo.webp" alt="GITM Logo" className="w-5 h-5 object-contain" width={320} height={379} loading="lazy" decoding="async" />
               </span>
               <span className="font-sans font-bold text-sm text-[#FFF8EC] tracking-wider">GITM</span>
             </div>

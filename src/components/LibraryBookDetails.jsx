@@ -87,7 +87,7 @@ export default function LibraryBookDetails() {
               <div className="w-full md:w-1/3 flex flex-col items-center">
                 <div className="w-64 h-96 md:w-full md:h-[500px] rounded-xl overflow-hidden shadow-2xl border-4 border-[#FFFFFF] dark:border-[#23405F] relative">
                   {book.cover_i ? (
-                    <img src={book.cover_i} alt={book.title} className="w-full h-full object-cover" />
+                    <img src={book.cover_i} alt={book.title} className="w-full h-full object-cover" width={800} height={600} loading="lazy" decoding="async" />
                   ) : (
                     <div className="w-full h-full bg-gradient-to-tr from-[#C99B2F] to-[#1D6FE0] flex items-center justify-center">
                       <Book size={80} className="text-[#FFF8EC]/50" />

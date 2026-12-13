@@ -24,7 +24,7 @@ const GalleryTileImage = ({ src, alt }) => {
         <img
           src={src}
           alt={alt}
-          onLoad={() => setLoaded(true)}
+          onLoad={() => setLoaded(true)} width={800} height={600} loading="lazy" decoding="async"
           onError={() => setFailed(true)}
           className={`w-full h-full object-cover transition-all duration-700 group-hover:scale-110 ${
             loaded ? 'opacity-100' : 'opacity-0'
@@ -270,8 +270,7 @@ export default function GalleryPage() {
                   <img
                     src={selectedImg.imageUrl || selectedImg.url || selectedImg.image}
                     alt={getLocalized(selectedImg, 'title', lang)}
-                    className="max-w-full max-h-[68dvh] w-auto h-auto object-contain rounded-lg"
-                  />
+                    className="max-w-full max-h-[68dvh] w-auto h-auto object-contain rounded-lg" width={800} height={600} loading="lazy" decoding="async" />
                 </div>
                 <div className="p-4 sm:p-6 bg-[#0B1B30] border-t border-[#23405F] shrink-0">
                   <h3 className="text-base sm:text-xl md:text-2xl font-bold text-[#FFF8EC] mb-2 leading-snug break-words">

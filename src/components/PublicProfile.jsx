@@ -145,7 +145,7 @@ export default function PublicProfile() {
             <div className="relative">
               <div className="w-32 h-32 rounded-3xl overflow-hidden bg-gradient-to-tr from-[#C99B2F] to-[#1D6FE0] p-1 shadow-2xl flex items-center justify-center bg-[#0F2A4A] text-[#FFF8EC] font-bold text-4xl">
                 {profile.avatar ? (
-                  <img src={profile.avatar} alt={profile.name} className="w-full h-full object-cover rounded-2xl bg-[#FFFFFF] dark:bg-[#0B1B30]" />
+                  <img src={profile.avatar} alt={profile.name} className="w-full h-full object-cover rounded-2xl bg-[#FFFFFF] dark:bg-[#0B1B30]" width={800} height={600} loading="lazy" decoding="async" />
                 ) : (
                   profile.name.charAt(0)
                 )}

@@ -39,7 +39,7 @@ const ProjectCardImage = ({ src, alt }) => {
         <img
           src={currentSrc}
           alt={alt}
-          onLoad={() => setLoaded(true)}
+          onLoad={() => setLoaded(true)} width={800} height={600} loading="lazy" decoding="async"
           onError={handleError}
           className={`w-full h-full object-cover transition-all duration-500 group-hover:scale-105 ${
             loaded ? 'opacity-100' : 'opacity-0'

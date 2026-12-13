@@ -783,7 +783,7 @@ export default function ContentManagerDashboard() {
                             >
                               <div className="flex-1 min-w-0 w-full flex items-start sm:items-center gap-3 md:gap-4">
                                 {art.imageUrl && (
-                                  <img src={art.imageUrl} alt="" className="w-14 h-14 sm:w-16 sm:h-16 rounded-lg object-cover shrink-0" />
+                                  <img src={art.imageUrl} alt="" className="w-14 h-14 sm:w-16 sm:h-16 rounded-lg object-cover shrink-0" width={800} height={600} loading="lazy" decoding="async" />
                                 )}
                                 <div className="min-w-0 flex-1">
                                   <h4 className="font-bold text-sm md:text-base text-[#0F2A4A] dark:text-[#FFF8EC] break-words">
@@ -895,7 +895,7 @@ export default function ContentManagerDashboard() {
                           >
                             <div className="flex-1 min-w-0 w-full flex items-start sm:items-center gap-3 md:gap-4">
                               {ev.imageUrl && (
-                                <img src={ev.imageUrl} alt="" className="w-14 h-14 sm:w-16 sm:h-16 rounded-lg object-cover shrink-0" />
+                                <img src={ev.imageUrl} alt="" className="w-14 h-14 sm:w-16 sm:h-16 rounded-lg object-cover shrink-0" width={800} height={600} loading="lazy" decoding="async" />
                               )}
                               <div className="min-w-0 flex-1">
                                 <h4 className="font-bold text-sm md:text-base text-[#0F2A4A] dark:text-[#FFF8EC] break-words">
@@ -1221,7 +1221,7 @@ export default function ContentManagerDashboard() {
                       >
                         <div className="aspect-video md:aspect-auto md:h-32 relative bg-[#EEF4FB] dark:bg-[#12263F] overflow-hidden">
                           {item.type === 'image' && item.url ? (
-                            <img src={item.url} alt={item.title} className="w-full h-full object-cover" />
+                            <img src={item.url} alt={item.title} className="w-full h-full object-cover" width={800} height={600} loading="lazy" decoding="async" />
                           ) : item.type === 'video' && item.url ? (
                             <video src={item.url} className="w-full h-full object-cover" />
                           ) : (

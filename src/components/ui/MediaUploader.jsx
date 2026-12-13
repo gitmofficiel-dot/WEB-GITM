@@ -109,7 +109,7 @@ const MediaUploader = ({ onUploadSuccess, resourceType = 'auto', multiple = fals
           {uploadedUrls.map((url, idx) => (
             <div key={idx} className="relative group rounded-lg overflow-hidden glass-card p-1">
               {url.match(/\.(jpeg|jpg|gif|png|webp)$/i) ? (
-                <img src={url} alt="upload" className="w-full h-24 object-cover rounded" />
+                <img src={url} alt="upload" className="w-full h-24 object-cover rounded" width={800} height={600} loading="lazy" decoding="async" />
               ) : url.match(/\.(mp4|webm|ogg)$/i) ? (
                 <video src={url} className="w-full h-24 object-cover rounded" />
               ) : (

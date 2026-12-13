@@ -72,7 +72,7 @@ export const useFirestore = (collectionName) => {
       setData(prev => reset ? docs : [...prev, ...docs]);
       return docs;
     } catch (err) {
-      console.error(`Error fetching ${collectionName}:`, err);
+      if (err?.code !== 'permission-denied') console.error(`Error fetching ${collectionName}:`, err);
       setError(err.message);
       return [];
     } finally {

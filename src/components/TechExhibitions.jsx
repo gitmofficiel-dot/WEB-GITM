@@ -87,7 +87,7 @@ const TechExhibitions = () => {
             </span>
             {nextEventCover ? (
               <div className="relative aspect-video w-full overflow-hidden rounded-xl mb-4">
-                <img src={nextEventCover} alt={lang === 'ar' ? (nextEvent.title_ar || nextEvent.title || nextEvent.titleEn) : (nextEvent.title_en || nextEvent.titleEn || nextEvent.title)} className="w-full h-full object-cover" loading="lazy" />
+                <img src={nextEventCover} alt={lang === 'ar' ? (nextEvent.title_ar || nextEvent.title || nextEvent.titleEn) : (nextEvent.title_en || nextEvent.titleEn || nextEvent.title)} className="w-full h-full object-cover" loading="lazy" width={800} height={600} decoding="async" />
               </div>
             ) : null}
             <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-[#0B1B30] dark:text-[#FFFFFF] mb-2 leading-snug break-words">

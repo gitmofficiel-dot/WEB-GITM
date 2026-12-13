@@ -526,7 +526,7 @@ export default function SmartEventEditor({ initialData, onCancel, onSave, standa
             <h3 className="font-bold text-[#0F2A4A] dark:text-[#FFF8EC] mb-4 flex items-center gap-2"><ImageIcon size={18}/> {lang === 'ar' ? 'صورة الغلاف' : 'Cover Image'}</h3>
             {coverImage ? (
               <div className="relative rounded-xl overflow-hidden mb-3 group">
-                <img src={coverImage} alt="Cover" className="w-full h-40 object-cover" />
+                <img src={coverImage} alt="Cover" className="w-full h-40 object-cover" width={800} height={600} loading="lazy" decoding="async" />
                 <div className="absolute inset-0 bg-[#0B1B30]/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                   <button onClick={() => {setCoverImage(null); setImageFile(null);}} className="p-2 bg-[#B4552D] text-[#FFF8EC] rounded-full hover:bg-[#B4552D] transition-colors"><Trash2 size={18}/></button>
                 </div>

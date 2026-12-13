@@ -82,7 +82,7 @@ export default function MembersDashboard() {
               >
                 <div className="flex-1 flex items-center gap-4">
                   <div className="w-12 h-12 rounded-lg bg-[#EEF4FB] dark:bg-[#0F2A4A]/30 flex items-center justify-center text-[#1D6FE0] shrink-0 overflow-hidden">
-                    {user.imageUrl ? <img src={user.imageUrl} alt="" className="w-full h-full object-cover" /> : <Users size={24} />}
+                    {user.imageUrl ? <img src={user.imageUrl} alt="" className="w-full h-full object-cover" width={800} height={600} loading="lazy" decoding="async" /> : <Users size={24} />}
                   </div>
                   <div>
                     <h4 className="font-bold text-[#0F2A4A] dark:text-[#FFF8EC]">{user.nameLatin || user.name || user.email}</h4>

@@ -66,7 +66,7 @@ const ActiveMembers = () => {
               <div className="relative w-24 h-24 mx-auto mb-4">
                 <div className="absolute inset-0 bg-gradient-to-br from-[#C99B2F] to-[#1D6FE0] rounded-full blur opacity-40 group-hover:opacity-60 transition-opacity"></div>
                 {member.photoURL ? (
-                  <img src={member.photoURL} alt={member.name} className="relative w-full h-full rounded-full object-cover border-2 border-[#FFFFFF] dark:border-[#23405F]" />
+                  <img src={member.photoURL} alt={member.name} className="relative w-full h-full rounded-full object-cover border-2 border-[#FFFFFF] dark:border-[#23405F]" width={800} height={600} loading="lazy" decoding="async" />
                 ) : (
                   <div className="relative w-full h-full rounded-full bg-gradient-to-br from-[#E2E8F0] to-[#A9BCD4] dark:from-[#23405F] dark:to-[#0B1B30] flex items-center justify-center border-2 border-[#FFFFFF] dark:border-[#23405F] shadow-inner">
                     <span className="text-3xl font-bold text-[#5B6B82] dark:text-[#A9BCD4]">

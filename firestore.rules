@@ -22,6 +22,13 @@ service cloud.firestore {
         get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'teacher';
     }
 
+    function isContentManager() {
+      return isAuthenticated() && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role in ['content_manager', 'supervisor'];
+    }
+    function isStaff() { return isAdminOrPresident() || isContentManager() || isTeacher(); }
+    function owns(data) {
+      return isAuthenticated() && (data.get('userId','') == request.auth.uid || data.get('uid','') == request.auth.uid || data.get('studentId','') == request.auth.uid || data.get('recipientId','') == request.auth.uid);
+    }
     function isRoleUnchanged() {
       return !request.resource.data.diff(resource.data).affectedKeys().hasAny(['role']);
     }
@@ -50,19 +57,19 @@ service cloud.firestore {
     // GITM Root Collections
     match /news/{docId} {
       allow read: if true;
-      allow write: if isAdminOrPresident();
+      allow write: if isAdminOrPresident() || isContentManager();
     }
     match /events/{docId} {
       allow read: if true;
-      allow write: if isAdminOrPresident();
+      allow write: if isAdminOrPresident() || isContentManager();
     }
     match /projects/{docId} {
       allow read: if true;
-      allow write: if isAdminOrPresident();
+      allow write: if isAdminOrPresident() || isContentManager();
     }
     match /gallery/{docId} {
       allow read: if true;
-      allow write: if isAdminOrPresident();
+      allow write: if isAdminOrPresident() || isContentManager();
     }
     match /courses/{docId} {
       allow read: if true;
@@ -75,6 +82,23 @@ service cloud.firestore {
       allow update, delete: if isAdminOrPresident() || (isTeacher() && resource.data.teacherId == request.auth.uid);
     }
     
+    // Collections used by the app (previously default-denied)
+    match /partners/{docId} { allow read: if true; allow write: if isAdminOrPresident() || isContentManager(); }
+    match /jobs/{docId} { allow read: if true; allow write: if isAdminOrPresident() || isContentManager(); }
+    match /settings/{docId} { allow read: if true; allow write: if isAdminOrPresident(); }
+    match /live_sessions/{docId} { allow read: if isAuthenticated(); allow write: if isStaff(); }
+    match /assignments/{docId} { allow read: if isAuthenticated(); allow write: if isTeacher() || isAdminOrPresident(); }
+    match /quizzes/{docId} { allow read: if isAuthenticated(); allow write: if isTeacher() || isAdminOrPresident(); }
+    match /submissions/{docId} { allow read: if isStaff() || owns(resource.data); allow create: if owns(request.resource.data); allow update: if isStaff() || owns(resource.data); allow delete: if isStaff(); }
+    match /quiz_attempts/{docId} { allow read: if isStaff() || owns(resource.data); allow create: if owns(request.resource.data); allow update: if isStaff() || owns(resource.data); allow delete: if isStaff(); }
+    match /courseEnrollments/{docId} { allow read: if isStaff() || owns(resource.data); allow create: if isAuthenticated(); allow update, delete: if isStaff() || owns(resource.data); }
+    match /event_registrations/{docId} { allow read: if isStaff() || owns(resource.data); allow create: if true; allow update, delete: if isStaff() || owns(resource.data); }
+    match /messages/{docId} { allow create: if true; allow read, update, delete: if isAdminOrPresident() || isContentManager(); }
+    match /notifications/{docId} { allow read: if isAuthenticated() && (isStaff() || owns(resource.data) || resource.data.get('targetRole','') != ''); allow create: if isAuthenticated(); allow update: if isStaff() || owns(resource.data); allow delete: if isStaff(); }
+    match /ai_sessions/{docId} { allow read, update, delete: if isAdminOrPresident() || owns(resource.data); allow create: if isAuthenticated(); }
+    match /ai_usage/{docId} { allow read: if isAdminOrPresident() || owns(resource.data); allow create, update: if isAuthenticated(); allow delete: if isAdminOrPresident(); }
+    match /analytics/{docId} { allow create: if true; allow read, update, delete: if isAdminOrPresident(); }
+
     // Default Deny
     match /{document=**} {
       allow read, write: if false;

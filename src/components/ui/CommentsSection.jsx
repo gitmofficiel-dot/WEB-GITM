@@ -90,7 +90,7 @@ const CommentsSection = ({ targetId, targetType = 'news' }) => {
           <div className="flex gap-4">
             <div className="w-10 h-10 rounded-full bg-[#0F2A4A]/50 flex items-center justify-center border border-[#1D6FE0]/30 overflow-hidden flex-shrink-0">
               {currentUser.photoURL ? (
-                <img src={currentUser.photoURL} alt="Avatar" className="w-full h-full object-cover" />
+                <img src={currentUser.photoURL} alt="Avatar" className="w-full h-full object-cover" width={800} height={600} loading="lazy" decoding="async" />
               ) : (
                 <span className="text-[#9C7A1E] font-bold uppercase">{currentUser.name?.charAt(0) || 'U'}</span>
               )}
@@ -131,7 +131,7 @@ const CommentsSection = ({ targetId, targetType = 'news' }) => {
           <div key={comment.id} className="flex gap-4">
             <div className="w-10 h-10 rounded-full bg-[#0F2A4A] flex items-center justify-center overflow-hidden flex-shrink-0">
               {comment.userPhotoUrl ? (
-                <img src={comment.userPhotoUrl} alt="Avatar" className="w-full h-full object-cover" />
+                <img src={comment.userPhotoUrl} alt="Avatar" className="w-full h-full object-cover" width={800} height={600} loading="lazy" decoding="async" />
               ) : (
                 <span className="text-[#7C8DA6] font-bold uppercase">{comment.userName?.charAt(0) || 'U'}</span>
               )}

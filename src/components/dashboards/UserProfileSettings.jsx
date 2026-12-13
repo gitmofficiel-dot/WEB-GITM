@@ -272,7 +272,7 @@ export default function UserProfileSettings({ currentUser: propUser }) {
       <div className="flex flex-col md:flex-row gap-6 items-start border-b border-[#E2E8F0] dark:border-[#23405F] pb-6 relative z-10">
         <div className="w-24 h-24 rounded-2xl bg-[#E2E8F0] dark:bg-[#12263F] text-[#5B6B82] flex items-center justify-center text-4xl font-bold shadow-xl overflow-hidden border-2 border-transparent shrink-0">
           {profileImage ? (
-            <img src={profileImage} alt="Profile" className="w-full h-full object-cover" />
+            <img src={profileImage} alt="Profile" className="w-full h-full object-cover" width={800} height={600} loading="lazy" decoding="async" />
           ) : (
             (formData.nameLatin || currentUser.name).charAt(0)
           )}
@@ -452,7 +452,7 @@ export default function UserProfileSettings({ currentUser: propUser }) {
                   </div>
                   <div className="w-16 h-16 rounded-xl overflow-hidden bg-[#0F2A4A] border-2 border-[#5B6B82] flex-shrink-0">
                     {profileImage ? (
-                      <img src={profileImage} alt="Profile" className="w-full h-full object-cover" />
+                      <img src={profileImage} alt="Profile" className="w-full h-full object-cover" width={800} height={600} loading="lazy" decoding="async" />
                     ) : (
                       <div className="w-full h-full flex items-center justify-center text-2xl font-bold text-[#7C8DA6]">
                         {(formData.nameLatin || currentUser.name).charAt(0)}
@@ -503,7 +503,7 @@ export default function UserProfileSettings({ currentUser: propUser }) {
                   className="w-24 h-24 rounded-2xl bg-[#E2E8F0] dark:bg-[#12263F] flex items-center justify-center relative group overflow-hidden cursor-pointer border-2 border-dashed border-[#7C8DA6] hover:border-[#1D6FE0] transition-colors shadow-lg"
                 >
                   {profileImage ? (
-                    <img src={profileImage} alt="Profile" className="w-full h-full object-cover" />
+                    <img src={profileImage} alt="Profile" className="w-full h-full object-cover" width={800} height={600} loading="lazy" decoding="async" />
                   ) : (
                     <span className="text-3xl font-bold text-[#5B6B82] dark:text-[#7C8DA6]">{(formData.nameLatin || currentUser.name).charAt(0)}</span>
                   )}

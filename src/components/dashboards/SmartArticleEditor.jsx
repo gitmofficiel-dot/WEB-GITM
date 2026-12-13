@@ -413,7 +413,7 @@ export default function SmartArticleEditor({ initialData, onCancel, onSave, stan
           </div>
           <h1 className="text-4xl font-extrabold text-[#0F2A4A] dark:text-[#FFF8EC] mb-2 leading-tight">{titleAr || (lang === 'ar' ? 'عنوان المقال (عربي)...' : 'Article Title (AR)...')}</h1>
           {titleEn && <h2 className="text-2xl font-bold text-[#5B6B82] mb-6">{titleEn}</h2>}
-          {mainImage && <img src={mainImage} alt="Main Article" className="w-full h-64 object-cover rounded-2xl mb-8 shadow-md" />}
+          {mainImage && <img src={mainImage} alt="Main Article" className="w-full h-64 object-cover rounded-2xl mb-8 shadow-md" width={800} height={600} loading="lazy" decoding="async" />}
           
           <div 
             className="prose dark:prose-invert max-w-none prose-img:rounded-2xl prose-img:shadow-xl prose-pre:bg-[#FFFFFF] dark:bg-[#0B1B30] prose-pre:rounded-xl"

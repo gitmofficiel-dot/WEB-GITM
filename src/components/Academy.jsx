@@ -28,7 +28,7 @@ const CourseThumbnail = ({ src, alt, icon: Icon = BookOpen, contain = false }) =
         <img
           src={src}
           alt={alt}
-          onLoad={() => setLoaded(true)}
+          onLoad={() => setLoaded(true)} width={800} height={600} loading="lazy" decoding="async"
           onError={() => setFailed(true)}
           className={`transition-all duration-500 group-hover:scale-105 ${
             contain ? 'h-full w-auto object-contain p-3 drop-shadow-lg' : 'w-full h-full object-cover'
@@ -49,6 +49,7 @@ export default function Academy() {
   const [courses, setCourses] = useState([]);
   const [books, setBooks] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(null);
   const [booksLoading, setBooksLoading] = useState(false);
   const [activeTab, setActiveTab] = useState('courses');
 
@@ -79,12 +80,12 @@ export default function Academy() {
         });
 
         if (coursesData.length > 0) {
-          setCourses(coursesData);
+          setCourses(coursesData); setLoadError(null);
         } else {
           setCourses([]);
         }
       } catch (error) {
-        console.error("Error fetching courses:", error);
+        console.error('Error fetching courses:', error); setLoadError(error?.code === 'permission-denied' ? 'permission' : 'load');
       } finally {
         setLoading(false);
       }
@@ -709,15 +710,15 @@ export default function Academy() {
               <div className="text-center py-14 px-4 bg-[#FFFFFF] dark:bg-[#0B1B30] rounded-2xl md:rounded-3xl border border-[#E2E8F0] dark:border-[#23405F]">
                 <BookOpen className="w-12 h-12 text-[#7C8DA6] mx-auto mb-3" />
                 <p className="text-[#23405F] dark:text-[#A9BCD4] text-base md:text-lg font-medium">
-                  {t('لا توجد دورات مطابقة للفلتر.', 'No courses match your filters.', 'Aucun cours ne correspond à vos filtres.')}
+                  {loadError ? t('تعذّر تحميل التكوينات حالياً. حاول مرة أخرى بعد قليل.', 'Courses could not be loaded right now. Please try again shortly.', 'Les formations sont temporairement indisponibles.') : courses.length === 0 ? t('لا توجد تكوينات منشورة حالياً — ستُنشر الدورات القادمة هنا قريباً.', 'No courses are published yet — upcoming courses will appear here soon.', 'Aucune formation publiée pour le moment.') : t('لا توجد دورات مطابقة لبحثك أو للفلتر المختار.', 'No courses match your search or selected filter.', 'Aucun cours ne correspond à votre recherche ou au filtre.')}
                 </p>
-                <button
+                {courses.length > 0 && !loadError && (<button
                   type="button"
                   onClick={() => { setSelectedCategory('All'); setSelectedLevel('All'); setSearchQuery(''); }}
                   className="mt-4 min-h-[44px] px-5 py-2 rounded-xl bg-[#FFFFFF] dark:bg-[#12263F]/30 text-[#7E3A1E] dark:text-[#C99B2F] font-bold text-sm hover:bg-[#EEF4FB] transition-colors"
                 >
                   {t('مسح الفلاتر', 'Clear Filters', 'Réinitialiser les filtres')}
-                </button>
+                </button>)}
               </div>
             ) : (
               <div className="flex flex-col gap-6 items-center">

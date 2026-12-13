@@ -488,7 +488,7 @@ export default function SmartProjectBuilder({ initialData, onCancel, onSave, sta
                  <input type="text" value={formData.coverImage} onChange={e=>setFormData({...formData, coverImage: e.target.value})} className="w-full p-3 rounded-xl border border-[#E2E8F0] dark:border-[#23405F] bg-[#FFFFFF] dark:bg-[#0B1B30] outline-none focus:border-[#1D6FE0] text-sm" placeholder="https://..." dir="ltr" />
                  {formData.coverImage && (
                    <div className="mt-2 relative rounded-xl overflow-hidden border border-[#E2E8F0] dark:border-[#23405F] max-h-36">
-                     <img src={formData.coverImage} alt="Cover preview" className="w-full h-36 object-cover" />
+                     <img src={formData.coverImage} alt="Cover preview" className="w-full h-36 object-cover" width={800} height={600} loading="lazy" decoding="async" />
                    </div>
                  )}
               </div>

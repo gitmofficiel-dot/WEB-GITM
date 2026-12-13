@@ -134,7 +134,7 @@ export default function TechProjectsPage() {
                     src={proj.image || proj.coverImage || proj.imageUrl} 
                     alt={getLocalizedTitle(proj, lang)} 
                     loading="lazy"
-                    onError={(e) => { e.currentTarget.style.display = 'none'; }}
+                    onError={(e) => { e.currentTarget.style.display = 'none'; }} width={800} height={600} decoding="async"
                     className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                   />}
                   

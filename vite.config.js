@@ -20,7 +20,18 @@ export default defineConfig({
     contentApi,
     react(),
     VitePWA({
-      workbox: { skipWaiting: true, clientsClaim: true, cleanupOutdatedCaches: true, globIgnores: ['**/_worker.js', '**/content-feed.js', '**/ai-proxy.js', '**/mcp-server.js'], navigateFallback: null }, // Deep-link navigations (dashboard/editor) must reach the server SPA fallback; a stale precache navigation handler made new-tab deep links fail with ERR_FAILED while in-app navigation worked.
+      workbox: {
+        skipWaiting: true, clientsClaim: true, cleanupOutdatedCaches: true,
+        globIgnores: ['**/_worker.js', '**/content-feed.js', '**/ai-proxy.js', '**/mcp-server.js'],
+        navigateFallback: null,
+        // Precache only the public shell; dashboard/editor/chart/route chunks
+        // and images are runtime-cached on first use, never for visitors.
+        globPatterns: ['index.html','manifest.webmanifest','assets/index-*.{js,css}','assets/rolldown-runtime-*.js','assets/{react,firebase,icons,motion}-vendor-*.js','assets/firebase-*.js','gitm-logo.webp','favicon.png'],
+        runtimeCaching: [
+          { urlPattern: /\/assets\/.*\.(?:js|css)$/i, handler: 'StaleWhileRevalidate', options: { cacheName: 'gitm-route-assets', expiration: { maxEntries: 80, maxAgeSeconds: 2592000 } } },
+          { urlPattern: /\.(?:png|jpg|jpeg|svg|webp|avif)$/i, handler: 'CacheFirst', options: { cacheName: 'gitm-images', expiration: { maxEntries: 80, maxAgeSeconds: 2592000 } } },
+        ],
+      },
       registerType: 'autoUpdate',
       injectRegister: false,
       includeAssets: ['favicon.svg', 'logo.png'],
@@ -71,17 +82,12 @@ export default defineConfig({
             const parts = id.split('node_modules/').pop().split('/');
             const pkg = parts[0].startsWith('@') ? parts[0] + '/' + parts[1] : parts[0];
             const inGroup = (names) => names.includes(pkg);
-            if (inGroup(['three', '@react-three/fiber', '@react-three/drei', 'three-stdlib', 'three-mesh-bvh', 'troika-three-text', '@monogrid/gainmap-js', '@mediapipe/tasks-vision', 'camera-controls', 'detect-gpu', 'maath', 'meshline', 'stats-gl', 'stats.js', 'suspend-react', 'tunnel-rat', '@use-gesture/react', 'glsl-noise', 'zustand'])) return 'three-vendor';
-            if (inGroup(['react-quill-new', 'quill', 'quill-delta', '@monaco-editor/react', '@monaco-editor/loader', 'monaco-editor'])) return 'editor-vendor';
-            if (inGroup(['react-leaflet', '@react-leaflet/core', 'leaflet'])) return 'maps-vendor';
-            if (pkg === 'recharts' || pkg.startsWith('d3-')) return 'charts-vendor';
             if (pkg === 'firebase' || pkg.startsWith('@firebase/')) return 'firebase-vendor';
             if (inGroup(['react', 'react-dom', 'react-router', 'react-router-dom', 'scheduler'])) return 'react-vendor';
             if (pkg === 'lucide-react') return 'icons-vendor';
             if (pkg.startsWith('@radix-ui/')) return 'radix-vendor';
             if (inGroup(['framer-motion', 'motion-dom', 'motion-utils'])) return 'motion-vendor';
-            if (pkg === 'qrcode.react' || pkg === 'qrcode') return 'qrcode-vendor';
-            return 'vendor';
+            return undefined;
           },
 
       }

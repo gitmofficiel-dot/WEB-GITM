@@ -210,10 +210,9 @@ const Navbar = () => {
             >
               <span className="inline-flex items-center justify-center bg-[#FFFFFF] rounded-xl p-1 md:p-1.5 shadow-sm">
                 <img
-                  src="/gitm-logo.png"
+                  src="/gitm-logo.webp"
                   alt="GITM Logo"
-                  className="h-8 md:h-10 w-auto object-contain group-hover:scale-105 transition-transform"
-                />
+                  className="h-8 md:h-10 w-auto object-contain group-hover:scale-105 transition-transform" width={320} height={379} loading="eager" fetchPriority="high" decoding="async" />
               </span>
             </button>
           </div>
@@ -465,7 +464,7 @@ const Navbar = () => {
                 >
                   <span className="text-sm font-semibold hidden md:block">{user.name}</span>
                   {user.photoURL ? (
-                    <img src={user.photoURL} alt={user.name} className="w-8 h-8 rounded-full object-cover border border-[#E2E8F0]" />
+                    <img src={user.photoURL} alt={user.name} className="w-8 h-8 rounded-full object-cover border border-[#E2E8F0]" width={800} height={600} loading="lazy" decoding="async" />
                   ) : (
                     <div className="w-8 h-8 rounded-full bg-gitm-clay text-[#FFF8EC] flex items-center justify-center text-xs font-bold">
                       {user.name?.[0]?.toUpperCase() || 'U'}
@@ -484,7 +483,7 @@ const Navbar = () => {
                       >
                         <div className="px-4 py-2 border-b border-[#E2E8F0] dark:border-gitm-borderDark mb-2 flex items-center gap-3">
                           {user.photoURL ? (
-                            <img src={user.photoURL} alt={user.name} className="w-10 h-10 rounded-full object-cover" />
+                            <img src={user.photoURL} alt={user.name} className="w-10 h-10 rounded-full object-cover" width={800} height={600} loading="lazy" decoding="async" />
                           ) : (
                             <div className="w-10 h-10 rounded-full bg-gitm-clay text-[#FFF8EC] flex items-center justify-center text-sm font-bold">
                               {user.name?.[0]?.toUpperCase()}
@@ -551,10 +550,9 @@ const Navbar = () => {
                 <div className="flex items-center gap-2.5">
                   <span className="inline-flex items-center justify-center bg-[#FFFFFF] rounded-xl p-1 shadow-sm">
                     <img
-                      src="/gitm-logo.png"
+                      src="/gitm-logo.webp"
                       alt="GITM"
-                      className="h-7 w-auto object-contain"
-                    />
+                      className="h-7 w-auto object-contain" width={320} height={379} loading="eager" fetchPriority="high" decoding="async" />
                   </span>
                   <span className="font-bold text-lg tracking-tight">GITM</span>
                 </div>

@@ -20,7 +20,7 @@ const GalleryImage = ({ src, alt }) => {
         <img
           src={src}
           alt={alt}
-          onLoad={() => setLoaded(true)}
+          onLoad={() => setLoaded(true)} width={800} height={600} loading="lazy" decoding="async"
           onError={() => setFailed(true)}
           className={`w-full h-full object-cover hover:scale-105 transition-all duration-500 ${
             loaded ? 'opacity-100' : 'opacity-0'
@@ -201,7 +201,7 @@ export default function ProjectDetails() {
             {/* No video? Show the cover / first gallery image instead of leaving the hero area empty. */}
           {!project.ytVideo && project.gallery && project.gallery.length > 0 && (
             <div className="rounded-2xl overflow-hidden shadow-lg border border-[#E2E8F0] dark:border-[#23405F] bg-[#E2E8F0] dark:bg-[#12263F] aspect-video mb-6">
-              <img src={project.gallery[0]} alt={currentTitle} className="w-full h-full object-cover" loading="lazy" />
+              <img src={project.gallery[0]} alt={currentTitle} className="w-full h-full object-cover" loading="lazy" width={800} height={600} decoding="async" />
             </div>
           )}
           {project.ytVideo && (

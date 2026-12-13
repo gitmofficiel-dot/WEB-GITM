@@ -27,7 +27,7 @@ const EventCoverImage = ({ src, alt }) => {
         <img
           src={src}
           alt={alt}
-          onLoad={() => setLoaded(true)}
+          onLoad={() => setLoaded(true)} width={800} height={600} loading="lazy" decoding="async"
           onError={() => setFailed(true)}
           className={`w-full h-full object-cover transition-all duration-500 group-hover:scale-105 ${
             loaded ? 'opacity-100' : 'opacity-0'
@@ -49,6 +49,7 @@ export default function EventsPage() {
   const navigate = useNavigate();
   const [events, setEvents] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(null);
 
   // Filtering & Pagination
   const [searchQuery, setSearchQuery] = useState('');
@@ -72,6 +73,7 @@ export default function EventsPage() {
         }
       } catch (error) {
         console.error('Error fetching events:', error);
+        setLoadError(error?.code === 'permission-denied' ? 'permission' : 'load');
       } finally {
         setLoading(false);
       }
@@ -169,7 +171,7 @@ export default function EventsPage() {
         <div className="text-center py-12 px-4 rounded-2xl bg-[#FFFFFF] dark:bg-[#0B1B30] border border-[#E2E8F0] dark:border-[#23405F]">
           <AlertCircle className="w-12 h-12 text-[#7C8DA6] mx-auto mb-3 opacity-70" />
           <h3 className="text-lg md:text-xl font-bold text-[#0B1B30] dark:text-[#FFF8EC] mb-1">
-            {lang === 'ar' ? 'لا توجد فعاليات مطابقة.' : 'No events found.'}
+            {loadError ? (lang === 'ar' ? 'تعذّر تحميل الفعاليات حالياً. حاول مرة أخرى بعد قليل.' : 'Events could not be loaded right now. Please try again shortly.') : events.length === 0 ? (lang === 'ar' ? 'لا توجد فعاليات منشورة حالياً — تابعنا، ستُنشر الفعاليات القادمة هنا قريباً.' : 'No events are published yet — upcoming events will appear here soon.') : (lang === 'ar' ? 'لا توجد فعاليات مطابقة لبحثك أو للفلتر المختار.' : 'No events match your search or selected filter.')} 
           </h3>
         </div>
       ) : (

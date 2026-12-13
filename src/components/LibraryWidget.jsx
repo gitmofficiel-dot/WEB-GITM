@@ -108,7 +108,7 @@ const LibraryWidget = () => {
             >
               <button onClick={() => navigate('/library/book', { state: { book } })} className="shrink-0 text-left">
                 {coverUrl ? (
-                  <img src={coverUrl} alt={book.title} className="w-12 h-16 object-cover rounded shadow-sm" />
+                  <img src={coverUrl} alt={book.title} className="w-12 h-16 object-cover rounded shadow-sm" width={800} height={600} loading="lazy" decoding="async" />
                 ) : (
                   <div className="w-12 h-16 bg-[#D9E6F5] dark:bg-[#23405F] rounded flex items-center justify-center shadow-sm">
                     <Book size={20} className="text-[#5B6B82] dark:text-[#7C8DA6]" />

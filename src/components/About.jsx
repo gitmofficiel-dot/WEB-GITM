@@ -19,7 +19,7 @@ const MemberCardImage = ({ src, alt }) => {
         <img
           src={src}
           alt={alt}
-          onLoad={() => setLoaded(true)}
+          onLoad={() => setLoaded(true)} width={800} height={600} loading="lazy" decoding="async"
           onError={() => setFailed(true)}
           className={`w-full h-full object-cover group-hover:scale-110 transition-all duration-500 ${
             loaded ? 'opacity-100' : 'opacity-0'

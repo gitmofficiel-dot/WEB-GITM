@@ -196,8 +196,7 @@ export default function NewsDetails() {
               <img
                 src={article.mainImage || article.imageUrl}
                 alt={displayTitle || 'Article cover'}
-                className="w-full aspect-video md:aspect-auto md:h-[400px] object-cover rounded-2xl md:rounded-3xl mb-6 sm:mb-8 shadow-xl"
-              />
+                className="w-full aspect-video md:aspect-auto md:h-[400px] object-cover rounded-2xl md:rounded-3xl mb-6 sm:mb-8 shadow-xl" width={800} height={600} loading="lazy" decoding="async" />
             )}
 
             <div className="w-full h-px bg-[#D9E6F5] dark:bg-[#12263F] mb-6 sm:mb-8" aria-hidden="true"></div>

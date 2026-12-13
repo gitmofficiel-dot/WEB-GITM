@@ -34,7 +34,7 @@ const CourseCard = ({ course, lang }) => {
             <img
               src={coverUrl}
               alt={courseTitle}
-              onError={() => setImgError(true)}
+              onError={() => setImgError(true)} width={800} height={600} loading="lazy" decoding="async"
               className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
             />
           ) : (

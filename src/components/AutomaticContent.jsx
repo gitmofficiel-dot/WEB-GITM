@@ -29,7 +29,7 @@ function SourceImage({ src, title, fallback, kind }) {
           alt={title}
           loading="lazy"
           referrerPolicy="no-referrer"
-          onLoad={() => setLoaded(true)}
+          onLoad={() => setLoaded(true)} width={800} height={600} decoding="async"
           onError={() => setFailed(true)}
           className={`w-full h-full object-cover transition-opacity duration-300 ${
             loaded ? 'opacity-100' : 'opacity-0'

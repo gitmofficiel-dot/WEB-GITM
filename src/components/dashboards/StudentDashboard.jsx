@@ -662,7 +662,7 @@ export default function StudentDashboard() {
               <div
                 id="printable-cert"
                 className="w-full min-w-[320px] aspect-video p-6 sm:p-10 md:p-16 relative flex flex-col justify-center items-center text-center mx-auto rounded-xl print:m-0 print:w-[297mm] print:h-[210mm] print:aspect-auto bg-cover bg-center overflow-hidden border-4 border-[#23405F]/30 shadow-inner"
-                style={{ backgroundImage: 'url(/certificate-bg.png)' }}
+                style={{ backgroundImage: 'url(/certificate-bg.webp)' }}
               >
                 <div className="absolute inset-0 bg-[#FFFFFF]/40 print:bg-[#FFFFFF]/40 pointer-events-none z-0" />
 

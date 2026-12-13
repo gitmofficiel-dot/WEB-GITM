@@ -390,7 +390,7 @@ const AIChatBot = () => {
                   <div className={`p-3 text-sm leading-relaxed shadow-sm rounded-2xl ${msg.sender === 'user' ? 'bg-[#B4552D] text-[#FFF8EC] rounded-tr-none' : 'bg-[#FFFFFF] dark:bg-[#12263F] text-[#23405F] dark:text-[#E2E8F0] border border-[#E2E8F0] dark:border-[#23405F] rounded-tl-none'}`}>
                     {msg.image && (
                       <div className="mb-2">
-                        <img src={msg.image} alt="Upload preview" className="rounded-xl max-w-full h-auto max-h-40 object-cover" />
+                        <img src={msg.image} alt="Upload preview" className="rounded-xl max-w-full h-auto max-h-40 object-cover" width={800} height={600} loading="lazy" decoding="async" />
                       </div>
                     )}
                     {msg.text && (

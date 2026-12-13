@@ -129,7 +129,7 @@ export default function EventDetails() {
         <div className="bg-[#FFFFFF] dark:bg-[#0B1B30] w-full rounded-3xl shadow-2xl border border-[#C99B2F] dark:border-[#23405F] overflow-hidden">
           <div className="relative h-56 sm:h-96 w-full overflow-hidden">
             {viewDetailsEvent.image ? (
-    <img src={viewDetailsEvent.image} alt={eventTitle || 'Event Cover'} className="w-full h-full object-cover" />
+    <img src={viewDetailsEvent.image} alt={eventTitle || 'Event Cover'} className="w-full h-full object-cover" width={800} height={600} loading="lazy" decoding="async" />
   ) : (
     <div className="w-full h-full bg-gradient-to-br from-[#7E3A1E] via-[#8F3E1E] to-[#0F2A4A]" aria-hidden="true" />
   )}
@@ -214,7 +214,7 @@ export default function EventDetails() {
                       <span>{txt(lang, 'Event Recap', 'ملخص الفعالية', 'Résumé', '回顾')}</span>
                     </h2>
                     <div className="aspect-video bg-[#0B1B30]/20 rounded-xl flex items-center justify-center relative overflow-hidden group cursor-pointer border border-[#FFFFFF]/10 shadow-lg">
-                      {viewDetailsEvent.image ? <img src={viewDetailsEvent.image} alt={txt(lang, 'Event recap preview', 'معاينة ملخص الفعالية', 'Aperçu du résumé', '活动回顾预览')} className="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:opacity-30 transition-opacity" /> : null}
+                      {viewDetailsEvent.image ? <img src={viewDetailsEvent.image} alt={txt(lang, 'Event recap preview', 'معاينة ملخص الفعالية', 'Aperçu du résumé', '活动回顾预览')} className="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:opacity-30 transition-opacity" width={800} height={600} loading="lazy" decoding="async" /> : null}
                       <PlayCircle size={56} className="text-[#FFF8EC] z-10 group-hover:scale-110 transition-transform drop-shadow-sm" aria-hidden="true" />
                     </div>
                   </div>
@@ -235,7 +235,7 @@ export default function EventDetails() {
 {ev?.image ? (
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                   <div className="aspect-square rounded-xl overflow-hidden shadow-sm border border-[#C99B2F]/40">
-                    <img src={ev.image} className="w-full h-full object-cover" alt={ev.title} />
+                    <img src={ev.image} className="w-full h-full object-cover" alt={ev.title} width={800} height={600} loading="lazy" decoding="async" />
                   </div>
                 </div>
               ) : (

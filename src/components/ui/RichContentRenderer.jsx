@@ -28,8 +28,7 @@ const RichContentRenderer = ({ content, mediaUrls = [] }) => {
                   key={idx} 
                   src={url} 
                   alt={`Media ${idx + 1}`} 
-                  className="w-full rounded-xl shadow-lg border border-[#FFFFFF]/10" 
-                />
+                  className="w-full rounded-xl shadow-lg border border-[#FFFFFF]/10" width={800} height={600} loading="lazy" decoding="async" />
               );
             }
             

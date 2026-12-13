@@ -51,7 +51,7 @@ export default function PartnersSlider() {
             >
               <div className="p-2.5 md:p-3 bg-[#FFFFFF] dark:bg-[#0B1B30] rounded-xl shadow-sm shrink-0">
                 {partner.icon ? (
-                  <img src={partner.icon} alt={partner.name} className="w-8 h-8 object-contain" />
+                  <img src={partner.icon} alt={partner.name} className="w-8 h-8 object-contain" width={800} height={600} loading="lazy" decoding="async" />
                 ) : (
                   getPartnerIcon(partner.type)
                 )}
